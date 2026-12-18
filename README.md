@@ -56,6 +56,10 @@ Este repositorio contiene **el código fuente y los recursos del proyecto**. No 
 - **El CEF con códecs H.264/AAC** (más de 300 MB). Si falta, el empaquetado baja el CEF oficial, que no reproduce esos códecs.
 - **Claves y credenciales** de firma o publicación.
 
+## Desarrollo asistido por IA
+
+Este proyecto se desarrolló con ayuda de agentes de IA para programar: **Claude Code** (Anthropic), **Codex** (OpenAI) y **OpenCode**. Las decisiones de diseño y la revisión del código son del autor. SOLH también trae esos mismos agentes integrados en su Editor, así que se usa a sí mismo como entorno de desarrollo. El archivo [`AGENTS.md`](AGENTS.md) les explica la estructura del proyecto y sus reglas de trabajo.
+
 ## Estado
 
 El proyecto está en desarrollo activo. Parte de la documentación (por ejemplo `AGENTS.md` y algunos planes) es de trabajo interno y puede quedar desactualizada respecto del código.
