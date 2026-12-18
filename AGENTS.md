@@ -32,7 +32,7 @@ Este directorio es el repositorio único de SOLH (un solo git en la raíz) y a l
 
 ## Reglas del espacio de trabajo
 
-- `solh/` y cada `solh-*` son repos git propios (desde el 2026-12-04, C1 de `PLAN-MEJORAS.md`): los commits se hacen dentro de cada uno. **La raíz `so/` no es un repo**: lo que se borre o cambie ahí (`imagenes/`, `cache/`, `dist/`, los scripts y los planes) no se puede deshacer con git. Antes de tocarlo, guarda una copia.
+- Todo este árbol es un único repositorio git en la raíz `so/`: los commits se hacen ahí. Lo que está en `.gitignore` (`imagenes/`, `cache/`, `dist/`, los `*.sh`, la documentación interna y los planes) no se publica y no está en el repositorio; no lo des por existente.
 - Credenciales: no leas, copies, muestres ni commitees `configuraciones/`, `solh-repo/gnupg/` (clave privada de firma) ni los `publicar.conf` de cada proyecto, si existen (los `publicar.conf.ejemplo` sí se pueden leer). Sus archivos tienen modo 0600, pero las carpetas son listables y `gnupg/private-keys-v1.d` es legible por el grupo.
 - No busques dentro de `imagenes/`, `cache/`, `dist/`, `target/`, `node_modules/` ni `build/`: son artefactos pesados o generados.
 - Documentación, comentarios, textos de UI y mensajes de commit en español.
