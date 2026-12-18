@@ -46,7 +46,6 @@ La lista completa está en [`solh/PROGRAMAS.md`](solh/PROGRAMAS.md).
 | `solh-bd/`, `solh-correo/`, `solh-discos/`, `solh-oficina/`, `solh-vpn/`, `solh-winbox/` | Complementos: Bases de datos, Correo, Discos, Documentos y Hojas, VPN, Winbox LH |
 | `solh-ia/` | IA LH: inferencia local de modelos de lenguaje |
 | `solh-juegos/` | Juegos de LH: Corre y Salta, Mundo, Piloto y Kombat |
-| `solh-web/` | Web estática en español que presenta SOLH |
 
 ## Qué incluye (y qué no) este repositorio
 
