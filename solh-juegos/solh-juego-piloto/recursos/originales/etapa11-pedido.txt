@@ -1,0 +1,632 @@
+# LH PILOTO 2.0 — ETAPA 11: ESCENARIOS DESÉRTICOS
+
+## 1. Objetivo
+
+Rediseñar completamente los escenarios de los niveles 11 a 15 de LH Piloto.
+
+Crear cinco entornos desérticos visualmente diferenciados, con desplazamiento vertical continuo, profundidad, animaciones ambientales y elementos reutilizables.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar exclusivamente sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 10.
+
+Reutilizar el motor modular de escenarios desarrollado durante las etapas marítima y selvática.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Las funcionalidades de las etapas anteriores.
+
+No modificar los escenarios marítimos ni selváticos ya implementados.
+
+## 3. Recursos gráficos
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/scenarios/
+      desert/
+        originals/
+          level-11.png
+          level-12.png
+          level-13.png
+          level-14.png
+          level-15.png
+        shared/
+          sand.png
+          dunes.png
+          rocks.png
+          cliffs.png
+          roads.png
+          palms.png
+          oasis.png
+          ruins.png
+          bridges.png
+          buildings.png
+          dust.png
+          storm.png
+          decorations.png
+        level-11/
+          background.png
+          terrain.json
+          decorations.json
+          scenario.json
+        level-12/
+        level-13/
+        level-14/
+        level-15/
+        animations.json
+        README.md
+
+Cada nivel deberá disponer de sus propios recursos y archivos de configuración.
+
+Conservar las imágenes originales sin modificaciones.
+
+Generar los recursos procesados por separado.
+
+## 4. Dirección artística
+
+Utilizar pixel art arcade de 16 bits de alta calidad.
+
+Características:
+
+- Vista superior cenital.
+- Dunas detalladas.
+- Texturas de arena.
+- Formaciones rocosas.
+- Sombras coherentes.
+- Tonalidades doradas, ocres y rojizas.
+- Infraestructura militar ficticia.
+- Iluminación cálida.
+- Profundidad mediante capas.
+- Contraste suficiente para visualizar proyectiles.
+
+Evitar:
+
+- Horizontes visibles.
+- Perspectiva frontal.
+- Textos incorporados.
+- Interfaces dibujadas.
+- Enemigos incorporados permanentemente en los fondos.
+- Aviones incorporados en los escenarios.
+- Efectos ambientales que impidan jugar.
+
+## 5. Resolución
+
+Mantener las coordenadas lógicas de 240 × 320.
+
+Preparar segmentos gráficos de referencia de:
+
+- 480 × 640.
+- 480 × 1280.
+- 480 × 2560.
+
+Utilizar tiles reutilizables de 32 × 32, 64 × 64 y 128 × 128.
+
+Adaptar las imágenes originales conservando sus proporciones.
+
+Desactivar el suavizado de imágenes cuando corresponda.
+
+No deformar edificios, caminos ni elementos naturales.
+
+## 6. Nivel 11 — Dunas
+
+Crear un escenario de desierto abierto.
+
+Elementos:
+
+- Dunas de diferentes tamaños.
+- Arena dorada.
+- Ondulaciones superficiales.
+- Formaciones rocosas.
+- Caminos de tierra.
+- Restos de vehículos abandonados.
+- Pequeños puestos militares.
+- Depósitos.
+- Sombras de nubes.
+- Polvo ambiental.
+
+Progresión visual:
+
+1. Entrada al desierto.
+2. Grandes extensiones de arena.
+3. Formaciones rocosas.
+4. Caminos y puestos militares.
+5. Transición hacia el oasis.
+
+Mantener una excelente visibilidad de los proyectiles.
+
+## 7. Nivel 12 — Oasis
+
+Crear un entorno desértico con abundante contraste visual.
+
+Elementos:
+
+- Lagunas turquesas.
+- Palmeras.
+- Vegetación localizada.
+- Pequeños pueblos.
+- Edificios de adobe.
+- Ruinas antiguas.
+- Caminos.
+- Pozos de agua.
+- Muelles pequeños.
+- Rocas.
+- Dunas circundantes.
+
+Implementar animaciones suaves de agua y vegetación.
+
+Preparar máscaras de terreno que diferencien arena, caminos, agua y estructuras.
+
+No permitir vehículos terrestres sobre las lagunas.
+
+## 8. Nivel 13 — Cañones
+
+Crear un escenario de grandes desfiladeros.
+
+Elementos:
+
+- Acantilados rojizos.
+- Cañones profundos.
+- Mesetas.
+- Puentes.
+- Caminos sinuosos.
+- Formaciones de piedra.
+- Instalaciones excavadas en la roca.
+- Plataformas militares.
+- Sombras de profundidad.
+- Pequeños cursos de agua cuando corresponda.
+
+Utilizar capas visuales para representar diferentes alturas.
+
+El avión deberá conservar su capacidad de sobrevolar el terreno.
+
+No introducir colisiones contra acantilados sin autorización.
+
+## 9. Nivel 14 — Tormenta de arena
+
+Crear un escenario de desierto con condiciones ambientales adversas.
+
+Elementos:
+
+- Dunas oscuras.
+- Arena suspendida.
+- Estructuras abandonadas.
+- Rocas parcialmente cubiertas.
+- Caminos deteriorados.
+- Depósitos industriales.
+- Viento.
+- Polvo.
+- Variaciones de iluminación.
+
+Implementar un sistema visual de tormentas con intensidad configurable.
+
+Estados:
+
+- Ambiente tranquilo.
+- Viento creciente.
+- Tormenta moderada.
+- Tormenta intensa.
+- Disminución progresiva.
+
+La tormenta será inicialmente decorativa.
+
+No modificar los controles, velocidad, precisión, colisiones ni trayectoria del jugador.
+
+Los proyectiles peligrosos deberán renderizarse por encima del polvo.
+
+Respetar el modo de efectos reducidos.
+
+## 10. Nivel 15 — El gigante del desierto
+
+Crear una gran instalación militar ficticia integrada en el desierto.
+
+Elementos:
+
+- Fortaleza blindada.
+- Hangares.
+- Pistas de aterrizaje.
+- Plataformas metálicas.
+- Radares.
+- Depósitos de combustible.
+- Instalaciones industriales.
+- Muros.
+- Caminos asfaltados.
+- Puentes.
+- Luces de advertencia.
+- Área final de enfrentamiento.
+
+Progresión visual:
+
+1. Desierto exterior.
+2. Puestos periféricos.
+3. Instalaciones industriales.
+4. Fortaleza principal.
+5. Zona de enfrentamiento contra el tercer jefe.
+
+No incorporar el jefe dentro de la imagen del escenario.
+
+No modificar todavía su diseño ni sus reglas de combate.
+
+## 11. Motor de escenarios
+
+Reutilizar el motor desarrollado durante las etapas 9 y 10.
+
+Cada escenario deberá admitir:
+
+- Identificador.
+- Nombre.
+- Capítulo.
+- Segmentos gráficos.
+- Paleta.
+- Velocidad de desplazamiento.
+- Capas.
+- Máscaras de terreno.
+- Decoraciones.
+- Animaciones.
+- Puntos de aparición.
+- Eventos ambientales.
+- Iluminación.
+- Transiciones.
+- Configuración de rendimiento.
+- Semilla determinista.
+
+Evitar duplicar código entre capítulos.
+
+## 12. Capas de renderizado
+
+Preparar el siguiente orden de referencia:
+
+1. Terreno base.
+2. Texturas de arena.
+3. Dunas y formaciones rocosas.
+4. Caminos y estructuras.
+5. Agua.
+6. Decoraciones.
+7. Sombras.
+8. Enemigos terrestres.
+9. Aeronaves.
+10. Polvo y efectos ambientales.
+11. Explosiones y partículas.
+12. Proyectiles peligrosos.
+13. Indicadores críticos.
+14. Interfaz.
+
+Adaptar el orden al motor existente.
+
+Garantizar que los enemigos activos, premios y proyectiles permanezcan visibles.
+
+## 13. Sistema de arena
+
+Implementar:
+
+- Texturas reutilizables.
+- Ondulaciones superficiales.
+- Variaciones suaves de iluminación.
+- Partículas transportadas por el viento.
+- Polvo generado por vehículos.
+- Marcas temporales sobre caminos.
+- Pequeñas acumulaciones decorativas.
+
+No modificar permanentemente el terreno durante la partida.
+
+Evitar generar texturas completas en cada fotograma.
+
+## 14. Sistema de tormentas
+
+Crear un gestor ambiental reutilizable.
+
+Debe admitir:
+
+- Intensidad.
+- Dirección visual del viento.
+- Velocidad de partículas.
+- Densidad.
+- Opacidad.
+- Duración.
+- Transiciones.
+- Presupuesto máximo de partículas.
+- Configuración de accesibilidad.
+
+Utilizar interpolaciones suaves.
+
+No aplicar filtros costosos a toda la pantalla sin medir previamente su rendimiento.
+
+Separar completamente la tormenta visual de la simulación de combate.
+
+## 15. Iluminación y profundidad
+
+Implementar:
+
+- Luz solar cálida.
+- Sombras de dunas.
+- Sombras de acantilados.
+- Sombras de estructuras.
+- Reflejos sobre el agua.
+- Distorsión térmica opcional y localizada.
+- Cambios suaves de iluminación.
+
+La distorsión térmica deberá poder desactivarse.
+
+No deformar proyectiles, hitboxes ni indicadores críticos.
+
+## 16. Máscaras de terreno
+
+Reutilizar el sistema de superficies de las etapas anteriores.
+
+Preparar:
+
+- Arena.
+- Tierra compacta.
+- Caminos.
+- Agua.
+- Rocas.
+- Acantilados.
+- Puentes.
+- Plataformas.
+- Instalaciones.
+- Zonas restringidas.
+
+Validar los puntos de aparición y desplazamiento de enemigos.
+
+No utilizar lecturas de píxeles del Canvas durante cada fotograma.
+
+Mantener las máscaras alineadas con los fondos.
+
+## 17. Decoraciones reutilizables
+
+Preparar recursos independientes para:
+
+- Rocas.
+- Palmeras.
+- Arbustos secos.
+- Ruinas.
+- Edificios de adobe.
+- Torres.
+- Puentes.
+- Depósitos.
+- Hangares.
+- Radares.
+- Antenas.
+- Contenedores.
+- Restos metálicos.
+
+Cada decoración deberá admitir posición, escala, rotación, capa, animación y sombra opcional.
+
+Las decoraciones no tendrán hitboxes salvo definición explícita.
+
+## 18. Integración con enemigos
+
+Reutilizar los enemigos desarrollados anteriormente:
+
+- Cazas.
+- Bombarderos.
+- Tanques ligeros.
+- Tanques pesados.
+- Lanzamisiles.
+- Búnkeres.
+- Torretas.
+- Baterías antiaéreas.
+
+Preparar posiciones compatibles con caminos, plataformas y terreno.
+
+Conservar las oleadas originales como referencia.
+
+No modificar arbitrariamente las estadísticas ni los patrones de ataque.
+
+## 19. Efectos ambientales
+
+Reutilizar el motor de efectos de la etapa 7.
+
+Incorporar:
+
+- Polvo.
+- Arena.
+- Pequeñas piedras.
+- Humo.
+- Fragmentos.
+- Ondas de calor.
+- Reflejos.
+- Partículas transportadas por el viento.
+
+Las explosiones sobre arena podrán generar partículas específicas del terreno.
+
+Los efectos serán exclusivamente visuales.
+
+## 20. Desplazamiento vertical
+
+Mantener un desplazamiento continuo.
+
+Evitar:
+
+- Saltos entre segmentos.
+- Líneas visibles de unión.
+- Repeticiones evidentes.
+- Espacios vacíos.
+- Cambios abruptos de iluminación.
+- Desalineación de caminos y estructuras.
+
+Crear segmentos de transición cuando sea necesario.
+
+Los elementos fijos deberán desplazarse junto con el mundo.
+
+No repetir indefinidamente una imagen sin verificar su continuidad.
+
+## 21. Transiciones entre niveles
+
+Preparar transiciones coherentes:
+
+- Selva hacia desierto.
+- Dunas hacia oasis.
+- Oasis hacia cañones.
+- Cañones hacia tormenta de arena.
+- Tormenta hacia fortaleza militar.
+
+Mantener las reglas originales de finalización de nivel.
+
+No consumir la duración de los power-ups durante transiciones pausadas.
+
+## 22. Procesamiento de imágenes
+
+Inspeccionar los recursos gráficos originales.
+
+Verificar:
+
+- Dimensiones.
+- Orientación.
+- Perspectiva.
+- Proporciones.
+- Calidad gráfica.
+- Paleta.
+- Continuidad de bordes.
+- Elementos incompatibles.
+- Coherencia entre niveles.
+
+Los fondos completos deberán ser opacos.
+
+Las decoraciones independientes deberán utilizar transparencia real.
+
+Generar segmentos procesados y máscaras de terreno.
+
+No asumir que los fondos generados son perfectamente repetibles.
+
+Documentar los recursos faltantes.
+
+No declarar completos recursos que no hayan sido validados.
+
+## 23. Rendimiento
+
+Implementar o reutilizar:
+
+- Caché de texturas.
+- Precarga de segmentos.
+- Renderizado por regiones visibles.
+- Object pooling.
+- Presupuestos de partículas.
+- Perfiles gráficos.
+- Eliminación de elementos fuera de pantalla.
+
+Mantener 60 FPS como objetivo.
+
+Medir especialmente el rendimiento durante tormentas intensas.
+
+No reducir la cantidad de enemigos o proyectiles para compensar efectos gráficos costosos.
+
+## 24. Determinismo
+
+Separar la aleatoriedad ambiental de la simulación.
+
+Cambiar el perfil gráfico o la intensidad de las tormentas no deberá modificar:
+
+- Aparición de enemigos.
+- Trayectorias.
+- Disparos.
+- Colisiones.
+- Premios.
+- Puntuación.
+- Resultado de la partida.
+
+Verificar mediante pruebas automatizadas con semillas idénticas.
+
+## 25. Laboratorio de escenarios
+
+Ampliar la herramienta de desarrollo existente.
+
+Permitir:
+
+- Seleccionar los niveles 11 a 15.
+- Visualizar segmentos.
+- Activar y desactivar capas.
+- Inspeccionar máscaras.
+- Visualizar rutas terrestres.
+- Ajustar iluminación.
+- Ajustar intensidad de tormentas.
+- Probar partículas.
+- Probar transiciones.
+- Medir rendimiento.
+- Avanzar fotograma por fotograma.
+
+Mantener esta herramienta fuera de la interfaz normal de producción.
+
+## 26. Pruebas obligatorias
+
+Verificar:
+
+- Los cinco escenarios desérticos.
+- Continuidad del desplazamiento.
+- Animación de arena.
+- Animación del agua del oasis.
+- Capas de profundidad.
+- Máscaras de terreno.
+- Movimiento de vehículos.
+- Aparición de enemigos.
+- Tormentas.
+- Visibilidad de proyectiles.
+- Accesibilidad.
+- Transiciones.
+- Pausa y reanudación.
+- Combate contra el tercer jefe.
+- Rendimiento.
+- Determinismo.
+- Ausencia de fugas de memoria.
+
+Ejecutar pruebas visuales manuales de los cinco escenarios.
+
+Ejecutar las pruebas de regresión de los 20 niveles.
+
+Registrar los resultados reales.
+
+## 27. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los cinco niveles desérticos tengan una identidad gráfica propia.
+- El motor de escenarios continúe siendo reutilizable.
+- El desplazamiento vertical sea continuo.
+- No existan uniones gráficas evidentes.
+- Las tormentas funcionen correctamente.
+- Los efectos ambientales sean configurables.
+- Las máscaras de terreno funcionen.
+- Los enemigos aparezcan sobre superficies compatibles.
+- Los proyectiles permanezcan visibles.
+- El tercer jefe continúe funcionando.
+- Los escenarios anteriores no presenten regresiones.
+- Los 20 niveles continúen siendo jugables.
+- Se mantenga la integración con SOLH.
+
+## 28. Instrucción final
+
+Implementar exclusivamente la etapa 11.
+
+No comenzar todavía la etapa 12 correspondiente a escenarios nocturnos.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas individuales de los cinco niveles y demostraciones del desplazamiento vertical.
+
+Informar cualquier recurso gráfico pendiente.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

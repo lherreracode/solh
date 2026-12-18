@@ -1,0 +1,92 @@
+{
+  "fecha": "2026-12-01T10:19:05Z",
+  "version": "1.4.9",
+  "commit": "fecc010363e1",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.local/share/solh-ia/modelos/Qwen--Qwen2.5-Coder-3B-Instruct/488639f1ff808d1d3d0ba301aef8c11461451ec5/",
+    "descarga": {
+      "repo": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+      "archivos": [
+        {
+          "ruta": "LICENSE",
+          "tamano": 7388,
+          "git": "ed317377ac0abff39f17eec693ce664f4b8152af"
+        },
+        {
+          "ruta": "config.json",
+          "tamano": 661,
+          "git": "d788c54a94283391b471576fac337f4d298d7f7e"
+        },
+        {
+          "ruta": "generation_config.json",
+          "tamano": 243,
+          "git": "c28f9c697cbc09f047434efec57556505af31111"
+        },
+        {
+          "ruta": "model-00001-of-00002.safetensors",
+          "tamano": 4957560304,
+          "sha256": "5b684409377e037e5ed75d680a070126e841dab17e8cb9a818868deadf01ab39",
+          "git": "c70b0fbaaad1f25636043586434d05c5f93d618d"
+        },
+        {
+          "ruta": "model-00002-of-00002.safetensors",
+          "tamano": 1214366696,
+          "sha256": "8bc5227aae6174eaf0b589fd4fbeb0de046a1fc951a67f2d2538acad811e1068",
+          "git": "7a0c249a2b7e82c7823135d106e06dcb77a1f8d8"
+        },
+        {
+          "ruta": "model.safetensors.index.json",
+          "tamano": 35581,
+          "git": "f19a6485b4ed2c95c2e34021106b8a80ea1cdaf9"
+        },
+        {
+          "ruta": "tokenizer.json",
+          "tamano": 7031645,
+          "git": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "ruta": "tokenizer_config.json",
+          "tamano": 7305,
+          "git": "acee076f49bf3c0298e15de0909d1da7b392f0c3"
+        }
+      ],
+      "descargado": 1796076447
+    },
+    "capas": 36,
+    "hidden": 2048,
+    "vocab": 151936,
+    "bytes_pesos": 6171877376,
+    "carga_ms": 5393.75
+  },
+  "parametros": {
+    "prefill": 10000,
+    "decode": 4,
+    "repeticiones": 1
+  },
+  "prefill": {
+    "ms": [
+      22315.73
+    ],
+    "mediana_ms": 22315.73,
+    "tokens_s": 448.11
+  },
+  "decode": {
+    "mediana_ms": 33.4,
+    "p10_ms": 33.37,
+    "p90_ms": 46.96,
+    "tokens_s": 29.94,
+    "grabar_mediana_ms": 3.86,
+    "bytes_por_token": 6171877376,
+    "gb_s_efectivos": 184.76
+  },
+  "perfil": null
+}

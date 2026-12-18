@@ -1,0 +1,76 @@
+!! Tema de ventanas de SOLH (formato de Openbox, que labwc lee de /usr/share/themes/SOLH/openbox-3): las ventanas nativas (programas sueltos) con la misma barra que las ventanas del escritorio (shell.css: --panel-bg, --borde, --hover; título a la izquierda).
+!! Los botones son bitmaps de 12x12 (close, iconify, max, max_toggled) que labwc pinta con el color del botón.
+
+!! Barra de título (activa: azul oscuro; inactiva: más apagada)
+window.active.title.bg: flat solid
+window.active.title.bg.color: #192332
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #172030
+window.active.title.separator.color: #2c3a4d
+window.inactive.title.separator.color: #2c3a4d
+
+window.label.text.justify: left
+window.active.label.bg: parentrelative
+window.active.label.text.color: #e3ecf7
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #8393a9
+
+!! Botones
+window.*.button.*.bg: parentrelative
+window.active.button.*.hover.bg: flat solid
+window.active.button.*.hover.bg.color: #25344a
+window.inactive.button.*.hover.bg: parentrelative
+window.active.button.*.pressed.bg: flat solid
+window.active.button.*.pressed.bg.color: #2c3a4d
+window.inactive.button.*.pressed.bg: flat solid
+window.inactive.button.*.pressed.bg.color: #25344a
+
+window.active.button.*.image.color: #a0b0c5
+window.active.button.*.hover.image.color: #e3ecf7
+window.active.button.*.pressed.image.color: #e3ecf7
+window.active.button.disabled.image.color: #566277
+window.inactive.button.*.image.color: #8393a9
+window.inactive.button.disabled.image.color: #3a4558
+
+!! Bordes y marco del cliente
+border.width: 1
+window.active.border.color: #2c3a4d
+window.inactive.border.color: #2c3a4d
+window.handle.width: 0
+window.active.client.color: #111923
+window.inactive.client.color: #111923
+window.client.padding.width: 0
+window.client.padding.height: 0
+padding.width: 8
+padding.height: 10
+
+!! Menús (clic derecho en la barra)
+menu.overlap: 0
+menu.items.bg: flat solid
+menu.items.bg.color: #192332
+menu.items.text.color: #e3ecf7
+menu.items.justify: left
+menu.items.disabled.text.color: #566277
+menu.title.bg: flat solid
+menu.title.bg.color: #111923
+menu.title.text.color: #e3ecf7
+menu.title.text.justify: center
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #25344a
+menu.items.active.text.color: #e3ecf7
+menu.separator.color: #2a3a55
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+
+!! Avisos en pantalla (Alt+Tab)
+osd.bg: flat solid
+osd.bg.color: #16202f
+osd.border.color: #2a3a55
+osd.border.width: 1
+osd.label.bg: parentrelative
+osd.label.text.color: #e8eef8
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #3d8bfd
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #2a3a55

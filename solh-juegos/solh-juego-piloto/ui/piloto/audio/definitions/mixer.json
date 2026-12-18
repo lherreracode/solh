@@ -1,0 +1,98 @@
+{
+  "esquema": 1,
+  "canales": [
+    {
+      "id": "master",
+      "etiqueta": "General",
+      "volumen": 0.85,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 0
+    },
+    {
+      "id": "musica",
+      "etiqueta": "Música",
+      "volumen": 0.48,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 1
+    },
+    {
+      "id": "armamento",
+      "etiqueta": "Armamento",
+      "volumen": 0.7,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 2
+    },
+    {
+      "id": "explosiones",
+      "etiqueta": "Explosiones",
+      "volumen": 0.72,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 3
+    },
+    {
+      "id": "motores",
+      "etiqueta": "Motores",
+      "volumen": 0.28,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 2
+    },
+    {
+      "id": "ambiente",
+      "etiqueta": "Ambiente",
+      "volumen": 0.32,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 1
+    },
+    {
+      "id": "interfaz",
+      "etiqueta": "Interfaz",
+      "volumen": 0.52,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 2
+    },
+    {
+      "id": "habilidades",
+      "etiqueta": "Habilidades",
+      "volumen": 0.62,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 4
+    },
+    {
+      "id": "jefes",
+      "etiqueta": "Jefes",
+      "volumen": 0.64,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 4
+    },
+    {
+      "id": "eventos",
+      "etiqueta": "Eventos",
+      "volumen": 0.66,
+      "silencio": false,
+      "ganancia": 1,
+      "prioridad": 4
+    }
+  ],
+  "compresor": {
+    "umbral": -16,
+    "rodilla": 12,
+    "relacion": 3,
+    "ataque": 0.004,
+    "liberacion": 0.18
+  },
+  "limites": {
+    "maxVoces": 24,
+    "panMaximo": 0.65,
+    "antiRepeticionMs": 40,
+    "anchoLogico": 240
+  }
+}

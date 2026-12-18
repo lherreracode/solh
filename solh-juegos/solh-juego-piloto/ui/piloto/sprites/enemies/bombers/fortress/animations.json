@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "fuente": {
+    "fortaleza": "originales/etapa4-fortaleza.png",
+    "titan": "originales/etapa4-titan-b06.png"
+  },
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa4-fortaleza-titan.json",
+  "celda": 128,
+  "escalaDesdeFuente": 0.1409,
+  "ancla": [
+    64,
+    64
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "dano": {
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "ataque": {
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    }
+  },
+  "notas": "Vuelo y daño de la fila superior; el fotograma con reactor encendido acompaña el aviso de ataque."
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "fuente": "dibujo procedural de la etapa 15",
+  "generadoPor": "herramientas/pintar-aviones.py",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "engines": {
+      "archivo": "engines.png",
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "thrust": {
+      "archivo": "thrust.png",
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "shield": {
+      "archivo": "shield.png",
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": true
+    },
+    "camo": {
+      "archivo": "camo.png",
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": true
+    },
+    "energy": {
+      "archivo": "energy.png",
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": true
+    }
+  }
+}

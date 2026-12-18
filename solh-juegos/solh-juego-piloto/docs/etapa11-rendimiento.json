@@ -1,0 +1,24 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs escenarios auto",
+  "niveles": [
+    "dunas",
+    "oasis",
+    "canones",
+    "tormenta-arena",
+    "fortaleza-desierto"
+  ],
+  "determinismo": true,
+  "pausa": true,
+  "jefe": true,
+  "informe": [
+    "nivel 11 (dunas): dibujo {\"prom\":3.351,\"p50\":0.2,\"p95\":1.2,\"max\":75.6} ms · heap 88.0→86.0 MB",
+    "nivel 12 (oasis): dibujo {\"prom\":4.979,\"p50\":0.2,\"p95\":31.8,\"max\":292.6} ms · heap 93.0→74.3 MB",
+    "nivel 13 (canones): dibujo {\"prom\":3.367,\"p50\":0.2,\"p95\":1.2,\"max\":77.3} ms · heap 81.3→79.2 MB",
+    "nivel 14 (tormenta-arena): dibujo {\"prom\":3.264,\"p50\":0.2,\"p95\":1.2,\"max\":76.8} ms · heap 86.4→83.3 MB",
+    "nivel 15 (fortaleza-desierto): dibujo {\"prom\":3.263,\"p50\":0.2,\"p95\":1.3,\"max\":76.3} ms · heap 71.5→76.2 MB",
+    "tormenta intensa (nivel 14, intensa, 40 partículas): dibujo {\"prom\":3.237,\"p50\":0.2,\"p95\":1.1,\"max\":74.5} ms",
+    "determinismo desértico con el pintor real: IDÉNTICO · 400|200|0|0|97.89999999999996|280|3|4|0|jugando",
+    "pausa y reanudación desértica: sin cambios · 0|0|0|0|120|280|0|0|0|jugando",
+    "tercer jefe: aparece · variante 3 · hp 420"
+  ]
+}

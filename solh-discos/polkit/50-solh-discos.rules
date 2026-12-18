@@ -1,0 +1,43 @@
+// Discos de SOLH: el usuario del escritorio puede abrir, formatear, repartir, montar y tomar posesión de (dejar a su nombre) cualquier disco conectado, interno o extraíble, sin clave
+// de administrador, salvo el disco del que corre el sistema. udisks2 pide estas acciones con autorización de administrador para los discos que
+// no son extraíbles («-system»), y el escritorio no tiene cómo darla.
+//
+// - Quién: un miembro del grupo `sudo` en su sesión local activa (la cuenta del escritorio se puede renombrar al instalar; no se usa el nombre).
+// - Cualquier programa de esa sesión, no solo el servicio de Discos: polkitd corre sin privilegios y no puede leer `/proc/<pid>/exe` de otro
+//   usuario, así que no hay forma fiable de saber qué ejecutable pide. Decisión del usuario (2026-12-09), aceptando ese riesgo.
+// - Nunca el disco del sistema: si SOLH arranca desde un USB, ese disco también es extraíble para udisks2, y escribirlo o desmontarlo lo rompe.
+//   Las barreras de la interfaz (nombre escrito, tamaño y serie) siguen en el servicio.
+
+var ACCIONES = [
+    "org.freedesktop.udisks2.open-device",
+    "org.freedesktop.udisks2.open-device-system",
+    "org.freedesktop.udisks2.modify-device",
+    "org.freedesktop.udisks2.modify-device-system",
+    "org.freedesktop.udisks2.filesystem-mount",
+    "org.freedesktop.udisks2.filesystem-mount-system",
+    "org.freedesktop.udisks2.filesystem-take-ownership",
+];
+
+// ¿El dispositivo está en un disco que lleva algo del sistema montado? Ante cualquier duda, sí.
+function enElDiscoDelSistema(dispositivo) {
+    var salida;
+    try {
+        salida = JSON.parse(polkit.spawn(["/usr/bin/lsblk", "--json", "--tree", "--output", "PATH,MOUNTPOINTS"]));
+    } catch (e) {
+        return true;
+    }
+    function contiene(n) { return n.path === dispositivo || (n.children || []).some(contiene); }
+    function delSistema(n) {
+        return (n.mountpoints || []).some(function(m) { return /^(\/|\/boot(\/.*)?|\/efi|\/usr|\/var|\/home|\/etc|\[SWAP\])$/.test(m); })
+            || (n.children || []).some(delSistema);
+    }
+    var discos = (salida.blockdevices || []).filter(contiene);
+    return discos.length === 0 || discos.some(delSistema);
+}
+
+polkit.addRule(function(action, subject) {
+    if (ACCIONES.indexOf(action.id) < 0) return;
+    if (!subject.local || !subject.active || !subject.isInGroup("sudo")) return;
+    if (enElDiscoDelSistema(action.lookup("device"))) return;
+    return polkit.Result.YES;
+});

@@ -1,0 +1,7 @@
+Contenido del ZIP de prototipos de la etapa 17, sin renombrar:
+- music/ y sfx/: 95 WAV mono PCM 16 bits a 22050 Hz.
+- manifest.json: inventario original (estado "prototype").
+- README.txt: nota del generador.
+- generar_audio_lh.py: herramienta de PRODUCCIÓN (Python + NumPy, semilla 42). NO se importa ni se ejecuta en el juego; no es dependencia de ejecución.
+
+Los WAV son síntesis original del generador; no contienen muestras de videojuegos comerciales. La copia desplegada en ../music/ y ../sfx/ usa nombres legibles y está mapeada desde ../definitions/*.json, que conserva en "fuente" la ruta exacta de este directorio.

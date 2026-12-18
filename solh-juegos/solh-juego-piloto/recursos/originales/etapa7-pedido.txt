@@ -1,0 +1,648 @@
+# LH PILOTO 2.0 — ETAPA 7: EXPLOSIONES Y EFECTOS VISUALES
+
+## 1. Objetivo
+
+Desarrollar un sistema avanzado, modular, reutilizable y eficiente de explosiones, partículas y efectos visuales para LH Piloto.
+
+Mejorar considerablemente la calidad gráfica de los combates sin perjudicar la jugabilidad, la visibilidad de los proyectiles ni el rendimiento.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 6.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640, cuando esté disponible.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Las funcionalidades de las etapas anteriores.
+
+Los efectos visuales no deben modificar las reglas de combate existentes.
+
+## 3. Recursos gráficos
+
+Guardar las imágenes originales en:
+
+`ui/piloto/sprites/effects/`
+
+Crear la estructura:
+
+    ui/piloto/sprites/effects/
+      originals/
+        explosions-original.png
+        particles-original.png
+      explosions/
+        small.png
+        medium.png
+        large.png
+        bomber.png
+        boss.png
+        underwater.png
+        special.png
+      impacts/
+        small.png
+        metal.png
+        energy.png
+      smoke/
+        white.png
+        gray.png
+        black.png
+      fire/
+        flame.png
+        sparks.png
+      particles/
+        debris.png
+        dust.png
+        sand.png
+        water.png
+        bubbles.png
+      energy/
+        shockwave.png
+        electric.png
+        flash.png
+        invulnerability.png
+      animations.json
+      preview.png
+      README.md
+
+Conservar las imágenes originales sin modificaciones.
+
+Reutilizar la herramienta de procesamiento de sprites desarrollada durante las etapas anteriores.
+
+No asumir que todos los recursos solicitados están presentes en las imágenes originales.
+
+## 4. Dirección artística
+
+Mantener una estética pixel art arcade de alta calidad.
+
+Los efectos deberán presentar:
+
+- Contornos definidos.
+- Núcleos luminosos.
+- Gradientes escalonados propios del pixel art.
+- Colores intensos.
+- Fragmentos diferenciados.
+- Humo volumétrico estilizado.
+- Fuego animado.
+- Transparencia real.
+- Transiciones fluidas.
+- Escalas coherentes con cada entidad.
+
+Evitar efectos excesivamente realistas que rompan la estética del videojuego.
+
+No incorporar fondos, textos ni elementos decorativos dentro de los sprites.
+
+## 5. Motor de efectos visuales
+
+Crear un sistema centralizado de efectos.
+
+Cada efecto deberá admitir:
+
+- Identificador.
+- Categoría.
+- Posición.
+- Posición anterior.
+- Velocidad.
+- Aceleración.
+- Rotación.
+- Velocidad angular.
+- Escala.
+- Escala inicial y final.
+- Opacidad.
+- Color.
+- Tiempo de vida.
+- Edad.
+- Sprite.
+- Animación.
+- Fotograma actual.
+- Modo de mezcla.
+- Capa de renderizado.
+- Prioridad.
+- Semilla visual.
+- Comportamiento al finalizar.
+
+Separar los efectos visuales de las entidades de combate.
+
+Los efectos no deben participar en las colisiones salvo que una mecánica existente lo requiera explícitamente.
+
+## 6. Explosiones pequeñas
+
+Utilizar para:
+
+- Cazas ligeros.
+- Escoltas.
+- Proyectiles especiales.
+- Enemigos pequeños.
+
+Características:
+
+- Destello inicial.
+- Núcleo blanco y amarillo.
+- Expansión naranja.
+- Pequeños fragmentos.
+- Humo residual.
+- Desaparición progresiva.
+
+Duración inicial propuesta: entre 250 y 450 milisegundos.
+
+## 7. Explosiones medianas
+
+Utilizar para:
+
+- Cazas pesados.
+- Tanques.
+- Lanchas.
+- Vehículos medianos.
+
+Características:
+
+- Destello inicial.
+- Bola de fuego.
+- Fragmentos metálicos.
+- Chispas.
+- Humo gris.
+- Onda expansiva discreta.
+
+Duración propuesta: entre 450 y 800 milisegundos.
+
+## 8. Explosiones grandes
+
+Utilizar para:
+
+- Bombarderos.
+- Destructores.
+- Cruceros.
+- Búnkeres.
+- Estructuras pesadas.
+
+Implementar explosiones compuestas mediante múltiples emisores.
+
+Características:
+
+- Destello inicial.
+- Explosión central.
+- Explosiones secundarias.
+- Fragmentos.
+- Fuego.
+- Humo negro.
+- Onda expansiva.
+- Restos visuales.
+
+Duración propuesta: entre 800 y 1.500 milisegundos.
+
+No mantener activa la hitbox de una entidad destruida.
+
+## 9. Explosiones de jefes
+
+Preparar un sistema de destrucción cinematográfica reutilizable.
+
+Secuencia visual:
+
+1. Destello inicial.
+2. Explosiones distribuidas sobre el cuerpo.
+3. Aumento de intensidad.
+4. Destrucción visual de componentes.
+5. Explosión central.
+6. Onda expansiva.
+7. Fragmentos.
+8. Humo residual.
+9. Desaparición progresiva.
+
+Duración inicial propuesta: entre dos y cuatro segundos.
+
+Mantener la lógica original de finalización del nivel.
+
+No rediseñar todavía los jefes principales.
+
+Preparar únicamente sus efectos de destrucción.
+
+## 10. Sistema de partículas
+
+Implementar un motor reutilizable de emisores.
+
+Cada emisor deberá admitir:
+
+- Cantidad de partículas.
+- Frecuencia de emisión.
+- Duración.
+- Posición.
+- Área de emisión.
+- Dirección.
+- Dispersión.
+- Velocidad mínima y máxima.
+- Escala mínima y máxima.
+- Rotación.
+- Opacidad.
+- Tiempo de vida.
+- Gravedad visual.
+- Resistencia visual.
+- Sprite.
+- Variación de color.
+- Prioridad.
+
+Permitir emisores continuos y emisiones instantáneas.
+
+Evitar crear un sistema independiente para cada tipo de efecto.
+
+## 11. Humo
+
+Implementar:
+
+- Humo blanco.
+- Humo gris.
+- Humo negro.
+- Humo de motores.
+- Humo de daño crítico.
+- Humo posterior a una explosión.
+
+Las partículas deberán expandirse, desplazarse y perder opacidad progresivamente.
+
+El humo deberá acompañar el movimiento del mundo cuando corresponda.
+
+No permitir que el humo oculte completamente proyectiles peligrosos.
+
+## 12. Fuego
+
+Implementar:
+
+- Fuego continuo.
+- Fuego localizado.
+- Fuego de motores.
+- Fuego sobre vehículos.
+- Fuego sobre embarcaciones.
+- Fuego residual de estructuras destruidas.
+
+Utilizar animaciones cíclicas.
+
+Combinar sprites con partículas procedurales.
+
+Evitar que el fuego permanezca indefinidamente fuera de pantalla.
+
+## 13. Chispas y fragmentos
+
+Crear variantes visuales de:
+
+- Fragmentos metálicos.
+- Tornillos.
+- Pequeños paneles.
+- Restos de alas.
+- Restos de vehículos.
+- Chispas amarillas.
+- Chispas naranjas.
+- Chispas eléctricas.
+
+Aplicar rotación, dispersión y desaparición progresiva.
+
+Los fragmentos serán exclusivamente decorativos.
+
+No producir daño adicional al jugador.
+
+## 14. Efectos acuáticos
+
+Implementar:
+
+- Salpicaduras pequeñas.
+- Salpicaduras grandes.
+- Espuma.
+- Ondas circulares.
+- Burbujas.
+- Explosiones submarinas.
+- Hundimientos.
+- Impactos de proyectiles sobre el agua.
+
+Combinar sprites con efectos procedurales.
+
+Los efectos acuáticos deberán aparecer únicamente cuando sean compatibles con el terreno.
+
+Reutilizar el sistema de superficies desarrollado durante la etapa 5.
+
+## 15. Efectos terrestres
+
+Implementar:
+
+- Polvo.
+- Arena.
+- Tierra desplazada.
+- Pequeñas piedras.
+- Restos metálicos.
+- Humo de estructuras.
+- Marcas temporales de impacto.
+
+Los efectos deberán acompañar el desplazamiento del escenario.
+
+No modificar permanentemente el terreno durante esta etapa.
+
+## 16. Efectos energéticos
+
+Implementar:
+
+- Destellos de plasma.
+- Impactos de láser.
+- Descargas eléctricas.
+- Ondas de energía.
+- Anillos expansivos.
+- Chispas energéticas.
+- Efectos de carga.
+- Efectos de superarma.
+
+Utilizar colores coherentes con las familias de armamento implementadas durante la etapa 6.
+
+## 17. Ondas expansivas
+
+Crear ondas expansivas mediante Canvas o sprites.
+
+Permitir:
+
+- Expansión progresiva.
+- Variación de escala.
+- Transparencia decreciente.
+- Diferentes colores.
+- Bordes luminosos.
+- Duración configurable.
+
+Las ondas expansivas serán visuales.
+
+No introducir daño de área adicional sin autorización.
+
+## 18. Efectos del jugador
+
+Mejorar:
+
+- Destellos de disparo.
+- Invulnerabilidad temporal.
+- Rizo.
+- Impacto.
+- Destrucción.
+- Reaparición.
+- Recogida de premios.
+- Activación de armamento especial.
+
+No modificar las reglas de vidas, invulnerabilidad ni duración del rizo.
+
+## 19. Iluminación dinámica
+
+Preparar un sistema ligero de iluminación visual.
+
+Permitir:
+
+- Destellos temporales.
+- Halos luminosos.
+- Reflejos de explosiones.
+- Iluminación localizada.
+- Efectos aditivos.
+
+Utilizar composiciones de Canvas como lighter cuando corresponda.
+
+Restaurar siempre el estado gráfico del contexto después de cada operación.
+
+Evitar aplicar efectos costosos a toda la pantalla.
+
+## 20. Movimiento de cámara
+
+Implementar una vibración visual opcional de cámara.
+
+Intensidades configurables:
+
+- Impacto pequeño: mínima.
+- Explosión mediana: suave.
+- Explosión grande: moderada.
+- Destrucción de jefe: intensa pero breve.
+
+La vibración deberá afectar únicamente al renderizado.
+
+No modificar coordenadas lógicas, controles, hitboxes ni trayectorias.
+
+Permitir desactivar completamente esta funcionalidad.
+
+## 21. Capas de renderizado
+
+Definir un orden consistente:
+
+1. Escenario.
+2. Efectos ambientales.
+3. Sombras.
+4. Entidades terrestres y marítimas.
+5. Restos y efectos del terreno.
+6. Aeronaves.
+7. Explosiones y partículas.
+8. Proyectiles peligrosos.
+9. Indicadores críticos.
+10. Interfaz.
+
+Garantizar que los proyectiles enemigos y las advertencias permanezcan visibles incluso durante grandes explosiones.
+
+Adaptar este orden al motor existente cuando sea necesario.
+
+## 22. Calidad gráfica configurable
+
+Implementar cuatro perfiles:
+
+### Bajo
+
+- Partículas reducidas.
+- Sin iluminación adicional.
+- Sin vibración.
+- Explosiones simplificadas.
+
+### Medio
+
+- Partículas moderadas.
+- Humo simplificado.
+- Explosiones completas.
+- Iluminación limitada.
+
+### Alto
+
+- Partículas ampliadas.
+- Humo detallado.
+- Ondas expansivas.
+- Iluminación localizada.
+
+### Ultra
+
+- Explosiones compuestas.
+- Mayor cantidad de fragmentos.
+- Iluminación ampliada.
+- Efectos ambientales adicionales.
+
+Los perfiles gráficos no deben modificar la dificultad ni el resultado de la simulación.
+
+Incorporar una opción de efectos reducidos para usuarios sensibles a destellos y movimientos de cámara.
+
+## 23. Rendimiento y memoria
+
+Implementar o reutilizar object pooling.
+
+Evitar:
+
+- Crear objetos innecesarios por fotograma.
+- Cargar imágenes durante una explosión.
+- Generar Canvas auxiliares continuamente.
+- Mantener partículas fuera de pantalla.
+- Acumular emisores finalizados.
+- Utilizar filtros gráficos costosos sin límites.
+
+Establecer presupuestos máximos de partículas según el perfil gráfico.
+
+Valores iniciales propuestos:
+
+- Bajo: 100 partículas.
+- Medio: 250 partículas.
+- Alto: 500 partículas.
+- Ultra: 1.000 partículas.
+
+Cuando se alcance el límite, reducir o descartar efectos decorativos de menor prioridad.
+
+Nunca eliminar proyectiles ni elementos de combate para mejorar el rendimiento.
+
+Mantener 60 FPS como objetivo.
+
+## 24. Determinismo
+
+Separar el generador de números aleatorios visual del generador utilizado por la simulación.
+
+Cambiar el perfil gráfico no debe modificar:
+
+- Aparición de enemigos.
+- Trayectorias.
+- Disparos.
+- Colisiones.
+- Premios.
+- Puntuación.
+- Resultado de la partida.
+
+Verificar esta condición mediante pruebas automatizadas con semillas idénticas.
+
+## 25. Laboratorio de efectos
+
+Crear una herramienta de desarrollo que permita:
+
+- Seleccionar efectos.
+- Reproducir animaciones.
+- Cambiar escalas.
+- Cambiar duración.
+- Ajustar cantidad de partículas.
+- Probar modos de mezcla.
+- Visualizar capas.
+- Simular diferentes escenarios.
+- Pausar.
+- Avanzar fotograma por fotograma.
+- Reiniciar efectos.
+- Medir FPS.
+- Medir consumo de memoria.
+
+No incorporar esta herramienta a la interfaz normal de producción.
+
+## 26. Procesamiento de imágenes
+
+Inspeccionar los recursos originales.
+
+Verificar:
+
+- Dimensiones.
+- Canal alfa.
+- Distribución de fotogramas.
+- Cantidad de efectos.
+- Consistencia visual.
+- Escalas.
+- Puntos de anclaje.
+- Continuidad de animaciones.
+
+Recortar y normalizar cada fotograma.
+
+Generar spritesheets definitivas y animations.json.
+
+Conservar los archivos originales.
+
+Si faltan fotogramas o efectos, utilizar temporalmente alternativas procedurales.
+
+Documentar exactamente qué recursos necesitan regenerarse.
+
+No declarar completos recursos inexistentes.
+
+## 27. Pruebas obligatorias
+
+Verificar:
+
+- Explosiones pequeñas.
+- Explosiones medianas.
+- Explosiones grandes.
+- Explosiones compuestas.
+- Destrucción de jefes.
+- Humo.
+- Fuego.
+- Chispas.
+- Fragmentos.
+- Ondas expansivas.
+- Efectos acuáticos.
+- Efectos terrestres.
+- Efectos energéticos.
+- Iluminación.
+- Vibración de cámara.
+- Perfiles gráficos.
+- Modo de efectos reducidos.
+- Pausa y reanudación.
+- Eliminación de partículas.
+- Visibilidad de proyectiles.
+- Ausencia de daños accidentales.
+- Determinismo.
+- Rendimiento.
+- Ausencia de fugas de memoria.
+
+Ejecutar pruebas de estrés con 100, 250, 500, 1.000 y 2.000 partículas.
+
+Registrar los resultados reales.
+
+Ejecutar nuevamente las pruebas de regresión de los 20 niveles.
+
+## 28. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Exista un motor reutilizable de efectos.
+- Las explosiones estén diferenciadas por tamaño y categoría.
+- Los efectos terrestres y acuáticos sean coherentes.
+- Los proyectiles peligrosos permanezcan visibles.
+- Los perfiles gráficos funcionen correctamente.
+- El modo de efectos reducidos esté disponible.
+- No existan fugas de memoria.
+- La simulación conserve su determinismo.
+- Los 20 niveles continúen siendo funcionales.
+- No existan regresiones.
+- Se mantenga la integración con SOLH.
+
+## 29. Instrucción final
+
+Implementar exclusivamente la etapa 7.
+
+No comenzar todavía la etapa 8 correspondiente a power-ups.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas y demostraciones visuales de los efectos.
+
+Informar los recursos gráficos pendientes.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

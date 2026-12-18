@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "id": "mar-nocturno",
+  "nombre": "Mar nocturno",
+  "capitulo": 4,
+  "nivel": 16,
+  "semilla": 3016,
+  "paleta": {
+    "profundo": "#050a24",
+    "medio": "#101f47",
+    "superficial": "#28406e",
+    "espuma": "#9fc6e8",
+    "arena": "#3d4a63",
+    "vegetacion": "#264054",
+    "sombra": "#020610",
+    "luz": "#cfe4ff"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/water.png",
+    "olas": "shared/waves.png",
+    "espuma": "shared/foam.png",
+    "nubes": "shared/clouds.png",
+    "lluvia": "shared/rain.png",
+    "rayos": "shared/lightning.png",
+    "reflejos": "shared/reflections.png",
+    "luces": "shared/lights.png",
+    "edificios": "shared/buildings.png",
+    "hangares": "shared/hangars.png",
+    "radar": "shared/radar.png",
+    "plataformas": "shared/platforms.png",
+    "decoraciones": "shared/decorations.png"
+  },
+  "segmentos": [
+    1515
+  ],
+  "altoSegmento": 1515,
+  "velocidad": 1,
+  "capas": [
+    "terreno",
+    "agua",
+    "estructuras",
+    "decoraciones",
+    "sombras",
+    "enemigos",
+    "aeronaves",
+    "iluminacion",
+    "reflectores",
+    "nubes",
+    "lluvia",
+    "particulas",
+    "proyectiles",
+    "criticos",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Entrada al océano nocturno",
+      "clases": [
+        "agua",
+        "tierra",
+        "costa",
+        "caminos",
+        "estructuras"
+      ]
+    },
+    {
+      "desde": 650,
+      "hasta": 1500,
+      "nombre": "Mar abierto",
+      "clases": [
+        "agua",
+        "tierra",
+        "costa",
+        "caminos",
+        "estructuras"
+      ]
+    },
+    {
+      "desde": 1500,
+      "hasta": 2400,
+      "nombre": "Islas y faros",
+      "clases": [
+        "agua",
+        "tierra",
+        "costa",
+        "caminos",
+        "estructuras"
+      ]
+    },
+    {
+      "desde": 2400,
+      "hasta": 3300,
+      "nombre": "Instalaciones costeras",
+      "clases": [
+        "agua",
+        "tierra",
+        "costa",
+        "caminos",
+        "estructuras"
+      ]
+    },
+    {
+      "desde": 3300,
+      "hasta": 4200,
+      "nombre": "Formación de nubes",
+      "clases": [
+        "agua",
+        "tierra",
+        "costa",
+        "caminos",
+        "estructuras"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "roca",
+    "boya",
+    "faro",
+    "plataforma",
+    "torre",
+    "radar",
+    "hangar",
+    "edificio",
+    "deposito",
+    "pista",
+    "muelle",
+    "puente",
+    "luz",
+    "reflector",
+    "antena",
+    "nube"
+  ],
+  "mascas": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "muelles": [
+      1,
+      2
+    ],
+    "plataformas": [
+      3
+    ],
+    "pistas": [
+      2,
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "olas",
+    "espuma",
+    "reflejos",
+    "nubes",
+    "luces"
+  ],
+  "iluminacion": {
+    "sombra": 0.42,
+    "reflejo": 0.24,
+    "niebla": 0.14,
+    "ambiental": 0.38
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240,
+    "lluvia": 12,
+    "rayo": 36,
+    "luz": 96,
+    "reflector": 180
+  },
+  "rendimiento": {
+    "maxDecoraciones": 40,
+    "maxOndas": 28,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ],
+    "maxGotas": 160,
+    "maxLuces": 14,
+    "maxReflejos": 8
+  },
+  "clima": {
+    "activa": false,
+    "duracion": 3020,
+    "direccion": -1,
+    "maxGotas": 70,
+    "frecuenciaRayos": 300,
+    "reflejos": 0.9,
+    "rayos": {
+      "activos": false,
+      "intensidad": 0.24,
+      "ramificaciones": 3,
+      "reflejo": 0.3
+    },
+    "fuentes": [
+      {
+        "tipo": "faro",
+        "cantidad": 2,
+        "radio": 68,
+        "color": "#ffe0a0",
+        "intensidad": 0.5,
+        "animacion": "pulso"
+      },
+      {
+        "tipo": "navegacion",
+        "cantidad": 3,
+        "radio": 30,
+        "color": "#7ad7ff",
+        "intensidad": 0.34,
+        "animacion": "parpadeo"
+      },
+      {
+        "tipo": "edificio",
+        "cantidad": 2,
+        "radio": 44,
+        "color": "#ffb46a",
+        "intensidad": 0.32,
+        "animacion": "fijo"
+      }
+    ],
+    "reflectores": 0
+  },
+  "transiciones": {
+    "siguiente": 17,
+    "estilo": "mar-nocturno",
+    "duracion": 90
+  }
+}

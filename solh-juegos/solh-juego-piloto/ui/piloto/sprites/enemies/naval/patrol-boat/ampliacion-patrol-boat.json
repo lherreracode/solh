@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            142,
+            65,
+            219,
+            313
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            505,
+            65,
+            583,
+            313
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            867,
+            65,
+            943,
+            313
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            1224,
+            65,
+            1310,
+            318
+          ],
+          "dimensiones_px": [
+            11,
+            33
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            143,
+            428,
+            220,
+            674
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            505,
+            428,
+            581,
+            673
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            866,
+            428,
+            946,
+            674
+          ],
+          "dimensiones_px": [
+            10,
+            32
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-patrol-boat.png",
+      "fila": 5,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            1226,
+            431,
+            1309,
+            669
+          ],
+          "dimensiones_px": [
+            11,
+            31
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            141,
+            814,
+            222,
+            1025
+          ],
+          "dimensiones_px": [
+            11,
+            28
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            503,
+            827,
+            582,
+            1000
+          ],
+          "dimensiones_px": [
+            10,
+            23
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            870,
+            855,
+            942,
+            988
+          ],
+          "dimensiones_px": [
+            9,
+            17
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+          "recorte_xyxy": [
+            1237,
+            900,
+            1293,
+            970
+          ],
+          "dimensiones_px": [
+            7,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

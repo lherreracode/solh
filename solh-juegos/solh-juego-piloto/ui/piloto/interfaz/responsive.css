@@ -1,0 +1,28 @@
+/* Etapa 16 — tamaños pequeños, vertical 480×640 y horizontal amplio con panel lateral. */
+.lh-interfaz { container: lh-ventana / size; }
+@container lh-ventana (max-width: 520px) {
+  .lh-interfaz .lh-pantalla { font-size: 13px; --lh-titulo: 22px; }
+  .lh-interfaz .lh-pantalla { padding: var(--lh-espacio-2); gap: var(--lh-espacio-1); }
+  .lh-interfaz .lh-rejilla { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .lh-interfaz .lh-avisos { right: var(--lh-espacio-1); bottom: var(--lh-espacio-1); }
+}
+@container lh-ventana (max-width: 390px) {
+  .lh-interfaz .lh-rejilla-dos { grid-template-columns: 1fr; }
+}
+@container lh-ventana (max-height: 560px) {
+  .lh-interfaz .lh-pantalla { padding: 8px 12px; gap: 6px; }
+  .lh-interfaz .lh-splash .lh-vista { width: 160px; }
+  .lh-interfaz .lh-tarjeta img { height: 44px; }
+  .lh-interfaz .lh-vista { max-height: 220px; }
+}
+@container lh-ventana (min-width: 900px) and (orientation: landscape) {
+  /* Panel lateral de información; el área central sigue siendo la pantalla del juego. */
+  .lh-interfaz .lh-pantalla:not([data-tipo="hud"]):not([data-tipo="jefes"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 28%); gap: var(--lh-espacio-3); align-content: start; }
+  .lh-interfaz .lh-pantalla > .lh-cabecera { grid-column: 1 / -1; }
+  .lh-interfaz .lh-pantalla > .lh-lateral { grid-column: 2; grid-row: 2 / span 3; align-self: start; }
+  .lh-interfaz .lh-vista { max-width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-interfaz *, .lh-interfaz *::before, .lh-interfaz *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+.lh-interfaz[data-reducidos="true"] *, .lh-interfaz[data-reducidos="true"] *::before, .lh-interfaz[data-reducidos="true"] *::after { animation: none !important; transition: none !important; }

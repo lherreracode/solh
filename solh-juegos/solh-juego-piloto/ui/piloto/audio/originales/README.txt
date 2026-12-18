@@ -1,0 +1,1 @@
+95 prototipos WAV mono PCM 16 bits, 22050 Hz. Musica: secuencias cortas originales, no pistas finales. Efectos numerados por categoria, requieren asignacion, escucha, mezcla y validacion. No todos los efectos son bucles. Generador requiere Python y NumPy solo para produccion de recursos, no para ejecutar el juego. No se ha probado en SOLH.

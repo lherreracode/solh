@@ -1,0 +1,12 @@
+{
+  "id": "editor",
+  "nombre": "Editor",
+  "icono": "editor",
+  "color": ["#a07bff", "#6c3fd4"],
+  "version": "1.1.0",
+  "modulo": "apps/editor/editor.js",
+  "css": ["apps/editor/editor.css"],
+  "servicio": {"ejecutable": "/usr/lib/solh/solh-editor", "prefijos": ["/api/git", "/api/lsp"]},
+  "atiende": {"solh:abrir-editor": [{"metodo": "abrirRemoto", "argumento": "remoto"}, {"metodo": "abrirProyecto", "argumento": "ruta", "si": "proyecto"}, {"metodo": "abrirArchivo", "argumento": "ruta"}]},
+  "precarga": "/api/lsp/catalogo"
+}

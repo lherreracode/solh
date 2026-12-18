@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "id": "canones",
+  "nombre": "Cañones",
+  "capitulo": 3,
+  "nivel": 13,
+  "semilla": 2013,
+  "paleta": {
+    "profundo": "#7a2f1a",
+    "medio": "#b4552a",
+    "superficial": "#d98a4a",
+    "espuma": "#ffd0a0",
+    "arena": "#d9a05e",
+    "vegetacion": "#8a7a3a",
+    "sombra": "#3a1408",
+    "luz": "#ffcc88"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "arena": "shared/sand.png",
+    "dunas": "shared/dunes.png",
+    "rocas": "shared/rocks.png",
+    "acantilados": "shared/cliffs.png",
+    "caminos": "shared/roads.png",
+    "oasis": "shared/oasis.png",
+    "palmeras": "shared/palms.png",
+    "ruinas": "shared/ruins.png",
+    "puentes": "shared/bridges.png",
+    "edificios": "shared/buildings.png",
+    "polvo": "shared/dust.png",
+    "tormenta": "shared/storm.png",
+    "decoraciones": "shared/decorations.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "terreno",
+    "arena",
+    "dunas",
+    "rocas",
+    "caminos",
+    "agua",
+    "decoraciones",
+    "sombras",
+    "enemigos",
+    "aeronaves",
+    "polvo",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Borde del cañón",
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 1500,
+      "nombre": "Desfiladero profundo",
+      "desde": 650,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 2400,
+      "nombre": "Puentes y caminos sinuosos",
+      "desde": 1500,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Mesetas e instalaciones excavadas",
+      "desde": 2400,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Transición hacia la tormenta",
+      "desde": 3300,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "acantilado",
+    "roca",
+    "meseta",
+    "puente",
+    "camino",
+    "instalacion",
+    "torre",
+    "nube"
+  ],
+  "mascaras": {
+    "arena": [
+      2
+    ],
+    "tierra": [
+      3
+    ],
+    "caminos": [
+      2
+    ],
+    "agua": [
+      1,
+      0
+    ],
+    "rocas": [
+      4
+    ],
+    "acantilados": [
+      4
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      1,
+      0
+    ],
+    "vehiculos": [
+      2,
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "arena",
+    "polvo",
+    "viento",
+    "calor",
+    "luces"
+  ],
+  "iluminacion": {
+    "sombra": 0.3,
+    "reflejo": 0.16,
+    "niebla": 0.08,
+    "calor": 0.06
+  },
+  "animaciones": {
+    "arena": 180,
+    "duna": 240,
+    "palmera": 132,
+    "agua": 96,
+    "polvo": 48,
+    "tormenta": 36,
+    "luz": 96
+  },
+  "transiciones": {
+    "siguiente": 14,
+    "estilo": "tormenta",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 40,
+    "maxOndas": 24,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ],
+    "maxParticulasPolvo": 90
+  },
+  "altoSegmento": 1370,
+  "mascas": [
+    "arena",
+    "tierra",
+    "caminos",
+    "agua",
+    "rocas",
+    "acantilados",
+    "puentes",
+    "plataformas",
+    "instalaciones",
+    "restringidas"
+  ],
+  "tormenta": {
+    "activa": false,
+    "intensidadMax": 0.22,
+    "direccion": -1,
+    "maxParticulas": 34,
+    "opacidad": 0.08,
+    "polvoOpacidad": 0.28,
+    "velocidad": 1.2,
+    "duracion": 2885,
+    "accesible": true
+  }
+}

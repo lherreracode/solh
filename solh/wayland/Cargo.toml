@@ -1,0 +1,21 @@
+[package]
+name = "solh-wayland"
+version = "0.1.0"
+edition = "2021"
+description = "Acceso directo a Wayland para SOLH (pantallas, ventanas, capturas, energía, bloqueo), sobre protocolos Wayland y sin programas externos."
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+solh-comun = { version = "0.1.0", path = "../comun", features = ["png"] }
+libc = "0.2"
+# Traduce las teclas de Wayland (códigos de evdev) a símbolos y texto. Carga libxkbcommon.so.0 al ejecutar: la imagen ya la trae por GTK y no hacen falta cabeceras.
+xkbcommon-dl = "0.4"
+
+# Solo los usan los ejemplos de examples/ (clientes mínimos de bloqueo, captura y portapapeles). Pasan a [dependencies] cuando el código de la biblioteca los use.
+[dev-dependencies]
+png = "0.18"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

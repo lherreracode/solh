@@ -1,0 +1,23 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs escenarios auto",
+  "niveles": [
+    "mar-abierto",
+    "archipielago",
+    "arrecife",
+    "bahia-gaviotas",
+    "fortaleza-mar"
+  ],
+  "determinismo": true,
+  "pausa": true,
+  "jefe": true,
+  "informe": [
+    "nivel 1 (mar-abierto): dibujo {\"prom\":1.471,\"p50\":0.2,\"p95\":1,\"max\":30.3} ms · heap 79.4→78.2 MB",
+    "nivel 2 (archipielago): dibujo {\"prom\":1.471,\"p50\":0.2,\"p95\":1,\"max\":32.2} ms · heap 85.3→82.2 MB",
+    "nivel 3 (arrecife): dibujo {\"prom\":2.084,\"p50\":0.2,\"p95\":3.5,\"max\":149.6} ms · heap 89.2→87.3 MB",
+    "nivel 4 (bahia-gaviotas): dibujo {\"prom\":1.603,\"p50\":0.2,\"p95\":2.5,\"max\":36.9} ms · heap 77.9→83.6 MB",
+    "nivel 5 (fortaleza-mar): dibujo {\"prom\":1.546,\"p50\":0.2,\"p95\":1,\"max\":35.3} ms · heap 81.5→87.3 MB",
+    "determinismo marítimo con el pintor real: IDÉNTICO · 400|200|200|0|97.89999999999996|280|2|5|0|jugando",
+    "pausa y reanudación marítima: sin cambios · 0|0|0|0|120|280|0|0|0|jugando",
+    "primer jefe: aparece · variante 1 · hp 230"
+  ]
+}

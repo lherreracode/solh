@@ -1,0 +1,14 @@
+{
+  "id": "world",
+  "nombre": "LH Mundo",
+  "icono": "juego",
+  "color": [
+    "#e0a640",
+    "#b4741a"
+  ],
+  "version": "1.4.0",
+  "modulo": "apps/world/juego.js",
+  "css": [
+    "apps/world/juegos.css"
+  ]
+}

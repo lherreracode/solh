@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "id": "fortaleza-mar",
+  "nombre": "La fortaleza del mar",
+  "capitulo": 1,
+  "nivel": 5,
+  "semilla": 905,
+  "paleta": {
+    "profundo": "#0b2747",
+    "medio": "#164a70",
+    "superficial": "#2f7d9a",
+    "espuma": "#b9dbe6",
+    "arena": "#a9a68a",
+    "vegetacion": "#3f6749",
+    "sombra": "#040f22",
+    "luz": "#ffd88a"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/water.png",
+    "olas": "shared/waves.png",
+    "espuma": "shared/foam.png",
+    "nubes": "shared/clouds.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 700,
+      "nombre": "Aproximación",
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 1600,
+      "nombre": "Canales artificiales",
+      "desde": 700,
+      "clases": [
+        "agua",
+        "costa"
+      ]
+    },
+    {
+      "hasta": 2500,
+      "nombre": "Plataformas y puentes",
+      "desde": 1600,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Islas fortificadas",
+      "desde": 2500,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Área final de enfrentamiento",
+      "desde": 3300,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "plataforma",
+    "bunker",
+    "muro",
+    "puente",
+    "pista",
+    "deposito",
+    "luz",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "olas",
+    "espuma",
+    "reflejos",
+    "nubes"
+  ],
+  "iluminacion": {
+    "sombra": 0.22,
+    "reflejo": 0.14,
+    "niebla": 0.05
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240
+  },
+  "transiciones": {
+    "siguiente": null,
+    "estilo": "jefe",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 36,
+    "maxOndas": 28,
+    "superficies": 2,
+    "precarga": [
+      640
+    ]
+  }
+}

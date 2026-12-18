@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "id": "tormenta-arena",
+  "nombre": "Tormenta de arena",
+  "capitulo": 3,
+  "nivel": 14,
+  "semilla": 2014,
+  "paleta": {
+    "profundo": "#4a2a1a",
+    "medio": "#7a4a2a",
+    "superficial": "#a06a3a",
+    "espuma": "#d9b080",
+    "arena": "#b0804a",
+    "vegetacion": "#6a5a2a",
+    "sombra": "#2a1408",
+    "luz": "#ffb060"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "arena": "shared/sand.png",
+    "dunas": "shared/dunes.png",
+    "rocas": "shared/rocks.png",
+    "acantilados": "shared/cliffs.png",
+    "caminos": "shared/roads.png",
+    "oasis": "shared/oasis.png",
+    "palmeras": "shared/palms.png",
+    "ruinas": "shared/ruins.png",
+    "puentes": "shared/bridges.png",
+    "edificios": "shared/buildings.png",
+    "polvo": "shared/dust.png",
+    "tormenta": "shared/storm.png",
+    "decoraciones": "shared/decorations.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "terreno",
+    "arena",
+    "dunas",
+    "rocas",
+    "caminos",
+    "agua",
+    "decoraciones",
+    "sombras",
+    "enemigos",
+    "aeronaves",
+    "polvo",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Calma tensa",
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 1500,
+      "nombre": "Viento creciente",
+      "desde": 650,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 2400,
+      "nombre": "Tormenta moderada",
+      "desde": 1500,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Tormenta intensa",
+      "desde": 2400,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Disminución hacia la fortaleza",
+      "desde": 3300,
+      "clases": [
+        "arena",
+        "tierra",
+        "caminos",
+        "rocas",
+        "estructuras"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "duna",
+    "roca",
+    "camino",
+    "resto",
+    "deposito",
+    "ruina",
+    "torre",
+    "polvo"
+  ],
+  "mascaras": {
+    "arena": [
+      2
+    ],
+    "tierra": [
+      3
+    ],
+    "caminos": [
+      2
+    ],
+    "agua": [
+      1,
+      0
+    ],
+    "rocas": [
+      4
+    ],
+    "acantilados": [
+      4
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      1,
+      0
+    ],
+    "vehiculos": [
+      2,
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "arena",
+    "polvo",
+    "viento",
+    "calor",
+    "luces"
+  ],
+  "iluminacion": {
+    "sombra": 0.3,
+    "reflejo": 0.16,
+    "niebla": 0.08,
+    "calor": 0.06
+  },
+  "animaciones": {
+    "arena": 180,
+    "duna": 240,
+    "palmera": 132,
+    "agua": 96,
+    "polvo": 48,
+    "tormenta": 36,
+    "luz": 96
+  },
+  "transiciones": {
+    "siguiente": 15,
+    "estilo": "fortaleza",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 40,
+    "maxOndas": 24,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ],
+    "maxParticulasPolvo": 62
+  },
+  "altoSegmento": 1027,
+  "mascas": [
+    "arena",
+    "tierra",
+    "caminos",
+    "agua",
+    "rocas",
+    "acantilados",
+    "puentes",
+    "plataformas",
+    "instalaciones",
+    "restringidas"
+  ],
+  "tormenta": {
+    "activa": true,
+    "intensidadMax": 1,
+    "direccion": -1,
+    "maxParticulas": 62,
+    "opacidad": 0.15,
+    "polvoOpacidad": 0.18,
+    "velocidad": 1.2,
+    "duracion": 2930,
+    "accesible": true
+  }
+}

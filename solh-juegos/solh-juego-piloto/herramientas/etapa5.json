@@ -1,0 +1,493 @@
+{
+  "fuente": "originales/etapa5-vehiculos.png",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "v1",
+      "x0": 0,
+      "y0": 7,
+      "x1": 1536,
+      "y1": 155,
+      "cuadros": 12
+    },
+    {
+      "nombre": "v2",
+      "x0": 0,
+      "y0": 167,
+      "x1": 1536,
+      "y1": 333,
+      "cuadros": 12
+    },
+    {
+      "nombre": "v3",
+      "x0": 0,
+      "y0": 331,
+      "x1": 1536,
+      "y1": 484,
+      "cuadros": 12
+    },
+    {
+      "nombre": "v4",
+      "x0": 0,
+      "y0": 500,
+      "x1": 1536,
+      "y1": 628,
+      "cuadros": 12
+    },
+    {
+      "nombre": "v5",
+      "x0": 0,
+      "y0": 646,
+      "x1": 1536,
+      "y1": 800,
+      "cuadros": 12
+    },
+    {
+      "nombre": "v6",
+      "x0": 0,
+      "y0": 797,
+      "x1": 1536,
+      "y1": 1011,
+      "cuadros": 12
+    }
+  ],
+  "nota": "Lámina de vehículos (6 filas × 12 cuadros: 2 normal, 3 giro, 1 disparo, 1 normal, 2 daño, 3 destrucción). Nariz/cañón hacia abajo: no se gira. Fila 4 (jeep) no se usa; fila 5 (lancha) trae la espuma pegada al casco: se usa la lancha procedural. Torretas pegadas al cuerpo: sin turret.png.",
+  "salidas": [
+    {
+      "carpeta": "ui/piloto/sprites/enemies/ground/light-tank",
+      "referencia": {
+        "zona": "v1",
+        "cuadro": 0
+      },
+      "anchoAvion": 28,
+      "atlas": [
+        {
+          "archivo": "body.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "v1",
+              "cuadros": [
+                0,
+                1
+              ]
+            },
+            {
+              "nombre": "giro",
+              "zona": "v1",
+              "cuadros": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "nombre": "disparo",
+              "zona": "v1",
+              "cuadros": [
+                5
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "v1",
+              "cuadros": [
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "archivo": "destruction.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "destruccion",
+              "zona": "v1",
+              "cuadros": [
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1
+          ],
+          "pasosPorCuadro": 6,
+          "ciclo": true,
+          "nota": "orugas/marcha: 2 cuadros"
+        },
+        "giro": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "no se usa: el rumbo se dibuja rotando el cuerpo"
+        },
+        "disparo": {
+          "usar": [
+            0
+          ],
+          "ciclo": false
+        },
+        "dano": {
+          "usar": [
+            0,
+            1
+          ],
+          "ciclo": false
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 10,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "G-02 Tanque ligero (verde; estrella blanca = insignia real)",
+        "Torreta pegada al cuerpo en la lámina: no rota por separado (no se dibuja otra encima)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/ground/heavy-tank",
+      "referencia": {
+        "zona": "v2",
+        "cuadro": 0
+      },
+      "anchoAvion": 36,
+      "atlas": [
+        {
+          "archivo": "body.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "v2",
+              "cuadros": [
+                0,
+                1
+              ]
+            },
+            {
+              "nombre": "giro",
+              "zona": "v2",
+              "cuadros": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "nombre": "disparo",
+              "zona": "v2",
+              "cuadros": [
+                5
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "v2",
+              "cuadros": [
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "archivo": "destruction.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "destruccion",
+              "zona": "v2",
+              "cuadros": [
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1
+          ],
+          "pasosPorCuadro": 6,
+          "ciclo": true,
+          "nota": "orugas/marcha: 2 cuadros"
+        },
+        "giro": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "no se usa: el rumbo se dibuja rotando el cuerpo"
+        },
+        "disparo": {
+          "usar": [
+            0
+          ],
+          "ciclo": false
+        },
+        "dano": {
+          "usar": [
+            0,
+            1
+          ],
+          "ciclo": false
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 10,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "G-03 Tanque pesado (gris)",
+        "Torreta pegada al cuerpo en la lámina: no rota por separado (no se dibuja otra encima)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/ground/missile-launcher",
+      "referencia": {
+        "zona": "v3",
+        "cuadro": 0
+      },
+      "anchoAvion": 30,
+      "atlas": [
+        {
+          "archivo": "body.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "v3",
+              "cuadros": [
+                0,
+                1
+              ]
+            },
+            {
+              "nombre": "giro",
+              "zona": "v3",
+              "cuadros": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "nombre": "disparo",
+              "zona": "v3",
+              "cuadros": [
+                5
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "v3",
+              "cuadros": [
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "archivo": "destruction.png",
+          "celda": 64,
+          "filas": [
+            {
+              "nombre": "destruccion",
+              "zona": "v3",
+              "cuadros": [
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1
+          ],
+          "pasosPorCuadro": 6,
+          "ciclo": true,
+          "nota": "orugas/marcha: 2 cuadros"
+        },
+        "giro": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "no se usa: el rumbo se dibuja rotando el cuerpo"
+        },
+        "disparo": {
+          "usar": [
+            0
+          ],
+          "ciclo": false
+        },
+        "dano": {
+          "usar": [
+            0,
+            1
+          ],
+          "ciclo": false
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 10,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "G-04 Lanzamisiles (naranja; el pedido decía arena)",
+        "Torreta pegada al cuerpo en la lámina: no rota por separado (no se dibuja otra encima)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/naval/destroyer",
+      "referencia": {
+        "zona": "v6",
+        "cuadro": 0
+      },
+      "anchoAvion": 44,
+      "atlas": [
+        {
+          "archivo": "body.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "v6",
+              "cuadros": [
+                0,
+                1
+              ]
+            },
+            {
+              "nombre": "giro",
+              "zona": "v6",
+              "cuadros": [
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "nombre": "disparo",
+              "zona": "v6",
+              "cuadros": [
+                5
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "v6",
+              "cuadros": [
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "archivo": "destruction.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "destruccion",
+              "zona": "v6",
+              "cuadros": [
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1
+          ],
+          "pasosPorCuadro": 6,
+          "ciclo": true,
+          "nota": "orugas/marcha: 2 cuadros"
+        },
+        "giro": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "no se usa: el rumbo se dibuja rotando el cuerpo"
+        },
+        "disparo": {
+          "usar": [
+            0
+          ],
+          "ciclo": false
+        },
+        "dano": {
+          "usar": [
+            0,
+            1
+          ],
+          "ciclo": false
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 10,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "N-05 Destructor (rojo y gris oscuro; el pedido decía gris metálico)",
+        "Torreta pegada al cuerpo en la lámina: no rota por separado (no se dibuja otra encima)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "paquete": "solh-vpn",
+  "version": "1.4.2",
+  "arquitectura": "amd64",
+  "seccion": "net",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "VPN para SOLH: conectar a Cisco AnyConnect, GlobalProtect, Pulse y otras",
+  "detalle": "Aplicación opcional de SOLH para conectarse a redes privadas virtuales con OpenConnect (Cisco AnyConnect / Secure Client, Juniper/Pulse, GlobalProtect, F5, Fortinet y Array): perfiles guardados, inicio de sesión con usuario y contraseña o con el navegador (SAML) y estado de la conexión. Funciona únicamente dentro de SOLH: la interfaz se instala en el shell y el servicio lo arranca solhd.",
+  "depende": ["openconnect", "vpnc-scripts", "ca-certificates"],
+  "solo_en_solh": true,
+  "cargo": { "binario": "solh-vpn", "destino": "usr/bin/solh-vpn" },
+  "archivos": [
+    { "origen": "ui/vpn.js", "destino": "usr/share/solh/shell/apps/vpn/vpn.js" },
+    { "origen": "ui/vpn.css", "destino": "usr/share/solh/shell/apps/vpn/vpn.css" },
+    { "origen": "manifiesto.json", "destino": "usr/share/solh/apps/vpn.json" },
+    { "origen": "sudoers/solh-vpn", "destino": "etc/sudoers.d/solh-vpn", "modo": "0440" }
+  ]
+}

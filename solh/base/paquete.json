@@ -1,0 +1,214 @@
+{
+  "paquete": "solh-base",
+  "version": "1.5.7",
+  "arquitectura": "amd64",
+  "seccion": "admin",
+  "prioridad": "required",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "Núcleo de SOLH: servicio local, sesión, shell, Editor, Docker, herramientas de Rust y catálogo de la Tienda",
+  "detalle": "El núcleo de SOLH: solhd (servicio local), solh-sesion (arranque y sesión), solh-admin (las tareas de administrador, el único binario en sudoers), solh-visor (el escritorio y el Navegador SOLH sobre CEF, el Chromium embebido de solh-cef), el shell, el catálogo de la Tienda, la configuración de labwc (el compositor Wayland, que el paquete instala junto con Xwayland) y la pantalla de acceso. La imagen lo trae instalado; al actualizarlo, la Tienda pide reiniciar la sesión para estrenar la versión nueva. Incluye el instalador (solo activo en el USB en vivo), que necesita rsync, fdisk, dosfstools y efibootmgr.",
+  "depende": [
+    "acl",
+    "sshfs",
+    "sudo",
+    "unattended-upgrades",
+    "nftables",
+    "labwc",
+    "adwaita-icon-theme",
+    "xwayland",
+    "xvfb",
+    "xauth",
+    "libxtst6",
+    "rsync",
+    "fdisk",
+    "dosfstools",
+    "efibootmgr",
+    "curl",
+    "solh-cef (= 1.4.4)",
+    "gstreamer1.0-libav",
+    "gstreamer1.0-plugins-base",
+    "gstreamer1.0-plugins-good",
+    "xdg-desktop-portal",
+    "xdg-desktop-portal-wlr",
+    "slurp",
+    "wf-recorder",
+    "bubblewrap",
+    "xdg-utils",
+    "build-essential",
+    "pkg-config",
+    "libssl-dev",
+    "libnss-mdns",
+    "git",
+    "docker.io",
+    "docker-cli",
+    "docker-compose",
+    "rootlesskit",
+    "uidmap",
+    "slirp4netns",
+    "dbus-user-session"
+  ],
+  "solo_en_solh": false,
+  "archivos": [
+    {
+      "origen": "stage/bin/solhd",
+      "destino": "usr/local/bin/solhd",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/bin/solh-sesion",
+      "destino": "usr/local/bin/solh-sesion",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/bin/solh-admin",
+      "destino": "usr/local/sbin/solh-admin",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/bin/solh-visor",
+      "destino": "usr/local/bin/solh-visor",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/bin/lan-mouse",
+      "destino": "usr/lib/solh/lan-mouse",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/lan-mouse/LICENSE",
+      "destino": "usr/share/doc/solh-base/lan-mouse/LICENSE"
+    },
+    {
+      "origen": "stage/lan-mouse/fuente.tar.gz",
+      "destino": "usr/share/doc/solh-base/lan-mouse/fuente.tar.gz"
+    },
+    {
+      "origen": "stage/lan-mouse/verificar-par.patch",
+      "destino": "usr/share/doc/solh-base/lan-mouse/verificar-par.patch"
+    },
+    {
+      "origen": "stage/lan-mouse/entrar-en-el-borde.patch",
+      "destino": "usr/share/doc/solh-base/lan-mouse/entrar-en-el-borde.patch"
+    },
+    {
+      "origen": "stage/xdg/mimeapps.list",
+      "destino": "etc/xdg/mimeapps.list"
+    },
+    {
+      "origen": "stage/aplicaciones/ar.com.solh.Navegador.desktop",
+      "destino": "usr/share/applications/ar.com.solh.Navegador.desktop"
+    },
+    {
+      "origen": "stage/aplicaciones/ar.com.solh.ArchivoLocal.desktop",
+      "destino": "usr/share/applications/ar.com.solh.ArchivoLocal.desktop"
+    },
+    {
+      "origen": "stage/shell",
+      "destino": "usr/share/solh/shell"
+    },
+    {
+      "origen": "stage/tienda/catalogo.json",
+      "destino": "usr/share/solh/tienda/catalogo.json"
+    },
+    {
+      "origen": "stage/tema",
+      "destino": "usr/share/themes/SOLH/openbox-3"
+    },
+    {
+      "origen": "stage/labwc",
+      "destino": "etc/solh/labwc"
+    },
+    {
+      "origen": "stage/apt/52solh-actualizaciones",
+      "destino": "etc/apt/apt.conf.d/52solh-actualizaciones"
+    },
+    {
+      "origen": "stage/tmpfiles/tmp.conf",
+      "destino": "etc/tmpfiles.d/tmp.conf"
+    },
+    {
+      "origen": "stage/energia/90-solh-energia.rules",
+      "destino": "usr/lib/udev/rules.d/90-solh-energia.rules"
+    },
+    {
+      "origen": "stage/networkmanager/90-solh-wifi.conf",
+      "destino": "etc/NetworkManager/conf.d/90-solh-wifi.conf"
+    },
+    {
+      "origen": "stage/firewall/nftables.conf",
+      "destino": "etc/solh/nftables.conf"
+    },
+    {
+      "origen": "stage/firewall/nftables.service.conf",
+      "destino": "usr/lib/systemd/system/nftables.service.d/solh.conf"
+    },
+    {
+      "origen": "stage/firewall/90-solh-endurecer.conf",
+      "destino": "usr/lib/sysctl.d/90-solh-endurecer.conf"
+    },
+    {
+      "origen": "stage/pam/solh",
+      "destino": "etc/pam.d/solh"
+    },
+    {
+      "origen": "stage/acceso",
+      "destino": "usr/share/solh/acceso"
+    },
+    {
+      "origen": "stage/version",
+      "destino": "usr/share/solh/version"
+    },
+    {
+      "origen": "stage/portals/solh-portals.conf",
+      "destino": "usr/share/xdg-desktop-portal/solh-portals.conf"
+    },
+    {
+      "origen": "stage/portals/SOLH",
+      "destino": "etc/xdg/xdg-desktop-portal-wlr/SOLH"
+    },
+    {
+      "origen": "stage/portals/solh-screen-chooser",
+      "destino": "usr/lib/solh/solh-screen-chooser",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/profile.d/solh-agentes.sh",
+      "destino": "etc/profile.d/solh-agentes.sh"
+    },
+    {
+      "origen": "stage/profile.d/solh-docker.sh",
+      "destino": "etc/profile.d/solh-docker.sh"
+    },
+    {
+      "origen": "stage/environment.d/60-solh-docker.conf",
+      "destino": "usr/lib/environment.d/60-solh-docker.conf"
+    },
+    {
+      "origen": "stage/systemd-user",
+      "destino": "usr/lib/systemd/user"
+    },
+    {
+      "origen": "stage/solh-admin.sudoers",
+      "destino": "etc/sudoers.d/solh-admin",
+      "modo": "0440"
+    },
+    {
+      "origen": "stage/bin/solh-editor",
+      "destino": "usr/lib/solh/solh-editor",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/bin/solh-docker",
+      "destino": "usr/lib/solh/solh-docker",
+      "modo": "0755"
+    },
+    {
+      "origen": "stage/apps",
+      "destino": "usr/share/solh/apps"
+    }
+  ],
+  "scripts": {
+    "postinst": "postinst",
+    "postrm": "postrm"
+  }
+}

@@ -1,0 +1,1 @@
+Recortes de referencia con fondo opaco. No son sprites finales. Classic y Thunder no coinciden con la paleta solicitada; conservar Classic original. El prompt prevalece sobre los textos de la infografia. Animaciones y transparencia pendientes.

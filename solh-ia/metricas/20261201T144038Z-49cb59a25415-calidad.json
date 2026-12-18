@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-01T14:40:38Z",
+  "commit": "49cb59a25415",
+  "sucio": true,
+  "modelo": "Qwen/Qwen2.5-Coder-7B-Instruct (c03e6d3)",
+  "cuantizacion": {
+    "formato": "q4",
+    "version": 1,
+    "grupo": 32,
+    "capas_cuantizadas": 197,
+    "bytes": 5509673152,
+    "bytes_original": 15231271864,
+    "segundos": 697.16415153,
+    "origen": {
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "archivos": [
+        {
+          "ruta": "model-00001-of-00004.safetensors",
+          "tamano": 4877660776,
+          "sha256": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+          "git": "0bdac2c748c298a520c6e91dc4194dc2984349a8"
+        },
+        {
+          "ruta": "model-00002-of-00004.safetensors",
+          "tamano": 4932751008,
+          "sha256": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+          "git": "03c643b956c343266860a4a037c56d1f81d9dfca"
+        },
+        {
+          "ruta": "model-00003-of-00004.safetensors",
+          "tamano": 4330865200,
+          "sha256": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+          "git": "d50d253b55e5d97e0e277e97a38d92b6d95dc359"
+        },
+        {
+          "ruta": "model-00004-of-00004.safetensors",
+          "tamano": 1089994880,
+          "sha256": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+          "git": "eb75c022771ad104dd0432cb85f0fc2b1550554f"
+        }
+      ]
+    }
+  },
+  "texto_tokens": 2048,
+  "resultado": {
+    "q4": {
+      "perplejidad": 3.2356840246553378,
+      "acierto": 0.7254518808011724,
+      "segundos": 18.515626191
+    }
+  }
+}

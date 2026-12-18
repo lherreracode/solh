@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "fuente": "recursos/originales/maritimos/corbeta.png",
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            304,
+            20,
+            452,
+            312
+          ],
+          "dimension_casco_px": [
+            21,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            764,
+            20,
+            914,
+            316
+          ],
+          "dimension_casco_px": [
+            25,
+            60
+          ]
+        }
+      ]
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            512,
+            22,
+            688,
+            302
+          ],
+          "dimension_casco_px": [
+            28,
+            58
+          ]
+        }
+      ]
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            988,
+            18,
+            1166,
+            306
+          ],
+          "dimension_casco_px": [
+            35,
+            58
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1234,
+            18,
+            1430,
+            306
+          ],
+          "dimension_casco_px": [
+            34,
+            58
+          ]
+        }
+      ]
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            442,
+            402,
+            539,
+            674
+          ],
+          "dimension_casco_px": [
+            21,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            664,
+            398,
+            761,
+            670
+          ],
+          "dimension_casco_px": [
+            21,
+            60
+          ]
+        }
+      ]
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            804,
+            698,
+            1120,
+            1012
+          ],
+          "dimension_casco_px": [
+            61,
+            66
+          ]
+        }
+      ]
+    }
+  }
+}

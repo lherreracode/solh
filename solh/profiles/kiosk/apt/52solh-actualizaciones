@@ -1,0 +1,7 @@
+// Actualizaciones de seguridad automáticas (solh-base). Solo el repositorio de seguridad de Debian: el resto se actualiza desde la Tienda.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+    "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};

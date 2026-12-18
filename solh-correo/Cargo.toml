@@ -1,0 +1,26 @@
+[package]
+name = "solh-correo"
+version = "1.4.8"
+edition = "2021"
+description = "Correo de SOLH: cuentas IMAP/SMTP, bandeja sin conexión, envío con cola y OAuth2 (servicio local que usa el shell a través de solhd)"
+
+# Servicio aparte (no va dentro de solhd): lo arranca solhd cuando se pide algo de /api/correo y se apaga solo tras un rato sin uso ni envíos pendientes.
+[dependencies]
+solh-complemento = { path = "../solh-complemento" }
+serde_json = { version = "1", features = ["preserve_order"] }
+rusqlite = { version = "0.42.0", features = ["bundled"] }
+openssl = "0.10"
+tempfile = "3"
+native-tls = "0.2.18"
+base64 = "0.23"
+url = "2"
+getrandom = "0.4"
+chacha20poly1305 = "0.11"
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

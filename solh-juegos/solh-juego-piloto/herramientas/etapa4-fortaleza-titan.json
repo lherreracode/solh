@@ -1,0 +1,61 @@
+{
+  "fuentes": {
+    "fortaleza": "originales/etapa4-fortaleza.png",
+    "titan": "originales/etapa4-titan-b06.png"
+  },
+  "alfaMinimo": 220,
+  "zonas": [
+    { "nombre": "fortaleza-vuelo", "fuente": "fortaleza", "x0": 0, "y0": 0, "x1": 768, "y1": 512, "cuadros": 1, "cortes": [] },
+    { "nombre": "fortaleza-dano", "fuente": "fortaleza", "x0": 768, "y0": 0, "x1": 1536, "y1": 512, "cuadros": 1, "cortes": [] },
+    { "nombre": "fortaleza-ataque", "fuente": "fortaleza", "x0": 768, "y0": 512, "x1": 1536, "y1": 1024, "cuadros": 1, "cortes": [] },
+    { "nombre": "titan-vuelo", "fuente": "titan", "x0": 714, "y0": 29, "x1": 1536, "y1": 184, "cuadros": 4, "cortes": [922, 1125, 1329] },
+    { "nombre": "titan-giros", "fuente": "titan", "x0": 700, "y0": 221, "x1": 1536, "y1": 373, "cuadros": 4, "cortes": [914, 1125, 1333] },
+    { "nombre": "titan-dano", "fuente": "titan", "x0": 608, "y0": 392, "x1": 1530, "y1": 586, "cuadros": 3, "cortes": [913, 1220] },
+    { "nombre": "titan-carga", "fuente": "titan", "x0": 618, "y0": 612, "x1": 914, "y1": 824, "cuadros": 1, "cortes": [] },
+    { "nombre": "titan-explosion", "fuente": "titan", "x0": 1220, "y0": 607, "x1": 1535, "y1": 858, "cuadros": 1, "cortes": [], "alfaMinimo": 232 }
+  ],
+  "salidas": [
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/fortress",
+      "referencia": "fortaleza-vuelo",
+      "anchoAvion": 104,
+      "rotar180": true,
+      "celda": 128,
+      "filas": [
+        { "nombre": "normal", "zona": "fortaleza-vuelo", "cuadros": [0] },
+        { "nombre": "dano", "zona": "fortaleza-dano", "cuadros": [0] },
+        { "nombre": "ataque", "zona": "fortaleza-ataque", "cuadros": [0] }
+      ],
+      "animaciones": {
+        "normal": { "usar": [0], "ciclo": false },
+        "dano": { "usar": [0], "ciclo": false },
+        "ataque": { "usar": [0], "ciclo": false }
+      },
+      "notas": "Vuelo y daño de la fila superior; el fotograma con reactor encendido acompaña el aviso de ataque."
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/titan",
+      "referencia": "titan-vuelo",
+      "anchoAvion": 112,
+      "rotar180": true,
+      "celda": 128,
+      "filas": [
+        { "nombre": "normal", "zona": "titan-vuelo", "cuadros": [0, 1, 2, 3] },
+        { "nombre": "izquierda", "zona": "titan-giros", "cuadros": [2] },
+        { "nombre": "derecha", "zona": "titan-giros", "cuadros": [1] },
+        { "nombre": "dano", "zona": "titan-dano", "igualarAncho": true, "cuadros": [0, 2] },
+        { "nombre": "ataque", "zona": "titan-carga", "igualarAncho": true, "cuadros": [0] },
+        { "nombre": "destruccion", "zona": "titan-explosion", "igualarAncho": true, "cuadros": [0] }
+      ],
+      "animaciones": {
+        "normal": { "usar": [0, 1, 2, 3], "pasosPorCuadro": 5, "ciclo": true },
+        "izquierda": { "usar": [0], "ciclo": false },
+        "derecha": { "usar": [0], "ciclo": false },
+        "dano": { "usar": [0, 1], "ciclo": false },
+        "ataque": { "usar": [0], "ciclo": false },
+        "destruccion": { "usar": [0], "pasosPorCuadro": 16, "ciclo": false, "escala": 1 }
+      },
+      "notas": "Lámina de Titán B-06. El aviso usa el reactor encendido y los proyectiles son los del motor."
+    }
+  ]
+}

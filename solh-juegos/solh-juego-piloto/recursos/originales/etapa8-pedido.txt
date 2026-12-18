@@ -1,0 +1,718 @@
+# LH PILOTO 2.0 — ETAPA 8: PREMIOS Y POWER-UPS
+
+## 1. Objetivo
+
+Rediseñar y ampliar el sistema de premios, potenciadores y habilidades especiales de LH Piloto.
+
+Crear un sistema modular, configurable, eficiente y reutilizable que permita incorporar nuevos premios sin modificar el núcleo del motor.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar exclusivamente sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 7.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640, cuando esté disponible.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Compatibilidad con las etapas anteriores.
+
+## 3. Recursos gráficos
+
+Guardar las imágenes originales en:
+
+`ui/piloto/sprites/powerups/`
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/powerups/
+      originals/
+        powerups-original.png
+      power/
+        icon.png
+        animations.json
+      escort/
+      roll/
+      life/
+      shield/
+      missiles/
+      laser/
+      slow-time/
+      bomb/
+      double-score/
+      rapid-fire/
+      hyper-speed/
+      max-power/
+      magnet/
+      mystery/
+      lh-special/
+      effects/
+        spawn.png
+        glow.png
+        pickup.png
+        activation.png
+        expiration.png
+      preview.png
+      README.md
+
+Cada directorio de premio deberá disponer de los recursos y metadatos correspondientes.
+
+Conservar las imágenes originales sin modificaciones.
+
+Reutilizar la herramienta de procesamiento de sprites de las etapas anteriores.
+
+## 4. Dirección artística
+
+Mantener una estética pixel art arcade de 16 bits.
+
+Cada premio deberá tener:
+
+- Silueta reconocible.
+- Color identificativo.
+- Contorno metálico.
+- Letra o símbolo central.
+- Reflejos luminosos.
+- Animación de flotación.
+- Destellos.
+- Animación de recogida.
+- Transparencia real.
+
+Utilizar celdas de 32 × 32 píxeles como referencia inicial.
+
+Utilizar celdas de 64 × 64 para efectos especiales.
+
+Las dimensiones gráficas no deberán modificar automáticamente las hitboxes.
+
+Los premios deberán distinguirse claramente de los proyectiles enemigos.
+
+## 5. Registro centralizado de premios
+
+Crear un registro de definiciones que admita:
+
+- Identificador.
+- Nombre.
+- Descripción.
+- Categoría.
+- Letra o símbolo.
+- Color.
+- Sprite.
+- Animaciones.
+- Rareza.
+- Probabilidad de aparición.
+- Nivel mínimo.
+- Duración.
+- Intensidad.
+- Cantidad máxima acumulable.
+- Condiciones de activación.
+- Compatibilidad con otros premios.
+- Comportamiento al recoger.
+- Comportamiento al expirar.
+- Sonido.
+- Efecto visual.
+- Estado habilitado.
+
+Agregar nuevos premios no deberá requerir modificar el bucle principal del videojuego.
+
+## 6. Premios originales
+
+### P — Power Up
+
+Conservar:
+
+- Incremento de potencia.
+- Cuatro niveles de potencia originales.
+- Reglas actuales de acumulación.
+- Comportamiento al alcanzar la potencia máxima.
+
+Preparar compatibilidad con la configuración ampliada de ocho niveles desarrollada durante la etapa 6.
+
+No activarla automáticamente.
+
+### E — Escoltas
+
+Conservar:
+
+- Aparición de dos aviones aliados.
+- Formación lateral.
+- Disparos de las escoltas.
+- Reglas de destrucción.
+- Comportamiento al morir el jugador.
+
+Reutilizar los componentes de la etapa 2.
+
+### R — Rizo
+
+Conservar:
+
+- Recuperación de cargas.
+- Duración original del rizo.
+- Invulnerabilidad original.
+- Restricciones de disparo durante la maniobra.
+
+### V — Vida extra
+
+Conservar:
+
+- Incremento de vidas.
+- Reglas originales.
+- Representación en la interfaz.
+
+No modificar arbitrariamente los límites existentes.
+
+## 7. Nuevos premios
+
+Los siguientes valores son propuestas iniciales sujetas a pruebas de balance.
+
+### S — Escudo
+
+- Color celeste.
+- Símbolo de escudo.
+- Duración propuesta: 10 segundos.
+- Absorbe un impacto.
+- Finaliza al recibir el impacto o agotar su duración.
+- No consume el escudo durante un rizo invulnerable.
+
+### M — Misiles
+
+- Color naranja.
+- Símbolo de misil.
+- Duración propuesta: 12 segundos.
+- Activa el armamento secundario de misiles.
+- Reutiliza el sistema de proyectiles de la etapa 6.
+
+### L — Láser
+
+- Color violeta.
+- Símbolo de rayo.
+- Duración propuesta: 8 segundos.
+- Activa un cañón láser temporal.
+- Recupera el armamento anterior al finalizar.
+
+### T — Tiempo lento
+
+- Color gris azulado.
+- Símbolo de reloj.
+- Duración propuesta: 6 segundos.
+- Reduce al 60 % la velocidad de movimiento de enemigos y proyectiles enemigos compatibles.
+- No modifica la frecuencia global de simulación.
+- No ralentiza la interfaz ni los controles del jugador.
+
+### B — Superbomba
+
+- Color rojo.
+- Símbolo de bomba arcade.
+- Activación inmediata.
+- Elimina proyectiles enemigos compatibles.
+- Produce daño configurable sobre enemigos activos.
+- Los jefes reciben daño limitado.
+- No destruye automáticamente un jefe completo.
+
+### D — Doble puntuación
+
+- Color dorado.
+- Símbolo x2.
+- Duración propuesta: 15 segundos.
+- Multiplica por dos los puntos obtenidos durante su activación.
+- No multiplica retroactivamente puntos anteriores.
+
+### F — Disparo rápido
+
+- Color naranja intenso.
+- Símbolo de tres proyectiles.
+- Duración propuesta: 10 segundos.
+- Aumenta inicialmente un 50 % la frecuencia de disparo.
+- No modifica el daño individual.
+
+### H — Hipervelocidad
+
+- Color azul.
+- Símbolo de doble flecha.
+- Duración propuesta: 8 segundos.
+- Aumenta inicialmente un 25 % la velocidad del jugador.
+- Mantiene los límites del escenario.
+- No modifica la hitbox.
+
+### U — Potencia máxima
+
+- Color magenta.
+- Símbolo de estrella energética.
+- Duración propuesta: 8 segundos.
+- Activa temporalmente el máximo nivel de potencia habilitado.
+- Recupera el nivel permanente correspondiente al finalizar.
+- No elimina mejoras permanentes obtenidas durante su activación.
+
+### C — Imán
+
+- Color rojo y azul.
+- Símbolo de imán.
+- Duración propuesta: 15 segundos.
+- Atrae premios cercanos.
+- Radio inicial propuesto: 64 unidades lógicas.
+- No atrae enemigos ni proyectiles.
+
+### Premio sorpresa
+
+- Color dorado.
+- Símbolo de interrogación o estrella.
+- Entrega una recompensa seleccionada mediante una tabla de probabilidades.
+- Utiliza el generador determinista de la simulación.
+- Solo entrega premios habilitados.
+- No entrega recompensas negativas.
+
+### LH — Superpoder especial
+
+- Color negro y dorado.
+- Identidad visual LH.
+- Duración propuesta: 5 segundos.
+- Activa la superarma desarrollada durante la etapa 6.
+- Utiliza efectos visuales de la etapa 7.
+- Disponibilidad extremadamente limitada.
+- No otorga invulnerabilidad permanente.
+- No permite saltar niveles ni eliminar automáticamente jefes.
+
+## 8. Categorías de premios
+
+Clasificar los premios en:
+
+- Mejoras permanentes.
+- Consumibles.
+- Armamento temporal.
+- Defensa temporal.
+- Movilidad.
+- Puntuación.
+- Habilidades especiales.
+- Recompensas aleatorias.
+
+Diferenciar claramente los efectos permanentes de los temporales.
+
+## 9. Sistema de rareza
+
+Preparar cinco categorías:
+
+- Común.
+- Poco común.
+- Raro.
+- Épico.
+- Legendario.
+
+Pesos iniciales propuestos para una tabla de recompensas ampliada:
+
+- Común: 55.
+- Poco común: 25.
+- Raro: 13.
+- Épico: 6.
+- Legendario: 1.
+
+Normalizar los pesos entre las categorías y premios elegibles.
+
+Estos valores no deben sustituir las probabilidades originales de aparición.
+
+Separar la probabilidad de generar un premio de la selección del tipo de premio.
+
+## 10. Aparición de premios
+
+Permitir configurar premios procedentes de:
+
+- Escuadrillas rojas.
+- Bombarderos.
+- Vehículos especiales.
+- Embarcaciones.
+- Enemigos de élite.
+- Minijefes futuros.
+- Jefes.
+- Eventos especiales.
+- Recompensas de nivel.
+
+Conservar la secuencia original de premios de las escuadrillas rojas.
+
+No modificar automáticamente las recompensas originales.
+
+Preparar tablas configurables por nivel, capítulo y categoría de enemigo.
+
+## 11. Estados de un premio
+
+Implementar una máquina de estados:
+
+1. Generado.
+2. Aparición.
+3. Disponible.
+4. Atracción.
+5. Recogido.
+6. Activación.
+7. Expiración.
+8. Eliminado.
+
+Cada premio deberá poder recogerse una sola vez.
+
+Evitar duplicaciones por colisiones simultáneas.
+
+Eliminar correctamente los premios fuera del área activa.
+
+## 12. Movimiento de premios
+
+Implementar:
+
+- Descenso progresivo.
+- Flotación visual.
+- Oscilación suave.
+- Rotación visual opcional.
+- Atracción magnética.
+- Destellos periódicos.
+
+Mantener el comportamiento lógico original de los premios existentes.
+
+Las animaciones decorativas no deberán provocar diferencias perjudiciales entre la posición visible y la hitbox.
+
+## 13. Sistema de efectos temporales
+
+Crear un gestor centralizado de efectos activos.
+
+Cada efecto deberá admitir:
+
+- Identificador.
+- Origen.
+- Momento de activación.
+- Duración total.
+- Tiempo restante.
+- Intensidad.
+- Política de acumulación.
+- Condiciones de finalización.
+- Modificadores aplicados.
+- Efecto visual.
+- Sonido.
+
+Utilizar tiempo de simulación.
+
+No utilizar temporizadores independientes que continúen ejecutándose mientras el juego está pausado.
+
+## 14. Acumulación y compatibilidad
+
+Implementar políticas configurables:
+
+- No acumulable.
+- Renovación de duración.
+- Extensión de duración.
+- Acumulación de intensidad.
+- Sustitución.
+- Exclusión mutua.
+
+Reglas iniciales:
+
+- Escudo: renovar duración, sin acumular impactos.
+- Misiles: renovar duración.
+- Láser: sustituir armamento principal temporal.
+- Tiempo lento: renovar duración, sin multiplicar la ralentización.
+- Doble puntuación: renovar duración, sin superar x2.
+- Disparo rápido: renovar duración.
+- Hipervelocidad: renovar duración.
+- Imán: renovar duración.
+- Superpoder LH: sin acumulación.
+
+Resolver explícitamente la compatibilidad entre láser, potencia máxima y superpoder LH.
+
+Utilizar modificadores derivados del estado actual.
+
+No restaurar estadísticas mediante valores antiguos que puedan eliminar mejoras obtenidas posteriormente.
+
+## 15. Muerte y cambio de nivel
+
+Definir políticas para:
+
+- Muerte del jugador.
+- Reaparición.
+- Cambio de nivel.
+- Finalización de capítulo.
+- Game over.
+- Reinicio de partida.
+
+Conservar las reglas originales para potencia, escoltas, vidas y rizos.
+
+Como propuesta inicial, eliminar los efectos temporales al morir y permitir que continúen entre niveles únicamente durante el tiempo de simulación activa.
+
+No permitir que una transición consuma accidentalmente toda la duración de un premio.
+
+## 16. Animaciones
+
+Implementar para cada premio:
+
+- Aparición.
+- Estado normal.
+- Flotación.
+- Destello.
+- Recogida.
+- Activación.
+- Expiración.
+
+Utilizar los fotogramas disponibles en las imágenes originales.
+
+Cuando falten recursos, utilizar transformaciones de Canvas y efectos procedurales.
+
+No declarar terminadas animaciones que no posean recursos definitivos.
+
+## 17. Efectos visuales
+
+Reutilizar el motor de efectos desarrollado durante la etapa 7.
+
+Agregar:
+
+- Anillos luminosos.
+- Destellos.
+- Partículas doradas.
+- Ondas energéticas.
+- Estelas.
+- Chispas.
+- Efectos de activación.
+- Efectos de expiración.
+- Indicadores de premios especiales.
+
+Los efectos no deberán ocultar proyectiles peligrosos.
+
+Respetar la configuración de efectos reducidos.
+
+## 18. Interfaz durante la partida
+
+Incorporar una sección discreta para los efectos temporales activos.
+
+Mostrar:
+
+- Icono del premio.
+- Tiempo restante.
+- Barra de duración.
+- Multiplicador cuando corresponda.
+- Cantidad de cargas cuando corresponda.
+
+Mostrar una advertencia visual suave cuando un efecto esté por finalizar.
+
+Evitar ocupar excesivamente el área de juego.
+
+No rediseñar todavía toda la interfaz.
+
+El rediseño completo se realizará en la etapa 16.
+
+## 19. Sonidos
+
+Reutilizar el sistema de sonido existente.
+
+Preparar sonidos diferenciados para:
+
+- Premio común.
+- Premio raro.
+- Vida extra.
+- Activación de escudo.
+- Activación de láser.
+- Activación de superbomba.
+- Premio legendario.
+- Expiración de efecto.
+
+Respetar la configuración de silencio.
+
+Evitar reproducir múltiples sonidos idénticos simultáneamente.
+
+La producción definitiva de audio se realizará en la etapa 17.
+
+## 20. Integración con los niveles
+
+Preparar una distribución progresiva:
+
+### Niveles 1 a 5
+
+- Premios originales.
+- Escudo.
+- Disparo rápido.
+
+### Niveles 6 a 10
+
+- Misiles.
+- Imán.
+- Doble puntuación.
+
+### Niveles 11 a 15
+
+- Láser.
+- Superbomba.
+- Hipervelocidad.
+
+### Niveles 16 a 20
+
+- Tiempo lento.
+- Potencia máxima.
+- Premio sorpresa.
+- Superpoder LH.
+
+Esta distribución será configurable.
+
+Mantener inicialmente la campaña original como configuración predeterminada.
+
+Activar los premios ampliados mediante una configuración experimental hasta validar la dificultad.
+
+## 21. Determinismo
+
+La selección de premios deberá utilizar el generador de números aleatorios de la simulación.
+
+Separar completamente los números aleatorios utilizados por los efectos visuales.
+
+Una misma semilla y secuencia de entradas deberán producir:
+
+- Los mismos premios.
+- Las mismas posiciones.
+- Las mismas recompensas.
+- Las mismas duraciones.
+- Los mismos resultados de combate.
+- La misma puntuación.
+
+Los perfiles gráficos no deberán alterar estos resultados.
+
+## 22. Laboratorio de premios
+
+Crear una herramienta disponible únicamente durante el desarrollo.
+
+Debe permitir:
+
+- Generar cualquier premio.
+- Activar y desactivar efectos.
+- Modificar duraciones.
+- Ajustar probabilidades.
+- Probar acumulaciones.
+- Probar incompatibilidades.
+- Simular muerte y reaparición.
+- Simular cambios de nivel.
+- Visualizar hitboxes.
+- Visualizar animaciones.
+- Inspeccionar efectos activos.
+- Medir rendimiento.
+
+No incorporar esta herramienta a la interfaz normal de producción.
+
+## 23. Procesamiento de imágenes
+
+Inspeccionar los recursos originales.
+
+Verificar:
+
+- Dimensiones.
+- Canal alfa.
+- Cantidad real de premios.
+- Correspondencia entre letras y premios.
+- Distribución de fotogramas.
+- Consistencia visual.
+- Escalas.
+- Puntos de anclaje.
+- Continuidad de animaciones.
+
+Recortar y normalizar cada sprite.
+
+Generar spritesheets definitivas.
+
+Crear los archivos animations.json.
+
+Conservar los originales.
+
+No asumir que la imagen generada contiene los dieciséis premios.
+
+Documentar los recursos faltantes.
+
+Utilizar alternativas procedurales temporales cuando corresponda.
+
+## 24. Rendimiento
+
+Reutilizar:
+
+- Caché de imágenes.
+- Object pooling.
+- Motor de animaciones.
+- Motor de partículas.
+- Sistema de colisiones.
+
+Evitar crear objetos innecesarios por fotograma.
+
+Eliminar premios y efectos expirados.
+
+Mantener 60 FPS como objetivo.
+
+No permitir fugas de memoria ni acumulación de modificadores.
+
+## 25. Pruebas obligatorias
+
+Verificar:
+
+- Los cuatro premios originales.
+- Los doce nuevos premios.
+- Probabilidades de aparición.
+- Recogida única.
+- Activación.
+- Expiración.
+- Acumulación.
+- Incompatibilidades.
+- Restauración de estadísticas.
+- Potencia máxima.
+- Escudos.
+- Armamento temporal.
+- Atracción magnética.
+- Doble puntuación.
+- Muerte y reaparición.
+- Cambio de nivel.
+- Pausa y reanudación.
+- Determinismo.
+- Rendimiento.
+- Ausencia de fugas de memoria.
+
+Ejecutar pruebas estadísticas con al menos 100.000 selecciones de recompensas utilizando semillas controladas.
+
+Comprobar que las probabilidades observadas sean coherentes con las tablas configuradas.
+
+Ejecutar las pruebas de regresión de las etapas anteriores y de los 20 niveles.
+
+Registrar los resultados reales.
+
+## 26. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los cuatro premios originales conserven su funcionamiento.
+- Los doce premios nuevos estén disponibles para pruebas.
+- Exista un registro centralizado de premios.
+- Exista un gestor de efectos temporales.
+- Los efectos puedan combinarse sin errores.
+- Las estadísticas se restauren correctamente.
+- Los premios sean visualmente diferenciables.
+- Las probabilidades sean configurables.
+- No existan regresiones.
+- Los 20 niveles continúen siendo funcionales.
+- Se mantenga la compatibilidad con SOLH.
+- Los recursos gráficos pendientes estén documentados.
+
+## 27. Instrucción final
+
+Implementar exclusivamente la etapa 8.
+
+No comenzar todavía la etapa 9 correspondiente a escenarios marítimos.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas individuales de los dieciséis premios y capturas durante una partida.
+
+Informar cualquier recurso gráfico pendiente.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

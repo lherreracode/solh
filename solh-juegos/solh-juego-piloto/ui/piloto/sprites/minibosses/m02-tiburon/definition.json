@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "id": "m02-tiburon",
+  "nombre": "Tiburón de acero",
+  "nivel": 2,
+  "capitulo": "mar",
+  "tipo": "submarino",
+  "etapa13": true,
+  "tamano": {
+    "w": 54,
+    "h": 28
+  },
+  "aviso": 24,
+  "movimiento": "inmersion",
+  "anclas": {
+    "nariz": [
+      0,
+      13
+    ],
+    "torre": [
+      0,
+      -2
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "torreMando",
+      "nombre": "Torre de mando",
+      "dx": 0,
+      "dy": -5,
+      "w": 12,
+      "h": 12,
+      "hp": 24,
+      "puntos": 1500,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -5,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "compartimientoIzq",
+      "nombre": "Compartimiento izquierdo",
+      "dx": -18,
+      "dy": 3,
+      "w": 10,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "components",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -18,
+        "dy": 3,
+        "w": 10,
+        "h": 9
+      }
+    },
+    {
+      "id": "compartimientoDer",
+      "nombre": "Compartimiento derecho",
+      "dx": 18,
+      "dy": 3,
+      "w": 10,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "components",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 18,
+        "dy": 3,
+        "w": 10,
+        "h": 9
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 58,
+      "movimiento": "inmersion",
+      "patrones": [
+        "energia",
+        "lateral"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 42,
+      "movimiento": "rapido",
+      "patrones": [
+        "energia",
+        "secuencial",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 7500,
+    "premio": "P",
+    "componentes": 1200
+  },
+  "efectos": [
+    "burbujas",
+    "ondaAcuatica"
+  ],
+  "sonidos": [
+    "inmersion",
+    "presentacion",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 2; la inmersión avisa antes de cada salida",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

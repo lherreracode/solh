@@ -1,0 +1,17 @@
+[package]
+name = "ia-tokenizador"
+version = "0.1.0"
+edition = "2021"
+description = "Tokenizador BPE byte-level de IA LH (Qwen2) y plantilla de chat (M4)"
+
+[dependencies]
+minijinja = { version = "3.1", default-features = false, features = ["builtins", "serde", "loop_controls", "unicode", "multi_template", "preserve_order"] }
+minijinja-contrib = { version = "3.1", default-features = false, features = ["pycompat"] }
+regex = { version = "1.11", default-features = false, features = ["std", "unicode", "perf"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+unicode-normalization = "0.1"
+unicode-properties = { version = "0.1", default-features = false, features = ["general-category"] }
+
+[lints]
+workspace = true

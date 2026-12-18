@@ -1,0 +1,38 @@
+[package]
+name = "solh-sesion"
+version = "0.1.0"
+edition = "2021"
+description = "Arranque y sesión de SOLH (solh-sesion) y sus tareas de administrador (solh-admin)."
+
+# Dos binarios con subcomandos sobre una biblioteca común: solh-sesion corre en la sesión del usuario y solh-admin como root (el único de
+# SOLH en sudoers). Sin shell ni Python.
+[lib]
+name = "solh_sesion"
+path = "src/lib.rs"
+
+[[bin]]
+name = "solh-sesion"
+path = "src/main.rs"
+
+[[bin]]
+name = "solh-admin"
+path = "src/admin.rs"
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+png = "0.18"
+solh-wayland = { version = "0.1.0", path = "../wayland" }
+solh-comun = { version = "0.1.0", path = "../comun" }
+zbus = "6.3.0"
+futures-util = "0.3.34"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

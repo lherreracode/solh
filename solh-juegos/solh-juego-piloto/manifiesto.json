@@ -1,0 +1,14 @@
+{
+  "id": "piloto",
+  "nombre": "LH Piloto",
+  "icono": "juego",
+  "color": [
+    "#f7c51e",
+    "#c98f0c"
+  ],
+  "version": "1.4.6",
+  "modulo": "apps/piloto/juego.js",
+  "css": [
+    "apps/piloto/juegos.css"
+  ]
+}

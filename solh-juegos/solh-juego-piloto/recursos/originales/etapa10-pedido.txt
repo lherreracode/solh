@@ -1,0 +1,623 @@
+# LH PILOTO 2.0 — ETAPA 10: ESCENARIOS SELVÁTICOS
+
+## 1. Objetivo
+
+Rediseñar completamente los escenarios correspondientes a los niveles 6 a 10 de LH Piloto.
+
+Crear cinco entornos selváticos visualmente diferenciados, con desplazamiento vertical continuo, profundidad, vegetación, agua animada y elementos ambientales.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 9.
+
+Reutilizar el motor modular de escenarios desarrollado durante la etapa marítima.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Las funcionalidades de las etapas anteriores.
+
+No modificar los escenarios marítimos ya implementados.
+
+No comenzar todavía los escenarios desérticos ni nocturnos.
+
+## 3. Recursos gráficos
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/scenarios/
+      jungle/
+        originals/
+          level-06.png
+          level-07.png
+          level-08.png
+          level-09.png
+          level-10.png
+        shared/
+          trees.png
+          palms.png
+          vegetation.png
+          rocks.png
+          river.png
+          waterfalls.png
+          bridges.png
+          roads.png
+          ruins.png
+          buildings.png
+          mangrove.png
+          decorations.png
+        level-06/
+          background.png
+          terrain.json
+          decorations.json
+          scenario.json
+        level-07/
+        level-08/
+        level-09/
+        level-10/
+        animations.json
+        README.md
+
+Cada nivel deberá disponer de sus propios archivos de configuración.
+
+Conservar las imágenes originales sin modificaciones.
+
+Generar los recursos procesados por separado.
+
+## 4. Dirección artística
+
+Utilizar pixel art arcade de 16 bits de alta calidad.
+
+Características:
+
+- Vista superior cenital.
+- Vegetación detallada.
+- Diferentes tonalidades de verde.
+- Texturas naturales.
+- Ríos y cascadas.
+- Sombras coherentes.
+- Caminos de tierra.
+- Rocas y montañas.
+- Infraestructura militar ficticia.
+- Iluminación ambiental.
+- Profundidad mediante capas.
+- Continuidad visual con los escenarios marítimos.
+
+Evitar:
+
+- Horizontes visibles.
+- Perspectiva frontal.
+- Textos incorporados.
+- Interfaces dibujadas.
+- Aviones incorporados permanentemente al fondo.
+- Enemigos incorporados permanentemente al fondo.
+- Vegetación que impida distinguir los proyectiles.
+
+Todos los enemigos deberán continuar siendo entidades independientes.
+
+## 5. Resolución
+
+Mantener las coordenadas lógicas de 240 × 320.
+
+Preparar fondos de referencia de:
+
+- 480 × 640.
+- 480 × 1280.
+- 480 × 2560.
+
+Adaptar las imágenes originales conservando sus proporciones.
+
+Utilizar tiles reutilizables de 32 × 32, 64 × 64 y 128 × 128 cuando corresponda.
+
+Desactivar el suavizado de imágenes para conservar la estética pixel art.
+
+No deformar los elementos del escenario.
+
+## 6. Nivel 6 — Costa verde
+
+Crear una transición natural entre el océano y la selva tropical.
+
+Elementos:
+
+- Agua turquesa.
+- Playas de arena clara.
+- Palmeras.
+- Vegetación costera.
+- Acantilados.
+- Desembocaduras de ríos.
+- Caminos de tierra.
+- Pequeños muelles.
+- Instalaciones costeras.
+- Claros de vegetación.
+
+Progresión visual:
+
+1. Costa marítima.
+2. Playas tropicales.
+3. Desembocadura.
+4. Vegetación creciente.
+5. Entrada a la selva.
+
+Introducir enemigos terrestres y marítimos según las superficies disponibles.
+
+Mantener una dificultad coherente con el final del capítulo anterior.
+
+## 7. Nivel 7 — Selva espesa
+
+Crear un escenario de vegetación tropical abundante.
+
+Elementos:
+
+- Árboles de gran tamaño.
+- Copas de árboles.
+- Vegetación de diferentes alturas.
+- Caminos sinuosos.
+- Claros.
+- Ruinas antiguas.
+- Rocas.
+- Campamentos.
+- Puentes pequeños.
+- Instalaciones ocultas entre la vegetación.
+
+Preparar diferentes segmentos de selva.
+
+Utilizar sombras para representar la altura de los árboles.
+
+Los elementos decorativos no deberán convertirse automáticamente en obstáculos.
+
+Mantener la visibilidad del avión, los enemigos y los proyectiles.
+
+## 8. Nivel 8 — Río ancho
+
+Crear un gran río tropical que atraviese la selva.
+
+Elementos:
+
+- Río principal.
+- Afluentes.
+- Cascadas.
+- Islas fluviales.
+- Bancos de arena.
+- Puentes.
+- Rocas.
+- Muelles.
+- Vegetación ribereña.
+- Pequeñas instalaciones terrestres.
+
+Implementar corriente visual del agua.
+
+Agregar espuma y ondas alrededor de rocas.
+
+Preparar rutas compatibles para embarcaciones enemigas.
+
+Permitir vehículos terrestres sobre caminos y puentes.
+
+No permitir que los barcos atraviesen tierra firme.
+
+## 9. Nivel 9 — Manglar
+
+Crear un entorno pantanoso con canales y vegetación húmeda.
+
+Elementos:
+
+- Agua verde oscura.
+- Canales estrechos.
+- Manglares.
+- Raíces visibles.
+- Islas pequeñas.
+- Barro.
+- Pasarelas de madera.
+- Muelles.
+- Rocas cubiertas de vegetación.
+- Neblina ligera.
+
+Utilizar una paleta diferenciada del resto de los niveles.
+
+Preparar animaciones ambientales de agua y vegetación.
+
+Mantener suficiente contraste entre el fondo y los proyectiles enemigos.
+
+No utilizar niebla que impida reaccionar ante ataques.
+
+## 10. Nivel 10 — El coloso de la selva
+
+Crear una gran instalación militar ficticia integrada dentro de la vegetación.
+
+Elementos:
+
+- Fortaleza.
+- Hangares.
+- Pistas de aterrizaje.
+- Plataformas metálicas.
+- Radares.
+- Depósitos.
+- Muros.
+- Caminos.
+- Puentes reforzados.
+- Instalaciones industriales.
+- Iluminación de advertencia.
+- Área final de enfrentamiento.
+
+Progresión visual:
+
+1. Selva exterior.
+2. Caminos de acceso.
+3. Instalaciones periféricas.
+4. Base principal.
+5. Zona de enfrentamiento contra el jefe.
+
+No incorporar el jefe dentro de la imagen del fondo.
+
+No modificar todavía su diseño ni sus reglas de combate.
+
+## 11. Motor de escenarios
+
+Reutilizar y ampliar el sistema desarrollado durante la etapa 9.
+
+Cada escenario deberá admitir:
+
+- Identificador.
+- Nombre.
+- Capítulo.
+- Segmentos gráficos.
+- Paleta.
+- Velocidad de desplazamiento.
+- Capas.
+- Máscaras de terreno.
+- Decoraciones.
+- Animaciones.
+- Puntos de aparición.
+- Eventos ambientales.
+- Iluminación.
+- Transiciones.
+- Configuración de rendimiento.
+- Semilla determinista.
+
+Evitar duplicar el motor para cada capítulo.
+
+## 12. Capas de renderizado
+
+Preparar un orden coherente:
+
+1. Terreno base.
+2. Agua y ríos.
+3. Caminos y estructuras.
+4. Vegetación baja.
+5. Sombras ambientales.
+6. Enemigos terrestres y marítimos.
+7. Copas de árboles.
+8. Aeronaves.
+9. Nubes y niebla.
+10. Explosiones y partículas.
+11. Proyectiles peligrosos.
+12. Indicadores críticos.
+13. Interfaz.
+
+Adaptar este orden al motor existente.
+
+Las copas de los árboles no deberán ocultar enemigos activos, premios o proyectiles peligrosos.
+
+## 13. Vegetación animada
+
+Implementar:
+
+- Movimiento suave de hojas.
+- Palmeras animadas.
+- Variaciones de iluminación.
+- Partículas ambientales.
+- Hojas transportadas por el viento.
+- Sombras dinámicas simplificadas.
+
+Utilizar animaciones reutilizables.
+
+No animar individualmente todos los árboles.
+
+Respetar los perfiles gráficos desarrollados durante la etapa 7.
+
+## 14. Agua y cascadas
+
+Reutilizar el sistema de agua marítima y ampliarlo para:
+
+- Ríos.
+- Afluentes.
+- Pantanos.
+- Cascadas.
+- Corrientes.
+- Espuma.
+- Ondas.
+- Remolinos decorativos.
+
+La dirección de la corriente será configurable.
+
+El movimiento del agua será exclusivamente visual salvo que exista una mecánica previamente autorizada.
+
+No modificar las trayectorias de las embarcaciones de manera arbitraria.
+
+## 15. Máscaras de terreno
+
+Preparar superficies compatibles:
+
+- Tierra.
+- Agua.
+- Costa.
+- Selva.
+- Caminos.
+- Puentes.
+- Pantanos.
+- Plataformas.
+- Instalaciones.
+- Zonas restringidas.
+
+Reutilizar el sistema desarrollado durante las etapas 5 y 9.
+
+Validar los puntos de aparición y desplazamiento de enemigos.
+
+Las máscaras deberán compartir las mismas coordenadas que los fondos.
+
+No utilizar lecturas de píxeles del Canvas durante cada fotograma.
+
+## 16. Decoraciones reutilizables
+
+Preparar recursos independientes para:
+
+- Árboles.
+- Palmeras.
+- Arbustos.
+- Rocas.
+- Ruinas.
+- Puentes.
+- Muelles.
+- Pasarelas.
+- Edificios.
+- Hangares.
+- Radares.
+- Depósitos.
+- Contenedores.
+- Antenas.
+
+Cada decoración deberá admitir posición, escala, rotación, capa, animación y sombra opcional.
+
+Las decoraciones no deberán poseer hitboxes salvo que exista una definición explícita.
+
+## 17. Enemigos compatibles
+
+Integrar los enemigos desarrollados anteriormente:
+
+- Cazas.
+- Bombarderos.
+- Tanques ligeros.
+- Tanques pesados.
+- Lanzamisiles.
+- Torretas antiaéreas.
+- Búnkeres.
+- Lanchas.
+- Corbetas.
+- Baterías antiaéreas.
+
+Distribuirlos según las superficies y la dificultad del nivel.
+
+Conservar las oleadas originales como referencia.
+
+No modificar arbitrariamente sus estadísticas.
+
+## 18. Efectos ambientales
+
+Incorporar:
+
+- Hojas.
+- Polvo.
+- Humedad ambiental.
+- Neblina ligera.
+- Reflejos de agua.
+- Salpicaduras.
+- Espuma.
+- Humo.
+- Sombras de nubes.
+- Variaciones suaves de iluminación.
+
+Reutilizar el motor de partículas de la etapa 7.
+
+Los efectos ambientales no deberán alterar las colisiones ni la simulación.
+
+## 19. Desplazamiento vertical
+
+Mantener el avance continuo del escenario.
+
+Evitar:
+
+- Saltos entre segmentos.
+- Líneas visibles de unión.
+- Repeticiones evidentes.
+- Espacios vacíos.
+- Cambios bruscos de iluminación.
+- Desalineación de caminos y ríos.
+
+Crear segmentos de transición cuando sea necesario.
+
+Los elementos fijos deberán desplazarse junto con el mundo.
+
+No utilizar una única imagen repetida indefinidamente sin validar su continuidad.
+
+## 20. Transiciones entre niveles
+
+Preparar transiciones coherentes:
+
+- Marítimo hacia costa verde.
+- Costa verde hacia selva espesa.
+- Selva espesa hacia río ancho.
+- Río ancho hacia manglar.
+- Manglar hacia fortaleza selvática.
+
+Mantener las reglas originales de finalización de nivel.
+
+No consumir la duración de los power-ups durante transiciones pausadas.
+
+## 21. Procesamiento de imágenes
+
+Inspeccionar los cinco fondos originales.
+
+Verificar:
+
+- Dimensiones.
+- Orientación.
+- Perspectiva.
+- Proporciones.
+- Calidad gráfica.
+- Paleta.
+- Continuidad de bordes.
+- Presencia de elementos incompatibles.
+- Coherencia entre niveles.
+
+Los fondos completos deberán ser opacos.
+
+Las decoraciones independientes deberán utilizar transparencia real.
+
+Eliminar o sustituir enemigos incorporados en los fondos cuando corresponda.
+
+Generar segmentos procesados.
+
+Crear máscaras de terreno alineadas con las imágenes definitivas.
+
+No asumir que los fondos generados son perfectamente repetibles.
+
+Documentar cualquier limitación.
+
+## 22. Rendimiento
+
+Implementar o reutilizar:
+
+- Caché de texturas.
+- Precarga de segmentos.
+- Renderizado de regiones visibles.
+- Object pooling.
+- Presupuestos de partículas.
+- Reutilización de decoraciones.
+- Eliminación de elementos fuera de pantalla.
+- Perfiles gráficos.
+
+No cargar simultáneamente todos los recursos de la campaña si no es necesario.
+
+Evitar crear imágenes completas durante cada fotograma.
+
+Mantener 60 FPS como objetivo.
+
+Medir tiempos de carga, simulación, renderizado y consumo de memoria.
+
+## 23. Determinismo
+
+Separar la aleatoriedad ambiental de la simulación.
+
+Los cambios de calidad gráfica no deberán modificar:
+
+- Aparición de enemigos.
+- Trayectorias.
+- Disparos.
+- Colisiones.
+- Premios.
+- Puntuación.
+- Resultado de la partida.
+
+Las máscaras y los puntos de aparición deberán ser reproducibles.
+
+## 24. Laboratorio de escenarios
+
+Ampliar la herramienta desarrollada durante la etapa 9.
+
+Permitir:
+
+- Seleccionar los niveles 6 a 10.
+- Visualizar segmentos.
+- Activar y desactivar capas.
+- Inspeccionar máscaras.
+- Visualizar rutas terrestres y marítimas.
+- Probar animaciones ambientales.
+- Ajustar iluminación.
+- Probar transiciones.
+- Medir rendimiento.
+- Avanzar fotograma por fotograma.
+
+Mantener esta herramienta fuera de la interfaz normal de producción.
+
+## 25. Pruebas obligatorias
+
+Verificar:
+
+- Los cinco escenarios selváticos.
+- Continuidad del desplazamiento.
+- Animaciones de vegetación.
+- Animaciones de agua.
+- Cascadas.
+- Máscaras de terreno.
+- Navegación de embarcaciones.
+- Movimiento de vehículos.
+- Compatibilidad de puentes.
+- Aparición de enemigos.
+- Visibilidad de proyectiles.
+- Efectos ambientales.
+- Transiciones.
+- Pausa y reanudación.
+- Combate contra el segundo jefe.
+- Rendimiento.
+- Determinismo.
+- Ausencia de fugas de memoria.
+
+Ejecutar pruebas visuales manuales de los cinco escenarios.
+
+Ejecutar nuevamente las pruebas de regresión de los 20 niveles.
+
+Registrar los resultados reales.
+
+## 26. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los cinco niveles selváticos tengan una identidad gráfica propia.
+- El motor de escenarios sea reutilizable.
+- El desplazamiento vertical sea continuo.
+- No existan uniones gráficas evidentes.
+- La vegetación y el agua tengan animaciones.
+- Las máscaras de terreno funcionen correctamente.
+- Los enemigos aparezcan sobre superficies compatibles.
+- Los proyectiles permanezcan visibles.
+- El segundo jefe continúe funcionando.
+- Los escenarios marítimos no presenten regresiones.
+- Los 20 niveles continúen siendo jugables.
+- Se mantenga la integración con SOLH.
+
+## 27. Instrucción final
+
+Implementar exclusivamente la etapa 10.
+
+No comenzar todavía la etapa 11 correspondiente a escenarios desérticos.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas individuales de los cinco niveles y demostraciones del desplazamiento vertical.
+
+Informar cualquier recurso gráfico pendiente.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

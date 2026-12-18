@@ -1,0 +1,90 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs herramienta:etapa10",
+  "fuentes": {
+    "7": "101.png",
+    "8": "102.png",
+    "9": "103.png",
+    "extra": "10.png"
+  },
+  "generados": {
+    "6": "level-06.png",
+    "10": "level-10.png"
+  },
+  "faltantes": [
+    "level-06-costa-verde.png",
+    "level-10-base-militar.png"
+  ],
+  "imagenes": 19,
+  "niveles": {
+    "6": {
+      "id": "costa-verde",
+      "nombre": "Costa verde",
+      "semilla": 1006,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 7,
+        "estilo": "costa-verde",
+        "duracion": 90
+      }
+    },
+    "7": {
+      "id": "selva-espesa",
+      "nombre": "Selva espesa",
+      "semilla": 1007,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 8,
+        "estilo": "selva-espesa",
+        "duracion": 90
+      }
+    },
+    "8": {
+      "id": "rio-ancho",
+      "nombre": "Río ancho",
+      "semilla": 1008,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 9,
+        "estilo": "rio-ancho",
+        "duracion": 90
+      }
+    },
+    "9": {
+      "id": "manglar",
+      "nombre": "Manglar",
+      "semilla": 1009,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 10,
+        "estilo": "manglar",
+        "duracion": 90
+      }
+    },
+    "10": {
+      "id": "fortaleza-selva",
+      "nombre": "El coloso de la selva",
+      "semilla": 1010,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": null,
+        "estilo": "jefe",
+        "duracion": 90
+      }
+    }
+  },
+  "informe": [
+    "101.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "102.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "103.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "10.png conservado como originales/extra-cascadas.png; no se integra al fondo final por ser opaco",
+    "Falta la lámina AI de costa-verde; level-06.png es un fondo de reserva generado por código (480×640)",
+    "Falta la lámina AI de fortaleza-selva; level-10.png es un fondo de reserva generado por código (480×640)",
+    "baldosas compartidas: 12 PNG (trees, palms, vegetation, rocks, river, waterfalls, bridges, roads, ruins, buildings, mangrove, decorations)",
+    "fondos de referencia por nivel: background.png 480×640, background-1280.png 480×1280 y background-2560.png 480×2560 (segmentos alternados en espejo)",
+    "nivel 6 (costa-verde): 5 zonas, 44 decoraciones, salida 7",
+    "nivel 7 (selva-espesa): 5 zonas, 44 decoraciones, salida 8",
+    "nivel 8 (rio-ancho): 5 zonas, 44 decoraciones, salida 9",
+    "nivel 9 (manglar): 5 zonas, 44 decoraciones, salida 10",
+    "nivel 10 (fortaleza-selva): 5 zonas, 44 decoraciones, salida jefe"
+  ]
+}

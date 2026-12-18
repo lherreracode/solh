@@ -1,0 +1,22 @@
+{
+  "paquete": "solh-juego-piloto",
+  "version": "1.4.6",
+  "arquitectura": "all",
+  "seccion": "games",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "LH Piloto: aviones con la mascota de LH para SOLH",
+  "detalle": "LH Piloto: juego de aviones de scroll vertical con la mascota de LH, 20 niveles en cuatro escenarios (mar, selva, desierto y noche de tormenta), jefes cada cinco niveles, potenciadores, escoltas y el rizo para esquivar. Funciona únicamente dentro de SOLH: no tiene servicio, solo interfaz, y los récords se guardan en el navegador del shell.",
+  "depende": [],
+  "solo_en_solh": true,
+  "archivos": [
+    {
+      "origen": "ui",
+      "destino": "usr/share/solh/shell/apps/piloto"
+    },
+    {
+      "origen": "manifiesto.json",
+      "destino": "usr/share/solh/apps/piloto.json"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "id": "m14-leviatan",
+  "nombre": "Leviatán",
+  "nivel": 17,
+  "capitulo": "noche",
+  "tipo": "destructor",
+  "etapa13": true,
+  "tamano": {
+    "w": 70,
+    "h": 36
+  },
+  "aviso": 30,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      16
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "casco",
+      "nombre": "Casco",
+      "dx": 0,
+      "dy": 0,
+      "w": 20,
+      "h": 24,
+      "hp": 36,
+      "puntos": 2200,
+      "sprite": "body",
+      "ancla": [
+        10,
+        12
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 20,
+        "h": 24
+      }
+    },
+    {
+      "id": "puente",
+      "nombre": "Puente",
+      "dx": 0,
+      "dy": -10,
+      "w": 14,
+      "h": 12,
+      "hp": 26,
+      "puntos": 1700,
+      "sprite": "body",
+      "ancla": [
+        7,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -10,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "torretaIzq",
+      "nombre": "Torreta izquierda",
+      "dx": -24,
+      "dy": 4,
+      "w": 11,
+      "h": 11,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -24,
+        "dy": 4,
+        "w": 11,
+        "h": 11
+      }
+    },
+    {
+      "id": "torretaDer",
+      "nombre": "Torreta derecha",
+      "dx": 24,
+      "dy": 4,
+      "w": 11,
+      "h": 11,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 24,
+        "dy": 4,
+        "w": 11,
+        "h": 11
+      }
+    },
+    {
+      "id": "plataforma",
+      "nombre": "Plataforma de armamento",
+      "dx": 0,
+      "dy": 10,
+      "w": 16,
+      "h": 10,
+      "hp": 26,
+      "puntos": 1700,
+      "sprite": "turrets",
+      "ancla": [
+        8,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "circular",
+      "hitbox": {
+        "dx": 0,
+        "dy": 10,
+        "w": 16,
+        "h": 10
+      }
+    },
+    {
+      "id": "motores",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": 16,
+      "w": 16,
+      "h": 8,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "engines",
+      "ancla": [
+        8,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 16,
+        "w": 16,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.7,
+      "cadencia": 60,
+      "movimiento": "seno",
+      "patrones": [
+        "cruzado",
+        "apuntado"
+      ]
+    },
+    {
+      "hasta": 0.35,
+      "cadencia": 46,
+      "movimiento": "seno",
+      "patrones": [
+        "circular",
+        "coordinado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 34,
+      "movimiento": "rapido",
+      "patrones": [
+        "circular",
+        "cruzado",
+        "rafaga"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 12000,
+    "premio": "V",
+    "componentes": 1700
+  },
+  "efectos": [
+    "explosionAcuatica",
+    "luz",
+    "humo"
+  ],
+  "sonidos": [
+    "presentacion",
+    "avisoPesado",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 17",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Carpeta personal del anfitrión
+ConditionVirtualization=vm
+
+[Mount]
+What=solh-anfitrion
+Where=/home/solh/Anfitrion
+Type=9p
+Options=trans=virtio,version=9p2000.L,msize=1048576,cache=none,nosuid,nodev,nofail
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+Láminas de referencia. Revisar alfa y recortar manualmente. Patrullera incluye estelas separadas en fila inferior. Otros barcos conservan espuma adherida. Submarino incluye inmersión y salida, con agua incorporada. No sustituir destructor existente. No asumir cuadrícula uniforme ni integración probada.

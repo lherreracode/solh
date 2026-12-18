@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "id": "b01-poseidon",
+  "nombre": "Poseidón",
+  "encuentro": "La fortaleza del mar",
+  "descripcion": "Acorazado gigantesco de blindaje naval gris azulado. Abre su núcleo al perder el casco.",
+  "nivel": 5,
+  "capitulo": "mar",
+  "tipo": "acorazado",
+  "etapa14": true,
+  "tamano": {
+    "w": 76,
+    "h": 44
+  },
+  "aviso": 30,
+  "movimiento": "mar",
+  "velocidad": 0.7,
+  "anclas": {
+    "nariz": [
+      0,
+      20
+    ],
+    "canion": [
+      0,
+      12
+    ],
+    "nucleo": [
+      0,
+      -2
+    ]
+  },
+  "estados": [
+    "esperando",
+    "advertencia",
+    "entrada",
+    "presentacion",
+    "preparacion",
+    "combate",
+    "transicionFase",
+    "transformacion",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "finalizacionNivel",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "advertencia": {
+      "archivo": "advertencia.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "preparacion": {
+      "archivo": "preparacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transformacion": {
+      "archivo": "transformacion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 4,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "finalizacionNivel": {
+      "archivo": "finalizacionNivel.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaCasco": {
+      "archivo": "capa-casco.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaTorretas": {
+      "archivo": "capa-torretas.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaMotores": {
+      "archivo": "capa-motores.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaNucleo": {
+      "archivo": "capa-nucleo.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaEscudo": {
+      "archivo": "capa-escudo.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaDanos": {
+      "archivo": "capa-danos.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "capas": [
+    "casco",
+    "torretas",
+    "motores",
+    "nucleo",
+    "escudo",
+    "danos"
+  ],
+  "componentes": [
+    {
+      "id": "torretaFrontalIzq",
+      "nombre": "Torreta frontal izquierda",
+      "dx": -16,
+      "dy": 12,
+      "w": 12,
+      "h": 12,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -16,
+        "dy": 12,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torretaFrontalDer",
+      "nombre": "Torreta frontal derecha",
+      "dx": 16,
+      "dy": 12,
+      "w": 12,
+      "h": 12,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 16,
+        "dy": 12,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torretaLateralIzq",
+      "nombre": "Torreta lateral izquierda",
+      "dx": -32,
+      "dy": -2,
+      "w": 12,
+      "h": 12,
+      "hp": 26,
+      "puntos": 1800,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -32,
+        "dy": -2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torretaLateralDer",
+      "nombre": "Torreta lateral derecha",
+      "dx": 32,
+      "dy": -2,
+      "w": 12,
+      "h": 12,
+      "hp": 26,
+      "puntos": 1800,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 32,
+        "dy": -2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "propulsionIzq",
+      "nombre": "Módulo de propulsión izquierdo",
+      "dx": -20,
+      "dy": -16,
+      "w": 14,
+      "h": 10,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -20,
+        "dy": -16,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "propulsionDer",
+      "nombre": "Módulo de propulsión derecho",
+      "dx": 20,
+      "dy": -16,
+      "w": 14,
+      "h": 10,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 20,
+        "dy": -16,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "canionPrincipal",
+      "nombre": "Cañón principal",
+      "dx": 0,
+      "dy": 8,
+      "w": 14,
+      "h": 14,
+      "hp": 36,
+      "puntos": 2400,
+      "sprite": "turrets",
+      "ancla": [
+        7,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "pesado",
+      "blindaje": 8,
+      "visible": true,
+      "apareceEnFase": 1,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": 8,
+        "w": 14,
+        "h": 14
+      }
+    },
+    {
+      "id": "nucleoCentral",
+      "nombre": "Núcleo central",
+      "dx": 0,
+      "dy": -2,
+      "w": 14,
+      "h": 14,
+      "hp": 40,
+      "puntos": 2600,
+      "sprite": "core",
+      "ancla": [
+        7,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "blindaje": 10,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": -2,
+        "w": 14,
+        "h": 14
+      }
+    }
+  ],
+  "puntosDebiles": [
+    {
+      "id": "nucleoExpuesto",
+      "dx": 0,
+      "dy": -2,
+      "w": 12,
+      "h": 12,
+      "multiplicador": 2,
+      "desdeFase": 2,
+      "hastaFase": 99,
+      "componente": "nucleoCentral",
+      "indicador": "nucleo"
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.65,
+      "nombre": "Defensa naval",
+      "cadencia": 54,
+      "movimiento": "mar",
+      "patrones": [
+        "frontal",
+        "apuntado",
+        "abanico",
+        "alternado"
+      ]
+    },
+    {
+      "hasta": 0.3,
+      "nombre": "Armamento pesado",
+      "cadencia": 42,
+      "movimiento": "mar",
+      "patrones": [
+        "cruzado",
+        "circular",
+        "pesado",
+        "doble"
+      ],
+      "transformacion": 0
+    },
+    {
+      "hasta": 0,
+      "nombre": "Núcleo expuesto",
+      "cadencia": 32,
+      "movimiento": "rapido",
+      "patrones": [
+        "circular",
+        "pesado",
+        "rafaga",
+        "abanico"
+      ],
+      "humo": true
+    }
+  ],
+  "transformaciones": {
+    "1": {
+      "nombre": "Cañón desplegado",
+      "duracion": 48,
+      "w": 80,
+      "h": 46,
+      "patrones": [
+        "cruzado",
+        "circular",
+        "pesado"
+      ]
+    }
+  },
+  "escudo": null,
+  "eventos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:combate",
+    "jefe:fase",
+    "jefe:critico",
+    "jefe:componente",
+    "jefe:derrota"
+  ],
+  "musica": "jefe:musica:b01-poseidon",
+  "sonidos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:fase",
+    "jefe:componente",
+    "jefe:derrota"
+  ],
+  "efectos": [
+    "humo",
+    "chispas",
+    "espuma",
+    "salpicaduras",
+    "hundimiento",
+    "ondaExpansiva"
+  ],
+  "recompensas": {
+    "puntos": 22000,
+    "premio": "V",
+    "componentes": 2400,
+    "rendimiento": true,
+    "capitulo": "mar"
+  },
+  "aparicion": "al terminar el scroll del nivel 5, con advertencia y entrada animadas",
+  "finalizacion": "núcleo a 0; secuencia de hundimiento y explosión final",
+  "destruccion": {
+    "duracion": 14,
+    "pasos": [
+      "desactivarArmamento",
+      "destruirMotores",
+      "perderTorretas",
+      "explosionesInternas",
+      "abrirCasco",
+      "hundimiento",
+      "espuma",
+      "salpicaduras",
+      "explosionFinal",
+      "recuperacion"
+    ]
+  },
+  "fuente": "originals/poseidon.png | coloso.png | anubis.png | omega.png (referencias del ZIP: fondo y efectos incorporados; no son sprites definitivos)"
+}

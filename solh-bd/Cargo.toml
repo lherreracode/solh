@@ -1,0 +1,32 @@
+[package]
+name = "solh-bd"
+version = "1.4.14"
+edition = "2021"
+description = "Bases de datos de SOLH: cliente de PostgreSQL, MySQL/MariaDB y SQLite (servicio local que usa el shell a través de solhd)"
+
+# Servicio aparte (no va dentro de solhd): lo arranca solhd cuando se pide algo de /api/bd y se apaga solo tras un rato sin uso ni consultas en curso.
+[dependencies]
+solh-complemento = { path = "../solh-complemento" }
+postgres = "0.19.14"
+postgres-native-tls = "0.5.3"
+native-tls = "0.2.18"
+mysql = { version = "28.0.4", features = ["native-tls"] }
+rusqlite = { version = "0.42.0", features = ["bundled"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+libc = "0.2"
+fallible-iterator = "0.3"
+argon2 = "0.6"
+chacha20poly1305 = "0.11"
+getrandom = "0.4"
+base64 = "0.23"
+openssl = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,1 @@
+Referencias visuales recortadas del original. No son sprites transparentes ni animaciones definitivas. Anubis tiene orugas en vez de patas. Validar y adaptar al prompt antes de integrar.

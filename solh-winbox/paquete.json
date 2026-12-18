@@ -1,0 +1,19 @@
+{
+  "paquete": "solh-winbox",
+  "version": "1.4.5",
+  "arquitectura": "amd64",
+  "seccion": "net",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "Winboy para SOLH: administración de routers MikroTik",
+  "detalle": "Aplicación opcional de SOLH para administrar routers MikroTik por la API RouterOS (menús, lectura y cambios, ping, traceroute, monitor). Funciona únicamente dentro de SOLH: la interfaz se instala en el shell y el servicio lo arranca solhd.",
+  "depende": ["libssl3t64", "ca-certificates"],
+  "solo_en_solh": true,
+  "cargo": { "binario": "solh-winbox", "destino": "usr/bin/solh-winbox" },
+  "archivos": [
+    { "origen": "ui/winbox.js", "destino": "usr/share/solh/shell/apps/winbox/winbox.js" },
+    { "origen": "ui/winbox.css", "destino": "usr/share/solh/shell/apps/winbox/winbox.css" },
+    { "origen": "ui/web", "destino": "usr/share/solh/shell/apps/winbox/web" },
+    { "origen": "manifiesto.json", "destino": "usr/share/solh/apps/winbox.json" }
+  ]
+}

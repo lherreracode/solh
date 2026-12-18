@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "id": "b04-omega",
+  "nombre": "Omega",
+  "encuentro": "La gran escuadra",
+  "descripcion": "La mayor superfortaleza aérea de la campaña: ocho motores, alas desplegables, módulos independientes y núcleo de plasma.",
+  "nivel": 20,
+  "capitulo": "noche",
+  "tipo": "superfortaleza",
+  "etapa14": true,
+  "tamano": {
+    "w": 88,
+    "h": 52
+  },
+  "aviso": 40,
+  "movimiento": "aire",
+  "velocidad": 0.6,
+  "anclas": {
+    "nariz": [
+      0,
+      24
+    ],
+    "nucleo": [
+      0,
+      0
+    ],
+    "alaIzq": [
+      -38,
+      0
+    ],
+    "alaDer": [
+      38,
+      0
+    ]
+  },
+  "estados": [
+    "esperando",
+    "advertencia",
+    "entrada",
+    "presentacion",
+    "preparacion",
+    "combate",
+    "transicionFase",
+    "transformacion",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "finalizacionNivel",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "advertencia": {
+      "archivo": "advertencia.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "preparacion": {
+      "archivo": "preparacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transformacion": {
+      "archivo": "transformacion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 4,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "finalizacionNivel": {
+      "archivo": "finalizacionNivel.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaCasco": {
+      "archivo": "capa-casco.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaTorretas": {
+      "archivo": "capa-torretas.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaMotores": {
+      "archivo": "capa-motores.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaNucleo": {
+      "archivo": "capa-nucleo.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaEscudo": {
+      "archivo": "capa-escudo.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaDanos": {
+      "archivo": "capa-danos.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "capas": [
+    "casco",
+    "torretas",
+    "motores",
+    "nucleo",
+    "escudo",
+    "danos"
+  ],
+  "componentes": [
+    {
+      "id": "motor1",
+      "nombre": "Motor 1",
+      "dx": -28,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -28,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor2",
+      "nombre": "Motor 2",
+      "dx": -20,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -20,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor3",
+      "nombre": "Motor 3",
+      "dx": -12,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -12,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor4",
+      "nombre": "Motor 4",
+      "dx": -4,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -4,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor5",
+      "nombre": "Motor 5",
+      "dx": 4,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 4,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor6",
+      "nombre": "Motor 6",
+      "dx": 12,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 12,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor7",
+      "nombre": "Motor 7",
+      "dx": 20,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 20,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor8",
+      "nombre": "Motor 8",
+      "dx": 28,
+      "dy": 16,
+      "w": 9,
+      "h": 9,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 28,
+        "dy": 16,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "torreta1",
+      "nombre": "Torreta 1",
+      "dx": -26,
+      "dy": -4,
+      "w": 12,
+      "h": 12,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -26,
+        "dy": -4,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta2",
+      "nombre": "Torreta 2",
+      "dx": -8,
+      "dy": -4,
+      "w": 12,
+      "h": 12,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -8,
+        "dy": -4,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta3",
+      "nombre": "Torreta 3",
+      "dx": 8,
+      "dy": -4,
+      "w": 12,
+      "h": 12,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 8,
+        "dy": -4,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta4",
+      "nombre": "Torreta 4",
+      "dx": 26,
+      "dy": -4,
+      "w": 12,
+      "h": 12,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 26,
+        "dy": -4,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -38,
+      "dy": 0,
+      "w": 16,
+      "h": 14,
+      "hp": 40,
+      "puntos": 2600,
+      "sprite": "components",
+      "ancla": [
+        8,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 2,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -38,
+        "dy": 0,
+        "w": 16,
+        "h": 14
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 38,
+      "dy": 0,
+      "w": 16,
+      "h": 14,
+      "hp": 40,
+      "puntos": 2600,
+      "sprite": "components",
+      "ancla": [
+        8,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 2,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 38,
+        "dy": 0,
+        "w": 16,
+        "h": 14
+      }
+    },
+    {
+      "id": "moduloEnergiaIzq",
+      "nombre": "Módulo de energía izquierdo",
+      "dx": -16,
+      "dy": -14,
+      "w": 14,
+      "h": 12,
+      "hp": 38,
+      "puntos": 2600,
+      "sprite": "components",
+      "ancla": [
+        7,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "blindaje": 6,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -16,
+        "dy": -14,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "moduloEnergiaDer",
+      "nombre": "Módulo de energía derecho",
+      "dx": 16,
+      "dy": -14,
+      "w": 14,
+      "h": 12,
+      "hp": 38,
+      "puntos": 2600,
+      "sprite": "components",
+      "ancla": [
+        7,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "blindaje": 6,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 16,
+        "dy": -14,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "generadorEscudo",
+      "nombre": "Generador de escudo",
+      "dx": 0,
+      "dy": -14,
+      "w": 16,
+      "h": 14,
+      "hp": 48,
+      "puntos": 3200,
+      "sprite": "components",
+      "ancla": [
+        8,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "onda",
+      "blindaje": 8,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": -14,
+        "w": 16,
+        "h": 14
+      }
+    },
+    {
+      "id": "nucleoPlasma",
+      "nombre": "Núcleo central de plasma",
+      "dx": 0,
+      "dy": 0,
+      "w": 18,
+      "h": 18,
+      "hp": 62,
+      "puntos": 4200,
+      "sprite": "core",
+      "ancla": [
+        9,
+        9
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "plasma",
+      "blindaje": 12,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 18,
+        "h": 18
+      }
+    }
+  ],
+  "puntosDebiles": [
+    {
+      "id": "generadores",
+      "dx": 0,
+      "dy": -14,
+      "w": 14,
+      "h": 12,
+      "multiplicador": 1.6,
+      "desdeFase": 2,
+      "hastaFase": 99,
+      "componente": "generadorEscudo",
+      "indicador": "reactor"
+    },
+    {
+      "id": "nucleoPlasma",
+      "dx": 0,
+      "dy": 0,
+      "w": 14,
+      "h": 14,
+      "multiplicador": 2,
+      "desdeFase": 3,
+      "hastaFase": 99,
+      "componente": "nucleoPlasma",
+      "indicador": "nucleo"
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.8,
+      "nombre": "Aproximación",
+      "cadencia": 52,
+      "movimiento": "aire",
+      "patrones": [
+        "coordinado",
+        "lateral",
+        "abanico",
+        "frontal"
+      ]
+    },
+    {
+      "hasta": 0.6,
+      "nombre": "Defensa total",
+      "cadencia": 42,
+      "movimiento": "aire",
+      "patrones": [
+        "cruzado",
+        "circular",
+        "secuencial"
+      ],
+      "escudo": true
+    },
+    {
+      "hasta": 0.4,
+      "nombre": "Transformación",
+      "cadencia": 34,
+      "movimiento": "rapido",
+      "patrones": [
+        "coordinado",
+        "abanico",
+        "onda",
+        "circular"
+      ],
+      "transformacion": 1
+    },
+    {
+      "hasta": 0.2,
+      "nombre": "Núcleo de plasma",
+      "cadencia": 28,
+      "movimiento": "rapido",
+      "patrones": [
+        "laser",
+        "onda",
+        "rafaga",
+        "plasma"
+      ],
+      "avisoLargo": true
+    },
+    {
+      "hasta": 0,
+      "nombre": "Omega crítico",
+      "cadencia": 22,
+      "movimiento": "rapido",
+      "patrones": [
+        "laser",
+        "circular",
+        "abanico",
+        "coordinado",
+        "rafaga"
+      ],
+      "humo": true
+    }
+  ],
+  "transformaciones": {
+    "2": {
+      "nombre": "Alas desplegadas",
+      "duracion": 72,
+      "w": 100,
+      "h": 56,
+      "patrones": [
+        "coordinado",
+        "abanico",
+        "onda"
+      ]
+    }
+  },
+  "escudo": {
+    "desdeFase": 1,
+    "hastaFase": 2,
+    "capacidad": 90,
+    "periodo": 360,
+    "ventana": 110,
+    "generador": "generadorEscudo"
+  },
+  "eventos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:combate",
+    "jefe:fase",
+    "jefe:transformacion",
+    "jefe:escudo",
+    "jefe:critico",
+    "jefe:componente",
+    "jefe:derrota",
+    "jefe:victoria"
+  ],
+  "musica": "jefe:musica:b04-omega",
+  "sonidos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:transformacion",
+    "jefe:escudo",
+    "jefe:componente",
+    "jefe:derrota",
+    "jefe:victoria"
+  ],
+  "efectos": [
+    "luz",
+    "humo",
+    "energia",
+    "ondasExpansivas",
+    "fragmentos",
+    "iluminacionDinamica"
+  ],
+  "recompensas": {
+    "puntos": 60000,
+    "premio": "V",
+    "componentes": 4200,
+    "rendimiento": true,
+    "capitulo": "noche",
+    "desbloqueo": "evento:etapa15:hangar"
+  },
+  "aparicion": "al terminar el scroll del nivel 20; entrada cinematográfica con enfoque y vibración moderada",
+  "finalizacion": "desactivación de armamento, pérdida de motores y alas, colapso del núcleo y finalización de campaña",
+  "destruccion": {
+    "duracion": 16,
+    "pasos": [
+      "desactivarArmamento",
+      "destruirMotores",
+      "perderAlasComponentes",
+      "explosionesInternas",
+      "colapsoNucleo",
+      "explosionPrincipal",
+      "dispersionFragmentos",
+      "desaparicionProgresiva",
+      "recuperacionEscenario",
+      "finalizacionCampana"
+    ]
+  },
+  "fuente": "originals/poseidon.png | coloso.png | anubis.png | omega.png (referencias del ZIP: fondo y efectos incorporados; no son sprites definitivos)"
+}

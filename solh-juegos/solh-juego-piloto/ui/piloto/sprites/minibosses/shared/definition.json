@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "shared",
+  "piezas": [
+    "body",
+    "turrets",
+    "engines",
+    "components"
+  ],
+  "estados": [
+    "intacto",
+    "danado",
+    "destruido"
+  ],
+  "nota": "Piezas reutilizables por todos los minijefes; el estado real lo guarda mundo.js en cada componente."
+}

@@ -1,0 +1,7 @@
+# Solo en la imagen de desarrollo (./construirusbdesarrollo.sh); la de producción no los trae.
+# Compilar y publicar solh-base desde el propio SOLH (./construir-base-deb.sh): apt-utils trae apt-ftparchive (índice del repositorio apt). Rust no viene de
+# Debian (trixie trae 1.85 y las dependencias piden más): se instala con rustup. solh-visor necesita además cmake y ninja-build
+# (y baja CEF a ~/.local/share/cef).
+apt-utils
+cmake
+ninja-build

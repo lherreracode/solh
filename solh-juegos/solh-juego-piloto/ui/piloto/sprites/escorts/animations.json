@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa2-escoltas.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa2.json",
+  "celda": 32,
+  "escalaDesdeFuente": 0.2,
+  "ancla": [
+    16,
+    16
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "izquierda": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 1,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true,
+      "nota": "un ángulo (giro ~35°): inclinación pronunciada"
+    },
+    "derecha": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 2,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true,
+      "nota": "un ángulo (giro ~35°): inclinación pronunciada"
+    },
+    "ascenso": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 3,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "disparo": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 4,
+      "cuadros": 4,
+      "usar": [
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 2,
+      "ciclo": true,
+      "nota": "fogonazos dibujados en las alas; se muestra mientras dispara"
+    },
+    "dano": {
+      "archivo": "escort.png",
+      "celda": 32,
+      "fila": 5,
+      "cuadros": 4,
+      "usar": [
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": false,
+      "nota": "comienzo de la caída al ser derribada"
+    },
+    "destruccion": {
+      "archivo": "destruction.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "usar": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    }
+  },
+  "notas": [
+    "La fila 5 de la lámina («descenso») tiene el avión dado vuelta (hélice abajo): no se exporta.",
+    "La hélice viene dibujada en cada cuadro: no hay propeller.png aparte (no se duplican hélices).",
+    "No hay fogonazo suelto en la lámina: el disparo usa los cuadros con fogonazo en las alas y el destello procedural; no hay muzzle-flash.png."
+  ]
+}

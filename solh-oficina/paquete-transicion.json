@@ -1,0 +1,14 @@
+{
+  "paquete": "solh-oficina",
+  "version": "1.4.3",
+  "arquitectura": "all",
+  "seccion": "oldlibs",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "solo_en_solh": true,
+  "descripcion": "Paquete de transición para Documentos y Hojas de SOLH",
+  "depende": [
+    "solh-documentos",
+    "solh-hojas"
+  ]
+}

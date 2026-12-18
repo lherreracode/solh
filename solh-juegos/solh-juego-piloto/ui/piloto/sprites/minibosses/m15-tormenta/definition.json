@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "id": "m15-tormenta",
+  "nombre": "Tormenta",
+  "nivel": 18,
+  "capitulo": "noche",
+  "tipo": "energia",
+  "etapa13": true,
+  "tamano": {
+    "w": 56,
+    "h": 30
+  },
+  "aviso": 26,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje",
+      "dx": 0,
+      "dy": 0,
+      "w": 14,
+      "h": 16,
+      "hp": 30,
+      "puntos": 1900,
+      "sprite": "body",
+      "ancla": [
+        7,
+        8
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 14,
+        "h": 16
+      }
+    },
+    {
+      "id": "generadorIzq",
+      "nombre": "Generador izquierdo",
+      "dx": -18,
+      "dy": 2,
+      "w": 11,
+      "h": 11,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "components",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "hitbox": {
+        "dx": -18,
+        "dy": 2,
+        "w": 11,
+        "h": 11
+      }
+    },
+    {
+      "id": "generadorDer",
+      "nombre": "Generador derecho",
+      "dx": 18,
+      "dy": 2,
+      "w": 11,
+      "h": 11,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "components",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "hitbox": {
+        "dx": 18,
+        "dy": 2,
+        "w": 11,
+        "h": 11
+      }
+    },
+    {
+      "id": "motores",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": 11,
+      "w": 14,
+      "h": 8,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 11,
+        "w": 14,
+        "h": 8
+      }
+    },
+    {
+      "id": "emisor",
+      "nombre": "Emisor de láser",
+      "dx": 0,
+      "dy": -8,
+      "w": 10,
+      "h": 8,
+      "hp": 22,
+      "puntos": 1500,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "laser",
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 10,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 54,
+      "movimiento": "seno",
+      "patrones": [
+        "onda",
+        "energia"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 38,
+      "movimiento": "rapido",
+      "patrones": [
+        "laser",
+        "plasma",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 11000,
+    "premio": "V",
+    "componentes": 1600
+  },
+  "efectos": [
+    "electricidad",
+    "luz",
+    "onda"
+  ],
+  "sonidos": [
+    "presentacion",
+    "laser",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 18; el láser avisa 45 pasos y respeta efectos reducidos",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

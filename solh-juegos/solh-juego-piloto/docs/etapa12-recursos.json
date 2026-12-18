@@ -1,0 +1,111 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs herramienta:etapa12",
+  "fuentes": {
+    "16": "etapa12-mar-nocturno.png",
+    "17": "etapa12-tormenta.png",
+    "18": "etapa12-rayos.png",
+    "19": "etapa12-ultimo-frente.png",
+    "20": "etapa12-gran-escuadra.png",
+    "composicion": "etapa12-composicion.png",
+    "pedido": "etapa12-pedido.txt"
+  },
+  "generados": {
+    "fondos": [
+      {
+        "nivel": 16,
+        "archivo": "level-16/background.png",
+        "ancho": 480,
+        "alto": 1515
+      },
+      {
+        "nivel": 17,
+        "archivo": "level-17/background.png",
+        "ancho": 480,
+        "alto": 1510
+      },
+      {
+        "nivel": 18,
+        "archivo": "level-18/background.png",
+        "ancho": 480,
+        "alto": 1520
+      },
+      {
+        "nivel": 19,
+        "archivo": "level-19/background.png",
+        "ancho": 480,
+        "alto": 1520
+      },
+      {
+        "nivel": 20,
+        "archivo": "level-20/background.png",
+        "ancho": 480,
+        "alto": 1505
+      }
+    ],
+    "baldosas": [
+      "water",
+      "waves",
+      "foam",
+      "clouds",
+      "rain",
+      "lightning",
+      "reflections",
+      "lights",
+      "buildings",
+      "hangars",
+      "radar",
+      "platforms",
+      "decorations"
+    ],
+    "configuraciones": [
+      "level-16/{scenario,terrain,decorations}.json",
+      "level-17/{scenario,terrain,decorations}.json",
+      "level-18/{scenario,terrain,decorations}.json",
+      "level-19/{scenario,terrain,decorations}.json",
+      "level-20/{scenario,terrain,decorations}.json"
+    ],
+    "animaciones": "night/animations.json",
+    "documentacion": "night/README.md"
+  },
+  "faltantes": [
+    "Láminas cenitales definitivas: las fuentes son recortes de una composición en perspectiva, no tiles continuos.",
+    "No se garantiza la ausencia total de horizonte/perspectiva: solo se ha eliminado la franja horizontal brillante del borde inferior.",
+    "No hay luna en los recortes; no se ha inventado una luna artificial.",
+    "Lluvia, rayos, reflejos, reflectores y baldosas son procedurales de reserva, no arte definitivo."
+  ],
+  "inventario": {
+    "originales": 6,
+    "fondos": 20,
+    "baldosas": 13,
+    "jsonPorNivel": 16,
+    "capturas": 5
+  },
+  "alturas": {
+    "16": 1515,
+    "17": 1510,
+    "18": 1520,
+    "19": 1520,
+    "20": 1505
+  },
+  "capturas": [
+    "etapa12-fondo-16",
+    "etapa12-fondo-17",
+    "etapa12-fondo-18",
+    "etapa12-fondo-19",
+    "etapa12-fondo-20"
+  ],
+  "informe": [
+    "etapa12-mar-nocturno.png: original 288×909 → fondo 480×1515 (gamma 0.72, sin deformar); franja de horizonte en fila 897 sustituida por filas reflejadas",
+    "etapa12-tormenta.png: original 289×909 → fondo 480×1510 (gamma 0.72, sin deformar); franja de horizonte en fila 897 sustituida por filas reflejadas",
+    "etapa12-rayos.png: original 287×909 → fondo 480×1520 (gamma 0.72, sin deformar); franja de horizonte en fila 897 sustituida por filas reflejadas",
+    "etapa12-ultimo-frente.png: original 287×909 → fondo 480×1520 (gamma 0.72, sin deformar); franja de horizonte en fila 897 sustituida por filas reflejadas",
+    "etapa12-gran-escuadra.png: original 290×909 → fondo 480×1505 (gamma 0.72, sin deformar); franja de horizonte en fila 897 sustituida por filas reflejadas",
+    "etapa12-composicion.png: 1536×1024, conservada sin procesar (solo referencia de la composición)",
+    "baldosas compartidas: 13 PNG transparentes (water, waves, foam, clouds, rain, lightning, reflections, lights, buildings, hangars, radar, platforms, decorations)",
+    "nivel 16 (mar-nocturno): 5 zonas, 40 decoraciones, fondo 480×1515, salida 17",
+    "nivel 17 (tormenta): 5 zonas, 40 decoraciones, fondo 480×1510, salida 18",
+    "nivel 18 (rayos): 5 zonas, 40 decoraciones, fondo 480×1520, salida 19",
+    "nivel 19 (ultimo-frente): 5 zonas, 40 decoraciones, fondo 480×1520, salida 20",
+    "nivel 20 (gran-escuadra): 5 zonas, 40 decoraciones, fondo 480×1505, salida jefe"
+  ]
+}

@@ -1,0 +1,5905 @@
+{
+  "zip_solicitado": "LH-Piloto-Enemigos-Maritimos.zip",
+  "zip_disponible": true,
+  "originales": [
+    {
+      "ruta": "recursos/originales/maritimos/corbeta-alternativa.png",
+      "ancho": 1288,
+      "alto": 1221,
+      "alfa": "parcial",
+      "bytes": 2128806
+    },
+    {
+      "ruta": "recursos/originales/maritimos/corbeta.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "alfa": "parcial",
+      "bytes": 2458677
+    },
+    {
+      "ruta": "recursos/originales/maritimos/crucero.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "alfa": "parcial",
+      "bytes": 2695262
+    },
+    {
+      "ruta": "recursos/originales/maritimos/patrullera.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "alfa": "parcial",
+      "bytes": 2327806
+    },
+    {
+      "ruta": "recursos/originales/maritimos/submarino.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "alfa": "parcial",
+      "bytes": 2580194
+    },
+    {
+      "ruta": "recursos/originales/maritimos/torpedera.png",
+      "ancho": 1536,
+      "alto": 1024,
+      "alfa": "parcial",
+      "bytes": 3027884
+    }
+  ],
+  "referencias_excluidas": [
+    "corbeta-alternativa.png se conserva como referencia; mezclarla cambia proporciones.",
+    "Los cuadros restantes se reservaron por repetición visual, cambios de proyección, espuma, humo o proyectiles incorporados. No se certifican como duplicados exactos."
+  ],
+  "embarcaciones": [
+    {
+      "id": "lancha",
+      "nombre": "N-01 Lancha patrullera",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/patrol-boat/animations.json",
+      "caja_logica": {
+        "w": 7,
+        "h": 16
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 21,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                58,
+                47,
+                69,
+                80
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "393b61a7cd0ee64cac420516c7831be6d3595e3c5afe73d220afd41f112fa91e",
+              "recorte_xyxy": [
+                56,
+                10,
+                192,
+                346
+              ],
+              "dimension_casco_px": [
+                11,
+                33
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                58,
+                48,
+                69,
+                80
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "377b1e4c676bb39afb0ced321381321475f09d2195938c5d718c9eb29da42789",
+              "recorte_xyxy": [
+                706,
+                14,
+                834,
+                340
+              ],
+              "dimension_casco_px": [
+                11,
+                32
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                58,
+                47,
+                69,
+                80
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "a11ba6ab357677f56e25b1278378def65498401bfdd08456174dd3bdc031b27a",
+              "recorte_xyxy": [
+                1344,
+                10,
+                1470,
+                338
+              ],
+              "dimension_casco_px": [
+                11,
+                33
+              ]
+            }
+          ]
+        },
+        {
+          "id": "izquierda",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                49,
+                72,
+                79
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "d1046f2e99e47e2060a16d24dfcacf9cdbde9691ff7bd34a60cbaf6aab512e99",
+              "recorte_xyxy": [
+                244,
+                16,
+                434,
+                334
+              ],
+              "dimension_casco_px": [
+                16,
+                30
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                54,
+                50,
+                74,
+                77
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "a6992945abbd8f4170d6c8803cc6add78df9e740240b6a5807efbb1db7987743",
+              "recorte_xyxy": [
+                442,
+                18,
+                660,
+                312
+              ],
+              "dimension_casco_px": [
+                20,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "id": "derecha",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                54,
+                50,
+                74,
+                77
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "3a2cc26647dffca23fe44ef742520c33c9f354225d6b3d9e23bc6adfa97b0a89",
+              "recorte_xyxy": [
+                882,
+                26,
+                1096,
+                312
+              ],
+              "dimension_casco_px": [
+                20,
+                27
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                48,
+                72,
+                79
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "f4053cac71f477c85ed44848c311dd26d78379e13d87542e2bd1ad0656fa7697",
+              "recorte_xyxy": [
+                1100,
+                18,
+                1278,
+                332
+              ],
+              "dimension_casco_px": [
+                16,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                58,
+                51,
+                69,
+                80
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "e51115d44088d949ca546a0ce187367b38d9f40192d631d6e3b8fc7b142ba4de",
+              "recorte_xyxy": [
+                259,
+                378,
+                361,
+                691
+              ],
+              "dimension_casco_px": [
+                11,
+                33
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                58,
+                48,
+                69,
+                78
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "fc1836fc27e03df3d8ba6086f52b49a7607585db0e1caf84789ddeb44f80aa95",
+              "recorte_xyxy": [
+                487,
+                382,
+                589,
+                695
+              ],
+              "dimension_casco_px": [
+                11,
+                33
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 10,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                52,
+                49,
+                73,
+                80
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "902db45b7e63badfcb7cf612d8cd26b39d1d62ca1f2ebcc3b3beb2a79d0f0735",
+              "recorte_xyxy": [
+                1286,
+                360,
+                1512,
+                708
+              ],
+              "dimension_casco_px": [
+                24,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                142,
+                65,
+                219,
+                313
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "b1b6db1135912baa28dcca9f09ea5b814dff354c2c49ceea804828eb29b5b45d",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                505,
+                65,
+                583,
+                313
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "5b15024ab340779235255fbfc06ca0f1a1b80de2f6c508124d7926c3822dc7c0",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                867,
+                65,
+                943,
+                313
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "96b5adf039dd122ce8c828784ee98feb4c078a8602a6b448f9d0e5cab1df972e",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                1224,
+                65,
+                1310,
+                318
+              ],
+              "dimensiones_px": [
+                11,
+                33
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                47,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "59e7e207f7c1c94cd441060fc3531d76a5d08ed56c28c50506fb571bfc115878",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                143,
+                428,
+                220,
+                674
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "712a3ac3f8a342d258f80d2b624253ed99b8266181b28ca5d2f9163d353b8a73",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                505,
+                428,
+                581,
+                673
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "5d26679006379063036a9a9c698c4863a3c71ae698be39ec6b94a37bbf97dd68",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                866,
+                428,
+                946,
+                674
+              ],
+              "dimensiones_px": [
+                10,
+                32
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                48,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "4b987fed071f596adb3a5ed4369fdee21575ed302cf52d1c5a6bd30f35946998",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/patrol-boat/ampliacion-patrol-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 5,
+          "usados_por_codigo": 5,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                1226,
+                431,
+                1309,
+                669
+              ],
+              "dimensiones_px": [
+                11,
+                31
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                49,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "7666426ff4383a68e1ab547fa0fa0f7fb98c79aaad6d385cfed8140c4b58c547",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                141,
+                814,
+                222,
+                1025
+              ],
+              "dimensiones_px": [
+                11,
+                28
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                52,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "e9d63989e64b7be41fff169f940bc66604639d06fbcbef091971113b2119f02b",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                503,
+                827,
+                582,
+                1000
+              ],
+              "dimensiones_px": [
+                10,
+                23
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                57,
+                69,
+                80
+              ],
+              "sha256_pixeles_RGBA": "7165d4eea68a30b1f686b465cf346c0c4a16e56038b0dfb55f1297efedde2fee",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                870,
+                855,
+                942,
+                988
+              ],
+              "dimensiones_px": [
+                9,
+                17
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                59,
+                63,
+                68,
+                80
+              ],
+              "sha256_pixeles_RGBA": "d53f858b7717aa94a5fcfbc3bfd618c89148b8afbf4055b249708fdd31590119",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+              "recorte_xyxy": [
+                1237,
+                900,
+                1293,
+                970
+              ],
+              "dimensiones_px": [
+                7,
+                9
+              ],
+              "indice": 4,
+              "rectangulo_atlas_xywh": [
+                512,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                60,
+                71,
+                67,
+                80
+              ],
+              "sha256_pixeles_RGBA": "d680ee591c69f1c2186ea107be33fd47bdecb6af0b4d6a105c6cca61baa042f9",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 10,
+      "fotogramas_nuevos": 12
+    },
+    {
+      "id": "torpedera",
+      "nombre": "N-02 Lancha torpedera",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/torpedo-boat/animations.json",
+      "caja_logica": {
+        "w": 7,
+        "h": 18
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                45,
+                71,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "df18788f88c7a540c21da920376c618f28dd49bd6de6d4b320feffbdb1db6f2c",
+              "recorte_xyxy": [
+                30,
+                8,
+                166,
+                332
+              ],
+              "dimension_casco_px": [
+                15,
+                38
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                45,
+                71,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "2bd1f759e5845c0571853a57d6a261d1e72e5eb30fc70a2427b664a6cb733781",
+              "recorte_xyxy": [
+                1364,
+                6,
+                1526,
+                332
+              ],
+              "dimension_casco_px": [
+                15,
+                37
+              ]
+            }
+          ]
+        },
+        {
+          "id": "izquierda",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                46,
+                72,
+                81
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "59e4db76933cecb7fe8a2a8b2c81f4f0873c3e9a7f256b941c3dc7e26d4b7fee",
+              "recorte_xyxy": [
+                196,
+                16,
+                348,
+                330
+              ],
+              "dimension_casco_px": [
+                16,
+                37
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                55,
+                48,
+                73,
+                81
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "d5e89f1fce5fe763770b0015794514a7ef84ac3c6ddc2d97f08e95887042b762",
+              "recorte_xyxy": [
+                382,
+                16,
+                556,
+                330
+              ],
+              "dimension_casco_px": [
+                18,
+                34
+              ]
+            }
+          ]
+        },
+        {
+          "id": "derecha",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                55,
+                47,
+                73,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "742a2c18930e6d3943c29dc0eb5460c33fe8ede46969611e78524990b0c87eb4",
+              "recorte_xyxy": [
+                968,
+                10,
+                1156,
+                334
+              ],
+              "dimension_casco_px": [
+                18,
+                36
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                55,
+                45,
+                72,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "f920ad5630ed829bf9f2ed5a73f11a6c46c00e3ee6d2e06b3f3cce08d964c402",
+              "recorte_xyxy": [
+                1168,
+                12,
+                1352,
+                332
+              ],
+              "dimension_casco_px": [
+                17,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                48,
+                71,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "391d21b48a6632074502a9745cec3bf9a8f8c250f26ed7fbd9a4657f459f1038",
+              "recorte_xyxy": [
+                367,
+                351,
+                485,
+                645
+              ],
+              "dimension_casco_px": [
+                15,
+                38
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                56,
+                49,
+                70,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "38833034ac695b477ecdeb4cefe969f6c5ca5ae9e693e341380f3836b1498372",
+              "recorte_xyxy": [
+                863,
+                349,
+                981,
+                643
+              ],
+              "dimension_casco_px": [
+                15,
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 10,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                46,
+                47,
+                81,
+                82
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "b70487f09b2bd7dcf49e7cefabb8cd9fa1e291e5c97b7dac24da0727e26b1633",
+              "recorte_xyxy": [
+                1196,
+                686,
+                1514,
+                1000
+              ],
+              "dimension_casco_px": [
+                35,
+                37
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                138,
+                74,
+                227,
+                303
+              ],
+              "dimensiones_px": [
+                14,
+                36
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                46,
+                71,
+                82
+              ],
+              "sha256_pixeles_RGBA": "cab1c6d557ed11b62d6d01a4262c8160fcf2b5d935ede9e3807de19dd0140870",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                500,
+                74,
+                589,
+                303
+              ],
+              "dimensiones_px": [
+                14,
+                36
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                46,
+                71,
+                82
+              ],
+              "sha256_pixeles_RGBA": "d233c9085bd9c529ae4ad68a3517910107b24ec6670db60a762d51cc30b280dc",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                862,
+                74,
+                951,
+                303
+              ],
+              "dimensiones_px": [
+                14,
+                36
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                46,
+                71,
+                82
+              ],
+              "sha256_pixeles_RGBA": "a13501c0129d19d2d44edf247dea0607fe63786008716315c0a6149c59b281f3",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                1223,
+                74,
+                1314,
+                302
+              ],
+              "dimensiones_px": [
+                14,
+                35
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                46,
+                71,
+                81
+              ],
+              "sha256_pixeles_RGBA": "5b65b7cf7a2042ec535b7807ad01fbe745c9c2c4ff0d5a0d845dba82de2d7a2b",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                139,
+                423,
+                227,
+                664
+              ],
+              "dimensiones_px": [
+                14,
+                37
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                45,
+                71,
+                82
+              ],
+              "sha256_pixeles_RGBA": "27553625c7ee3a7079c6271b465eb414ff8147beb481564abec2ff82077f9980",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                501,
+                424,
+                589,
+                664
+              ],
+              "dimensiones_px": [
+                14,
+                37
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                45,
+                71,
+                82
+              ],
+              "sha256_pixeles_RGBA": "05797b9b6f93f6d649bb72d378abc4ca005e8434a3320a471aca55149b53024b",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                862,
+                424,
+                951,
+                669
+              ],
+              "dimensiones_px": [
+                14,
+                38
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                45,
+                71,
+                83
+              ],
+              "sha256_pixeles_RGBA": "add15371e8536e609659266b8b093d3f6db423c95d2dea0011d3521f12de0d42",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/torpedo-boat/ampliacion-torpedo-boat.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 5,
+          "usados_por_codigo": 5,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                1225,
+                444,
+                1313,
+                669
+              ],
+              "dimensiones_px": [
+                14,
+                35
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                48,
+                71,
+                83
+              ],
+              "sha256_pixeles_RGBA": "651c447c8756946cb2dfde297ef4c34b5177a69c960780acacd0bb43bb68657a",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                140,
+                827,
+                225,
+                1018
+              ],
+              "dimensiones_px": [
+                13,
+                30
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                53,
+                70,
+                83
+              ],
+              "sha256_pixeles_RGBA": "f7c9ad9c92ba06be2f91e4aefad7cc3c0136166dd788aa558998ede67f4bbc8e",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                504,
+                867,
+                585,
+                1005
+              ],
+              "dimensiones_px": [
+                13,
+                21
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                62,
+                70,
+                83
+              ],
+              "sha256_pixeles_RGBA": "f48a76ac94e501e0c84a949b3fbed1641f902045f2339102dffc1997a2850a48",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                868,
+                893,
+                945,
+                997
+              ],
+              "dimensiones_px": [
+                12,
+                16
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                68,
+                70,
+                83
+              ],
+              "sha256_pixeles_RGBA": "6f4c13f5a26ddfca4bb69e293c5dbee6c683a02bbe19e46226e9f9f80f44a203",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+              "recorte_xyxy": [
+                1243,
+                933,
+                1295,
+                994
+              ],
+              "dimensiones_px": [
+                8,
+                9
+              ],
+              "indice": 4,
+              "rectangulo_atlas_xywh": [
+                512,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                60,
+                74,
+                68,
+                83
+              ],
+              "sha256_pixeles_RGBA": "396f75e68242ed12c6fe378d87004dfa5e0a087ebbac4cde7cd673cd8bbb2084",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 9,
+      "fotogramas_nuevos": 12
+    },
+    {
+      "id": "corbeta",
+      "nombre": "N-03 Corbeta",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/corvette/animations.json",
+      "caja_logica": {
+        "w": 12,
+        "h": 30
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                53,
+                36,
+                74,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "d8a73d677adec5fdc3f3bd527ed1a310e01a6b1d53edf30b888ec4daca2de54b",
+              "recorte_xyxy": [
+                304,
+                20,
+                452,
+                312
+              ],
+              "dimension_casco_px": [
+                21,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                51,
+                34,
+                75,
+                94
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "20bb746762cdc59f5526fa56e032cd01c5cab075a1735229748b4af3c876682e",
+              "recorte_xyxy": [
+                764,
+                20,
+                914,
+                316
+              ],
+              "dimension_casco_px": [
+                25,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "id": "izquierda",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 7,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                51,
+                35,
+                78,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "79ca3d0fba4da55860768a0d9fdb6a8617089c6c21cc5165826b229d97b98928",
+              "recorte_xyxy": [
+                512,
+                22,
+                688,
+                302
+              ],
+              "dimension_casco_px": [
+                28,
+                58
+              ]
+            }
+          ]
+        },
+        {
+          "id": "derecha",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                46,
+                35,
+                80,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "350599e1c0bd542e4cb7589c07e1980c2d49131d5aaf1596060a2135bcd1fd99",
+              "recorte_xyxy": [
+                988,
+                18,
+                1166,
+                306
+              ],
+              "dimension_casco_px": [
+                35,
+                58
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                47,
+                35,
+                81,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "37b6e7484e58e202a8a04e2c224274d26a5c15800facfa9a9ae9493c8a163a41",
+              "recorte_xyxy": [
+                1234,
+                18,
+                1430,
+                306
+              ],
+              "dimension_casco_px": [
+                34,
+                58
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                53,
+                36,
+                74,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "3fba2bc884cfd7b8617da2a6a328112c2b55624ea197e176d548073d9735f156",
+              "recorte_xyxy": [
+                442,
+                402,
+                539,
+                674
+              ],
+              "dimension_casco_px": [
+                21,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                53,
+                36,
+                74,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "26cad938219c7163d09b432134c2324772bf6ae2ca991e845a0f52ce4559bdb9",
+              "recorte_xyxy": [
+                664,
+                398,
+                761,
+                670
+              ],
+              "dimension_casco_px": [
+                21,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 10,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                33,
+                32,
+                94,
+                96
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "cdb77ccba07df3d891e61b8497aecc4275b40d2aa7f7f3f1718c015c40a7112b",
+              "recorte_xyxy": [
+                804,
+                698,
+                1120,
+                1012
+              ],
+              "dimension_casco_px": [
+                61,
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                133,
+                19,
+                229,
+                334
+              ],
+              "dimensiones_px": [
+                18,
+                59
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                34,
+                73,
+                92
+              ],
+              "sha256_pixeles_RGBA": "69b5c2b1d81dcb3cbceb81b09e616c2f3cf21de00783c07a5a979fe4263cf5b8",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                496,
+                19,
+                592,
+                334
+              ],
+              "dimensiones_px": [
+                18,
+                59
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                34,
+                73,
+                92
+              ],
+              "sha256_pixeles_RGBA": "59b3c6bd58e9b2d428025ccbd361600db07e83f937da142af8e9864ea3c73a58",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                858,
+                19,
+                953,
+                334
+              ],
+              "dimensiones_px": [
+                18,
+                59
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                34,
+                73,
+                92
+              ],
+              "sha256_pixeles_RGBA": "b8f03e099156c46417161612f58222fdc67ff38611dbe895d8e5ce201e568af2",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                1220,
+                19,
+                1316,
+                337
+              ],
+              "dimensiones_px": [
+                18,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                34,
+                73,
+                93
+              ],
+              "sha256_pixeles_RGBA": "a9fa5b8aa8347d93b594eca53bef7221c3c85a730be278a9905fc4a7346571f5",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                133,
+                383,
+                229,
+                698
+              ],
+              "dimensiones_px": [
+                18,
+                59
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                34,
+                73,
+                93
+              ],
+              "sha256_pixeles_RGBA": "2bfa77945b080d7b3ba12d534da629104acc66c95b19c352e668488592bfbd37",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                496,
+                392,
+                591,
+                697
+              ],
+              "dimensiones_px": [
+                18,
+                58
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                35,
+                73,
+                93
+              ],
+              "sha256_pixeles_RGBA": "a9a4734c65834794d4170ba8b0a050e65d13f1d4b746dc99a9f37c102033e232",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                858,
+                409,
+                953,
+                698
+              ],
+              "dimensiones_px": [
+                18,
+                55
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                36,
+                73,
+                90
+              ],
+              "sha256_pixeles_RGBA": "a09aa2db433d224a9a74a6a1dd2b6a1167d85a7ef026ff79dfd46258ce8fe979",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/corvette/ampliacion-corvette.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 5,
+          "usados_por_codigo": 5,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                1220,
+                449,
+                1316,
+                698
+              ],
+              "dimensiones_px": [
+                18,
+                47
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                47,
+                73,
+                93
+              ],
+              "sha256_pixeles_RGBA": "28dd245489af11a6ad784cf76450fa901d6b100d0e0633ad5b36e8036fb66f8a",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                137,
+                820,
+                226,
+                1059
+              ],
+              "dimensiones_px": [
+                17,
+                45
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                55,
+                49,
+                72,
+                94
+              ],
+              "sha256_pixeles_RGBA": "27a682c6fd62af877156519b1e916724a27f79182ac748a4e8a614e7bc46b14c",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                501,
+                845,
+                586,
+                1048
+              ],
+              "dimensiones_px": [
+                16,
+                38
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                56,
+                57,
+                72,
+                94
+              ],
+              "sha256_pixeles_RGBA": "376f8be9c6267bf90a882076a1ac7c48a203f9e06798ed5468bedd6cb60ca3c1",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                868,
+                878,
+                945,
+                1044
+              ],
+              "dimensiones_px": [
+                15,
+                31
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                56,
+                63,
+                71,
+                94
+              ],
+              "sha256_pixeles_RGBA": "836d07870d13f50c1e32b91ff9211950f56f501b25e15ecd4ee7947506ce64b8",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+              "recorte_xyxy": [
+                1237,
+                921,
+                1298,
+                1041
+              ],
+              "dimensiones_px": [
+                12,
+                23
+              ],
+              "indice": 4,
+              "rectangulo_atlas_xywh": [
+                512,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                71,
+                70,
+                94
+              ],
+              "sha256_pixeles_RGBA": "e707ae9e887f245b4e857e9cef68bd769a455d161fa548c2e879a3f9c680ecee",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 8,
+      "fotogramas_nuevos": 12
+    },
+    {
+      "id": "submarino",
+      "nombre": "N-04 Submarino",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/submarine/animations.json",
+      "caja_logica": {
+        "w": 8,
+        "h": 30
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 21,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                34,
+                80,
+                94
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "ab9d5d9de9746226cd66bf54226f293115bef1725e36cc8fe602e61792259f25",
+              "recorte_xyxy": [
+                34,
+                12,
+                150,
+                204
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                33,
+                80,
+                94
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "8ed9da24a3afa1e76e49da63ae5a3c4da3bba1b20b3eb8884f7aa8d99e50e634",
+              "recorte_xyxy": [
+                186,
+                12,
+                310,
+                206
+              ],
+              "dimension_casco_px": [
+                32,
+                61
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                47,
+                35,
+                80,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "e7b2dafa6ecbe32df24ebf394848888a77cc57a8bd83c0314d7d2087c9de53b3",
+              "recorte_xyxy": [
+                338,
+                10,
+                456,
+                210
+              ],
+              "dimension_casco_px": [
+                33,
+                59
+              ]
+            }
+          ]
+        },
+        {
+          "id": "emergiendo",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": 12,
+          "fps_nominales": 5.0,
+          "duracion_pasos": 36,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                50,
+                40,
+                80,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "b37baa0e62d77f1699b684387e3dc16afed3b6fe8f402d8d616d897de939a56c",
+              "recorte_xyxy": [
+                42,
+                421,
+                138,
+                600
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                38,
+                79,
+                91
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "4d78de6594cc165acf2f0794b3cc9475207ee729400e7b1fd10d8d5caaad1578",
+              "recorte_xyxy": [
+                200,
+                425,
+                296,
+                604
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                38,
+                80,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "4fd288b8d05d562d09d5e84b9a605d2ce5efb0adce2c25069669d965ff1090a6",
+              "recorte_xyxy": [
+                350,
+                425,
+                446,
+                604
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sumergiendose",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": 12,
+          "fps_nominales": 5.0,
+          "duracion_pasos": 36,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                51,
+                38,
+                77,
+                89
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "21f11eaa7f983136932f7da8ef8f56349ffb4dfc7eb9c687dec0fdfe62f53c14",
+              "recorte_xyxy": [
+                42,
+                225,
+                138,
+                404
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                51,
+                38,
+                77,
+                90
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "5313e62851d9fa685541af3f14b9b9abaa30dbc39581c7c940520194f65e619d",
+              "recorte_xyxy": [
+                200,
+                225,
+                296,
+                404
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                49,
+                38,
+                79,
+                91
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "37de011f59d6767f1b90515caf61d7259605ed30c5d6214a9a1757e016cc45e5",
+              "recorte_xyxy": [
+                350,
+                225,
+                446,
+                404
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                39,
+                78,
+                93
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "64f9d63a2b84478d9e4ed9baae6ad1ab9fd7b6c6188a390d34c884150d6b4df4",
+              "recorte_xyxy": [
+                340,
+                633,
+                436,
+                812
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                52,
+                41,
+                80,
+                91
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "413f8fb8d601a2e8e67b5a8e66e23108ab9b2adce532be8953ae3ff05c45cd0c",
+              "recorte_xyxy": [
+                1110,
+                633,
+                1206,
+                812
+              ],
+              "dimension_casco_px": [
+                32,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 10,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                34,
+                39,
+                94,
+                88
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "9484c39d44ef0820c44fa94f95dc0c02ee5c7374cf436e4211eb5bb48593178f",
+              "recorte_xyxy": [
+                500,
+                824,
+                718,
+                1022
+              ],
+              "dimension_casco_px": [
+                60,
+                49
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                125,
+                47,
+                240,
+                305
+              ],
+              "dimensiones_px": [
+                27,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "3456557820e0880929a845f33647ac467507f6ed6b0d5c1c99c961f9d48893a1",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                486,
+                47,
+                603,
+                305
+              ],
+              "dimensiones_px": [
+                27,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "26d97b85c6b6f00fb281779a250d10e910e8c51251508b8881d88ded01de8cf8",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                848,
+                47,
+                964,
+                305
+              ],
+              "dimensiones_px": [
+                27,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "c67c0fff549b5452d8a32585af41f6fc111644af0f9d828c663a75a2459ca9bc",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                1210,
+                47,
+                1327,
+                305
+              ],
+              "dimensiones_px": [
+                27,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "35d68daead3ccea13f3294e18f0a8d6f247824bb340af173cd5b101197889417",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                125,
+                407,
+                241,
+                667
+              ],
+              "dimensiones_px": [
+                27,
+                60
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "8c8ac412c5626dabd16810568b3eba67364c33b843a6659a43b3430fd34ce49d",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                486,
+                417,
+                603,
+                666
+              ],
+              "dimensiones_px": [
+                27,
+                57
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                36,
+                77,
+                92
+              ],
+              "sha256_pixeles_RGBA": "a181aca7552cb794c6c0d4e9601928f16b80af62c04ef8017c33e5114b3d7bb0",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                849,
+                433,
+                964,
+                666
+              ],
+              "dimensiones_px": [
+                27,
+                54
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                37,
+                77,
+                91
+              ],
+              "sha256_pixeles_RGBA": "59e08cc8c568fd33c0b947f5f62ca5fca894246aaf268203cad1ac69b1329752",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-submarine.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 5,
+          "usados_por_codigo": 5,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                1212,
+                454,
+                1325,
+                666
+              ],
+              "dimensiones_px": [
+                26,
+                49
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                45,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "d2d81c87ac04811d6546a1584954905d765db2276e034bd67f0540bd76ae7a0b",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                131,
+                829,
+                233,
+                1023
+              ],
+              "dimensiones_px": [
+                24,
+                45
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                52,
+                49,
+                76,
+                94
+              ],
+              "sha256_pixeles_RGBA": "4b991a0ced4b7a66eca51cdd86ef9721ea46fae4565f70732913da2e46c212af",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                498,
+                849,
+                591,
+                1012
+              ],
+              "dimensiones_px": [
+                21,
+                38
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                53,
+                56,
+                74,
+                94
+              ],
+              "sha256_pixeles_RGBA": "0e25fb2f0e35ad10ef4719987435f5b2e9496d77259ff9c7376e8063ba4bab20",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                877,
+                871,
+                936,
+                1007
+              ],
+              "dimensiones_px": [
+                14,
+                31
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                57,
+                63,
+                71,
+                94
+              ],
+              "sha256_pixeles_RGBA": "b42b3c9b987529916fd845282cdc1b7369e67ad7e42bea99ebce4ff46aef0b7e",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+              "recorte_xyxy": [
+                1245,
+                905,
+                1293,
+                998
+              ],
+              "dimensiones_px": [
+                11,
+                21
+              ],
+              "indice": 4,
+              "rectangulo_atlas_xywh": [
+                512,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                58,
+                73,
+                69,
+                94
+              ],
+              "sha256_pixeles_RGBA": "c362a42644259c02bc3c40e53dc04bea1a2cecb9c204c1b985c0ca691255f4a9",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "preparando",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-transiciones.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-transiciones.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                176,
+                102,
+                334,
+                404
+              ],
+              "dimensiones_px": [
+                26,
+                49
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                39,
+                77,
+                88
+              ],
+              "sha256_pixeles_RGBA": "c8634a68b0e8664a21df6b2d3d0ba38dd504e1d268bd2355d30b3a1a38f9a657",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                689,
+                79,
+                849,
+                404
+              ],
+              "dimensiones_px": [
+                26,
+                53
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                37,
+                77,
+                90
+              ],
+              "sha256_pixeles_RGBA": "61ab20cb797a22caab050c79095cda38a976d1949bbbdddf0204581c7181c5f9",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                1204,
+                35,
+                1363,
+                404
+              ],
+              "dimensiones_px": [
+                26,
+                60
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                34,
+                77,
+                94
+              ],
+              "sha256_pixeles_RGBA": "3332f5b6d498fdecee47cb0dde8f23dc522ac0391014f45d229404745214f7bd",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "preparandoInmersion",
+          "ruta": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-transiciones.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/submarine/ampliacion-transiciones.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 8,
+          "fps_nominales": 7.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                176,
+                595,
+                334,
+                919
+              ],
+              "dimensiones_px": [
+                26,
+                53
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                37,
+                77,
+                90
+              ],
+              "sha256_pixeles_RGBA": "44cb773732f2f96ed8157bb09789ce46b125c44951cdca50fac82ce8addb18ad",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                688,
+                619,
+                849,
+                919
+              ],
+              "dimensiones_px": [
+                26,
+                49
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                39,
+                77,
+                88
+              ],
+              "sha256_pixeles_RGBA": "890f15ba1a07d292ce6ac1fe132a6cd955d1b4971cd5746c430d2722c4254569",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+              "recorte_xyxy": [
+                1204,
+                628,
+                1363,
+                921
+              ],
+              "dimensiones_px": [
+                26,
+                48
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                40,
+                77,
+                88
+              ],
+              "sha256_pixeles_RGBA": "dbb0de88b29975674813d6e0bccbfb255379949745ae79e5e13932a8a5aa94b6",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 12,
+      "fotogramas_nuevos": 18
+    },
+    {
+      "id": "destructor",
+      "nombre": "N-05 Destructor",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/destroyer/animations.json",
+      "caja_logica": {
+        "w": 14,
+        "h": 44
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 6,
+          "fps_nominales": 10.0,
+          "duracion_pasos": 12,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                42,
+                21,
+                86,
+                107
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "a526221133f41bb2ca25c49b8630760d09bf7a0923c9e5bcd32d3dca44525232",
+              "recorte_xyxy": [
+                28,
+                811,
+                129,
+                1008
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                43,
+                22,
+                85,
+                107
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "b2f7cb906d48d2df496de420aabe1e8f96808c953cff80e761552a916fbb8c3e",
+              "recorte_xyxy": [
+                159,
+                812,
+                256,
+                1008
+              ]
+            }
+          ]
+        },
+        {
+          "id": "giro",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": "Giro a estribor espejado en Canvas; cero originales adicionales.",
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                43,
+                22,
+                86,
+                107
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "605e824fe9872481cb479eb870fb6a45a4510da8ed3327149b573c22ef0f5699",
+              "recorte_xyxy": [
+                284,
+                812,
+                382,
+                1007
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                39,
+                25,
+                90,
+                103
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "1fa357e6de2c53238526ff85d88f5906d6d99b9cf2181647a648ddda1e9de84c",
+              "recorte_xyxy": [
+                406,
+                816,
+                522,
+                994
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                39,
+                27,
+                89,
+                102
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "6e06c2d6812f217a4ed772dafdabbd8fc202faa4e3d9ec81f188f3e0c2f61ac0",
+              "recorte_xyxy": [
+                536,
+                816,
+                650,
+                988
+              ]
+            }
+          ]
+        },
+        {
+          "id": "disparo",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                43,
+                19,
+                85,
+                110
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "fdfb440065732c0f3b354833ce742d47fd2ad591bffa1be6f181e3f7d57ea57a",
+              "recorte_xyxy": [
+                661,
+                797,
+                758,
+                1006
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                40,
+                19,
+                88,
+                110
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "19cd17e4de6051491ac8a367574db2abecb068abb12d970eea1a8c81e004307c",
+              "recorte_xyxy": [
+                912,
+                797,
+                1022,
+                1006
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                41,
+                22,
+                88,
+                106
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "110b99b84dc99d6e2f5dc37bb1448751b4109d6836c991edccf38c0b179f75db",
+              "recorte_xyxy": [
+                1026,
+                800,
+                1133,
+                993
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/destruction.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 3,
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "indices_usados": [
+            0,
+            1,
+            2
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 30,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                39,
+                25,
+                89,
+                104
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "ce22471b54289b5dbaec84d22365323fbec42e5562811cd139e5b89f9d3371e6",
+              "recorte_xyxy": [
+                1133,
+                804,
+                1247,
+                986
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                34,
+                35,
+                95,
+                94
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "62d985409dff8a646bed9886843c7fb16efee327a6fee90055b035582491b5bf",
+              "recorte_xyxy": [
+                1253,
+                832,
+                1394,
+                967
+              ]
+            },
+            {
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                37,
+                36,
+                92,
+                92
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "76e6a90c6d9be01eefa5b7c5a40dadfe797bb69b77956ff51be4acb47a413827",
+              "recorte_xyxy": [
+                1394,
+                822,
+                1520,
+                950
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                107,
+                33,
+                256,
+                331
+              ],
+              "dimensiones_px": [
+                43,
+                86
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "2939d6eb2d36211cfd44ccdd00a6c1f9c9a07928a50ea81539e9364241053da5",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                468,
+                33,
+                618,
+                331
+              ],
+              "dimensiones_px": [
+                43,
+                86
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "e554260afa6ab8838142e4e62c0ef830d9497d45456143be7444cfec725a7600",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                831,
+                33,
+                980,
+                331
+              ],
+              "dimensiones_px": [
+                43,
+                86
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "5bb71a608dfd69725981cbf46c07ddedde8a12fae1a60c1816ddfe3cd43a2ab8",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                1193,
+                33,
+                1342,
+                331
+              ],
+              "dimensiones_px": [
+                43,
+                86
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "5146ffd19b4c193057a1c0ec5d261288e03c63b079a40df7c3bdf9af130db253",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                107,
+                395,
+                256,
+                694
+              ],
+              "dimensiones_px": [
+                43,
+                86
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "39e3dd5a5a08c15458f050b62af6c3431aac0eb0737447dcad4d8d896eee7d86",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                468,
+                399,
+                618,
+                694
+              ],
+              "dimensiones_px": [
+                43,
+                85
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                21,
+                85,
+                106
+              ],
+              "sha256_pixeles_RGBA": "f1ece64bb1cf182f460fbc0c848697c6f87998e892f27cfc2df9387b59fc10cd",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                831,
+                407,
+                980,
+                694
+              ],
+              "dimensiones_px": [
+                43,
+                83
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                22,
+                85,
+                105
+              ],
+              "sha256_pixeles_RGBA": "a531b8099f15c4728027cde83d2e5b05fc3a5715bb702dd7150e8afa4640f42d",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 4,
+          "usados_por_codigo": 4,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                1193,
+                435,
+                1342,
+                672
+              ],
+              "dimensiones_px": [
+                43,
+                68
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                42,
+                39,
+                85,
+                107
+              ],
+              "sha256_pixeles_RGBA": "f4f9e5b7024c1bbf2d4cf9bf0cc7451244f29378414efd35611fb1334f9a5477",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                109,
+                818,
+                253,
+                1025
+              ],
+              "dimensiones_px": [
+                41,
+                60
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                43,
+                48,
+                84,
+                107
+              ],
+              "sha256_pixeles_RGBA": "ca4f1816868f342ccabeeb42f172dd928218ee9d099c8fc62c841dad4554c3b4",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                485,
+                859,
+                600,
+                1022
+              ],
+              "dimensiones_px": [
+                33,
+                47
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                47,
+                61,
+                80,
+                107
+              ],
+              "sha256_pixeles_RGBA": "80f308a7b3250eb1f741e3bd1fb0606cd55079fbd5e764f7dcbc6d3c3bb5e384",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                861,
+                895,
+                950,
+                1016
+              ],
+              "dimensiones_px": [
+                26,
+                35
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                51,
+                72,
+                77,
+                107
+              ],
+              "sha256_pixeles_RGBA": "dd6df23852cd3741201433fd60121654474d6e6d636c2ac293ab2050b96a4638",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "derecha",
+          "ruta": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/destroyer/ampliacion-destroyer.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+              "recorte_xyxy": [
+                1177,
+                761,
+                1352,
+                1054
+              ],
+              "dimensiones_px": [
+                50,
+                84
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                768,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                39,
+                22,
+                89,
+                106
+              ],
+              "sha256_pixeles_RGBA": "009eff67e3006f7188f73ec2b9b38d384de883366af94cf5b97a7fdd9e80be96",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 11,
+      "fotogramas_nuevos": 12
+    },
+    {
+      "id": "crucero",
+      "nombre": "N-06 Crucero blindado",
+      "manifiesto": "ui/piloto/sprites/enemies/naval/cruiser/animations.json",
+      "caja_logica": {
+        "w": 18,
+        "h": 56
+      },
+      "animaciones": [
+        {
+          "id": "normal",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                46,
+                9,
+                81,
+                119
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "6059d9fbe53fb5fe845938dc96fe000e5450a5a13b841e6ad42bb24355665060",
+              "recorte_xyxy": [
+                276,
+                8,
+                386,
+                258
+              ],
+              "dimension_casco_px": [
+                35,
+                110
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                47,
+                9,
+                81,
+                119
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "b1ca26f9e16a9c00e39d628f31adda7df3982497d63406dbeeda413ad44be771",
+              "recorte_xyxy": [
+                424,
+                4,
+                550,
+                258
+              ],
+              "dimension_casco_px": [
+                34,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "id": "izquierda",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                39,
+                11,
+                88,
+                116
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "25a42b743168b24e5bb95480d64971b6d076fc8c64b84e0e33b7d19338562946",
+              "recorte_xyxy": [
+                1018,
+                0,
+                1176,
+                256
+              ],
+              "dimension_casco_px": [
+                49,
+                105
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                34,
+                12,
+                94,
+                116
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "384378359aecf4a4cc1b60313c5f6e6067dfd0e36a92a81ccbffa0ae7c1e493b",
+              "recorte_xyxy": [
+                1172,
+                0,
+                1320,
+                260
+              ],
+              "dimension_casco_px": [
+                60,
+                104
+              ]
+            }
+          ]
+        },
+        {
+          "id": "derecha",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": 7,
+          "fps_nominales": 8.571,
+          "duracion_pasos": 14,
+          "bucle_declarado": true,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                38,
+                11,
+                90,
+                116
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "5269a840ac7fa4b6d9d371ca58bec9a893474d6dd3ac4dc439eeabb848752bfd",
+              "recorte_xyxy": [
+                710,
+                0,
+                856,
+                254
+              ],
+              "dimension_casco_px": [
+                52,
+                105
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                39,
+                11,
+                89,
+                116
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "e1723ae2c1b0309a62c366d5135c53ac6337fa66d63f615512788b6a75d212f0",
+              "recorte_xyxy": [
+                866,
+                0,
+                1026,
+                260
+              ],
+              "dimension_casco_px": [
+                50,
+                105
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dano",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 2,
+          "disponibles": 2,
+          "usados_por_codigo": 2,
+          "indices_usados": [
+            0,
+            1
+          ],
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "duracion_pasos": null,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                9,
+                80,
+                119
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "bb663b1efc7bd896ffc1c9d2ea08fabe7b1e2ccac38f87bf448d605e939f67f8",
+              "recorte_xyxy": [
+                759,
+                277,
+                837,
+                543
+              ],
+              "dimension_casco_px": [
+                32,
+                110
+              ]
+            },
+            {
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                48,
+                10,
+                80,
+                119
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "1da9a3fc9a130f7c74e309832b0cfca851e9c2e2a091c80a8d3b8e19d6dbf097",
+              "recorte_xyxy": [
+                1073,
+                277,
+                1151,
+                543
+              ],
+              "dimension_casco_px": [
+                32,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destruccion",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/body.png",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "declarados": 1,
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "indices_usados": [
+            0
+          ],
+          "pasos_por_cuadro": 10,
+          "fps_nominales": 6.0,
+          "duracion_pasos": 10,
+          "bucle_declarado": false,
+          "nota_declara": null,
+          "fotogramas": [
+            {
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_opaca_relativa_xyxy": [
+                16,
+                2,
+                111,
+                126
+              ],
+              "ancla_px": [
+                64,
+                64
+              ],
+              "alfa": "binario",
+              "seleccionable": true,
+              "sha256_pixeles_RGBA": "a7380d282fca204dd54713d2ea90d4afb489219ba0c54a48dd878285b5b50a6e",
+              "recorte_xyxy": [
+                1282,
+                562,
+                1508,
+                884
+              ],
+              "dimension_casco_px": [
+                95,
+                124
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impactoBabor",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                136,
+                24,
+                246,
+                349
+              ],
+              "dimensiones_px": [
+                37,
+                110
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                9,
+                82,
+                119
+              ],
+              "sha256_pixeles_RGBA": "03e8457ddfbcda942e07d8f785f91739a2807af43320a332d58f074edf721462",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoEstribor",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                492,
+                24,
+                600,
+                347
+              ],
+              "dimensiones_px": [
+                37,
+                109
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                9,
+                82,
+                118
+              ],
+              "sha256_pixeles_RGBA": "fb2647cfafceb211118f3cc7cd5d22df86e5cc8e83b1cfdb3da45883e8f1dd7f",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "impactoCentro",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                848,
+                24,
+                957,
+                347
+              ],
+              "dimensiones_px": [
+                37,
+                109
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                9,
+                82,
+                118
+              ],
+              "sha256_pixeles_RGBA": "fe5332be5087b3a0fecbb79b70df66423da5ec89961f64139882b601f29fd7ff",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "critico",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 1,
+          "usados_por_codigo": 1,
+          "pasos_por_cuadro": null,
+          "fps_nominales": null,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                1205,
+                24,
+                1313,
+                348
+              ],
+              "dimensiones_px": [
+                37,
+                110
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                9,
+                82,
+                119
+              ],
+              "sha256_pixeles_RGBA": "aa3ddc880cc04e1de4a935c731a3ee8123323d4a5a8dd201866adf02e10155c4",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "propulsion",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 3,
+          "usados_por_codigo": 3,
+          "pasos_por_cuadro": 9,
+          "fps_nominales": 6.67,
+          "bucle_declarado": true,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                136,
+                386,
+                244,
+                706
+              ],
+              "dimensiones_px": [
+                37,
+                108
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                10,
+                82,
+                118
+              ],
+              "sha256_pixeles_RGBA": "c196d60c98ea672613a50ecc94866e390a754bdfbdcd2094b61c0945bcdc1e6c",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                492,
+                387,
+                600,
+                706
+              ],
+              "dimensiones_px": [
+                37,
+                108
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                10,
+                82,
+                118
+              ],
+              "sha256_pixeles_RGBA": "432f4c32a5f183adb4e3ed7a64f1eaef87e58026ec4ad380fa392a54507c5595",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                849,
+                388,
+                956,
+                706
+              ],
+              "dimensiones_px": [
+                36,
+                108
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                512,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                46,
+                10,
+                82,
+                118
+              ],
+              "sha256_pixeles_RGBA": "b6fe4faa99c410a2edc7a71d63e574c4462275af93320e775453d477e5d6e2c2",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        },
+        {
+          "id": "hundimiento",
+          "ruta": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.png",
+          "anexo": "ui/piloto/sprites/enemies/naval/cruiser/ampliacion-cruiser.json",
+          "celda_px": 128,
+          "ancla_px": [
+            64,
+            64
+          ],
+          "disponibles": 5,
+          "usados_por_codigo": 5,
+          "pasos_por_cuadro": 24,
+          "fps_nominales": 2.5,
+          "bucle_declarado": false,
+          "fotogramas": [
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                1206,
+                413,
+                1314,
+                706
+              ],
+              "dimensiones_px": [
+                37,
+                99
+              ],
+              "indice": 0,
+              "rectangulo_atlas_xywh": [
+                0,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                20,
+                82,
+                119
+              ],
+              "sha256_pixeles_RGBA": "5002327748e61548b2fce9968358864d58c7cd46414991077aaf2554b8816bd0",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                137,
+                794,
+                245,
+                1063
+              ],
+              "dimensiones_px": [
+                37,
+                91
+              ],
+              "indice": 1,
+              "rectangulo_atlas_xywh": [
+                128,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                45,
+                28,
+                82,
+                119
+              ],
+              "sha256_pixeles_RGBA": "c1c3f4f050ca32707c754cc68d0c96bf2c14cd17e83d3f9bc19d153d3de1d582",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                493,
+                839,
+                600,
+                1061
+              ],
+              "dimensiones_px": [
+                36,
+                75
+              ],
+              "indice": 2,
+              "rectangulo_atlas_xywh": [
+                256,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                46,
+                44,
+                82,
+                119
+              ],
+              "sha256_pixeles_RGBA": "6ba54b277e225a9dfafd03d2f31556f318ec26e9cc5c85362aa2e19cec4e3525",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                854,
+                895,
+                956,
+                1053
+              ],
+              "dimensiones_px": [
+                35,
+                53
+              ],
+              "indice": 3,
+              "rectangulo_atlas_xywh": [
+                384,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                46,
+                66,
+                81,
+                119
+              ],
+              "sha256_pixeles_RGBA": "eb50cb5e9498eb73af4c7c8f6542141af151e5e08625d6f83f9b466cd3f8dade",
+              "alfa": "binario",
+              "seleccionable": true
+            },
+            {
+              "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+              "recorte_xyxy": [
+                1218,
+                938,
+                1301,
+                1046
+              ],
+              "dimensiones_px": [
+                28,
+                37
+              ],
+              "indice": 4,
+              "rectangulo_atlas_xywh": [
+                512,
+                640,
+                128,
+                128
+              ],
+              "caja_visible_xyxy": [
+                50,
+                82,
+                78,
+                119
+              ],
+              "sha256_pixeles_RGBA": "4a4fa113e42c2040945ddd45d2c22df5cef2287803f9df1cfe2e40b6cc62c520",
+              "alfa": "binario",
+              "seleccionable": true
+            }
+          ]
+        }
+      ],
+      "pendientes": [
+        "revisión manual en WebKitGTK/SOLH"
+      ],
+      "fotogramas_base": 9,
+      "fotogramas_nuevos": 12
+    }
+  ],
+  "efectos_compartidos": [
+    {
+      "id": "estela",
+      "ruta": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.png",
+      "anexo": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.json",
+      "celda_px": 128,
+      "ancla_px": [
+        64,
+        64
+      ],
+      "disponibles": 1,
+      "usados_por_codigo": 1,
+      "pasos_por_cuadro": null,
+      "fps_nominales": null,
+      "bucle_declarado": false,
+      "fotogramas": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            36,
+            192,
+            414,
+            553
+          ],
+          "dimensiones_px": [
+            50,
+            48
+          ],
+          "indice": 0,
+          "rectangulo_atlas_xywh": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "caja_visible_xyxy": [
+            39,
+            40,
+            89,
+            88
+          ],
+          "sha256_pixeles_RGBA": "df962e3050f2c369f5a61b7a3d91892054c032af2208702bf90bdfd39647e8e1",
+          "alfa": "binario",
+          "seleccionable": true
+        }
+      ]
+    },
+    {
+      "id": "espuma",
+      "ruta": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.png",
+      "anexo": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.json",
+      "celda_px": 128,
+      "ancla_px": [
+        64,
+        64
+      ],
+      "disponibles": 1,
+      "usados_por_codigo": 1,
+      "pasos_por_cuadro": null,
+      "fps_nominales": null,
+      "bucle_declarado": false,
+      "fotogramas": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            471,
+            286,
+            847,
+            470
+          ],
+          "dimensiones_px": [
+            50,
+            24
+          ],
+          "indice": 0,
+          "rectangulo_atlas_xywh": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "caja_visible_xyxy": [
+            39,
+            52,
+            88,
+            76
+          ],
+          "sha256_pixeles_RGBA": "11bea36ece1a8319377a407b3a266f11f41515e51986cf81cb570e240fbff1a5",
+          "alfa": "binario",
+          "seleccionable": true
+        }
+      ]
+    },
+    {
+      "id": "burbujas",
+      "ruta": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.png",
+      "anexo": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.json",
+      "celda_px": 128,
+      "ancla_px": [
+        64,
+        64
+      ],
+      "disponibles": 1,
+      "usados_por_codigo": 1,
+      "pasos_por_cuadro": null,
+      "fps_nominales": null,
+      "bucle_declarado": false,
+      "fotogramas": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            988,
+            209,
+            1155,
+            526
+          ],
+          "dimensiones_px": [
+            26,
+            50
+          ],
+          "indice": 0,
+          "rectangulo_atlas_xywh": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "caja_visible_xyxy": [
+            51,
+            39,
+            77,
+            89
+          ],
+          "sha256_pixeles_RGBA": "5384e5d2b3bd8bb55e4a523e8413a4689bcf50f70c1af28242b13658c504c97d",
+          "alfa": "binario",
+          "seleccionable": true
+        }
+      ]
+    },
+    {
+      "id": "ondas",
+      "ruta": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.png",
+      "anexo": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.json",
+      "celda_px": 128,
+      "ancla_px": [
+        64,
+        64
+      ],
+      "disponibles": 1,
+      "usados_por_codigo": 1,
+      "pasos_por_cuadro": null,
+      "fps_nominales": null,
+      "bucle_declarado": false,
+      "fotogramas": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            1313,
+            246,
+            1672,
+            491
+          ],
+          "dimensiones_px": [
+            50,
+            34
+          ],
+          "indice": 0,
+          "rectangulo_atlas_xywh": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "caja_visible_xyxy": [
+            41,
+            48,
+            87,
+            80
+          ],
+          "sha256_pixeles_RGBA": "0339671a65564f77e25f4609979ebc39ab59c4bfe48e2206d35dcbb462da118a",
+          "alfa": "binario",
+          "seleccionable": true
+        }
+      ]
+    },
+    {
+      "id": "restos",
+      "ruta": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.png",
+      "anexo": "ui/piloto/sprites/enemies/naval/effects/ampliacion-efectos.json",
+      "celda_px": 128,
+      "ancla_px": [
+        64,
+        64
+      ],
+      "disponibles": 1,
+      "usados_por_codigo": 1,
+      "pasos_por_cuadro": null,
+      "fps_nominales": null,
+      "bucle_declarado": false,
+      "fotogramas": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            1756,
+            221,
+            2133,
+            501
+          ],
+          "dimensiones_px": [
+            50,
+            37
+          ],
+          "indice": 0,
+          "rectangulo_atlas_xywh": [
+            0,
+            512,
+            128,
+            128
+          ],
+          "caja_visible_xyxy": [
+            40,
+            45,
+            87,
+            82
+          ],
+          "sha256_pixeles_RGBA": "61e1662c3c45d38c5b5e503942699a76d2633181592abf34af9c6134155a1b1a",
+          "alfa": "binario",
+          "seleccionable": true
+        }
+      ]
+    }
+  ],
+  "ampliacion": {
+    "base": 59,
+    "nuevos": 83,
+    "total": 142,
+    "originales": [
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/corvette.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 660747
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/cruiser.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 941959
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/destroyer.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 896235
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/efectos.png",
+        "ancho": 2172,
+        "alto": 724,
+        "alfa": "parcial",
+        "bytes": 1053473
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/patrol-boat.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 507316
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/submarine.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 501988
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+        "ancho": 1448,
+        "alto": 1086,
+        "alfa": "parcial",
+        "bytes": 475470
+      },
+      {
+        "ruta": "recursos/originales/maritimos/ampliacion/transiciones.png",
+        "ancho": 1536,
+        "alto": 1024,
+        "alfa": "parcial",
+        "bytes": 1317565
+      }
+    ],
+    "revision_manual_SOLH": "pendiente",
+    "correccion_03": "en espera"
+  }
+}

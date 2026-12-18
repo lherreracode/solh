@@ -1,0 +1,14 @@
+#!/bin/sh
+# Portal dmenu protocol: return only an offered monitor explicitly chosen by the user.
+# Never fall back to a default output, including when slurp is absent or cancelled.
+offers=$(cat) || exit 0
+selected=$(/usr/bin/slurp -f '%o' -or) || exit 0
+[ -n "$selected" ] || exit 0
+while IFS= read -r offer; do
+  case "$offer" in
+    "$selected"|"Monitor: $selected") printf '%s\n' "$offer"; exit 0 ;;
+  esac
+done <<EOF_OFFERS
+$offers
+EOF_OFFERS
+exit 0

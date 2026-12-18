@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "celda": 4,
+  "semilla": 3018,
+  "clases": {
+    "0": "hondo",
+    "1": "bajo",
+    "2": "arena",
+    "3": "tierra",
+    "4": "denso"
+  },
+  "tipos": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "muelles": [
+      1,
+      2
+    ],
+    "plataformas": [
+      3
+    ],
+    "pistas": [
+      2,
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "segmentos": [
+    {
+      "longitud": 1520,
+      "zonas": [
+        {
+          "desde": 0,
+          "hasta": 650,
+          "nombre": "Océano en calma",
+          "clases": [
+            "agua",
+            "tierra",
+            "costa",
+            "caminos",
+            "estructuras"
+          ]
+        },
+        {
+          "desde": 650,
+          "hasta": 1500,
+          "nombre": "Torres e instalaciones",
+          "clases": [
+            "agua",
+            "tierra",
+            "costa",
+            "caminos",
+            "estructuras"
+          ]
+        },
+        {
+          "desde": 1500,
+          "hasta": 2400,
+          "nombre": "Actividad eléctrica",
+          "clases": [
+            "agua",
+            "tierra",
+            "costa",
+            "caminos",
+            "estructuras"
+          ]
+        },
+        {
+          "desde": 2400,
+          "hasta": 3300,
+          "nombre": "Plataformas iluminadas",
+          "clases": [
+            "agua",
+            "tierra",
+            "costa",
+            "caminos",
+            "estructuras"
+          ]
+        },
+        {
+          "desde": 3300,
+          "hasta": 4200,
+          "nombre": "Hacia el último frente",
+          "clases": [
+            "agua",
+            "tierra",
+            "costa",
+            "caminos",
+            "estructuras"
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Las celdas de ui/piloto/niveles.js siguen siendo la máscara lógica; este archivo la documenta. La altura del segmento es la del fondo escalado a 480 px sin deformar."
+}

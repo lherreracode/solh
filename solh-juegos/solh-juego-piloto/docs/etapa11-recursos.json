@@ -1,0 +1,149 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs herramienta:etapa11-correccion",
+  "fuentes": {
+    "11": "etapa11-dunas.png",
+    "12": "etapa11-oasis.png",
+    "13": "etapa11-canones.png",
+    "15": "etapa11-fortaleza.png"
+  },
+  "extra": "etapa11-ruinas.png",
+  "generados": {
+    "14": "level-14.png: lámina AI del complemento (469×1004 → 480×1027)"
+  },
+  "faltantes": [],
+  "imagenes": 19,
+  "niveles": {
+    "11": {
+      "id": "dunas",
+      "nombre": "Dunas",
+      "semilla": 2011,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 12,
+        "estilo": "oasis",
+        "duracion": 90
+      },
+      "tormenta": {
+        "activa": false,
+        "intensidadMax": 0.22,
+        "direccion": -1,
+        "maxParticulas": 34,
+        "opacidad": 0.08,
+        "polvoOpacidad": 0.28,
+        "velocidad": 1.2,
+        "duracion": 2795,
+        "accesible": true
+      }
+    },
+    "12": {
+      "id": "oasis",
+      "nombre": "Oasis",
+      "semilla": 2012,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 13,
+        "estilo": "canones",
+        "duracion": 90
+      },
+      "tormenta": {
+        "activa": false,
+        "intensidadMax": 0.22,
+        "direccion": -1,
+        "maxParticulas": 34,
+        "opacidad": 0.08,
+        "polvoOpacidad": 0.28,
+        "velocidad": 1.2,
+        "duracion": 2840,
+        "accesible": true
+      }
+    },
+    "13": {
+      "id": "canones",
+      "nombre": "Cañones",
+      "semilla": 2013,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 14,
+        "estilo": "tormenta",
+        "duracion": 90
+      },
+      "tormenta": {
+        "activa": false,
+        "intensidadMax": 0.22,
+        "direccion": -1,
+        "maxParticulas": 34,
+        "opacidad": 0.08,
+        "polvoOpacidad": 0.28,
+        "velocidad": 1.2,
+        "duracion": 2885,
+        "accesible": true
+      }
+    },
+    "14": {
+      "id": "tormenta-arena",
+      "nombre": "Tormenta de arena",
+      "semilla": 2014,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 15,
+        "estilo": "fortaleza",
+        "duracion": 90
+      },
+      "tormenta": {
+        "activa": true,
+        "intensidadMax": 1,
+        "direccion": -1,
+        "maxParticulas": 62,
+        "opacidad": 0.15,
+        "polvoOpacidad": 0.18,
+        "velocidad": 1.2,
+        "duracion": 2930,
+        "accesible": true
+      }
+    },
+    "15": {
+      "id": "fortaleza-desierto",
+      "nombre": "El gigante del desierto",
+      "semilla": 2015,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": null,
+        "estilo": "jefe",
+        "duracion": 90
+      },
+      "tormenta": {
+        "activa": false,
+        "intensidadMax": 0.22,
+        "direccion": -1,
+        "maxParticulas": 34,
+        "opacidad": 0.08,
+        "polvoOpacidad": 0.28,
+        "velocidad": 1.2,
+        "duracion": 2975,
+        "accesible": true
+      }
+    }
+  },
+  "informe": [
+    "etapa11-ruinas.png conservado como original/extra-ruinas.png; no se integra al fondo final por ser una lámina opaca y opcional",
+    "fondos: background.png 480×1370 (proporción conservada), referencias 480×640, 480×1280 y 480×2560",
+    "baldosas compartidas: 13 PNG (sand, dunes, rocks, cliffs, roads, palms, oasis, ruins, bridges, buildings, dust, storm, decorations)",
+    "nivel 11 (dunas): 5 zonas, 40 decoraciones, salida 12",
+    "nivel 12 (oasis): 5 zonas, 40 decoraciones, salida 13",
+    "nivel 13 (canones): 5 zonas, 40 decoraciones, salida 14",
+    "nivel 14 (tormenta-arena): 5 zonas, 40 decoraciones, salida 15",
+    "nivel 15 (fortaleza-desierto): 5 zonas, 40 decoraciones, salida jefe",
+    "corrección: nivel 14: 469×1004 → fondo 480×1027 sin deformar; reserva conservada en background-reserva.png y originals/level-14-reserva.png",
+    "corrección: nivel 14: franja de más energía en la fila 898 y mayor desnivel en la fila 1026 suavizadas 13 filas cada una; salto máximo de brillo 10.48 → 5.89, energía 82.9 → 47.2",
+    "corrección: nivel 14: empalme en espejo exacto (borde con borde y cima con cima); el motor alterna la imagen y su reflejo, sin salto de desplazamiento",
+    "corrección: dunes: 6 objetos recortados de 682×244 (bandas 6)",
+    "corrección: ruins: 19 objetos recortados de 1046×209 (bandas 19)",
+    "corrección: cliffs: 6 objetos recortados de 616×237 (bandas 6)",
+    "corrección: buildings: 14 objetos recortados de 1046×244 (bandas 14)",
+    "corrección: atlas: 361986 píxeles opacos y 0 semitransparentes en el PNG final (alfa binaria verificada, sin cuadriculado semitransparente)"
+  ],
+  "integrado": {
+    "fondo14": "level-14/background.png con la lámina AI; reserva en background-reserva.png y originals/level-14-reserva.png",
+    "atlas": "atlas/objects.png + atlas/manifest.json con 45 recortes decorativos y distribución en los niveles 11–15"
+  }
+}

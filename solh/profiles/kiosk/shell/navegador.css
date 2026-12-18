@@ -1,0 +1,152 @@
+/* Navegador SOLH: pestañas, barra y descargas del shell; la página la pone el visor sobre .nv-hueco (ver navegador.js). */
+.nv { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
+/* La página llega hasta el borde de abajo: sus esquinas se redondean desde el visor (`js_esquinas`), sin franja del shell debajo. */
+/* Browser chrome stays scoped so shared Editor tabs are unaffected. */
+.nv-cabecera { display: flex; align-items: stretch; flex: none; min-height: 42px; padding: 0; gap: 0; border-bottom: 1px solid var(--borde); background: var(--barra); }
+.nv-cabecera > .nv-tabs { flex: 0 1 auto; gap: 0; scrollbar-width: none; }
+.nv-cabecera > .nv-tabs::-webkit-scrollbar { display: none; }
+.nv-cabecera > .ed-tabs-flecha { align-self: center; margin: 0 2px; }
+.nv-cabecera .nv-tab {
+  min-width: 110px; max-width: 260px; padding: 0 6px 0 11px; border: 0; border-right: 1px solid var(--borde); border-radius: 0; gap: 7px;
+}
+.nv-cabecera .nv-tab:hover { background: color-mix(in srgb, var(--hover) 60%, transparent); color: var(--texto); }
+.nv-cabecera .nv-tab.activa { background: var(--bg); color: var(--texto); box-shadow: inset 0 -2px 0 var(--acento); }
+.nv-cabecera .nv-tab:focus-visible { outline: 2px solid var(--acento); outline-offset: -3px; }
+.nv-carga { flex: none; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+.nv-tab.cargando .nv-carga { background: var(--acento); animation: nv-pulso 1s ease-in-out infinite; }
+@keyframes nv-pulso { 50% { opacity: .25; } }
+.nv-nueva { flex: none; align-self: center; margin-inline-start: 5px; }
+.nv-privada { margin-left: auto; }
+.nv-barra {
+  display: flex; align-items: center; flex: none; flex-wrap: wrap; gap: 6px; padding: 10px 12px;
+  border-bottom: 1px solid var(--borde); background: var(--barra);
+}
+.nv-barra .fm-btn { width: 32px; height: 28px; border-radius: 8px; color: var(--suave); }
+.nv-barra .fm-btn:hover:not(:disabled) { color: var(--texto); background: var(--hover); }
+.nv-barra .fm-btn:disabled { opacity: .4; }
+.nv-barra .fm-btn:focus-visible, .nv-nueva:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.nv-campo { position: relative; flex: 1 1 120px; min-width: 0; }
+.nv-direccion.campo { height: 28px; padding-inline: 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel-bg); color: var(--texto); user-select: text; }
+.nv-direccion.campo:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 22%, transparent); }
+.nv-barra .nv-medios {
+  width: auto; min-width: 32px; padding: 0 8px; gap: 6px; border: 1px solid var(--borde); color: var(--texto);
+}
+.nv-sugerencias {
+  position: absolute; z-index: 5; min-width: 0; width: min(680px, calc(100% - 24px)); max-height: 236px;
+  box-sizing: border-box; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 6px;
+  border: 1px solid var(--borde); border-radius: 14px; background: var(--panel-bg);
+  box-shadow: 0 12px 28px #0003; scrollbar-width: thin; scrollbar-color: var(--borde) transparent;
+}
+
+.nv-sugerencias[hidden] { display: none; }
+.nv-sugerencias [role="option"] {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 5px 9px;
+  border: 1px solid transparent; border-radius: 8px; color: var(--texto); line-height: 1.25; cursor: pointer;
+}
+.nv-sugerencias [role="option"] + [role="option"] { margin-top: 2px; }
+.nv-sugerencia-icono {
+  display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px;
+  background: color-mix(in srgb, var(--acento) 12%, var(--panel-bg)); color: var(--acento);
+}
+.nv-sugerencia-texto { flex: 1; min-width: 0; }
+.nv-sugerencia-dominio, .nv-sugerencia-url { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-sugerencia-dominio { font-size: 13px; font-weight: 600; }
+.nv-sugerencia-url { margin-top: 2px; font-size: 11px; color: var(--suave); }
+.nv-sugerencias [role="option"]:hover { background: var(--hover); }
+.nv-sugerencias [aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--borde));
+  background: color-mix(in srgb, var(--acento) 16%, var(--panel-bg)); box-shadow: inset 3px 0 var(--acento);
+}
+/* Progreso de la carga: una línea fina bajo el campo de dirección. */
+.nv-progreso { position: absolute; left: 6px; right: 6px; bottom: 1px; height: 2px; border-radius: 2px; background: var(--acento);
+  transform-origin: left; transform: scaleX(var(--nv-progreso, 0)); opacity: 0; transition: transform .2s ease, opacity .3s ease; pointer-events: none; }
+.nv-progreso.activo { opacity: 1; }
+.nv-barra .fm-btn.nv-activo { color: var(--acento); background: color-mix(in srgb, var(--acento) 16%, transparent); }
+.nv-barra .fm-btn[aria-pressed="true"] { background: var(--hover); color: var(--texto); }
+/* Favorito guardado: estrella amarilla y rellena. */
+.nv-barra .nv-favorito.nv-activo { color: #f5c518; }
+.nv-barra .nv-favorito.nv-activo svg { fill: currentColor; }
+.nv-barra .fm-btn.nv-medios.nv-activo { border-color: var(--acento); color: var(--acento); }
+/* Botón de descargas: barra de avance debajo del icono, cuántas van (si son varias) y un latido cuando empieza una nueva. */
+.nv-barra .fm-btn.nv-descargando { position: relative; }
+.nv-barra .fm-btn.nv-descargando::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 3px; height: 3px; border-radius: 2px;
+  background: linear-gradient(var(--acento), var(--acento)) 0 0 / calc(var(--nv-descarga, 0) * 100%) 100% no-repeat, color-mix(in srgb, var(--acento) 25%, transparent);
+  transition: background-size .25s ease; }
+.nv-barra .fm-btn.nv-descargando.nv-indefinido::after { background: linear-gradient(90deg, transparent, var(--acento), transparent) 0 0 / 40% 100% no-repeat,
+  color-mix(in srgb, var(--acento) 25%, transparent); animation: nv-indefinido 1.1s linear infinite; }
+@keyframes nv-indefinido { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
+.nv-barra .fm-btn[data-cuenta]::before { content: attr(data-cuenta); position: absolute; top: 1px; right: 1px; min-width: 14px; height: 14px; padding: 0 3px;
+  box-sizing: border-box; border-radius: 7px; background: var(--acento); color: var(--acento-texto); font-size: 10px; font-weight: 700; line-height: 14px; text-align: center; }
+.nv-barra .fm-btn.nv-latido { animation: nv-latido .9s ease 2; }
+@keyframes nv-latido { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.22); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 35%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .nv-barra .fm-btn.nv-latido, .nv-barra .fm-btn.nv-descargando.nv-indefinido::after { animation: none; } }
+.nv-error { flex: none; padding: 6px 12px; background: color-mix(in srgb, var(--peligro, #ac333b) 22%, var(--bg)); border-bottom: 1px solid var(--borde); font-size: 12px; }
+.nv-error[hidden] { display: none; }
+.nv-permiso { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: color-mix(in srgb, var(--acento, #3b82f6) 18%, var(--bg)); border-bottom: 1px solid var(--borde); font-size: 12px; }
+.nv-permiso[hidden] { display: none; }
+.nv-permiso-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-area { position: relative; display: flex; flex: 1; min-height: 0; background: var(--bg); }
+.nv-escena { position: relative; display: flex; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
+/* Reserva espacio fuera del hueco nativo: los botones no tapan la página ni entran en las capturas. */
+.nv-escena.nv-con-dispositivo > .nv-area { margin-right: 72px; }
+.nv-dispositivo-acciones { position: absolute; display: flex; flex-direction: column; gap: 6px; width: 48px; max-height: calc(100% - 16px); overflow-y: auto; padding: 6px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel-bg); box-shadow: 0 6px 18px #0003; }
+.nv-dispositivo-acciones[hidden] { display: none; }
+.nv-dispositivo-acciones .fm-btn { width: 34px; height: 34px; color: var(--texto); }
+.nv-dispositivo-acciones .fm-btn:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
+/* El hueco que tapa la vista del visor; su aviso solo aparece fuera del escritorio de SOLH, donde no hay páginas. */
+.nv-hueco { flex: 1; display: grid; place-items: center; min-width: 0; min-height: 0; color: var(--suave); }
+.nv-hueco[hidden] { display: none; }
+/* With a device chosen, the gap sits inside the frame's screen (dispositivos/simulador.js), below its status bar. */
+.disp-marco .nv-hueco { position: absolute; }
+.nv-area { overflow: hidden; }
+@container (max-width: 570px) { .nv-barra .disp-ancho { display: none; } }
+.nv-vacio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--suave); }
+.nv-vacio[hidden] { display: none; }
+.nv-vacio > .ico { width: 44px; height: 44px; color: var(--acento); }
+.nv-descargas { position: fixed; inset: auto; width: 340px; max-height: min(420px, 70vh); margin: 0; overflow: auto; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--borde); border-radius: 10px; background: var(--panel-bg); color: var(--texto); box-shadow: 0 12px 32px #0006; }
+.nv-descargas-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.nv-descarga { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--borde); }
+.nv-descarga strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-descarga p { margin: 0; color: var(--suave); font-size: 12px; }
+.nv-descarga.fallida p { color: var(--peligro, #e5484d); }
+.nv-descarga progress { width: 100%; }
+.nv-descarga .boton-chico { justify-self: start; }
+.nv-vacio-texto { margin: 6px 0; color: var(--suave); }
+
+.nv-lista-favoritos { max-width: calc(100vw - 16px); }
+.nv-fila-favorito { display: flex; align-items: center; gap: 4px; padding: 4px 0; }
+.nv-abrir-favorito { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; }
+.nv-favorito-titulo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* El favicon mantiene su espacio aunque el sitio no publique uno. */
+.nv-favicon { flex: none; display: inline-flex; width: 16px; height: 16px; object-fit: contain; align-items: center; justify-content: center; }
+.nv-favicon svg { width: 16px; height: 16px; }
+
+/* LH: the browser keeps its own palette on top of the shared tab and toolbar style. */
+:root[data-tema="lh"] .nv {
+  --bg: #171c25; --panel-bg: #202733; --barra: #141922; --hover: #303b4b;
+  --borde: #3b4657; --texto: #f1f5fb; --suave: #bdc9da;
+  --acento: #a6cdff; --acento-texto: #152b45; --foco: #a6cdff;
+}
+
+/* Incognito tabs stand apart from the normal ones. */
+.nv-cabecera .nv-tab.nv-privada { background: color-mix(in srgb, #7c5cff 22%, var(--barra)); }
+.nv-cabecera .nv-tab.nv-privada.activa { background: color-mix(in srgb, #7c5cff 30%, var(--bg)); box-shadow: inset 0 -2px 0 #9d85ff; }
+
+/* Respect reduced motion throughout browser chrome. */
+@media (prefers-reduced-motion: reduce) {
+  .nv-tab.cargando .nv-carga { animation: none; }
+  .nv-progreso { transition: none; }
+}
+
+/* Insertion feedback stays scoped to browser tabs, not the Editor's shared tabs. */
+.nv-tabs .nv-tab { position: relative; cursor: grab; }
+.nv-tabs .nv-tab.nv-arrastrando { opacity: .5; cursor: grabbing; }
+.nv-tabs .nv-tab.nv-insertar-antes::before,
+.nv-tabs .nv-tab.nv-insertar-despues::after {
+  content: ''; position: absolute; top: 5px; bottom: 5px; width: 3px;
+  border-radius: 3px; background: var(--acento); pointer-events: none;
+}
+.nv-tabs .nv-tab.nv-insertar-antes::before { left: 0; }
+.nv-tabs .nv-tab.nv-insertar-despues::after { right: 0; }

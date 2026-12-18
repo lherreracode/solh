@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "celda": 4,
+  "semilla": 904,
+  "clases": {
+    "0": "hondo",
+    "1": "bajo",
+    "2": "arena",
+    "3": "tierra",
+    "4": "denso"
+  },
+  "tipos": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "segmentos": [
+    {
+      "longitud": 640,
+      "zonas": [
+        {
+          "desde": 0,
+          "hasta": 700,
+          "nombre": "Canal de acceso",
+          "clases": [
+            "agua",
+            "costa"
+          ]
+        },
+        {
+          "hasta": 1600,
+          "nombre": "Muelles y depósitos",
+          "desde": 700,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 2500,
+          "nombre": "Grúas y plataformas",
+          "desde": 1600,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 3300,
+          "nombre": "Rompeolas",
+          "desde": 2500,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 4200,
+          "nombre": "Transición hacia la fortaleza",
+          "desde": 3300,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Las celdas de ui/piloto/niveles.js siguen siendo la máscara lógica; este archivo la documenta, no la sustituye."
+}

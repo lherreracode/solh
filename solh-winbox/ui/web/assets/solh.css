@@ -1,0 +1,190 @@
+/* Tipografía del shell (Noto Sans), servida desde ../../fuentes/. */
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: local("Noto Sans"), url("../../../../fuentes/NotoSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-weight: 500; src: local("Noto Sans Medium"), url("../../../../fuentes/NotoSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-weight: 600 700; src: local("Noto Sans SemiBold"), url("../../../../fuentes/NotoSans-SemiBold.woff2") format("woff2"); }
+
+:root.solh {
+  color-scheme: dark;
+  --bg: #111923;
+  --panel: #192332;
+  --panel2: #1c2838;
+  --line: #2c3a4d;
+  --line2: #40536c;
+  --hover: #25344a;
+  --text: #e3ecf7;
+  --muted: #a0b0c5;
+  --accent: #6ba9ff;
+  --accent2: #8dbdff;
+  --accent-text: #10213b;
+  --ok: #4ade80;
+  --err: #f87171;
+  --row: #111923;
+  --rowalt: #151f2c;
+  --sans: "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
+}
+
+/* Marco y barra de título con las medidas de la ventana del shell. */
+.solh body { overflow: hidden; }
+.solh #app {
+  position: relative;
+  overflow: hidden;
+}
+.solh.solh-maximizada #app { border-radius: 0; }
+
+.solh .topbar {
+  height: 38px;
+  gap: 10px;
+  padding: 3px 5px 3px 12px;
+  background: var(--panel);
+  user-select: none;
+}
+
+.solh .brand { display: none; }
+.solh-titulo {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.solh-controles {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.solh-controles button {
+  display: grid;
+  width: 34px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+}
+.solh-controles button:hover { background: var(--hover); color: var(--text); }
+.solh-controles #solh-cerrar:hover { background: #ac333b; color: #fff; }
+.solh-controles svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.solh .topbar #btnDisconnect { min-height: 28px; padding-block: 4px; }
+@media (max-width: 440px) {
+  .solh .topbar:has(#btnDisconnect:not([hidden])) .conninfo { display: none; }
+  .solh .topbar #btnDisconnect { margin-left: auto; }
+}
+
+.solh .topbar-label,
+.solh .connection-intro,
+.solh .connect .eyebrow,
+.solh .welcome-features {
+  display: none;
+}
+
+.solh #connectModal {
+  position: absolute;
+  top: 38px;
+  background: var(--bg);
+  padding: 12px;
+}
+
+.solh .connection-layout {
+  display: block;
+  width: min(420px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 44px #0006;
+}
+
+.solh .dialog {
+  background: var(--panel);
+  color: var(--text);
+}
+.solh .dialog.connect { padding: clamp(14px, 4vw, 24px); gap: 10px; }
+.solh .dialog h2 { font-size: 18px; letter-spacing: 0; }
+.solh .dialog-description { margin: 0; }
+.solh .dialog input:not([type=checkbox]),
+.solh .dialog select,
+.solh .toolbar .filter {
+  background: var(--row);
+  color: var(--text);
+  min-height: 32px;
+}
+.solh .dialog input:focus,
+.solh .dialog select:focus,
+.solh .filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.solh .dialog label,
+.solh .connection-note,
+.solh .sidebar-footer,
+.solh .sidebar-footer span,
+.solh .tree .group,
+.solh .tree .item,
+.solh tbody td:first-child,
+.solh tbody tr.disabled td {
+  color: var(--muted);
+}
+
+.solh .btn,
+.solh .rowactions button {
+  background: var(--panel2);
+  color: var(--text);
+}
+.solh .btn:hover,
+.solh .rowactions button:hover,
+.solh .tree .item:hover,
+.solh tbody tr:hover {
+  background: var(--hover);
+  border-color: var(--line2);
+}
+.solh .btn.primary,
+.solh #btnAdd {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.solh .btn.primary:hover,
+.solh #btnAdd:hover { background: var(--accent2); }
+.solh .connect .primary { min-height: 34px; }
+
+.solh .sidebar,
+.solh .content,
+.solh .toolbar,
+.solh .statusbar,
+.solh .statusbar.err {
+  background: var(--panel);
+}
+.solh .toolbar { border-top: 0; }
+.solh .tree .item .icon { color: var(--muted); }
+.solh .tree .item.active,
+.solh .tree .item.active .icon {
+  background: var(--hover);
+  color: var(--accent);
+  border-color: var(--line2);
+}
+.solh .welcome { background: var(--bg); }
+.solh .welcome-symbol { background: var(--panel2); border-color: var(--line); box-shadow: none; }
+.solh thead th {
+  background: var(--panel2);
+  color: var(--text);
+  border-color: var(--line);
+}
+.solh th[aria-sort="ascending"],
+.solh th[aria-sort="descending"] { background: var(--hover); color: var(--accent); }
+.solh tbody td { border-color: var(--line); }
+.solh .badge.yes { background: #173b2b; color: var(--ok); }
+.solh .badge.no,
+.solh .rowactions .del:hover { background: #43232d; color: var(--err); border-color: var(--err); }
+.solh .conninfo.live::before { box-shadow: none; }

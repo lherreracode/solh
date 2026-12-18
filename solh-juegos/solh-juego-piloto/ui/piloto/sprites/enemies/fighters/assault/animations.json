@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa3-cazas.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa3.json",
+  "celda": 48,
+  "escalaDesdeFuente": 0.2883,
+  "ancla": [
+    24,
+    24
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false,
+      "nota": "daño crítico (humo): con poca vida"
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    }
+  },
+  "notas": [
+    "Caza de ataque (beige: lo más cercano a naranja y marrón)",
+    "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+  ]
+}

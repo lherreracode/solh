@@ -1,0 +1,39 @@
+{
+  "fuente": "originales/etapa3-caza-nocturno.png",
+  "alfaMinimo": 231,
+  "zonas": [
+    { "nombre": "nocturno-vuelo", "x0": 515, "y0": 21, "x1": 1277, "y1": 240, "cuadros": 4, "cortes": [705, 898, 1091] },
+    { "nombre": "nocturno-nariz-izquierda", "x0": 515, "y0": 287, "x1": 1277, "y1": 446, "cuadros": 4, "cortes": [705, 898, 1091] },
+    { "nombre": "nocturno-nariz-derecha", "x0": 515, "y0": 475, "x1": 1277, "y1": 619, "cuadros": 4, "cortes": [705, 898, 1091] },
+    { "nombre": "nocturno-dano-leve", "x0": 1320, "y0": 204, "x1": 1518, "y1": 393, "cuadros": 1, "cortes": [] },
+    { "nombre": "nocturno-dano-critico", "x0": 1320, "y0": 406, "x1": 1518, "y1": 616, "cuadros": 1, "cortes": [] },
+    { "nombre": "nocturno-explosion", "x0": 1320, "y0": 662, "x1": 1518, "y1": 980, "cuadros": 1, "cortes": [], "alfaMinimo": 241 }
+  ],
+  "salidas": [
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/nocturnal",
+      "referencia": { "zona": "nocturno-vuelo", "cuadro": 0 },
+      "anchoAvion": 30,
+      "rotar180": true,
+      "celda": 64,
+      "filas": [
+        { "nombre": "normal", "zona": "nocturno-vuelo", "cuadros": [0, 1, 2, 3] },
+        { "nombre": "izquierda", "zona": "nocturno-nariz-derecha", "ajuste": 1.25, "cuadros": [0, 1, 2, 3] },
+        { "nombre": "derecha", "zona": "nocturno-nariz-izquierda", "ajuste": 1.25, "cuadros": [0, 1, 2, 3] },
+        { "nombre": "dano", "partes": [
+          { "zona": "nocturno-dano-leve", "cuadros": [0] },
+          { "zona": "nocturno-dano-critico", "cuadros": [0] }
+        ] },
+        { "nombre": "destruccion", "zona": "nocturno-explosion", "cuadros": [0] }
+      ],
+      "animaciones": {
+        "normal": { "usar": [0, 1, 2, 3], "pasosPorCuadro": 4, "ciclo": true },
+        "izquierda": { "usar": [0, 1, 2, 3], "pasosPorCuadro": 4, "ciclo": true },
+        "derecha": { "usar": [0, 1, 2, 3], "pasosPorCuadro": 4, "ciclo": true },
+        "dano": { "usar": [0, 1], "pasosPorCuadro": 10, "ciclo": true },
+        "destruccion": { "usar": [0], "pasosPorCuadro": 10, "ciclo": false }
+      },
+      "notas": "Hoja aportada por el usuario. Se aprovecha el alfa original con umbral alto para descartar la cuadrícula y los halos de fondo. Se gira 180° para la orientación de los enemigos."
+    }
+  ]
+}

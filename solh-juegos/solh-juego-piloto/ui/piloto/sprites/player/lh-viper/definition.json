@@ -1,0 +1,26 @@
+{
+  "id": "lh-viper",
+  "nombre": "LH-04 Viper",
+  "descripcion": "Interceptor verde esmeralda y negro, morro aguja, canards y ala delta. Muy ágil.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 8,
+    "h": 9
+  },
+  "tamano": {
+    "w": 19,
+    "h": 25
+  },
+  "color": "#29c97d",
+  "motores": "turbina única de alta respuesta",
+  "sonidos": [
+    "disparo",
+    "rizo",
+    "habilidad"
+  ],
+  "estado": "habilitado"
+}

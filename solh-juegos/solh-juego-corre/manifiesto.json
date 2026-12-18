@@ -1,0 +1,14 @@
+{
+  "id": "runner",
+  "nombre": "LH Corre y Salta",
+  "icono": "juego",
+  "color": [
+    "#37adac",
+    "#20757b"
+  ],
+  "version": "1.4.0",
+  "modulo": "apps/runner/juego.js",
+  "css": [
+    "apps/runner/juegos.css"
+  ]
+}

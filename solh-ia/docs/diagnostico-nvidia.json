@@ -1,0 +1,90 @@
+{
+  "backend": "no disponible",
+  "controladores_pci": [
+    {
+      "controlador": "nvidia",
+      "direccion": "0000:01:00.0"
+    }
+  ],
+  "gpus": [
+    "0000:01:00.0"
+  ],
+  "mensaje": "Vulkan reconoce la RTX 3070. Ejecutá solh-ia vector-add para validar el cómputo.",
+  "simulado": false,
+  "version": "1.4.1",
+  "vulkan": {
+    "disponible": true,
+    "dispositivos": [
+      {
+        "api": "1.4.305",
+        "controlador": "radv Mesa 25.0.7-2+deb13u1",
+        "cooperative_matrix": false,
+        "device_id": "0x15dd",
+        "heaps": [
+          {
+            "bytes": 4211101696,
+            "local": false
+          },
+          {
+            "bytes": 8422211584,
+            "local": true
+          }
+        ],
+        "memoria_compartida_maxima": 65536,
+        "nombre": "AMD Radeon Vega 3 Graphics (RADV RAVEN)",
+        "rtx_3070": false,
+        "shader_float16": true,
+        "subgrupo": 64,
+        "tipo": "integrada",
+        "vendor_id": "0x1002"
+      },
+      {
+        "api": "1.3.277",
+        "controlador": "NVIDIA 550.163.01",
+        "cooperative_matrix": true,
+        "device_id": "0x2484",
+        "heaps": [
+          {
+            "bytes": 8589934592,
+            "local": true
+          },
+          {
+            "bytes": 12507518976,
+            "local": false
+          },
+          {
+            "bytes": 257949696,
+            "local": true
+          }
+        ],
+        "memoria_compartida_maxima": 49152,
+        "nombre": "NVIDIA GeForce RTX 3070",
+        "rtx_3070": true,
+        "shader_float16": true,
+        "subgrupo": 32,
+        "tipo": "discreta",
+        "vendor_id": "0x10de"
+      },
+      {
+        "api": "1.4.305",
+        "controlador": "llvmpipe Mesa 25.0.7-2+deb13u1 (LLVM 19.1.7)",
+        "cooperative_matrix": false,
+        "device_id": "0x0000",
+        "heaps": [
+          {
+            "bytes": 16676691968,
+            "local": true
+          }
+        ],
+        "memoria_compartida_maxima": 32768,
+        "nombre": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "rtx_3070": false,
+        "shader_float16": true,
+        "subgrupo": 8,
+        "tipo": "cpu",
+        "vendor_id": "0x10005"
+      }
+    ],
+    "error": null
+  }
+}

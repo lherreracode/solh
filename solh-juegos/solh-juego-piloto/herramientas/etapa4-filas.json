@@ -1,0 +1,154 @@
+{
+  "fuente": "originales/etapa4-bombarderos.png",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "b1vuelo",
+      "x0": 0,
+      "y0": 0,
+      "x1": 385,
+      "y1": 240,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b1giro",
+      "x0": 385,
+      "y0": 0,
+      "x1": 922,
+      "y1": 240,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b1dano",
+      "x0": 922,
+      "y0": 0,
+      "x1": 1192,
+      "y1": 240,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b1expl",
+      "x0": 1192,
+      "y0": 0,
+      "x1": 1536,
+      "y1": 240,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b2vuelo",
+      "x0": 0,
+      "y0": 250,
+      "x1": 385,
+      "y1": 490,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b2giro",
+      "x0": 385,
+      "y0": 250,
+      "x1": 922,
+      "y1": 490,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b2dano",
+      "x0": 922,
+      "y0": 250,
+      "x1": 1192,
+      "y1": 490,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b2expl",
+      "x0": 1192,
+      "y0": 250,
+      "x1": 1536,
+      "y1": 490,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b3vuelo",
+      "x0": 0,
+      "y0": 500,
+      "x1": 385,
+      "y1": 735,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b3giro",
+      "x0": 385,
+      "y0": 500,
+      "x1": 922,
+      "y1": 735,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b3dano",
+      "x0": 922,
+      "y0": 500,
+      "x1": 1192,
+      "y1": 735,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b3expl",
+      "x0": 1192,
+      "y0": 500,
+      "x1": 1536,
+      "y1": 735,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b4vuelo",
+      "x0": 0,
+      "y0": 745,
+      "x1": 385,
+      "y1": 1000,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b4giro",
+      "x0": 385,
+      "y0": 745,
+      "x1": 922,
+      "y1": 1000,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b4dano",
+      "x0": 922,
+      "y0": 745,
+      "x1": 1192,
+      "y1": 1000,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b4expl",
+      "x0": 1192,
+      "y0": 745,
+      "x1": 1536,
+      "y1": 1000,
+      "cuadros": 5
+    }
+  ]
+}

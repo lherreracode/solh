@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "m11-centinela",
+  "nombre": "Centinela",
+  "nivel": 13,
+  "capitulo": "desierto",
+  "tipo": "tren",
+  "etapa13": true,
+  "tamano": {
+    "w": 72,
+    "h": 30
+  },
+  "aviso": 28,
+  "movimiento": "linea",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "locomotora",
+      "nombre": "Locomotora",
+      "dx": 0,
+      "dy": 10,
+      "w": 16,
+      "h": 12,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "body",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 10,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "vagon1",
+      "nombre": "Vagón 1",
+      "dx": -20,
+      "dy": -4,
+      "w": 16,
+      "h": 12,
+      "hp": 22,
+      "puntos": 1500,
+      "sprite": "components",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -20,
+        "dy": -4,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "vagon2",
+      "nombre": "Vagón 2",
+      "dx": 0,
+      "dy": -4,
+      "w": 16,
+      "h": 12,
+      "hp": 22,
+      "puntos": 1500,
+      "sprite": "components",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -4,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "vagon3",
+      "nombre": "Vagón 3",
+      "dx": 20,
+      "dy": -4,
+      "w": 16,
+      "h": 12,
+      "hp": 22,
+      "puntos": 1500,
+      "sprite": "components",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 20,
+        "dy": -4,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "defensas",
+      "nombre": "Módulos defensivos",
+      "dx": 0,
+      "dy": 4,
+      "w": 14,
+      "h": 8,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "turrets",
+      "ancla": [
+        7,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 4,
+        "w": 14,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 58,
+      "movimiento": "linea",
+      "patrones": [
+        "lateral",
+        "coordinado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 40,
+      "movimiento": "linea",
+      "patrones": [
+        "coordinado",
+        "secuencial",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 10500,
+    "premio": "P",
+    "componentes": 1500
+  },
+  "efectos": [
+    "chispas",
+    "vapor"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 13; recorre una vía propia, nunca dibujada en el fondo",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

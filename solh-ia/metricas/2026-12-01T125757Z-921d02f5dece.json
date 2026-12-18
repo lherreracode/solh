@@ -1,0 +1,78 @@
+{
+  "fecha": "2026-12-01T12:57:57Z",
+  "version": "1.4.11",
+  "commit": "921d02f5dece",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.local/share/solh-ia/modelos/TinyLlama--TinyLlama-1.1B-Chat-v1.0/fe8a4ea1ffedaf415f4da2f062534de366a451e6/",
+    "descarga": {
+      "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "archivos": [
+        {
+          "ruta": "config.json",
+          "tamano": 608,
+          "git": "4ea05f1bc289d48ba9b92eea2f58ad8acd3dce5d"
+        },
+        {
+          "ruta": "generation_config.json",
+          "tamano": 124,
+          "git": "768e95e5b4dada726d7631277a4a87ecbb236f70"
+        },
+        {
+          "ruta": "model.safetensors",
+          "tamano": 2200119864,
+          "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933",
+          "git": "2590fdb91785d0aba3e45388b12cf95f5f29a219"
+        },
+        {
+          "ruta": "tokenizer.json",
+          "tamano": 1842767,
+          "git": "a6e931b92caff4c79c5c56282f1e89569a0ae558"
+        },
+        {
+          "ruta": "tokenizer_config.json",
+          "tamano": 1289,
+          "git": "fa96b85858f4053b0142a18e2b09dbe94e3fae46"
+        }
+      ],
+      "descargado": 1796128743
+    },
+    "capas": 22,
+    "hidden": 2048,
+    "vocab": 32000,
+    "bytes_pesos": 2200096768,
+    "carga_ms": 1685.71
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      293.89,
+      287.48,
+      298.57
+    ],
+    "mediana_ms": 293.89,
+    "tokens_s": 1742.15
+  },
+  "decode": {
+    "mediana_ms": 8.78,
+    "p10_ms": 8.51,
+    "p90_ms": 8.87,
+    "tokens_s": 113.93,
+    "grabar_mediana_ms": 3.56,
+    "bytes_por_token": 2069024768,
+    "gb_s_efectivos": 235.72
+  },
+  "perfil": null
+}

@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "id": "b02-coloso",
+  "nombre": "Coloso",
+  "encuentro": "El coloso de la selva",
+  "descripcion": "Fortaleza terrestre móvil con grandes orugas, blindaje verde militar y estructuras mecánicas.",
+  "nivel": 10,
+  "capitulo": "selva",
+  "tipo": "fortaleza",
+  "etapa14": true,
+  "tamano": {
+    "w": 78,
+    "h": 48
+  },
+  "aviso": 34,
+  "movimiento": "tierra",
+  "velocidad": 0.55,
+  "anclas": {
+    "nariz": [
+      0,
+      22
+    ],
+    "reactor": [
+      0,
+      -8
+    ],
+    "nucleo": [
+      0,
+      -8
+    ]
+  },
+  "estados": [
+    "esperando",
+    "advertencia",
+    "entrada",
+    "presentacion",
+    "preparacion",
+    "combate",
+    "transicionFase",
+    "transformacion",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "finalizacionNivel",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "advertencia": {
+      "archivo": "advertencia.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "preparacion": {
+      "archivo": "preparacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transformacion": {
+      "archivo": "transformacion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 4,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "finalizacionNivel": {
+      "archivo": "finalizacionNivel.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaCasco": {
+      "archivo": "capa-casco.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaTorretas": {
+      "archivo": "capa-torretas.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaMotores": {
+      "archivo": "capa-motores.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaNucleo": {
+      "archivo": "capa-nucleo.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaEscudo": {
+      "archivo": "capa-escudo.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaDanos": {
+      "archivo": "capa-danos.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "capas": [
+    "casco",
+    "torretas",
+    "motores",
+    "nucleo",
+    "escudo",
+    "danos"
+  ],
+  "componentes": [
+    {
+      "id": "torreta1",
+      "nombre": "Torreta 1",
+      "dx": -26,
+      "dy": 10,
+      "w": 12,
+      "h": 12,
+      "hp": 32,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -26,
+        "dy": 10,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta2",
+      "nombre": "Torreta 2",
+      "dx": 26,
+      "dy": 10,
+      "w": 12,
+      "h": 12,
+      "hp": 32,
+      "puntos": 2200,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 26,
+        "dy": 10,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta3",
+      "nombre": "Torreta 3",
+      "dx": -26,
+      "dy": -12,
+      "w": 12,
+      "h": 12,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -26,
+        "dy": -12,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torreta4",
+      "nombre": "Torreta 4",
+      "dx": 26,
+      "dy": -12,
+      "w": 12,
+      "h": 12,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 26,
+        "dy": -12,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "orugaIzq",
+      "nombre": "Oruga principal izquierda",
+      "dx": -32,
+      "dy": 0,
+      "w": 12,
+      "h": 32,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "components",
+      "ancla": [
+        6,
+        16
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -32,
+        "dy": 0,
+        "w": 12,
+        "h": 32
+      }
+    },
+    {
+      "id": "orugaDer",
+      "nombre": "Oruga principal derecha",
+      "dx": 32,
+      "dy": 0,
+      "w": 12,
+      "h": 32,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "components",
+      "ancla": [
+        6,
+        16
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 32,
+        "dy": 0,
+        "w": 12,
+        "h": 32
+      }
+    },
+    {
+      "id": "moduloIzq",
+      "nombre": "Módulo de armamento izquierdo",
+      "dx": -16,
+      "dy": -8,
+      "w": 14,
+      "h": 12,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "components",
+      "ancla": [
+        7,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "fragmentada",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 1,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": -16,
+        "dy": -8,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "moduloDer",
+      "nombre": "Módulo de armamento derecho",
+      "dx": 16,
+      "dy": -8,
+      "w": 14,
+      "h": 12,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "components",
+      "ancla": [
+        7,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "fragmentada",
+      "blindaje": 0,
+      "visible": true,
+      "apareceEnFase": 1,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 16,
+        "dy": -8,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "generador",
+      "nombre": "Generador",
+      "dx": 0,
+      "dy": -8,
+      "w": 16,
+      "h": 14,
+      "hp": 42,
+      "puntos": 2800,
+      "sprite": "components",
+      "ancla": [
+        8,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "blindaje": 6,
+      "visible": true,
+      "apareceEnFase": 2,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 16,
+        "h": 14
+      }
+    },
+    {
+      "id": "nucleoCentral",
+      "nombre": "Núcleo central",
+      "dx": 0,
+      "dy": 0,
+      "w": 16,
+      "h": 16,
+      "hp": 46,
+      "puntos": 3000,
+      "sprite": "core",
+      "ancla": [
+        8,
+        8
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "blindaje": 8,
+      "visible": true,
+      "apareceEnFase": 0,
+      "dependencias": [],
+      "animacion": "combate",
+      "efectos": [],
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "puntosDebiles": [
+    {
+      "id": "reactor",
+      "dx": 0,
+      "dy": -8,
+      "w": 12,
+      "h": 12,
+      "multiplicador": 2,
+      "desdeFase": 2,
+      "hastaFase": 99,
+      "componente": "generador",
+      "indicador": "reactor"
+    },
+    {
+      "id": "nucleoExpuesto",
+      "dx": 0,
+      "dy": 0,
+      "w": 12,
+      "h": 12,
+      "multiplicador": 1.75,
+      "desdeFase": 3,
+      "hastaFase": 99,
+      "componente": "nucleoCentral",
+      "indicador": "nucleo"
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.75,
+      "nombre": "Fortaleza blindada",
+      "cadencia": 58,
+      "movimiento": "tierra",
+      "patrones": [
+        "apuntado",
+        "alternado",
+        "frontal"
+      ]
+    },
+    {
+      "hasta": 0.5,
+      "nombre": "Defensa perimetral",
+      "cadencia": 46,
+      "movimiento": "tierra",
+      "patrones": [
+        "lateral",
+        "cruzado",
+        "fragmentada",
+        "secuencial"
+      ]
+    },
+    {
+      "hasta": 0.25,
+      "nombre": "Reactor activo",
+      "cadencia": 36,
+      "movimiento": "tierra",
+      "patrones": [
+        "energia",
+        "laser",
+        "abanico",
+        "circular"
+      ],
+      "transformacion": 1,
+      "avisoLargo": true
+    },
+    {
+      "hasta": 0,
+      "nombre": "Colapso estructural",
+      "cadencia": 28,
+      "movimiento": "lento",
+      "patrones": [
+        "laser",
+        "fragmentada",
+        "pesado",
+        "rafaga"
+      ],
+      "humo": true
+    }
+  ],
+  "transformaciones": {
+    "2": {
+      "nombre": "Compartimientos abiertos",
+      "duracion": 60,
+      "w": 84,
+      "h": 52,
+      "patrones": [
+        "energia",
+        "laser",
+        "abanico"
+      ]
+    }
+  },
+  "escudo": null,
+  "eventos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:combate",
+    "jefe:fase",
+    "jefe:transformacion",
+    "jefe:critico",
+    "jefe:componente",
+    "jefe:derrota"
+  ],
+  "musica": "jefe:musica:b02-coloso",
+  "sonidos": [
+    "jefe:advertencia",
+    "jefe:entrada",
+    "jefe:transformacion",
+    "jefe:componente",
+    "jefe:derrota"
+  ],
+  "efectos": [
+    "polvo",
+    "fragmentos",
+    "explosionesTerrestres",
+    "humoIntenso",
+    "ondaExpansiva"
+  ],
+  "recompensas": {
+    "puntos": 32000,
+    "premio": "V",
+    "componentes": 2800,
+    "rendimiento": true,
+    "capitulo": "selva"
+  },
+  "aparicion": "al terminar el scroll del nivel 10; ocupa solo caminos y plataformas compatibles",
+  "finalizacion": "colapso de estructuras y destrucción progresiva del núcleo",
+  "destruccion": {
+    "duracion": 14,
+    "pasos": [
+      "desactivarArmamento",
+      "destruirOrugas",
+      "perderTorretas",
+      "colapsoEstructuras",
+      "explosionesInternas",
+      "humoIntenso",
+      "fragmentos",
+      "destruccionNucleo",
+      "explosionFinal",
+      "recuperacion"
+    ]
+  },
+  "fuente": "originals/poseidon.png | coloso.png | anubis.png | omega.png (referencias del ZIP: fondo y efectos incorporados; no son sprites definitivos)"
+}

@@ -1,0 +1,180 @@
+{
+  "fuente": "originales/etapa2-escoltas.png",
+  "nota": "Lámina de las escoltas (1536×1024, sin rótulos): filas identificadas a la vista. La fila 5 («descenso») tiene el avión dado vuelta y no se usa.",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "normal",
+      "x0": 40,
+      "y0": 8,
+      "x1": 800,
+      "y1": 142,
+      "cuadros": 4
+    },
+    {
+      "nombre": "izquierda",
+      "x0": 40,
+      "y0": 155,
+      "x1": 800,
+      "y1": 278,
+      "cuadros": 4
+    },
+    {
+      "nombre": "derecha",
+      "x0": 40,
+      "y0": 292,
+      "x1": 800,
+      "y1": 412,
+      "cuadros": 4
+    },
+    {
+      "nombre": "ascenso",
+      "x0": 40,
+      "y0": 425,
+      "x1": 800,
+      "y1": 544,
+      "cuadros": 4
+    },
+    {
+      "nombre": "descenso",
+      "x0": 40,
+      "y0": 549,
+      "x1": 800,
+      "y1": 658,
+      "cuadros": 4
+    },
+    {
+      "nombre": "disparo",
+      "x0": 40,
+      "y0": 662,
+      "x1": 800,
+      "y1": 767,
+      "cuadros": 4
+    },
+    {
+      "nombre": "dano",
+      "x0": 40,
+      "y0": 766,
+      "x1": 800,
+      "y1": 893,
+      "cuadros": 4
+    },
+    {
+      "nombre": "destruccion",
+      "x0": 40,
+      "y0": 898,
+      "x1": 1500,
+      "y1": 1020,
+      "cuadros": 8
+    }
+  ],
+  "salida": {
+    "carpeta": "ui/piloto/sprites/escorts",
+    "referencia": "normal",
+    "anchoAvion": 26,
+    "atlas": [
+      {
+        "archivo": "escort.png",
+        "celda": 32,
+        "filas": [
+          "normal",
+          "izquierda",
+          "derecha",
+          "ascenso",
+          "disparo",
+          "dano"
+        ],
+        "vistaPrevia": "preview.png"
+      },
+      {
+        "archivo": "destruction.png",
+        "celda": 48,
+        "filas": [
+          "destruccion"
+        ]
+      }
+    ],
+    "animaciones": {
+      "normal": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true
+      },
+      "izquierda": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true,
+        "nota": "un ángulo (giro ~35°): inclinación pronunciada"
+      },
+      "derecha": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true,
+        "nota": "un ángulo (giro ~35°): inclinación pronunciada"
+      },
+      "ascenso": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 4,
+        "ciclo": true
+      },
+      "disparo": {
+        "usar": [
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 2,
+        "ciclo": true,
+        "nota": "fogonazos dibujados en las alas; se muestra mientras dispara"
+      },
+      "dano": {
+        "usar": [
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 4,
+        "ciclo": false,
+        "nota": "comienzo de la caída al ser derribada"
+      },
+      "destruccion": {
+        "usar": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pasosPorCuadro": 5,
+        "ciclo": false
+      }
+    },
+    "notas": [
+      "La fila 5 de la lámina («descenso») tiene el avión dado vuelta (hélice abajo): no se exporta.",
+      "La hélice viene dibujada en cada cuadro: no hay propeller.png aparte (no se duplican hélices).",
+      "No hay fogonazo suelto en la lámina: el disparo usa los cuadros con fogonazo en las alas y el destello procedural; no hay muzzle-flash.png."
+    ]
+  }
+}

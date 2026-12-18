@@ -1,0 +1,10 @@
+[Unit]
+Description=Carpetas de desarrollo de SOLH
+ConditionKernelCommandLine=solh.dev=1
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/mount -t 9p -o trans=virtio,version=9p2000.L,cache=none,ro,nosuid,nodev,noexec solh-shell /mnt/solh-shell
+ExecStart=/usr/bin/mount -t 9p -o trans=virtio,version=9p2000.L,cache=none,ro,nosuid,nodev solh-runtime /mnt/solh-runtime

@@ -1,0 +1,13 @@
+{
+  "id": "oficina",
+  "nombre": "Motor de oficina",
+  "icono": "documentos",
+  "version": "1.4.4",
+  "modulo": "apps/oficina/servicio.js",
+  "servicio": {
+    "ejecutable": "/usr/bin/solh-oficina",
+    "prefijos": [
+      "/api/documentos"
+    ]
+  }
+}

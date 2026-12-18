@@ -1,0 +1,2 @@
+# Conectar y cortar la VPN de SOLH. Solo el ayudante del propio paquete, que valida cada argumento y arma él mismo la orden de openconnect.
+%sudo ALL=(root) NOPASSWD: /usr/bin/solh-vpn ayudante conectar *, /usr/bin/solh-vpn ayudante desconectar

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "shared",
+  "piezas": [
+    "body",
+    "turrets",
+    "engines",
+    "components",
+    "core",
+    "shield"
+  ],
+  "estados": [
+    "intacto",
+    "blindado",
+    "danado",
+    "destruido"
+  ],
+  "nota": "Piezas reutilizables por los cuatro jefes; el estado real lo guarda mundo.js en cada componente."
+}

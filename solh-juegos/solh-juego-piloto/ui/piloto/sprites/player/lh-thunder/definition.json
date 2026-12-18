@@ -1,0 +1,27 @@
+{
+  "id": "lh-thunder",
+  "nombre": "LH-02 Thunder",
+  "descripcion": "Bimotor azul eléctrico y plateado: dos turbinas, alas rectas y cola doble. Veloz y estable.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 10,
+    "h": 9
+  },
+  "tamano": {
+    "w": 22,
+    "h": 24
+  },
+  "color": "#2e8fe6",
+  "motores": "dos turbinas gemelas",
+  "sonidos": [
+    "disparo",
+    "rizo",
+    "habilidad",
+    "destruccion"
+  ],
+  "estado": "habilitado"
+}

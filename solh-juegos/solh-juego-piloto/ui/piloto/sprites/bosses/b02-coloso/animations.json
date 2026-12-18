@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "fuente": "originals/poseidon.png | coloso.png | anubis.png | omega.png (referencias del ZIP: fondo y efectos incorporados; no son sprites definitivos)",
+  "generadoPor": "herramientas/generar-jefes.mjs + pintar-jefes.py",
+  "celda": 224,
+  "ancla": [
+    112,
+    112
+  ],
+  "escalaDesdeFuente": 2,
+  "escalaDibujo": 1,
+  "estados": [
+    "esperando",
+    "advertencia",
+    "entrada",
+    "presentacion",
+    "preparacion",
+    "combate",
+    "transicionFase",
+    "transformacion",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "finalizacionNivel",
+    "eliminacion"
+  ],
+  "capas": [
+    "casco",
+    "torretas",
+    "motores",
+    "nucleo",
+    "escudo",
+    "danos"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "advertencia": {
+      "archivo": "advertencia.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "preparacion": {
+      "archivo": "preparacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transformacion": {
+      "archivo": "transformacion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 4,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "finalizacionNivel": {
+      "archivo": "finalizacionNivel.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaCasco": {
+      "archivo": "capa-casco.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaTorretas": {
+      "archivo": "capa-torretas.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaMotores": {
+      "archivo": "capa-motores.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaNucleo": {
+      "archivo": "capa-nucleo.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaEscudo": {
+      "archivo": "capa-escudo.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "capaDanos": {
+      "archivo": "capa-danos.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  }
+}

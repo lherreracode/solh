@@ -1,0 +1,22 @@
+{
+  "id": "shared",
+  "nombre": "Recursos compartidos de la etapa 15",
+  "descripcion": "Capas reutilizables para propulsión, escudo, camuflaje y energía de los seis aviones.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 8,
+    "h": 8
+  },
+  "tamano": {
+    "w": 18,
+    "h": 22
+  },
+  "color": "#38a9d8",
+  "motores": "comunes",
+  "sonidos": [],
+  "estado": "habilitado"
+}

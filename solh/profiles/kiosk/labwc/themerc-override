@@ -1,0 +1,3 @@
+!! Ajustes de labwc sobre el tema de SOLH (profiles/kiosk/labwc/tema, que trae solh-base en /usr/share/themes/SOLH/openbox-3).
+!! labwc no admite `padding.height` del formato de Openbox (avisa en el registro) y calcula la barra con otra clave: se repone aquí para que la barra siga siendo «más alta».
+window.titlebar.padding.height: 4

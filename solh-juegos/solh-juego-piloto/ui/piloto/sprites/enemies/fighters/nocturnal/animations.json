@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa3-caza-nocturno.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa3-nocturno.json",
+  "celda": 64,
+  "escalaDesdeFuente": 0.1899,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": true
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false
+    }
+  },
+  "notas": "Hoja aportada por el usuario. Se aprovecha el alfa original con umbral alto para descartar la cuadrícula y los halos de fondo. Se gira 180° para la orientación de los enemigos."
+}

@@ -1,0 +1,151 @@
+#!/bin/sh
+# Si la regla de sudo del paquete no es válida, se quita: un sudoers roto bloquearía a sudo entero.
+set -e
+if [ "$1" = configure ] && [ -f /etc/sudoers.d/solh-admin ]; then
+    if command -v visudo >/dev/null 2>&1 && ! visudo -cf /etc/sudoers.d/solh-admin >/dev/null 2>&1; then
+        rm -f /etc/sudoers.d/solh-admin
+        echo "solh-base: se quitó una regla de sudo no válida." >&2
+    fi
+fi
+# Desde que las tareas de administrador son solh-admin, sudoers ya no menciona solh-sesion. Se quitan las reglas viejas: la del paquete anterior
+# (solh-sesion) y las que dejaba la imagen (solh-tienda, solh-drivers, solh-impresoras), solo si siguen siendo las de SOLH. Las nuevas están en
+# /etc/sudoers.d/solh-admin, así que la Tienda sigue andando.
+if [ "$1" = configure ] && [ -f /etc/sudoers.d/solh-admin ]; then
+    for viejo in solh-sesion solh-tienda solh-drivers solh-impresoras; do
+        f=/etc/sudoers.d/$viejo
+        if [ -f "$f" ] && grep -q '/usr/local/bin/solh-sesion' "$f" && ! grep -v '^#' "$f" | grep -v '/usr/local/bin/solh-sesion\|getty@tty1' | grep -q '[^[:space:]]'; then
+            rm -f "$f"
+        fi
+    done
+fi
+# El gancho de kernel del USB (raíz cifrada) apuntaba a solh-sesion; ahora es de solh-admin.
+if [ "$1" = configure ] && [ -L /etc/kernel/postinst.d/zz-solh-esp ] && [ "$(readlink /etc/kernel/postinst.d/zz-solh-esp)" = /usr/local/bin/solh-sesion ]; then
+    ln -sf /usr/local/sbin/solh-admin /etc/kernel/postinst.d/zz-solh-esp
+fi
+# yt-dlp de trixie-backports: el de trixie (2025.04.30) ya no puede con YouTube y Debian estable no lo actualiza. Las imágenes nuevas ya lo traen (scripts/build-debian.sh);
+# un equipo ya instalado lo recibe aquí. Se habilita backports en un archivo propio (sin tocar sources.list) solo si todavía no está en ninguna fuente, y se fija
+# únicamente yt-dlp a backports: nada más se instala ni se actualiza desde ahí. No se llama a apt (dpkg está en uso): yt-dlp se actualiza en la próxima
+# actualización (Tienda → Actualizar todo). Solo en Debian 13 (trixie): en otra versión el repositorio sería otro.
+if [ "$1" = configure ] && [ -r /etc/os-release ] && grep -qx 'VERSION_CODENAME=trixie' /etc/os-release; then
+    if ! grep -rqs --include='*.list' --include='*.sources' 'trixie-backports' /etc/apt/sources.list /etc/apt/sources.list.d; then
+        mkdir -p /etc/apt/sources.list.d
+        cat > /etc/apt/sources.list.d/solh-backports.sources <<'FUENTE'
+# Agregado por solh-base: de aquí solo sale yt-dlp (ver /etc/apt/preferences.d/solh-yt-dlp).
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie-backports
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+FUENTE
+    fi
+    mkdir -p /etc/apt/preferences.d
+    printf 'Package: yt-dlp\nPin: release n=trixie-backports\nPin-Priority: 500\n' > /etc/apt/preferences.d/solh-yt-dlp
+fi
+# Docker sin root (rootless). Antes el usuario solh estaba en el grupo docker, que equivale a root sin contraseña: cualquier programa que corriera como
+# solh (un agente de IA, un paquete de npm, una página que explotara el navegador) podía hacerse root con `docker run -v /:/h`. Ahora cada usuario tiene
+# su propio motor (docker-rootless.socket, unidad de usuario habilitada para todos) y el del sistema queda apagado. Las imágenes y contenedores del motor
+# del sistema siguen en /var/lib/docker (no se borra nada); el motor nuevo guarda los suyos en ~/.local/share/docker.
+if [ "$1" = configure ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl --global enable docker-rootless.socket >/dev/null 2>&1 || true
+    systemctl disable docker.socket docker.service containerd.service >/dev/null 2>&1 || true
+    if id -nG solh 2>/dev/null | tr ' ' '\n' | grep -qx docker; then
+        gpasswd -d solh docker >/dev/null 2>&1 || true
+        echo "solh-base: Docker pasa a funcionar sin root; el usuario solh ya no está en el grupo docker (vale desde el próximo inicio de sesión)." >&2
+    fi
+fi
+# Actualizaciones de seguridad automáticas: las imágenes anteriores deshabilitaban los temporizadores de apt. Se activan una sola vez (la marca), para
+# no deshacer en cada actualización la decisión de quien los apague después. Sin systemd en marcha (construcción de la imagen) basta con habilitarlos.
+if [ "$1" = configure ] && command -v systemctl >/dev/null 2>&1 && [ ! -e /var/lib/solh/actualizaciones-automaticas ]; then
+    if systemctl enable apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1; then
+        mkdir -p /var/lib/solh
+        : > /var/lib/solh/actualizaciones-automaticas
+        if [ -d /run/systemd/system ]; then
+            systemctl start --no-block apt-daily.timer apt-daily-upgrade.timer >/dev/null 2>&1 || true
+        fi
+    else
+        echo "solh-base: no se pudieron activar las actualizaciones de seguridad automáticas." >&2
+    fi
+fi
+# Cortafuegos (entrada denegada por omisión). Se habilita una sola vez (la marca), para respetar a quien lo apague después. Si en ese momento SSH ya
+# estaba habilitado, su puerto queda abierto: quien entra por la red no se queda afuera.
+if [ "$1" = configure ] && command -v systemctl >/dev/null 2>&1; then
+    mkdir -p /etc/solh/nftables.d
+    if [ ! -e /var/lib/solh/cortafuegos ]; then
+        if systemctl is-enabled --quiet ssh.service 2>/dev/null || systemctl is-enabled --quiet ssh.socket 2>/dev/null; then
+            printf 'tcp dport 22 accept\n' > /etc/solh/nftables.d/ssh.nft
+        fi
+        if systemctl enable nftables.service >/dev/null 2>&1; then
+            mkdir -p /var/lib/solh
+            : > /var/lib/solh/cortafuegos
+        else
+            echo "solh-base: no se pudo habilitar el cortafuegos." >&2
+        fi
+    fi
+    if [ -d /run/systemd/system ] && systemctl is-enabled --quiet nftables.service 2>/dev/null; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        systemctl reload-or-restart nftables.service >/dev/null 2>&1 || echo "solh-base: no se pudo cargar el cortafuegos (journalctl -u nftables)." >&2
+    fi
+fi
+# Ajustes del kernel (/usr/lib/sysctl.d/90-solh-endurecer.conf): se aplican ya; en el próximo arranque los carga systemd.
+if [ "$1" = configure ] && [ -d /run/systemd/system ] && [ -x /usr/lib/systemd/systemd-sysctl ]; then
+    /usr/lib/systemd/systemd-sysctl >/dev/null 2>&1 || true
+fi
+# GRUB: el grub.cfg de la raíz es de SOLH (directo, con splash y la raíz rw). Cualquier paquete de GRUB de Debian (libguestfs-tools arrastra grub-common;
+# construir.sh --usb pide grub-efi-amd64-*) y el gancho de kernel zz-update-grub corren update-grub, que lo pisaba con el de Debian: menú, sin splash y la
+# raíz ro (WhatsApp y demás dejan de andar). Se desvía update-grub a update-grub.debian y en su lugar queda solh-admin, que solo vuelve a poner el de SOLH
+# (sesion/src/grub.rs). Vale aunque GRUB todavía no esté instalado: dpkg instalará el de Debian directamente en el nombre desviado.
+if [ "$1" = configure ] && command -v dpkg-divert >/dev/null 2>&1; then
+    dpkg-divert --package solh-base --divert /usr/sbin/update-grub.debian --rename --add /usr/sbin/update-grub >/dev/null
+    ln -sf /usr/local/sbin/solh-admin /usr/sbin/update-grub
+    # Repara el equipo si ya se lo habían pisado (solo toca una raíz SOLH-RAIZ sin cifrar; nunca hace fallar la instalación).
+    /usr/local/sbin/solh-admin grub reparar || true
+fi
+# Equipos enlazados, carpeta compartida (sesion/src/enlace.rs): el otro equipo entra como solh-compartido, sin consola, solo por SFTP y encerrado
+# en /srv/solh-compartido (sshd exige que sea de root y que nadie más pueda escribir). La cuenta queda bloqueada: solo `solh-admin enlace carpeta`
+# le pone la clave acordada en la unión, y cerrar la carpeta la vuelve a bloquear. La carpeta de verdad es Compartido, del grupo solh-compartido
+# (setgid y ACL por omisión: lo que cree cualquiera de los dos lo puede editar el otro); solh entra al grupo y la ve en ~/Compartido, que es un enlace
+# a ella (solhd/src/rutas.rs deja modificar esa ruta). Nunca un montaje de root sobre una ruta de la carpeta personal: el usuario podría reemplazarla por
+# un enlace a una carpeta vacía de root y obtener root en el siguiente arranque.
+carpeta_compartida() {
+    if ! getent passwd solh-compartido >/dev/null; then
+        useradd --system --user-group --no-create-home --home-dir /srv/solh-compartido --shell /usr/sbin/nologin \
+            --comment "SOLH carpeta compartida de Equipos enlazados" solh-compartido || return 1
+        passwd --quiet -l solh-compartido >/dev/null 2>&1 || true
+    fi
+    install -d -o root -g root -m 0755 /srv/solh-compartido || return 1
+    install -d -o solh-compartido -g solh-compartido -m 2775 /srv/solh-compartido/Compartido || return 1
+    setfacl -d -m u::rwx,g::rwx,o::rx /srv/solh-compartido/Compartido 2>/dev/null || true
+    # The desktop account is the first user (uid 1000): solh on the live USB, or the name chosen in the installer.
+    usuario=$(getent passwd 1000 | cut -d: -f1)
+    if [ -n "$usuario" ]; then
+        usermod -a -G solh-compartido "$usuario" || return 1
+        casa=$(getent passwd "$usuario" | cut -d: -f6)
+        # Una versión anterior de este paquete montaba la carpeta con una unidad de systemd: se quita (la unidad es de root y su ruta es del usuario).
+        if command -v systemd-escape >/dev/null 2>&1; then
+            unidad=$(systemd-escape -p --suffix=mount "$casa/Compartido")
+            if [ -f "/etc/systemd/system/$unidad" ] && grep -q '^# SOLH (postinst de solh-base)' "/etc/systemd/system/$unidad"; then
+                systemctl disable --now "$unidad" >/dev/null 2>&1 || true
+                mountpoint -q "$casa/Compartido" && umount "$casa/Compartido" || true
+                rm -f "/etc/systemd/system/$unidad" "/etc/systemd/system/local-fs.target.wants/$unidad"
+                [ -d /run/systemd/system ] && systemctl daemon-reload || true
+            fi
+        fi
+        destino=/srv/solh-compartido/Compartido
+        if [ -L "$casa/Compartido" ]; then
+            :   # ya es un enlace (no se pisa uno que el usuario haya apuntado a otro lado)
+        elif [ -d "$casa/Compartido" ] && [ -z "$(ls -A "$casa/Compartido")" ] && ! mountpoint -q "$casa/Compartido"; then
+            rmdir "$casa/Compartido" && ln -s "$destino" "$casa/Compartido" && chown -h "$usuario:$usuario" "$casa/Compartido"
+        elif [ ! -e "$casa/Compartido" ] && [ -d "$casa" ]; then
+            ln -s "$destino" "$casa/Compartido"
+            chown -h "$usuario:$usuario" "$casa/Compartido"
+        else
+            echo "solh-base: $casa/Compartido ya existe y no está vacía; la carpeta compartida queda en $destino." >&2
+        fi
+    fi
+}
+# Esta parte nunca puede dejar a solh-base a medio configurar (con `set -e`, un fallo aquí rompería dpkg y apt en todo el equipo): si falla, el paquete
+# queda instalado, Equipos enlazados no ofrece la carpeta y se avisa cómo reintentarlo.
+if [ "$1" = configure ]; then
+    carpeta_compartida || echo "solh-base: no se pudo preparar la carpeta compartida de Equipos enlazados; el resto del paquete quedó instalado. Para reintentarlo: sudo dpkg-reconfigure solh-base" >&2
+fi
+exit 0

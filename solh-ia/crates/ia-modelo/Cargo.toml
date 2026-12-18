@@ -1,0 +1,20 @@
+[package]
+name = "ia-modelo"
+version = "0.1.0"
+edition = "2021"
+description = "Modelos de IA LH: carga de pesos a la GPU (M3), Qwen2 (M5) y KV cache (M6)"
+
+[dependencies]
+ia-safetensors = { path = "../safetensors" }
+ia-tensor = { path = "../ia-tensor" }
+ia-vulkan = { path = "../ia-vulkan" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+ia-tokenizador = { path = "../ia-tokenizador" }
+sha2 = "0.10"
+
+[lints]
+workspace = true

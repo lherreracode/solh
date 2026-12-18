@@ -1,0 +1,17 @@
+{
+  "id": "bd",
+  "nombre": "Bases de datos",
+  "icono": "db",
+  "color": [
+    "#f7a93a",
+    "#cf7a12"
+  ],
+  "version": "1.4.14",
+  "modulo": "apps/bd/bd.js",
+  "css": [
+    "apps/bd/bd.css"
+  ],
+  "servicio": {
+    "ejecutable": "/usr/bin/solh-bd"
+  }
+}

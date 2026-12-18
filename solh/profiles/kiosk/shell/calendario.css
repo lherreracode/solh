@@ -1,0 +1,87 @@
+/* SOLH · Calendario: vista mensual local, sin dependencias y sin red. */
+.ca { container-type: inline-size; display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--bg); color: var(--texto); }
+
+.ca-barra { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 11px; border-bottom: 1px solid var(--borde); background: var(--barra); }
+.ca-titulo { flex: 0 0 auto; min-width: 150px; margin: 0; font-size: 15px; text-transform: capitalize; }
+.ca-empuje { flex: 1; }
+.ca-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--borde); border-radius: 7px; background: var(--barra); color: var(--texto); white-space: nowrap; }
+.ca-btn:hover { background: var(--hover); }
+.ca-btn .ico { width: 15px; height: 15px; }
+.ca-btn.icono { width: 30px; padding: 0; justify-content: center; }
+.ca-btn.principal { border-color: transparent; background: var(--acento); color: var(--acento-texto); font-weight: 600; }
+.ca-btn.principal:hover { filter: brightness(1.08); }
+
+.ca-semana { display: grid; flex: none; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 6px 8px 4px; color: var(--suave); font-size: 11px; text-align: center; }
+.ca-rejilla { display: grid; flex: 1; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 2px; min-height: 0; padding: 0 8px 8px; overflow: auto; }
+.ca-dia { display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 66px; padding: 4px 5px; border: 1px solid var(--borde); border-radius: 7px; background: var(--panel-bg); color: var(--texto); text-align: left; overflow: hidden; }
+.ca-dia:hover { border-color: var(--acento); }
+.ca-dia.otro-mes { opacity: .45; }
+.ca-dia.hoy { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+.ca-dia-num { flex: none; font-size: 11px; font-weight: 600; }
+.ca-dia-cabecera { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 3px; }
+.ca-dia-clima { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--acento) 10%, transparent); cursor: pointer; }
+.ca-dia-clima:hover { background: color-mix(in srgb, var(--acento) 23%, transparent); }
+.ca-dia-clima:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.ca-dia-clima .ico { width: 20px; height: 20px; }
+.ca-clima-resumen { display: flex; align-items: center; gap: 16px; padding: 12px 0 20px; }
+.ca-clima-resumen > .ico { width: 56px; height: 56px; }
+.ca-clima-resumen strong { font-size: 18px; }
+.ca-clima-resumen p { margin: 5px 0 0; color: var(--suave); }
+.ca-clima-datos { margin: 0; }
+.ca-clima-datos > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--borde); }
+.ca-clima-datos dt { color: var(--suave); }
+.ca-clima-datos dd { margin: 0; font-weight: 600; }
+.ca-dia-eventos { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow: hidden; }
+.ca-evento { display: block; max-width: 100%; padding: 2px 5px; border-left: 3px solid var(--acento); border-radius: 4px; background: color-mix(in srgb, var(--acento) 14%, transparent); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ca-evento:hover, .ca-evento:focus-visible { background: color-mix(in srgb, var(--acento) 26%, transparent); outline: none; }
+.ca-evento.todo-dia { border-left-style: double; border-left-width: 5px; }
+
+.ca-estado { flex: none; margin: 0; padding: 0 11px 5px; color: var(--suave); font-size: 11px; }
+.ca-proximos { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-height: 92px; padding: 8px 11px; border-top: 1px solid var(--borde); overflow: auto; font-size: 11px; }
+.ca-proximos > strong { color: var(--suave); }
+.ca-proximo { display: inline-flex; gap: 7px; padding: 3px 7px; border: 1px solid var(--borde); border-radius: 6px; background: var(--panel-bg); color: var(--texto); }
+.ca-proximo:hover { border-color: var(--acento); }
+.ca-proximo span:first-child { color: var(--suave); }
+.ca-proximo-vacio { color: var(--suave); }
+
+.ca-formulario { display: flex; flex-direction: column; gap: 10px; }
+.ca-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ca-campo { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--suave); font-size: 11px; }
+.ca-entrada { width: 100%; height: 32px; padding: 0 9px; border: 1px solid var(--borde); border-radius: 7px; background: var(--bg); color: var(--texto); outline: none; user-select: text; }
+.ca-entrada:focus { border-color: var(--acento); }
+textarea.ca-entrada { height: auto; min-height: 68px; padding: 7px 9px; resize: vertical; font: inherit; line-height: 1.5; }
+.ca-check { display: flex; align-items: center; gap: 7px; color: var(--texto); font-size: 12px; }
+
+@container (max-width: 600px) {
+  .ca-rejilla { grid-template-rows: repeat(6, minmax(56px, 1fr)); }
+  .ca-titulo { min-width: 110px; font-size: 13px; }
+  .ca-dos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Agenda y tablero de trabajos dentro de la misma ventana. */
+.ca-solapas { display: flex; flex: none; gap: 4px; padding: 6px 11px 0; border-bottom: 1px solid var(--borde); background: var(--barra); }
+.ca-solapa { padding: 7px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--suave); }
+.ca-solapa[aria-selected="true"] { border-bottom-color: var(--acento); color: var(--texto); font-weight: 600; }
+.ca-agenda, .ca-trabajos { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.ca-agenda[hidden], .ca-trabajos[hidden] { display: none; }
+.tr-mensaje { flex: none; margin: 0; padding: 4px 11px; color: var(--suave); font-size: 11px; }
+.tr-tablero { display: grid; flex: 1; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 10px; min-height: 0; padding: 8px 11px 11px; overflow: auto; }
+.tr-columna { display: flex; flex-direction: column; min-height: 130px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel-bg); }
+.tr-columna-titulo { flex: none; margin: 0; padding: 10px; border-bottom: 1px solid var(--borde); font-size: 12px; }
+.tr-tarjetas { display: flex; flex-direction: column; gap: 8px; padding: 8px; overflow-y: auto; }
+.tr-tarjeta { flex: none; padding: 10px; border: 1px solid var(--borde); border-radius: 7px; background: var(--bg); overflow-wrap: anywhere; }
+.tr-tarjeta[draggable="true"] { cursor: grab; }
+.tr-tarjeta h4 { margin: 0 0 8px; font-size: 12px; }
+.tr-descripcion { margin: 0 0 10px; color: var(--suave); white-space: pre-wrap; font-size: 11px; }
+.tr-estado { height: 28px; font-size: 11px; }
+.tr-vacia { margin: 4px; color: var(--suave); font-size: 11px; }
+.tr-vinculo { display: block; margin-bottom: 8px; color: var(--acento); font-size: 10px; }
+
+.ca-cumpleanos { display: flex; align-items: center; gap: 5px; border-left-color: #f472b6; }
+.ca-cumpleanos .ico { flex: none; width: 20px; height: 20px; }
+.ca-cumpleanos > span { overflow: hidden; text-overflow: ellipsis; }
+.ca-cumpleanos-detalle p:first-child { font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.ca-cumpleanos-detalle p:last-child { color: var(--suave); }
+.tr-columna.tr-destino { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--panel-bg)); box-shadow: inset 0 0 0 1px var(--acento); }
+.tr-tarjeta.tr-arrastrando { opacity: .5; cursor: grabbing; }
+.tr-tarjeta[draggable="true"] h4::before { content: '⠿'; margin-right: 7px; color: var(--suave); }

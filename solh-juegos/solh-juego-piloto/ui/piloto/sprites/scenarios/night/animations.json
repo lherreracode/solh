@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "generadoPor": "herramientas/etapa12.js",
+  "celda": 64,
+  "animaciones": {
+    "water": {
+      "ciclo": 180,
+      "desplazamiento": [
+        0.22,
+        0.08
+      ]
+    },
+    "waves": {
+      "ciclo": 96,
+      "desplazamiento": [
+        0.38,
+        -0.12
+      ]
+    },
+    "foam": {
+      "ciclo": 72,
+      "desplazamiento": [
+        0.4,
+        0
+      ]
+    },
+    "rain": {
+      "ciclo": 12,
+      "direccion": [
+        -0.6,
+        1
+      ],
+      "estados": [
+        "seca",
+        "ligera",
+        "moderada",
+        "intensa",
+        "disminucion"
+      ],
+      "maximo": 160
+    },
+    "lightning": {
+      "ciclo": 36,
+      "intermitente": true,
+      "intensidad": 0.24,
+      "ramificaciones": 3,
+      "alternativa": "intensidad-reducida",
+      "dano": false
+    },
+    "clouds": {
+      "ciclo": 240,
+      "desplazamiento": [
+        0.3,
+        0.05
+      ]
+    },
+    "reflections": {
+      "ciclo": 180,
+      "reflejo": true,
+      "desplazamiento": [
+        0,
+        0.14
+      ]
+    },
+    "lights": {
+      "ciclo": 96,
+      "intermitente": true
+    },
+    "reflector": {
+      "ciclo": 180,
+      "oscilacion": true,
+      "angulo": 38,
+      "alcance": 96,
+      "intensidad": 0.35,
+      "dano": false
+    }
+  },
+  "transiciones": {
+    "16": {
+      "siguiente": 17,
+      "estilo": "mar-nocturno",
+      "duracion": 90
+    },
+    "17": {
+      "siguiente": 18,
+      "estilo": "tormenta",
+      "duracion": 90
+    },
+    "18": {
+      "siguiente": 19,
+      "estilo": "rayos",
+      "duracion": 90
+    },
+    "19": {
+      "siguiente": 20,
+      "estilo": "ultimo-frente",
+      "duracion": 90
+    },
+    "20": {
+      "siguiente": null,
+      "estilo": "jefe",
+      "duracion": 90
+    }
+  }
+}

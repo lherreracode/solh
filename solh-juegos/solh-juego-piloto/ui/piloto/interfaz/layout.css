@@ -1,0 +1,183 @@
+/* Etapa 16 — estructura HTML real de menús, tarjetas, HUD y diálogos. */
+.lh-interfaz .lh-capa { position: absolute; inset: 0; display: grid; place-items: stretch; }
+.lh-interfaz .lh-pantalla {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lh-espacio-2);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: var(--lh-espacio-3);
+  overflow: auto;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(57, 189, 248, .10), transparent 40%),
+    linear-gradient(160deg, #0C1524 0%, var(--lh-fondo) 65%);
+  z-index: var(--lh-z-menu);
+  animation: lh-entrar var(--lh-duracion-larga) var(--lh-curva) both;
+}
+.lh-interfaz .lh-pantalla[data-saliendo="true"] { animation: lh-salir var(--lh-duracion) var(--lh-curva) both; }
+.lh-interfaz .lh-pantalla[data-tipo="hud"], .lh-interfaz .lh-pantalla[data-tipo="jefes"] {
+  background: none;
+  padding: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--lh-z-hud);
+}
+.lh-interfaz .lh-pantalla[data-tipo="hud"] button, .lh-interfaz .lh-pantalla[data-tipo="jefes"] button { pointer-events: auto; }
+@keyframes lh-entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lh-salir { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+
+.lh-interfaz .lh-cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--lh-espacio-2); flex-wrap: wrap; }
+.lh-interfaz .lh-marca { display: flex; align-items: center; gap: var(--lh-espacio-2); }
+.lh-interfaz .lh-marca img { width: 44px; height: 44px; object-fit: contain; image-rendering: pixelated; }
+.lh-interfaz .lh-marca h1 { margin: 0; line-height: 1.1; }
+.lh-interfaz .lh-marca small { display: block; margin-top: 4px; color: var(--lh-texto-suave); }
+.lh-interfaz .lh-titulo { color: var(--lh-dorado); }
+.lh-interfaz .lh-bloque { display: flex; flex-direction: column; gap: var(--lh-espacio-2); min-height: 0; }
+.lh-interfaz .lh-fila { display: flex; gap: var(--lh-espacio-2); align-items: center; flex-wrap: wrap; }
+.lh-interfaz .lh-crecer { flex: 1 1 auto; min-width: 0; }
+.lh-interfaz .lh-rejilla { display: grid; gap: var(--lh-espacio-2); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-content: start; }
+.lh-interfaz .lh-rejilla-dos { display: grid; gap: var(--lh-espacio-2); grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); flex: none; align-items: start; }
+.lh-interfaz .lh-desplazable { min-height: 0; overflow: auto; padding-right: var(--lh-espacio-1); }
+
+/* Botón */
+.lh-interfaz .lh-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--lh-espacio-1);
+  min-height: 38px; padding: 8px 14px;
+  color: var(--lh-texto); background: var(--lh-panel);
+  border: var(--lh-borde); border-radius: var(--lh-radio-pequeno);
+  font: inherit; cursor: pointer;
+  transition: background var(--lh-duracion) var(--lh-curva), border-color var(--lh-duracion) var(--lh-curva), transform var(--lh-duracion) var(--lh-curva);
+}
+.lh-interfaz .lh-boton:hover:not(:disabled) { background: var(--lh-hover); border-color: var(--lh-dorado); }
+.lh-interfaz .lh-boton:active:not(:disabled) { background: var(--lh-activo); transform: translateY(1px); }
+.lh-interfaz .lh-boton:disabled { opacity: .58; cursor: not-allowed; border-style: dashed; }
+.lh-interfaz .lh-boton--principal { color: #0A101C; background: var(--lh-dorado); border-color: var(--lh-dorado); font-weight: 700; }
+.lh-interfaz .lh-boton--principal:hover:not(:disabled) { background: #F4C85E; }
+.lh-interfaz .lh-boton--secundario { border-color: var(--lh-energia); }
+.lh-interfaz .lh-boton--peligro { border-color: var(--lh-alerta); color: #FFD9D9; }
+.lh-interfaz .lh-boton--menu { justify-content: flex-start; width: 100%; text-align: left; }
+.lh-interfaz .lh-boton--icono { min-width: 36px; padding: 6px; }
+
+/* Panel, tarjeta y tabla */
+.lh-interfaz .lh-panel { background: rgba(20, 36, 58, .92); border: var(--lh-borde); border-radius: var(--lh-radio); padding: var(--lh-espacio-3); box-shadow: var(--lh-sombra-suave); min-width: 0; }
+.lh-interfaz .lh-panel--plano { box-shadow: none; background: rgba(8, 13, 22, .82); }
+.lh-interfaz .lh-tarjeta { display: flex; flex-direction: column; gap: var(--lh-espacio-1); padding: var(--lh-espacio-2); background: var(--lh-panel); border: var(--lh-borde); border-radius: var(--lh-radio); text-align: left; color: var(--lh-texto); font: inherit; min-width: 0; }
+.lh-interfaz .lh-tarjeta[data-seleccionada="true"] { border-color: var(--lh-dorado); box-shadow: inset 0 0 0 1px var(--lh-dorado); }
+.lh-interfaz .lh-tarjeta[data-bloqueada="true"] { opacity: .68; }
+.lh-interfaz .lh-tarjeta img { width: 100%; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.lh-interfaz .lh-tabla { width: 100%; border-collapse: collapse; font-size: var(--lh-tamano-pequeno); }
+.lh-interfaz .lh-tabla th, .lh-interfaz .lh-tabla td { padding: 6px; border-bottom: 1px solid var(--lh-acero); text-align: left; }
+.lh-interfaz .lh-tabla th { color: var(--lh-dorado); font-weight: 600; }
+
+/* Indicadores, barras y medallas */
+.lh-interfaz .lh-indicador { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: var(--lh-borde); border-radius: 999px; background: rgba(8, 13, 22, .7); font-size: var(--lh-tamano-pequeno); color: var(--lh-texto-suave); }
+.lh-interfaz .lh-barra { display: flex; flex-direction: column; gap: 3px; font-size: var(--lh-tamano-pequeno); color: var(--lh-texto-suave); }
+.lh-interfaz .lh-barra__pista { height: 8px; border: 1px solid var(--lh-acero); border-radius: 999px; background: var(--lh-fondo); overflow: hidden; }
+.lh-interfaz .lh-barra__relleno { height: 100%; background: var(--lh-dorado); transition: width var(--lh-duracion) linear; }
+.lh-interfaz .lh-medalla { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--lh-radio-pequeno); border: 1px solid currentColor; font-size: var(--lh-tamano-pequeno); }
+.lh-interfaz .lh-medalla[data-categoria="bronce"] { color: #D59A6A; }
+.lh-interfaz .lh-medalla[data-categoria="plata"] { color: #D6E2EC; }
+.lh-interfaz .lh-medalla[data-categoria="oro"] { color: var(--lh-dorado); }
+.lh-interfaz .lh-medalla[data-categoria="platino"] { color: var(--lh-energia); }
+.lh-interfaz .lh-medalla[data-obtenida="false"] { opacity: .45; border-style: dashed; }
+
+/* Iconos, selector, pestañas, controles y tooltip */
+.lh-interfaz .lh-icono { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.lh-interfaz .lh-selector, .lh-interfaz .lh-control { display: flex; flex-direction: column; gap: 4px; font-size: var(--lh-tamano-pequeno); color: var(--lh-texto-suave); }
+.lh-interfaz select, .lh-interfaz input[type="text"], .lh-interfaz input[type="number"], .lh-interfaz textarea {
+  width: 100%; padding: 7px 8px; color: var(--lh-texto); background: var(--lh-fondo);
+  border: var(--lh-borde); border-radius: var(--lh-radio-pequeno); font: inherit;
+}
+.lh-interfaz input[type="range"] { width: 100%; accent-color: var(--lh-dorado); }
+.lh-interfaz .lh-pestanas { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--lh-acero); }
+.lh-interfaz .lh-pestanas button { padding: 7px 10px; color: var(--lh-texto-suave); background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: var(--lh-radio-pequeno) var(--lh-radio-pequeno) 0 0; cursor: pointer; font: inherit; }
+.lh-interfaz .lh-pestanas button[aria-selected="true"] { color: var(--lh-dorado); background: var(--lh-panel); border-color: var(--lh-acero); }
+.lh-interfaz .lh-tooltip { position: relative; }
+.lh-interfaz .lh-tooltip__caja { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: var(--lh-z-aviso); max-width: 220px; padding: 6px 8px; color: var(--lh-texto); background: var(--lh-fondo); border: var(--lh-borde); border-radius: var(--lh-radio-pequeno); font-size: var(--lh-tamano-pequeno); pointer-events: none; }
+
+/* Navegación lateral / migas */
+.lh-interfaz .lh-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.lh-interfaz .lh-nav button { padding: 5px 9px; color: var(--lh-texto-suave); background: transparent; border: 1px solid var(--lh-acero); border-radius: 999px; cursor: pointer; font-size: var(--lh-tamano-pequeno); }
+.lh-interfaz .lh-nav button[aria-current="page"] { color: var(--lh-dorado); border-color: var(--lh-dorado); }
+
+/* HUD y cartel de jefe: nunca tapan el centro del Canvas. */
+.lh-interfaz .lh-hud { position: absolute; inset: 0; }
+.lh-interfaz .lh-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lh-interfaz .lh-indicador[hidden] { display: none; }
+/* Partida: el lienzo con su proporción 3:4, enmarcado; las bandas a los lados llevan un fondo oscuro con una trama suave. */
+.lh-interfaz .lh-marco-juego {
+  container-type: size; overflow: hidden; place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(40, 70, 120, .28), transparent 65%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .018) 0 2px, transparent 2px 14px),
+    #070b14;
+}
+.lh-interfaz .lh-marco-juego canvas {
+  width: min(100cqw, 75cqh); height: min(100cqh, 133.333cqw);
+  display: block; outline: none;
+  box-shadow: 0 0 0 1px rgba(247, 197, 30, .35), 0 0 0 4px rgba(8, 13, 22, .9), 0 18px 60px rgba(0, 0, 0, .65);
+}
+.lh-interfaz .lh-marco-juego canvas:focus-visible { box-shadow: 0 0 0 2px #f7c51e, 0 18px 60px rgba(0, 0, 0, .65); }
+.lh-interfaz .lh-hud__fila { position: absolute; top: calc(3% + 6px); left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 8px; }
+.lh-interfaz .lh-hud__col { display: flex; gap: 6px; flex-wrap: wrap; max-width: 55%; }
+.lh-interfaz .lh-hud__abajo { position: absolute; bottom: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.lh-interfaz .lh-jefe { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); width: min(86%, 420px); padding: 8px 10px; background: rgba(8, 13, 22, .9); border: 1px solid var(--lh-alerta); border-radius: var(--lh-radio); text-align: center; }
+.lh-interfaz .lh-jefe[data-aviso="true"] { border-color: var(--lh-dorado); }
+.lh-interfaz .lh-jefe__componentes { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+
+/* Diálogos y notificaciones */
+.lh-interfaz .lh-dialogo-fondo { position: absolute; inset: 0; z-index: var(--lh-z-dialogo); display: grid; place-items: center; padding: var(--lh-espacio-3); background: rgba(8, 13, 22, .78); }
+.lh-interfaz .lh-dialogo { width: min(420px, 100%); padding: var(--lh-espacio-3); background: var(--lh-panel); border: 1px solid var(--lh-dorado); border-radius: var(--lh-radio); box-shadow: var(--lh-sombra); }
+.lh-interfaz .lh-dialogo__acciones { display: flex; justify-content: flex-end; gap: var(--lh-espacio-2); margin-top: var(--lh-espacio-3); }
+.lh-interfaz .lh-avisos { position: absolute; right: var(--lh-espacio-3); bottom: var(--lh-espacio-3); z-index: var(--lh-z-aviso); display: flex; flex-direction: column; gap: 6px; max-width: min(320px, 80%); pointer-events: none; }
+.lh-interfaz .lh-aviso { padding: 8px 10px; color: var(--lh-texto); background: var(--lh-panel); border-left: 3px solid var(--lh-dorado); border-radius: var(--lh-radio-pequeno); box-shadow: var(--lh-sombra-suave); font-size: var(--lh-tamano-pequeno); }
+.lh-interfaz .lh-aviso[data-tipo="error"] { border-left-color: var(--lh-alerta); }
+.lh-interfaz .lh-aviso[data-tipo="logro"] { border-left-color: var(--lh-energia); }
+
+/* Splash y portada */
+.lh-interfaz .lh-splash { align-items: center; justify-content: center; text-align: center; gap: var(--lh-espacio-3); }
+.lh-interfaz .lh-splash .lh-vista { width: min(240px, 75%); }
+.lh-interfaz .lh-splash__carga { width: min(300px, 80%); }
+.lh-interfaz .lh-menu-fondo { position: absolute; inset: 0; z-index: -1; background: linear-gradient(150deg, rgba(20, 36, 58, .9), rgba(8, 13, 22, .96)); }
+.lh-interfaz .lh-menu-opciones { display: flex; flex-direction: column; gap: var(--lh-espacio-2); min-width: 0; }
+/* Menú principal: opciones a la izquierda y portada a la derecha, a todo el ancho (también con el panel lateral de pantallas anchas). */
+.lh-interfaz .lh-menu { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: var(--lh-espacio-3); align-items: start; }
+.lh-interfaz .lh-menu-jugar { display: grid; gap: 6px; }
+.lh-interfaz .lh-menu-jugar .lh-boton { justify-content: center; min-height: 44px; font-size: 1.05em; }
+.lh-interfaz .lh-menu-mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.lh-interfaz .lh-menu-mosaico__item.lh-boton--menu { flex-direction: column; justify-content: center; gap: 6px; min-height: 76px; text-align: center; }
+.lh-interfaz .lh-menu-mosaico__item svg { width: 26px; height: 26px; color: var(--lh-dorado); }
+.lh-interfaz .lh-portada {
+  position: relative; margin: 0; display: grid; place-items: center; min-height: 220px; aspect-ratio: 16 / 9;
+  background: var(--lh-panel) center 35% / cover no-repeat; border: var(--lh-borde); border-radius: var(--lh-radio); overflow: hidden;
+  box-shadow: var(--lh-sombra-suave); image-rendering: pixelated;
+}
+.lh-interfaz .lh-portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(6, 10, 18, .88)); pointer-events: none; }
+.lh-interfaz .lh-portada .lh-vista { position: relative; z-index: 1; width: 46%; max-width: none; background: transparent; border: 0; }
+.lh-interfaz .lh-portada .lh-vista canvas { filter: drop-shadow(10px 16px 0 rgba(0, 0, 0, .35)); }
+.lh-interfaz .lh-portada figcaption { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 10px; display: flex; flex-direction: column; gap: 2px; }
+.lh-interfaz .lh-portada figcaption small { color: var(--lh-texto-suave); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.lh-interfaz .lh-portada figcaption strong { color: var(--lh-dorado); font-size: 1.15em; }
+@container lh-ventana (max-width: 700px) {
+  .lh-interfaz .lh-menu { grid-template-columns: 1fr; }
+  .lh-interfaz .lh-portada { min-height: 160px; }
+}
+
+/* Mapa de campaña */
+.lh-interfaz .lh-mapa { display: grid; gap: var(--lh-espacio-3); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.lh-interfaz .lh-capitulo { display: flex; flex-direction: column; gap: 6px; }
+.lh-interfaz .lh-nivel { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; text-align: left; color: var(--lh-texto); background: var(--lh-panel); border: var(--lh-borde); border-radius: var(--lh-radio-pequeno); font: inherit; cursor: pointer; }
+.lh-interfaz .lh-nivel[data-estado="bloqueado"] { opacity: .6; cursor: not-allowed; }
+.lh-interfaz .lh-nivel[data-estado="completado"] { border-color: var(--lh-dorado); }
+.lh-interfaz .lh-nivel__num { min-width: 26px; color: var(--lh-dorado); font-family: var(--lh-fuente-datos); }
+.lh-interfaz .lh-nivel__nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lh-interfaz .lh-vista-nivel { width: 100%; height: 72px; object-fit: cover; border-radius: var(--lh-radio-pequeno); border: var(--lh-borde); }
+
+/* Previsualización Canvas: deja que el CSS preserve la proporción 3:4. */
+.lh-interfaz .lh-vista { width: 100%; max-width: 320px; aspect-ratio: 3 / 4; background: var(--lh-panel); border: var(--lh-borde); border-radius: var(--lh-radio); overflow: hidden; }
+.lh-interfaz .lh-vista canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.lh-interfaz .lh-vista--avion { aspect-ratio: 16 / 9; }
+.lh-interfaz .lh-vista--avion canvas { object-fit: contain; }
+.lh-interfaz .lh-tarjeta .lh-vista--avion { max-height: 72px; }

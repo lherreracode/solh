@@ -1,0 +1,576 @@
+# LH PILOTO 2.0 — ETAPA 5: ENEMIGOS TERRESTRES Y MARÍTIMOS
+
+## 1. Objetivo
+
+Rediseñar los enemigos terrestres y marítimos existentes e incorporar nuevos modelos hasta alcanzar un catálogo de seis enemigos terrestres y seis marítimos.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre la implementación existente.
+
+Reutilizar todos los componentes desarrollados durante las etapas anteriores.
+
+No reconstruir el videojuego.
+
+Verificar previamente el estado de implementación de las etapas 1, 2, 3 y 4.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Compatibilidad con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Las funcionalidades de las etapas anteriores.
+
+## 3. Recursos gráficos
+
+Guardar las imágenes originales en:
+
+`ui/piloto/sprites/enemies/ground/ground-original.png`
+
+`ui/piloto/sprites/enemies/naval/naval-original.png`
+
+Crear la estructura:
+
+    ui/piloto/sprites/enemies/
+      ground/
+        ground-original.png
+        anti-aircraft/
+        light-tank/
+        heavy-tank/
+        missile-launcher/
+        bunker/
+        double-battery/
+        preview.png
+        README.md
+      naval/
+        naval-original.png
+        patrol-boat/
+        torpedo-boat/
+        corvette/
+        submarine/
+        destroyer/
+        cruiser/
+        preview.png
+        README.md
+
+Cada modelo deberá disponer, según corresponda, de:
+
+- body.png
+- turret.png
+- animations.json
+- destruction.png
+- preview.png
+
+Conservar las imágenes originales sin modificaciones.
+
+Reutilizar la herramienta de procesamiento de sprites desarrollada anteriormente.
+
+## 4. Dirección artística
+
+Todos los enemigos deben mantener:
+
+- Pixel art arcade de 16 bits.
+- Vista superior ortográfica.
+- Contornos definidos.
+- Detalles metálicos.
+- Sombras dinámicas.
+- Siluetas diferenciadas.
+- Paletas coherentes con el escenario.
+- Transparencia real.
+- Ausencia de fondos incorporados.
+
+Utilizar celdas de 32 × 32, 48 × 48, 64 × 64, 96 × 96 o 128 × 128 según el modelo.
+
+No confundir el tamaño del recurso gráfico con las dimensiones lógicas de la entidad.
+
+No utilizar recursos extraídos de otros videojuegos.
+
+## 5. Enemigos terrestres
+
+### G-01 Torreta antiaérea
+
+- Color verde militar y gris.
+- Base circular.
+- Cañón giratorio.
+- Vida propuesta: 4.
+- Puntos: 300.
+- Disparo individual.
+- Posición fija respecto al terreno.
+
+Preservar las reglas de la torreta original cuando existan diferencias.
+
+### G-02 Tanque ligero
+
+- Color verde oliva.
+- Orugas visibles.
+- Torreta independiente.
+- Vida: 6.
+- Puntos: 500.
+- Movimiento lento.
+- Disparos individuales.
+
+### G-03 Tanque pesado
+
+- Color gris metálico y verde oscuro.
+- Blindaje reforzado.
+- Orugas anchas.
+- Torreta de gran tamaño.
+- Vida: 12.
+- Puntos: 900.
+- Movimiento lento.
+- Disparo doble.
+
+### G-04 Lanzamisiles
+
+- Vehículo terrestre de color arena.
+- Plataforma de lanzamiento.
+- Vida: 8.
+- Puntos: 750.
+- Ataques intermitentes.
+- Advertencia visual previa al disparo.
+- Proyectiles claramente visibles.
+
+### G-05 Búnker blindado
+
+- Estructura de hormigón.
+- Blindaje metálico.
+- Cañones visibles.
+- Vida: 20.
+- Puntos: 1.500.
+- Posición fija.
+- Ataques periódicos.
+- Estado destruido persistente hasta salir de pantalla.
+
+### G-06 Batería antiaérea doble
+
+- Plataforma metálica reforzada.
+- Dos torretas diferenciadas.
+- Vida: 16.
+- Puntos: 1.200.
+- Ataques alternados.
+- Ráfagas cortas.
+
+## 6. Enemigos marítimos
+
+### N-01 Lancha patrullera
+
+- Casco pequeño.
+- Color gris y verde.
+- Torreta frontal.
+- Vida propuesta: 3.
+- Puntos: 250.
+- Movimiento rápido.
+- Disparo individual.
+
+Preservar las reglas de las embarcaciones originales cuando existan diferencias.
+
+### N-02 Lancha torpedera
+
+- Casco estrecho.
+- Color azul oscuro.
+- Armamento lateral.
+- Vida: 6.
+- Puntos: 500.
+- Movimiento diagonal.
+- Ataques alternados.
+
+### N-03 Corbeta
+
+- Casco mediano.
+- Color gris naval.
+- Dos torretas.
+- Vida: 12.
+- Puntos: 1.000.
+- Movimiento lento.
+- Disparos dobles.
+
+### N-04 Submarino
+
+- Casco alargado.
+- Color negro y gris.
+- Torre de mando visible.
+- Vida: 15.
+- Puntos: 1.500.
+- Estados de inmersión y emergencia.
+- Ataques únicamente cuando se encuentre en superficie.
+- Advertencia visual mediante burbujas y ondas de agua.
+
+### N-05 Destructor
+
+- Casco largo.
+- Color gris metálico.
+- Tres torretas visibles.
+- Vida: 25.
+- Puntos: 2.500.
+- Movimiento lento.
+- Ataques desde diferentes puntos.
+- Ráfagas alternadas.
+
+### N-06 Crucero blindado
+
+- Casco de gran tamaño.
+- Color gris oscuro con detalles rojos.
+- Varias torretas.
+- Vida: 40.
+- Puntos: 4.000.
+- Movimiento lento.
+- Patrones combinados.
+- Destrucción mediante explosiones sucesivas.
+
+No convertirlo en un jefe principal.
+
+## 7. Sistema de capas gráficas
+
+Separar cuando sea técnicamente posible:
+
+- Cuerpo principal.
+- Torreta.
+- Cañones.
+- Orugas.
+- Hélices.
+- Sombras.
+- Estelas.
+- Humo.
+- Fuego.
+- Explosiones.
+
+Las torretas deberán poder rotar independientemente del cuerpo principal.
+
+Utilizar puntos de anclaje configurables.
+
+Si los recursos gráficos no permiten separar correctamente las torretas, conservar temporalmente una representación procedural.
+
+No duplicar torretas incorporadas en los sprites.
+
+## 8. Sistema de terreno
+
+Preparar una arquitectura que permita identificar:
+
+- Tierra.
+- Agua.
+- Costa.
+- Ríos.
+- Caminos.
+- Puentes.
+- Islas.
+- Zonas restringidas.
+
+Los enemigos terrestres deben aparecer únicamente sobre superficies compatibles.
+
+Los enemigos marítimos deben aparecer únicamente sobre superficies acuáticas.
+
+No permitir barcos atravesando tierra ni tanques circulando sobre el agua.
+
+Durante esta etapa utilizar las coordenadas y la información disponible en los escenarios existentes.
+
+Si todavía no existen máscaras de terreno, implementar una representación mínima compatible con los escenarios actuales.
+
+No reconstruir los escenarios, ya que serán mejorados en etapas posteriores.
+
+## 9. Desplazamiento respecto al escenario
+
+Los enemigos deben utilizar coordenadas del mundo y no exclusivamente coordenadas de pantalla.
+
+Las estructuras fijas deben desplazarse visualmente junto al escenario.
+
+Los vehículos móviles deben combinar su desplazamiento propio con el desplazamiento del mundo.
+
+Evitar que las estructuras parezcan flotar sobre el terreno.
+
+Eliminar correctamente las entidades que abandonen el área activa.
+
+## 10. Animaciones terrestres
+
+Implementar:
+
+- Movimiento de orugas.
+- Rotación de torretas.
+- Destellos de disparo.
+- Retroceso visual.
+- Impactos.
+- Daño crítico.
+- Humo.
+- Fuego.
+- Destrucción.
+- Restos destruidos.
+
+Agregar partículas de polvo cuando corresponda al escenario.
+
+No modificar las colisiones mediante animaciones visuales.
+
+## 11. Animaciones marítimas
+
+Implementar:
+
+- Navegación.
+- Oscilación suave.
+- Estelas de agua.
+- Espuma.
+- Rotación de torretas.
+- Destellos de disparo.
+- Impactos.
+- Daño crítico.
+- Explosiones.
+- Hundimiento.
+- Burbujas.
+
+Las estelas deberán generarse dinámicamente mediante Canvas cuando sea posible.
+
+Los barcos no deben tener una superficie de agua fija incorporada dentro de sus sprites.
+
+## 12. Sistema de submarinos
+
+Implementar una máquina de estados:
+
+- Sumergido.
+- Preparando emergencia.
+- Emergiendo.
+- En superficie.
+- Atacando.
+- Sumergiéndose.
+- Destruido.
+
+El submarino sumergido no debe disparar.
+
+Definir claramente cuándo puede recibir impactos.
+
+Mostrar advertencias visuales antes de emerger.
+
+Evitar ataques invisibles o inevitables.
+
+## 13. Colisiones
+
+Diferenciar:
+
+- Entidades aéreas.
+- Entidades terrestres.
+- Entidades marítimas.
+- Proyectiles del jugador.
+- Proyectiles enemigos.
+
+El avión del jugador debe poder sobrevolar estructuras terrestres y marítimas sin perder una vida por contacto directo, salvo que exista una regla original explícita que indique lo contrario.
+
+Mantener las reglas originales de colisión hasta verificar su implementación.
+
+Los proyectiles del jugador deben poder impactar enemigos terrestres y marítimos según las reglas del juego.
+
+Las animaciones de destrucción no deben mantener hitboxes activas.
+
+## 14. Sistema de ataques
+
+Reutilizar los patrones desarrollados anteriormente:
+
+- Disparo individual.
+- Disparo apuntado.
+- Disparo doble.
+- Abanico.
+- Ráfaga.
+- Ataque alternado.
+- Ataque con advertencia previa.
+
+Mantener una dificultad justa.
+
+Evitar saturar la pantalla con proyectiles procedentes de diferentes capas.
+
+Todos los proyectiles peligrosos deben ser claramente visibles.
+
+## 15. Sistema de daños
+
+Representar visualmente:
+
+- Estado intacto.
+- Daño leve.
+- Daño moderado.
+- Daño crítico.
+- Destrucción.
+
+Utilizar efectos procedurales cuando no existan fotogramas específicos.
+
+Las estructuras terrestres destruidas podrán permanecer visualmente sobre el terreno hasta abandonar la pantalla.
+
+Los barcos destruidos podrán hundirse progresivamente.
+
+Los puntos y premios deben entregarse una sola vez.
+
+## 16. Integración con los niveles
+
+Introducir los enemigos según el entorno.
+
+Capítulo marítimo, niveles 1 a 5:
+
+- Lanchas patrulleras.
+- Lanchas torpederas.
+- Corbetas.
+- Submarinos.
+- Torretas costeras.
+
+Capítulo selvático, niveles 6 a 10:
+
+- Tanques ligeros.
+- Tanques pesados.
+- Torretas.
+- Lanzamisiles.
+- Embarcaciones en ríos.
+
+Capítulo desértico, niveles 11 a 15:
+
+- Tanques pesados.
+- Lanzamisiles.
+- Búnkeres.
+- Baterías antiaéreas.
+- Convoyes terrestres.
+
+Capítulo nocturno, niveles 16 a 20:
+
+- Submarinos.
+- Destructores.
+- Cruceros.
+- Baterías antiaéreas.
+- Ataques combinados.
+
+No introducir enemigos incompatibles con el terreno real de cada nivel.
+
+Mantener las oleadas originales como referencia.
+
+## 17. Arquitectura
+
+Ampliar el registro centralizado de enemigos.
+
+Cada definición debe incluir:
+
+- Identificador.
+- Nombre.
+- Categoría.
+- Superficie compatible.
+- Sprite.
+- Animaciones.
+- Vida.
+- Puntuación.
+- Velocidad.
+- Hitbox.
+- Posición en el mundo.
+- Posición de torretas.
+- Puntos de disparo.
+- Patrón de movimiento.
+- Patrón de ataque.
+- Estados de daño.
+- Efectos de destrucción.
+- Nivel mínimo.
+- Recompensas.
+
+Separar los datos, la simulación y el renderizado.
+
+Evitar duplicaciones de código.
+
+## 18. Procesamiento de imágenes
+
+Inspeccionar las imágenes originales y verificar:
+
+- Cantidad real de modelos.
+- Dimensiones.
+- Canal alfa.
+- Distribución de fotogramas.
+- Orientación.
+- Proporciones.
+- Puntos de anclaje.
+- Consistencia gráfica.
+
+Recortar y normalizar cada recurso.
+
+Generar spritesheets definitivas y archivos animations.json.
+
+No asumir que la cuadrícula de la imagen original es exacta.
+
+Documentar cualquier modelo o animación faltante.
+
+No declarar terminados recursos que no hayan sido generados o validados.
+
+## 19. Rendimiento
+
+Reutilizar:
+
+- Caché de imágenes.
+- Object pooling.
+- Motor de partículas.
+- Sistema de animaciones.
+- Sistema de colisiones.
+
+Limitar la cantidad de partículas simultáneas.
+
+Evitar cálculos innecesarios sobre entidades fuera de pantalla.
+
+Mantener 60 FPS como objetivo.
+
+## 20. Pruebas obligatorias
+
+Verificar:
+
+- Aparición de los doce modelos.
+- Compatibilidad con el terreno.
+- Desplazamiento respecto al escenario.
+- Movimiento de vehículos.
+- Navegación de embarcaciones.
+- Rotación de torretas.
+- Puntos de disparo.
+- Colisiones.
+- Sobrevuelo del jugador.
+- Estados del submarino.
+- Estelas.
+- Explosiones.
+- Hundimientos.
+- Puntuación.
+- Recompensas.
+- Pausa y reanudación.
+- Eliminación de entidades.
+- Rendimiento.
+- Determinismo.
+- Ausencia de fugas de memoria.
+
+Ejecutar las pruebas de regresión de las etapas anteriores y las pruebas de los 20 niveles.
+
+Registrar resultados reales.
+
+## 21. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Existan seis enemigos terrestres funcionales.
+- Existan seis enemigos marítimos funcionales.
+- Cada modelo tenga una identidad visual diferenciada.
+- Los enemigos aparezcan sobre superficies compatibles.
+- Las torretas y disparos funcionen correctamente.
+- Los efectos de destrucción sean coherentes.
+- Las colisiones sean correctas.
+- Los 20 niveles continúen siendo jugables.
+- No existan regresiones.
+- Se mantenga la integración con SOLH.
+
+## 22. Instrucción final
+
+Implementar exclusivamente la etapa 5.
+
+No comenzar todavía la etapa 6 correspondiente a armas y proyectiles.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los recursos pendientes.
+
+Generar capturas individuales de los doce modelos y capturas durante partidas reales.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

@@ -1,0 +1,128 @@
+{
+  "fecha": "2026-11-28T00:44:36.411Z",
+  "navegador": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "escala": 2,
+  "casos": [
+    {
+      "proyectiles": 0,
+      "referencia": "sin proyectiles: costo del resto del cuadro (escenario, aviones, HUD)",
+      "activosProm": 28,
+      "simulacionMs": {
+        "prom": 0.037,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "dibujoMs": {
+        "prom": 2.417,
+        "p50": 2.4,
+        "p95": 2.7,
+        "max": 4.9
+      },
+      "particulasProm": 4,
+      "objetosCreados": 35,
+      "reciclados": 230,
+      "heapMB": {
+        "antes": 19,
+        "despues": 15.2
+      },
+      "fpsEstimado": 407
+    },
+    {
+      "proyectiles": 100,
+      "activosProm": 103,
+      "simulacionMs": {
+        "prom": 0.073,
+        "p50": 0.1,
+        "p95": 0.2,
+        "max": 0.3
+      },
+      "dibujoMs": {
+        "prom": 2.901,
+        "p50": 2.8,
+        "p95": 3.6,
+        "max": 4.5
+      },
+      "particulasProm": 6,
+      "objetosCreados": 123,
+      "reciclados": 404,
+      "heapMB": {
+        "antes": 29.5,
+        "despues": 21.2
+      },
+      "fpsEstimado": 336
+    },
+    {
+      "proyectiles": 250,
+      "activosProm": 249,
+      "simulacionMs": {
+        "prom": 0.098,
+        "p50": 0.1,
+        "p95": 0.2,
+        "max": 0.3
+      },
+      "dibujoMs": {
+        "prom": 3.739,
+        "p50": 3.6,
+        "p95": 4.5,
+        "max": 7.9
+      },
+      "particulasProm": 30,
+      "objetosCreados": 272,
+      "reciclados": 905,
+      "heapMB": {
+        "antes": 19.7,
+        "despues": 21.6
+      },
+      "fpsEstimado": 261
+    },
+    {
+      "proyectiles": 500,
+      "activosProm": 496,
+      "simulacionMs": {
+        "prom": 0.157,
+        "p50": 0.2,
+        "p95": 0.2,
+        "max": 0.3
+      },
+      "dibujoMs": {
+        "prom": 5.13,
+        "p50": 5,
+        "p95": 6,
+        "max": 9.4
+      },
+      "particulasProm": 82,
+      "objetosCreados": 520,
+      "reciclados": 1832,
+      "heapMB": {
+        "antes": 20.3,
+        "despues": 28.8
+      },
+      "fpsEstimado": 189
+    },
+    {
+      "proyectiles": 1000,
+      "activosProm": 991,
+      "simulacionMs": {
+        "prom": 0.287,
+        "p50": 0.3,
+        "p95": 0.4,
+        "max": 0.5
+      },
+      "dibujoMs": {
+        "prom": 7.716,
+        "p50": 7.5,
+        "p95": 8.8,
+        "max": 11.7
+      },
+      "particulasProm": 172,
+      "objetosCreados": 1015,
+      "reciclados": 3522,
+      "heapMB": {
+        "antes": 27.9,
+        "despues": 14.1
+      },
+      "fpsEstimado": 125
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+#!/usr/bin/python3 -I
+"""Genera los ids de referencia del tokenizador (M4) con tokenizers de Hugging Face.
+
+El modelo lo elige quien lo usa: se pasa la carpeta con tokenizer.json y tokenizer_config.json.
+
+  solh-ia-referencia-tokenizador CARPETA_DEL_MODELO SALIDA.json [--revision SHA] [--repo NOMBRE] [--corpus CORPUS.json]
+                                 [--fecha "26 Jul 2024"]
+
+La plantilla de chat se ejecuta con Jinja configurado igual que transformers (trim_blocks, lstrip_blocks, loopcontrols, su
+tojson, que es json.dumps(x, ensure_ascii=False), bos_token y eos_token de tokenizer_config.json, raise_exception y
+strftime_now, que con --fecha devuelve esa fecha para que la salida no dependa del día). Los textos y el resultado de la
+plantilla se codifican con encode(..., add_special_tokens=False), como apply_chat_template: el token de inicio lo pone la
+plantilla, no el post-procesador.
+"""
+import argparse
+import datetime
+import json
+import os
+import sys
+
+# El .deb trae tokenizers en /usr/lib/solh-ia/python; SOLH_IA_PYTHON apunta a otra copia (por ejemplo python/ del proyecto).
+sys.path.insert(0, os.environ.get("SOLH_IA_PYTHON", "/usr/lib/solh-ia/python"))
+
+import jinja2  # noqa: E402
+import tokenizers  # noqa: E402
+from jinja2.ext import loopcontrols  # noqa: E402
+from jinja2.sandbox import ImmutableSandboxedEnvironment  # noqa: E402
+
+CORPUS = "/usr/share/solh-ia/tokenizador-corpus.json"
+
+
+def main():
+    p = argparse.ArgumentParser(description="Ids de referencia del tokenizador (M4) con tokenizers de Hugging Face.")
+    p.add_argument("carpeta", help="carpeta del modelo, con tokenizer.json y tokenizer_config.json")
+    p.add_argument("salida", help="archivo JSON que se genera")
+    p.add_argument("--revision", default="", help="commit del modelo en Hugging Face, para anotarlo en la salida")
+    p.add_argument("--repo", default="", help="repositorio del modelo en Hugging Face, para anotarlo en la salida")
+    p.add_argument("--corpus", default=CORPUS, help=f"entradas (por omisión {CORPUS})")
+    p.add_argument("--fecha", default="", help="fecha fija para strftime_now, con el formato «26 Jul 2024»")
+    a = p.parse_args()
+
+    tok = tokenizers.Tokenizer.from_file(os.path.join(a.carpeta, "tokenizer.json"))
+    with open(os.path.join(a.carpeta, "tokenizer_config.json"), encoding="utf-8") as f:
+        config = json.load(f)
+    plantilla_texto = config.get("chat_template")
+
+    def especial(nombre):
+        v = config.get(nombre)
+        return v.get("content") if isinstance(v, dict) else v
+
+    hoy = datetime.datetime.strptime(a.fecha, "%d %b %Y") if a.fecha else datetime.datetime.now()
+
+    def raise_exception(mensaje):
+        raise jinja2.exceptions.TemplateError(mensaje)
+    entorno = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True, extensions=[loopcontrols])
+    entorno.globals["raise_exception"] = raise_exception
+    entorno.globals["strftime_now"] = lambda formato: hoy.strftime(formato)
+    entorno.filters["tojson"] = lambda x, ensure_ascii=False, indent=None, separators=None, sort_keys=False: json.dumps(
+        x, ensure_ascii=ensure_ascii, indent=indent, separators=separators, sort_keys=sort_keys)
+    with open(a.corpus, encoding="utf-8") as f:
+        entrada = json.load(f)
+
+    textos = [{"texto": t, "ids": tok.encode(t, add_special_tokens=False).ids} for t in entrada["textos"]]
+    chats = []
+    if plantilla_texto:
+        plantilla = entorno.from_string(plantilla_texto)
+        for c in entrada["chats"]:
+            # Un chat que la plantilla de este modelo no acepta (por ejemplo, llamadas a herramientas en el formato de otro) queda
+            # anotado con su error en vez de cortar todo.
+            try:
+                texto = plantilla.render(messages=c["mensajes"], tools=c["tools"] or None,
+                                         add_generation_prompt=c["add_generation_prompt"],
+                                         bos_token=especial("bos_token"), eos_token=especial("eos_token"))
+            except Exception as e:  # noqa: BLE001 (TemplateError, TypeError de la plantilla…)
+                chats.append(dict(c, error=str(e)))
+                continue
+            chats.append(dict(c, texto=texto, ids=tok.encode(texto, add_special_tokens=False).ids))
+    else:
+        print("El modelo no trae chat_template: solo se generan los textos.", file=sys.stderr)
+
+    with open(a.salida, "w", encoding="utf-8") as f:
+        json.dump({"repo": a.repo, "revision": a.revision, "tokenizers": tokenizers.__version__,
+                   "jinja2": jinja2.__version__, "fecha": a.fecha, "textos": textos, "chats": chats}, f, ensure_ascii=False, indent=1)
+    print(len(textos), "textos y", len(chats), "chats")
+
+
+if __name__ == "__main__":
+    main()

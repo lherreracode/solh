@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "celda": 4,
+  "semilla": 1009,
+  "clases": {
+    "0": "hondo",
+    "1": "bajo",
+    "2": "arena",
+    "3": "tierra",
+    "4": "denso"
+  },
+  "tipos": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ],
+    "selva": [
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "pantanos": [
+      1
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "segmentos": [
+    {
+      "longitud": 640,
+      "zonas": [
+        {
+          "desde": 0,
+          "hasta": 650,
+          "nombre": "Canales de marea",
+          "clases": [
+            "agua",
+            "costa",
+            "puentes"
+          ]
+        },
+        {
+          "hasta": 1500,
+          "nombre": "Raíces y barro",
+          "desde": 650,
+          "clases": [
+            "tierra",
+            "selva",
+            "caminos",
+            "plataformas",
+            "instalaciones"
+          ]
+        },
+        {
+          "hasta": 2400,
+          "nombre": "Islas de manglar",
+          "desde": 1500,
+          "clases": [
+            "tierra",
+            "selva",
+            "caminos",
+            "plataformas",
+            "instalaciones"
+          ]
+        },
+        {
+          "hasta": 3300,
+          "nombre": "Pasarelas",
+          "desde": 2400,
+          "clases": [
+            "tierra",
+            "selva",
+            "caminos",
+            "plataformas",
+            "instalaciones"
+          ]
+        },
+        {
+          "hasta": 4200,
+          "nombre": "Transición hacia la base",
+          "desde": 3300,
+          "clases": [
+            "tierra",
+            "selva",
+            "caminos",
+            "plataformas",
+            "instalaciones"
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Las celdas de ui/piloto/niveles.js siguen siendo la máscara lógica; este archivo la documenta, no la sustituye."
+}

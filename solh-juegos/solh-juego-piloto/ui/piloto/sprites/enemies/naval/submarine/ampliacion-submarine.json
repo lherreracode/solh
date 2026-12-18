@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            125,
+            47,
+            240,
+            305
+          ],
+          "dimensiones_px": [
+            27,
+            60
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            486,
+            47,
+            603,
+            305
+          ],
+          "dimensiones_px": [
+            27,
+            60
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            848,
+            47,
+            964,
+            305
+          ],
+          "dimensiones_px": [
+            27,
+            60
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            1210,
+            47,
+            1327,
+            305
+          ],
+          "dimensiones_px": [
+            27,
+            60
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            125,
+            407,
+            241,
+            667
+          ],
+          "dimensiones_px": [
+            27,
+            60
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            486,
+            417,
+            603,
+            666
+          ],
+          "dimensiones_px": [
+            27,
+            57
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            849,
+            433,
+            964,
+            666
+          ],
+          "dimensiones_px": [
+            27,
+            54
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-submarine.png",
+      "fila": 5,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            1212,
+            454,
+            1325,
+            666
+          ],
+          "dimensiones_px": [
+            26,
+            49
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            131,
+            829,
+            233,
+            1023
+          ],
+          "dimensiones_px": [
+            24,
+            45
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            498,
+            849,
+            591,
+            1012
+          ],
+          "dimensiones_px": [
+            21,
+            38
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            877,
+            871,
+            936,
+            1007
+          ],
+          "dimensiones_px": [
+            14,
+            31
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/submarine.png",
+          "recorte_xyxy": [
+            1245,
+            905,
+            1293,
+            998
+          ],
+          "dimensiones_px": [
+            11,
+            21
+          ]
+        }
+      ]
+    }
+  }
+}

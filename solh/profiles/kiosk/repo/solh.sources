@@ -1,0 +1,10 @@
+# Repositorio de programas de SOLH (paquetes .deb que se instalan desde la Tienda).
+Types: deb
+URIs: https://solh.miraquehay.com/
+Suites: trixie
+Components: main
+Architectures: amd64 arm64
+Signed-By: /usr/share/keyrings/solh.gpg
+# El índice vale 90 días desde que se firma: uno viejo, aunque la firma sea buena, se rechaza.
+Check-Valid-Until: yes
+Valid-Until-Max: 7776000

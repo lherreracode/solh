@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "id": "archipielago",
+  "nombre": "Archipiélago",
+  "capitulo": 1,
+  "nivel": 2,
+  "semilla": 902,
+  "paleta": {
+    "profundo": "#0b4c7e",
+    "medio": "#1e9fb6",
+    "superficial": "#67d7d2",
+    "espuma": "#e6fffb",
+    "arena": "#f2dfa8",
+    "vegetacion": "#2e8a45",
+    "sombra": "#062b3c",
+    "luz": "#fff6d0"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/water.png",
+    "olas": "shared/waves.png",
+    "espuma": "shared/foam.png",
+    "nubes": "shared/clouds.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 600,
+      "nombre": "Canal de entrada",
+      "clases": [
+        "agua",
+        "costa"
+      ]
+    },
+    {
+      "hasta": 1600,
+      "nombre": "Islas pequeñas",
+      "desde": 600,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 2600,
+      "nombre": "Canales entre islas",
+      "desde": 1600,
+      "clases": [
+        "agua",
+        "costa"
+      ]
+    },
+    {
+      "hasta": 3400,
+      "nombre": "Archipiélago denso",
+      "desde": 2600,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Transición hacia el arrecife",
+      "desde": 3400,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "palmera",
+    "roca",
+    "muelle",
+    "boya",
+    "gaviota",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "olas",
+    "espuma",
+    "reflejos",
+    "nubes"
+  ],
+  "iluminacion": {
+    "sombra": 0.22,
+    "reflejo": 0.14,
+    "niebla": 0.05
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240
+  },
+  "transiciones": {
+    "siguiente": 3,
+    "estilo": "arrecife",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 36,
+    "maxOndas": 28,
+    "superficies": 2,
+    "precarga": [
+      640
+    ]
+  }
+}

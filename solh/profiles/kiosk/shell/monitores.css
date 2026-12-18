@@ -1,0 +1,21 @@
+/* Varios monitores. Todo esto solo vale con :root[data-multimonitor] (lo pone monitores.js cuando hay 2 o más); con un solo monitor nada cambia.
+   monitores.js define el rectángulo de la pantalla principal —--mx, --my, --mw, --mh (px)— y cuánto falta desde ese rectángulo hasta el borde derecho e inferior
+   del escritorio —--ext-der, --ext-ab—. El panel, el dock, los menús, los avisos y los diálogos quedan en ese rectángulo; el fondo y las ventanas usan todo el escritorio. */
+:root[data-multimonitor] .escritorio { background: #050a12; }
+.fondo-monitor { position: absolute; background: #0e357a var(--fondo) center / cover no-repeat; }
+
+/* Panel y dock: en la pantalla principal. */
+:root[data-multimonitor] .panel { inset: var(--my) auto auto var(--mx); width: var(--mw); }
+:root[data-multimonitor] .dock { bottom: calc(var(--ext-ab) + 12px); left: calc(var(--mx) + var(--mw) / 2); max-width: calc(var(--mw) - 16px); }
+
+/* Menús desplegables, avisos y diálogos: también en la principal. */
+:root[data-multimonitor] #menu-solh { inset: calc(var(--my) + var(--panel-alto) + 4px) auto auto calc(var(--mx) + 6px); width: min(480px, calc(var(--mw) - 12px)); max-height: calc(var(--mh) - var(--panel-alto) - 14px); }
+:root[data-multimonitor] #centro-control { inset: calc(var(--my) + var(--panel-alto) + 4px) calc(var(--ext-der) + 6px) auto auto; width: min(356px, calc(var(--mw) - 12px)); max-height: calc(var(--mh) - var(--panel-alto) - 12px); }
+:root[data-multimonitor] .toasts { top: calc(var(--my) + var(--panel-alto) + 8px); right: calc(var(--ext-der) + 12px); }
+:root[data-multimonitor] .aviso-capturas { bottom: calc(var(--ext-ab) + var(--dock-alto)); right: calc(var(--ext-der) + 12px); }
+:root[data-multimonitor] .velo { inset: var(--my) var(--ext-der) var(--ext-ab) var(--mx); }
+:root[data-multimonitor] .ed-velo-pantalla:not(.ed-velo-region) { inset: var(--my) var(--ext-der) var(--ext-ab) var(--mx); width: var(--mw); height: var(--mh); }
+:root[data-multimonitor] .iconos { left: calc(var(--mx) + 14px); top: calc(var(--my) + var(--panel-alto) + 14px); bottom: calc(var(--ext-ab) + var(--dock-alto) + 14px); }
+
+/* Ventanas: la zona es todo el escritorio (se pueden llevar a cualquier pantalla); su tamaño inicial y el de maximizar los pone main.js según la pantalla. */
+:root[data-multimonitor] .apps { top: 0; left: 0; right: 0; bottom: 0; }

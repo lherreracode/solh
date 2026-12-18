@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "m07-cocodrilo",
+  "nombre": "Cocodrilo",
+  "nivel": 8,
+  "capitulo": "selva",
+  "tipo": "acorazado",
+  "etapa13": true,
+  "tamano": {
+    "w": 64,
+    "h": 30
+  },
+  "aviso": 26,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "casco",
+      "nombre": "Casco",
+      "dx": 0,
+      "dy": 0,
+      "w": 18,
+      "h": 18,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "body",
+      "ancla": [
+        9,
+        9
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 18,
+        "h": 18
+      }
+    },
+    {
+      "id": "puente",
+      "nombre": "Puente",
+      "dx": 0,
+      "dy": -9,
+      "w": 12,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "body",
+      "ancla": [
+        6,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -9,
+        "w": 12,
+        "h": 10
+      }
+    },
+    {
+      "id": "motor",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": 11,
+      "w": 14,
+      "h": 8,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 11,
+        "w": 14,
+        "h": 8
+      }
+    },
+    {
+      "id": "torretaIzq",
+      "nombre": "Torreta izquierda",
+      "dx": -22,
+      "dy": 3,
+      "w": 10,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -22,
+        "dy": 3,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "id": "torretaDer",
+      "nombre": "Torreta derecha",
+      "dx": 22,
+      "dy": 3,
+      "w": 10,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 22,
+        "dy": 3,
+        "w": 10,
+        "h": 10
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 56,
+      "movimiento": "seno",
+      "patrones": [
+        "lateral",
+        "abanico"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 40,
+      "movimiento": "seno",
+      "patrones": [
+        "onda",
+        "abanico",
+        "apuntado"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 8500,
+    "premio": "P",
+    "componentes": 1300
+  },
+  "efectos": [
+    "salpicaduras",
+    "ondaAcuatica"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 8; compatible con las máscaras de agua",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

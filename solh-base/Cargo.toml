@@ -1,0 +1,20 @@
+[package]
+name = "solh-base"
+version = "0.1.0"
+edition = "2021"
+description = "Piezas mínimas que comparten solhd, solh/comun y los complementos de SOLH: procesos, órdenes externas, entorno inyectable, espacio libre, bloquear y secretos cifrados"
+
+[dependencies]
+libc = "0.2"
+base64 = { version = "0.23", optional = true }
+chacha20poly1305 = { version = "0.11", optional = true }
+getrandom = { version = "0.4", optional = true }
+
+[features]
+# Aísla las pruebas de quien la activa (ver `entorno`): solo para `[dev-dependencies]`.
+aislar-pruebas = []
+# Secretos cifrados en disco (`seguridad`): trae ChaCha20-Poly1305, base64 y getrandom.
+secretos = ["dep:base64", "dep:chacha20poly1305", "dep:getrandom"]
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

@@ -1,0 +1,1414 @@
+{
+  "version": 1,
+  "generadoPor": "herramientas/etapa11-correccion.js",
+  "imagen": "objects.png",
+  "ancho": 2048,
+  "alto": 329,
+  "descripcion": "Recortes individuales de dunes.png, ruins.png, cliffs.png y buildings.png. Todos son decorativos: no tienen colisión, no son entidades destructibles y no cambian la simulación.",
+  "categorias": {
+    "duna": {
+      "escala": 0.62,
+      "clases": [
+        2,
+        3
+      ]
+    },
+    "ruina": {
+      "escala": 0.5,
+      "clases": [
+        3,
+        4
+      ]
+    },
+    "acantilado": {
+      "escala": 0.55,
+      "clases": [
+        4,
+        3
+      ]
+    },
+    "edificio": {
+      "escala": 0.45,
+      "clases": [
+        3,
+        4
+      ]
+    }
+  },
+  "objetos": [
+    {
+      "id": "duna-01",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 790,
+      "y": 238,
+      "w": 152,
+      "h": 80,
+      "ancla": [
+        76,
+        79
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 8,
+        "pixelesHueco": 10
+      }
+    },
+    {
+      "id": "duna-02",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 1437,
+      "y": 129,
+      "w": 152,
+      "h": 94,
+      "ancla": [
+        76,
+        93
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 8,
+        "pixelesHueco": 13
+      }
+    },
+    {
+      "id": "duna-03",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 940,
+      "y": 129,
+      "w": 151,
+      "h": 95,
+      "ancla": [
+        75,
+        94
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 12,
+        "pixelesHueco": 21
+      }
+    },
+    {
+      "id": "duna-04",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 1093,
+      "y": 129,
+      "w": 182,
+      "h": 95,
+      "ancla": [
+        91,
+        94
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 10,
+        "pixelesHueco": 16
+      }
+    },
+    {
+      "id": "duna-05",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 1487,
+      "y": 2,
+      "w": 215,
+      "h": 110,
+      "ancla": [
+        107,
+        109
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 24,
+        "pixelesHueco": 36
+      }
+    },
+    {
+      "id": "duna-06",
+      "categoria": "duna",
+      "fuente": "etapa11-complemento-dunes.png",
+      "x": 967,
+      "y": 2,
+      "w": 192,
+      "h": 111,
+      "ancla": [
+        96,
+        110
+      ],
+      "escala": 0.62,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 12,
+        "pixelesHueco": 16
+      }
+    },
+    {
+      "id": "ruina-01",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 373,
+      "y": 129,
+      "w": 143,
+      "h": 102,
+      "ancla": [
+        71,
+        101
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 10,
+        "pixelesHueco": 47
+      }
+    },
+    {
+      "id": "ruina-02",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 670,
+      "y": 129,
+      "w": 155,
+      "h": 100,
+      "ancla": [
+        77,
+        99
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 34,
+        "pixelesHueco": 111
+      }
+    },
+    {
+      "id": "ruina-03",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 97,
+      "y": 238,
+      "w": 109,
+      "h": 88,
+      "ancla": [
+        54,
+        87
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 19,
+        "pixelesHueco": 54
+      }
+    },
+    {
+      "id": "ruina-04",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 325,
+      "y": 238,
+      "w": 99,
+      "h": 87,
+      "ancla": [
+        49,
+        86
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 21,
+        "pixelesHueco": 65
+      }
+    },
+    {
+      "id": "ruina-05",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 426,
+      "y": 238,
+      "w": 132,
+      "h": 87,
+      "ancla": [
+        66,
+        86
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 19,
+        "pixelesHueco": 59
+      }
+    },
+    {
+      "id": "ruina-06",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 2,
+      "y": 238,
+      "w": 93,
+      "h": 89,
+      "ancla": [
+        46,
+        88
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 4,
+        "pixelesHueco": 5
+      }
+    },
+    {
+      "id": "ruina-07",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 634,
+      "y": 129,
+      "w": 34,
+      "h": 101,
+      "ancla": [
+        17,
+        100
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 5,
+        "pixelesHueco": 13
+      }
+    },
+    {
+      "id": "ruina-08",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1277,
+      "y": 129,
+      "w": 35,
+      "h": 95,
+      "ancla": [
+        17,
+        94
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 11,
+        "pixelesHueco": 41
+      }
+    },
+    {
+      "id": "ruina-09",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1944,
+      "y": 129,
+      "w": 34,
+      "h": 90,
+      "ancla": [
+        17,
+        89
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 5,
+        "pixelesHueco": 16
+      }
+    },
+    {
+      "id": "ruina-10",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 702,
+      "y": 238,
+      "w": 86,
+      "h": 81,
+      "ancla": [
+        43,
+        80
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 7,
+        "pixelesHueco": 13
+      }
+    },
+    {
+      "id": "ruina-11",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 560,
+      "y": 238,
+      "w": 140,
+      "h": 85,
+      "ancla": [
+        70,
+        84
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 8,
+        "huecos": 2,
+        "pixelesHueco": 5
+      }
+    },
+    {
+      "id": "ruina-12",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 944,
+      "y": 238,
+      "w": 157,
+      "h": 74,
+      "ancla": [
+        78,
+        73
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 0,
+        "pixelesHueco": 0
+      }
+    },
+    {
+      "id": "ruina-13",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1239,
+      "y": 238,
+      "w": 115,
+      "h": 66,
+      "ancla": [
+        57,
+        65
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 0,
+        "pixelesHueco": 0
+      }
+    },
+    {
+      "id": "ruina-14",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1552,
+      "y": 238,
+      "w": 101,
+      "h": 55,
+      "ancla": [
+        50,
+        54
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 0,
+        "pixelesHueco": 0
+      }
+    },
+    {
+      "id": "ruina-15",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1655,
+      "y": 238,
+      "w": 88,
+      "h": 43,
+      "ancla": [
+        44,
+        42
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 2,
+        "pixelesHueco": 4
+      }
+    },
+    {
+      "id": "ruina-16",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1103,
+      "y": 238,
+      "w": 104,
+      "h": 73,
+      "ancla": [
+        52,
+        72
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 4,
+        "pixelesHueco": 6
+      }
+    },
+    {
+      "id": "ruina-17",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1209,
+      "y": 238,
+      "w": 28,
+      "h": 72,
+      "ancla": [
+        14,
+        71
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 1,
+        "pixelesHueco": 3
+      }
+    },
+    {
+      "id": "ruina-18",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1356,
+      "y": 238,
+      "w": 27,
+      "h": 66,
+      "ancla": [
+        13,
+        65
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 1,
+        "pixelesHueco": 1
+      }
+    },
+    {
+      "id": "ruina-19",
+      "categoria": "ruina",
+      "fuente": "etapa11-complemento-ruins.png",
+      "x": 1385,
+      "y": 238,
+      "w": 165,
+      "h": 65,
+      "ancla": [
+        82,
+        64
+      ],
+      "escala": 0.5,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 2,
+        "huecos": 7,
+        "pixelesHueco": 11
+      }
+    },
+    {
+      "id": "acantilado-01",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 1722,
+      "y": 129,
+      "w": 220,
+      "h": 92,
+      "ancla": [
+        110,
+        91
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 2,
+        "pixelesHueco": 10
+      }
+    },
+    {
+      "id": "acantilado-02",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 208,
+      "y": 238,
+      "w": 115,
+      "h": 88,
+      "ancla": [
+        57,
+        87
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 0,
+        "pixelesHueco": 0
+      }
+    },
+    {
+      "id": "acantilado-03",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 1161,
+      "y": 2,
+      "w": 106,
+      "h": 111,
+      "ancla": [
+        53,
+        110
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 1,
+        "pixelesHueco": 2
+      }
+    },
+    {
+      "id": "acantilado-04",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 2,
+      "y": 2,
+      "w": 304,
+      "h": 125,
+      "ancla": [
+        152,
+        124
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 3,
+        "huecos": 7,
+        "pixelesHueco": 10
+      }
+    },
+    {
+      "id": "acantilado-05",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 308,
+      "y": 2,
+      "w": 94,
+      "h": 119,
+      "ancla": [
+        47,
+        118
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 2,
+        "pixelesHueco": 2
+      }
+    },
+    {
+      "id": "acantilado-06",
+      "categoria": "acantilado",
+      "fuente": "etapa11-complemento-cliffs.png",
+      "x": 609,
+      "y": 2,
+      "w": 69,
+      "h": 114,
+      "ancla": [
+        34,
+        113
+      ],
+      "escala": 0.55,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 2,
+        "pixelesHueco": 5
+      }
+    },
+    {
+      "id": "edificio-01",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 1704,
+      "y": 2,
+      "w": 186,
+      "h": 108,
+      "ancla": [
+        93,
+        107
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 12,
+        "pixelesHueco": 105
+      }
+    },
+    {
+      "id": "edificio-02",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 1591,
+      "y": 129,
+      "w": 129,
+      "h": 94,
+      "ancla": [
+        64,
+        93
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 15,
+        "pixelesHueco": 54
+      }
+    },
+    {
+      "id": "edificio-03",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 1314,
+      "y": 129,
+      "w": 121,
+      "h": 95,
+      "ancla": [
+        60,
+        94
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 8,
+        "pixelesHueco": 18
+      }
+    },
+    {
+      "id": "edificio-04",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 827,
+      "y": 129,
+      "w": 111,
+      "h": 98,
+      "ancla": [
+        55,
+        97
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 3,
+        "pixelesHueco": 3
+      }
+    },
+    {
+      "id": "edificio-05",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 518,
+      "y": 129,
+      "w": 114,
+      "h": 102,
+      "ancla": [
+        57,
+        101
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 5,
+        "pixelesHueco": 8
+      }
+    },
+    {
+      "id": "edificio-06",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 2,
+      "y": 129,
+      "w": 66,
+      "h": 107,
+      "ancla": [
+        33,
+        106
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 11,
+        "pixelesHueco": 303
+      }
+    },
+    {
+      "id": "edificio-07",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 1269,
+      "y": 2,
+      "w": 216,
+      "h": 111,
+      "ancla": [
+        108,
+        110
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 0,
+        "pixelesHueco": 0
+      }
+    },
+    {
+      "id": "edificio-08",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 499,
+      "y": 2,
+      "w": 108,
+      "h": 116,
+      "ancla": [
+        54,
+        115
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 4,
+        "huecos": 48,
+        "pixelesHueco": 448
+      }
+    },
+    {
+      "id": "edificio-09",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 404,
+      "y": 2,
+      "w": 93,
+      "h": 118,
+      "ancla": [
+        46,
+        117
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 50,
+        "pixelesHueco": 346
+      }
+    },
+    {
+      "id": "edificio-10",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 70,
+      "y": 129,
+      "w": 145,
+      "h": 106,
+      "ancla": [
+        72,
+        105
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 28,
+        "pixelesHueco": 84
+      }
+    },
+    {
+      "id": "edificio-11",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 217,
+      "y": 129,
+      "w": 154,
+      "h": 106,
+      "ancla": [
+        77,
+        105
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 0,
+        "huecos": 27,
+        "pixelesHueco": 66
+      }
+    },
+    {
+      "id": "edificio-12",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 1892,
+      "y": 2,
+      "w": 147,
+      "h": 108,
+      "ancla": [
+        73,
+        107
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 7,
+        "huecos": 80,
+        "pixelesHueco": 419
+      }
+    },
+    {
+      "id": "edificio-13",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 680,
+      "y": 2,
+      "w": 212,
+      "h": 113,
+      "ancla": [
+        106,
+        112
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 4,
+        "huecos": 142,
+        "pixelesHueco": 1289
+      }
+    },
+    {
+      "id": "edificio-14",
+      "categoria": "edificio",
+      "fuente": "etapa11-complemento-buildings.png",
+      "x": 894,
+      "y": 2,
+      "w": 71,
+      "h": 112,
+      "ancla": [
+        35,
+        111
+      ],
+      "escala": 0.45,
+      "destructible": false,
+      "colision": false,
+      "limpieza": {
+        "motas": 1,
+        "huecos": 10,
+        "pixelesHueco": 160
+      }
+    }
+  ],
+  "distribucion": {
+    "11": [
+      {
+        "id": "duna-06",
+        "categoria": "duna",
+        "x": 90,
+        "y": 2358,
+        "escala": 0.64,
+        "ancla": [
+          96,
+          110
+        ],
+        "semilla": 2011
+      },
+      {
+        "id": "duna-03",
+        "categoria": "duna",
+        "x": 202,
+        "y": 2008,
+        "escala": 0.576,
+        "ancla": [
+          75,
+          94
+        ],
+        "semilla": 2012
+      },
+      {
+        "id": "duna-06",
+        "categoria": "duna",
+        "x": 76,
+        "y": 2512,
+        "escala": 0.641,
+        "ancla": [
+          96,
+          110
+        ],
+        "semilla": 2013
+      },
+      {
+        "id": "duna-02",
+        "categoria": "duna",
+        "x": 174,
+        "y": 1196,
+        "escala": 0.572,
+        "ancla": [
+          76,
+          93
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "acantilado-02",
+        "categoria": "acantilado",
+        "x": 188,
+        "y": 944,
+        "escala": 0.578,
+        "ancla": [
+          57,
+          87
+        ],
+        "semilla": 2011
+      }
+    ],
+    "12": [
+      {
+        "id": "duna-04",
+        "categoria": "duna",
+        "x": 174,
+        "y": 3128,
+        "escala": 0.539,
+        "ancla": [
+          91,
+          94
+        ],
+        "semilla": 2012
+      },
+      {
+        "id": "duna-03",
+        "categoria": "duna",
+        "x": 62,
+        "y": 2134,
+        "escala": 0.567,
+        "ancla": [
+          75,
+          94
+        ],
+        "semilla": 2013
+      },
+      {
+        "id": "duna-05",
+        "categoria": "duna",
+        "x": 76,
+        "y": 496,
+        "escala": 0.659,
+        "ancla": [
+          107,
+          109
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "ruina-06",
+        "categoria": "ruina",
+        "x": 146,
+        "y": 2876,
+        "escala": 0.479,
+        "ancla": [
+          46,
+          88
+        ],
+        "semilla": 2012
+      },
+      {
+        "id": "ruina-18",
+        "categoria": "ruina",
+        "x": 132,
+        "y": 3002,
+        "escala": 0.517,
+        "ancla": [
+          13,
+          65
+        ],
+        "semilla": 2013
+      },
+      {
+        "id": "ruina-06",
+        "categoria": "ruina",
+        "x": 20,
+        "y": 1490,
+        "escala": 0.533,
+        "ancla": [
+          46,
+          88
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "edificio-03",
+        "categoria": "edificio",
+        "x": 146,
+        "y": 902,
+        "escala": 0.49,
+        "ancla": [
+          60,
+          94
+        ],
+        "semilla": 2012
+      },
+      {
+        "id": "edificio-03",
+        "categoria": "edificio",
+        "x": 202,
+        "y": 958,
+        "escala": 0.41,
+        "ancla": [
+          60,
+          94
+        ],
+        "semilla": 2013
+      }
+    ],
+    "13": [
+      {
+        "id": "ruina-18",
+        "categoria": "ruina",
+        "x": 146,
+        "y": 1924,
+        "escala": 0.487,
+        "ancla": [
+          13,
+          65
+        ],
+        "semilla": 2013
+      },
+      {
+        "id": "ruina-02",
+        "categoria": "ruina",
+        "x": 160,
+        "y": 930,
+        "escala": 0.509,
+        "ancla": [
+          77,
+          99
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "acantilado-04",
+        "categoria": "acantilado",
+        "x": 20,
+        "y": 1602,
+        "escala": 0.59,
+        "ancla": [
+          152,
+          124
+        ],
+        "semilla": 2013
+      },
+      {
+        "id": "acantilado-01",
+        "categoria": "acantilado",
+        "x": 202,
+        "y": 1630,
+        "escala": 0.501,
+        "ancla": [
+          110,
+          91
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "acantilado-04",
+        "categoria": "acantilado",
+        "x": 132,
+        "y": 804,
+        "escala": 0.571,
+        "ancla": [
+          152,
+          124
+        ],
+        "semilla": 2015
+      },
+      {
+        "id": "acantilado-04",
+        "categoria": "acantilado",
+        "x": 160,
+        "y": 538,
+        "escala": 0.595,
+        "ancla": [
+          152,
+          124
+        ],
+        "semilla": 2016
+      },
+      {
+        "id": "edificio-13",
+        "categoria": "edificio",
+        "x": 104,
+        "y": 2764,
+        "escala": 0.49,
+        "ancla": [
+          106,
+          112
+        ],
+        "semilla": 2013
+      }
+    ],
+    "14": [
+      {
+        "id": "duna-02",
+        "categoria": "duna",
+        "x": 146,
+        "y": 1924,
+        "escala": 0.589,
+        "ancla": [
+          76,
+          93
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "duna-01",
+        "categoria": "duna",
+        "x": 160,
+        "y": 930,
+        "escala": 0.534,
+        "ancla": [
+          76,
+          79
+        ],
+        "semilla": 2015
+      },
+      {
+        "id": "duna-05",
+        "categoria": "duna",
+        "x": 216,
+        "y": 1532,
+        "escala": 0.625,
+        "ancla": [
+          107,
+          109
+        ],
+        "semilla": 2016
+      },
+      {
+        "id": "ruina-02",
+        "categoria": "ruina",
+        "x": 90,
+        "y": 1504,
+        "escala": 0.484,
+        "ancla": [
+          77,
+          99
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "acantilado-03",
+        "categoria": "acantilado",
+        "x": 48,
+        "y": 2932,
+        "escala": 0.589,
+        "ancla": [
+          53,
+          110
+        ],
+        "semilla": 2014
+      },
+      {
+        "id": "acantilado-05",
+        "categoria": "acantilado",
+        "x": 202,
+        "y": 1798,
+        "escala": 0.591,
+        "ancla": [
+          47,
+          118
+        ],
+        "semilla": 2015
+      }
+    ],
+    "15": [
+      {
+        "id": "ruina-01",
+        "categoria": "ruina",
+        "x": 146,
+        "y": 902,
+        "escala": 0.435,
+        "ancla": [
+          71,
+          101
+        ],
+        "semilla": 2015
+      },
+      {
+        "id": "ruina-05",
+        "categoria": "ruina",
+        "x": 202,
+        "y": 958,
+        "escala": 0.531,
+        "ancla": [
+          66,
+          86
+        ],
+        "semilla": 2016
+      },
+      {
+        "id": "acantilado-03",
+        "categoria": "acantilado",
+        "x": 118,
+        "y": 2554,
+        "escala": 0.527,
+        "ancla": [
+          53,
+          110
+        ],
+        "semilla": 2015
+      },
+      {
+        "id": "edificio-08",
+        "categoria": "edificio",
+        "x": 20,
+        "y": 1602,
+        "escala": 0.42,
+        "ancla": [
+          54,
+          115
+        ],
+        "semilla": 2015
+      },
+      {
+        "id": "edificio-06",
+        "categoria": "edificio",
+        "x": 202,
+        "y": 1630,
+        "escala": 0.475,
+        "ancla": [
+          33,
+          106
+        ],
+        "semilla": 2016
+      },
+      {
+        "id": "edificio-10",
+        "categoria": "edificio",
+        "x": 90,
+        "y": 160,
+        "escala": 0.447,
+        "ancla": [
+          72,
+          105
+        ],
+        "semilla": 2017
+      },
+      {
+        "id": "edificio-02",
+        "categoria": "edificio",
+        "x": 132,
+        "y": 804,
+        "escala": 0.452,
+        "ancla": [
+          64,
+          93
+        ],
+        "semilla": 2018
+      }
+    ]
+  },
+  "verificacion": {
+    "recortes": 45,
+    "alfa": "binario real (0 o 255) en los cuatro originales y en el atlas final; sin semitransparencia de fondo",
+    "pixelesOpacos": 361986,
+    "pixelesSemitransparentes": 0,
+    "limpieza": {
+      "motas": 37,
+      "huecos": 679,
+      "pixelesHueco": 3898
+    },
+    "vanosGrandesConservados": "ventanas y arcos de más de 64 px se dejan transparentes a propósito",
+    "colisiones": 0,
+    "destructibles": 0,
+    "porNivel": {
+      "11": 5,
+      "12": 8,
+      "13": 7,
+      "14": 6,
+      "15": 7
+    }
+  }
+}

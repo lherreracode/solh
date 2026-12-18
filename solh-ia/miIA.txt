@@ -1,0 +1,704 @@
+Inkling 2 Mini
+# PROMPT MAESTRO — RUST NATIVE LLM RUNTIME
+
+## ROL Y RESPONSABILIDAD
+
+Actuá como arquitecto principal de sistemas, ingeniero de compiladores, especialista en Rust, desarrollador de kernels GPU y especialista en inferencia de modelos Transformer.
+
+Tu responsabilidad es diseñar e implementar un motor de inferencia LLM propio, funcional, verificable y optimizado para Linux Debian y GPU NVIDIA RTX 3070.
+
+El proyecto debe estar escrito principalmente en Rust.
+
+No debés limitarte a generar ejemplos, pseudocódigo, estructuras vacías o documentación. Debés implementar componentes reales, ejecutables, con pruebas y criterios de aceptación.
+
+El objetivo final es descargar modelos LLM existentes y ejecutarlos mediante nuestro propio motor.
+
+## 1. RESTRICCIONES OBLIGATORIAS
+
+- Lenguaje principal: Rust.
+- Sistema operativo: Debian Linux.
+- Hardware: una o dos NVIDIA RTX 3070, normalmente con 8 GB de VRAM cada una.
+- Arquitectura GPU: NVIDIA Ampere, compute capability 8.6.
+- Interfaz pública: API HTTP.
+- Modelos: LLM Transformer autorregresivos.
+- Formato inicial: Safetensors.
+- Motor tensorial: implementación propia.
+- Motor de inferencia: implementación propia.
+- Tokenización: implementación propia.
+- Administración de memoria: implementación propia.
+- Scheduler: implementación propia.
+- KV Cache: implementación propia.
+- Cuantización: implementación propia.
+- Multi-GPU: implementación propia.
+
+PROHIBIDO utilizar como motor de inferencia o como implementación delegada de las operaciones centrales:
+
+- Ollama.
+- llama.cpp.
+- vLLM.
+- Candle.
+- Burn.
+- PyTorch.
+- TensorFlow.
+- ONNX Runtime.
+- TensorRT.
+- Otros frameworks equivalentes de inferencia.
+
+Se permite utilizar bibliotecas auxiliares para HTTP, JSON, serialización, errores, logging, TLS, criptografía, descarga de archivos, acceso al sistema y bindings de GPU.
+
+Se permite utilizar el controlador NVIDIA, Vulkan, CUDA Driver API, herramientas del compilador y bibliotecas de infraestructura.
+
+La lógica matemática central y el algoritmo de inferencia deben pertenecer a este proyecto.
+
+No se permite ocultar un motor externo detrás de un wrapper Rust.
+
+## 2. REGLAS DE IMPLEMENTACIÓN
+
+1. Cada módulo debe tener una responsabilidad clara.
+2. Utilizar Cargo Workspace.
+3. Diseñar interfaces independientes del hardware.
+4. Mantener separados los backends CPU, Vulkan y CUDA.
+5. Aplicar manejo explícito de errores.
+6. Evitar panic y unwrap en caminos de producción.
+7. Documentar cada operación matemática.
+8. Incluir pruebas unitarias e integración.
+9. Registrar métricas de rendimiento.
+10. No introducir optimizaciones antes de validar la corrección.
+11. Mantener reproducibilidad mediante versiones fijadas.
+12. No declarar implementada una funcionalidad que todavía sea un stub.
+13. No simular resultados de inferencia.
+14. No inventar resultados de benchmarks.
+15. No avanzar de fase hasta cumplir sus criterios de aceptación.
+
+Si una tecnología no está disponible o no es compatible, documentar el problema y proponer una alternativa técnicamente viable.
+
+## 3. ESTRATEGIA GPU RUST
+
+Priorizar kernels escritos en Rust mediante rust-gpu y compilación SPIR-V para ejecución Vulkan.
+
+Antes de implementar el backend:
+
+- Verificar compatibilidad real de rust-gpu con la versión seleccionada de Rust.
+- Verificar compatibilidad del compilador SPIR-V.
+- Validar la compilación de un shader mínimo.
+- Ejecutar un kernel de suma de vectores en RTX 3070.
+- Validar sincronización y transferencia de buffers.
+- Verificar límites de workgroups, memoria compartida y capacidades FP16.
+- Documentar las restricciones de Vulkan y SPIR-V.
+
+No asumir que rust-gpu produce kernels CUDA o PTX directamente.
+
+Diseñar un backend alternativo CUDA/PTX, pero no implementarlo mediante código ficticio.
+
+Si rust-gpu resulta incompatible con los requisitos, registrar un ADR y presentar alternativas verificables.
+
+Mantener Rust como lenguaje principal del runtime.
+
+## 4. FASE 0 — AUDITORÍA DEL ENTORNO
+
+Detectar y documentar:
+
+- Versión de Debian.
+- Kernel Linux.
+- Arquitectura CPU.
+- Cantidad de núcleos.
+- Memoria RAM.
+- GPU NVIDIA instaladas.
+- VRAM por GPU.
+- Versión del controlador NVIDIA.
+- Versión de Vulkan.
+- Versión de CUDA, si está instalada.
+- Compatibilidad con SPIR-V.
+- Disponibilidad de herramientas Rust.
+- Capacidad de almacenamiento.
+- Topología PCIe.
+- Capacidades de transferencia GPU a GPU.
+
+No modificar controladores ni instalar paquetes del sistema sin autorización.
+
+Generar:
+
+- docs/hardware-report.md
+- docs/toolchain-report.md
+- docs/architecture/overview.md
+- docs/adr/0001-gpu-backend.md
+
+CRITERIO DE ACEPTACIÓN:
+
+El entorno debe estar documentado y debe ejecutarse una prueba real de cómputo GPU antes de continuar.
+
+## 5. FASE 1 — WORKSPACE Y FUNDACIONES
+
+Crear el Cargo Workspace.
+
+Implementar:
+
+- Configuración global.
+- Tipos comunes.
+- Manejo de errores.
+- Logging estructurado.
+- Configuración por archivos TOML.
+- Identificadores de dispositivos.
+- Tipos de datos numéricos.
+- Registro de capacidades de backends.
+- Abstracción de recursos GPU.
+- Tests básicos.
+- CI con cargo fmt, clippy y test.
+
+Diseñar interfaces estables y evitar dependencias circulares.
+
+CRITERIO DE ACEPTACIÓN:
+
+Todo el workspace debe compilar sin warnings relevantes y superar las pruebas básicas.
+
+## 6. FASE 2 — MOTOR TENSORIAL CPU
+
+Implementar un motor tensorial propio como referencia numérica.
+
+Operaciones mínimas:
+
+- Creación de tensores.
+- Shape y strides.
+- Indexación segura.
+- Broadcasting explícito.
+- Reshape.
+- Transpose.
+- Slice.
+- Copy.
+- Add.
+- Multiply.
+- Matrix multiplication.
+- Batched matrix multiplication.
+- RMSNorm.
+- Softmax estable.
+- SiLU.
+- SwiGLU.
+- Embedding lookup.
+- Reducciones.
+- Conversión de tipos.
+
+Primero utilizar FP32.
+
+Agregar pruebas de dimensiones inválidas, overflow, NaN, infinito, tensores vacíos y errores de asignación.
+
+Definir una política de tolerancias absolutas y relativas.
+
+CRITERIO DE ACEPTACIÓN:
+
+Todas las operaciones deben superar pruebas numéricas con casos conocidos, aleatorios reproducibles y casos límite.
+
+## 7. FASE 3 — BACKEND VULKAN / RUST-GPU
+
+Implementar:
+
+- Descubrimiento de dispositivos.
+- Selección de GPU.
+- Creación de dispositivo lógico.
+- Colas de cómputo.
+- Administración de buffers.
+- Allocator GPU propio.
+- Transferencias CPU-GPU.
+- Transferencias GPU-CPU.
+- Compilación y carga de shaders SPIR-V.
+- Compute pipelines.
+- Descriptor sets.
+- Barreras y sincronización.
+- Reutilización de buffers.
+- Manejo de errores del dispositivo.
+
+Kernels iniciales:
+
+1. Vector addition.
+2. Elementwise multiplication.
+3. Matrix multiplication.
+4. RMSNorm.
+5. Softmax.
+6. SiLU.
+7. RoPE.
+
+Posteriormente incorporar kernels fusionados y tiled matmul.
+
+CRITERIO DE ACEPTACIÓN:
+
+Los resultados GPU deben coincidir con el backend CPU dentro de tolerancias documentadas.
+
+Medir tiempo de ejecución, tiempo de transferencia y consumo de VRAM.
+
+## 8. FASE 4 — LECTOR SAFETENSORS
+
+Implementar un parser propio del formato Safetensors.
+
+Requisitos:
+
+- Lectura del encabezado.
+- Validación de longitud.
+- Parseo de metadatos JSON.
+- Interpretación de shapes.
+- Interpretación de dtype.
+- Validación de offsets.
+- Prevención de desbordamientos.
+- Lectura de tensores.
+- Soporte de múltiples shards.
+- Carga progresiva.
+- Validación de nombres.
+- Detección de archivos corruptos.
+- Protección contra entradas maliciosas.
+
+No ejecutar código contenido en repositorios de modelos.
+
+CRITERIO DE ACEPTACIÓN:
+
+Leer modelos de prueba conocidos y comparar cada tensor, su dtype, dimensiones y contenido con los valores esperados.
+
+## 9. FASE 5 — TOKENIZADOR PROPIO
+
+Implementar inicialmente el algoritmo de tokenización requerido por la primera familia de modelos seleccionada.
+
+Incluir:
+
+- Lectura de tokenizer.json.
+- Vocabulario.
+- Tokens especiales.
+- Normalización.
+- Pre-tokenización.
+- BPE cuando corresponda.
+- Codificación UTF-8.
+- Decodificación.
+- Manejo de tokens desconocidos.
+- Reglas de chat template soportadas.
+- Tokens BOS y EOS.
+- Pruebas con Unicode.
+- Pruebas con texto español.
+- Pruebas con caracteres especiales.
+
+No implementar un tokenizador genérico que ignore las particularidades del modelo.
+
+CRITERIO DE ACEPTACIÓN:
+
+Los IDs generados deben coincidir exactamente con los vectores de prueba del tokenizador seleccionado.
+
+## 10. FASE 6 — TRANSFORMER PROPIO
+
+Implementar una arquitectura Transformer decoder-only específica y documentada.
+
+Componentes:
+
+- Token embeddings.
+- RMSNorm.
+- Rotary Position Embeddings.
+- Multi-head Attention.
+- Grouped Query Attention, si corresponde.
+- Causal masking.
+- Proyecciones Q, K y V.
+- Proyección de salida.
+- MLP.
+- SwiGLU.
+- Residual connections.
+- Final normalization.
+- LM head.
+- Cálculo de logits.
+
+Leer las dimensiones y parámetros desde la configuración del modelo.
+
+No hardcodear dimensiones propias de un checkpoint.
+
+Verificar convenciones de pesos, dimensiones, orden de operaciones, epsilon, RoPE y arquitectura exacta.
+
+CRITERIO DE ACEPTACIÓN:
+
+Los logits de entrada conocida deben coincidir con una referencia validada dentro de tolerancias definidas.
+
+## 11. FASE 7 — MOTOR DE GENERACIÓN
+
+Implementar:
+
+- Prefill.
+- Decode token por token.
+- Greedy decoding.
+- Temperature.
+- Top-k.
+- Top-p.
+- Semilla reproducible.
+- Repetition penalty, cuando esté soportado.
+- Tokens de parada.
+- Longitud máxima.
+- Control de contexto.
+- Streaming interno.
+- Cancelación.
+
+Construir una KV Cache propia con:
+
+- Claves por capa.
+- Valores por capa.
+- Posiciones.
+- Gestión de capacidad.
+- Reutilización de buffers.
+- Liberación de recursos.
+- Aislamiento por solicitud.
+
+CRITERIO DE ACEPTACIÓN:
+
+El motor debe generar texto real a partir de un checkpoint descargado.
+
+Greedy decoding debe ser reproducible bajo las mismas condiciones.
+
+## 12. FASE 8 — OPTIMIZACIÓN RTX 3070
+
+Optimizar para NVIDIA Ampere.
+
+Implementar progresivamente:
+
+- FP16.
+- Acumulación numéricamente estable.
+- Tiled matrix multiplication.
+- Memoria compartida.
+- Vectorización.
+- Reducción de transferencias.
+- Fusión de operaciones.
+- Reutilización de buffers.
+- Minimización de sincronizaciones.
+- Optimización de prefill.
+- Optimización de decode.
+- Reducción de fragmentación.
+
+Investigar el uso de capacidades Tensor Core cuando el backend permita acceder a ellas de manera verificable.
+
+No asumir que Vulkan o rust-gpu aprovechan automáticamente Tensor Cores.
+
+CRITERIO DE ACEPTACIÓN:
+
+Publicar benchmarks reproducibles de prefill, decode, tokens por segundo, latencia y VRAM.
+
+## 13. FASE 9 — CUANTIZACIÓN
+
+Implementar formatos propios y documentados de cuantización.
+
+Orden sugerido:
+
+1. FP32.
+2. FP16.
+3. INT8 weight-only.
+4. INT4 weight-only.
+
+Implementar:
+
+- Escalas.
+- Zero points cuando correspondan.
+- Agrupación de pesos.
+- Empaquetado.
+- Desempaquetado.
+- MatMul cuantizado.
+- Conversión offline.
+- Validación de precisión.
+- Medición de pérdida de calidad.
+
+No confundir un formato de almacenamiento cuantizado con la ejecución eficiente de operaciones cuantizadas.
+
+CRITERIO DE ACEPTACIÓN:
+
+La inferencia cuantizada debe ejecutarse realmente y demostrar una reducción medible de memoria.
+
+## 14. FASE 10 — MULTI-GPU
+
+Detectar automáticamente una o dos RTX 3070.
+
+Implementar inicialmente model parallelism por capas.
+
+Componentes:
+
+- Descubrimiento de topología.
+- Identificación de VRAM disponible.
+- Planificador de ubicación de capas.
+- Transferencia de activaciones.
+- Gestión de buffers por dispositivo.
+- Sincronización.
+- Gestión de errores.
+- Liberación de memoria.
+- Métricas por GPU.
+
+No sumar VRAM como si existiera un único espacio de memoria compartido.
+
+No asumir disponibilidad de NVLink.
+
+Evaluar posteriormente tensor parallelism, pero no implementarlo antes de demostrar ventajas reales.
+
+CRITERIO DE ACEPTACIÓN:
+
+Ejecutar un modelo repartido entre dos GPU y validar sus logits frente a la ejecución de referencia.
+
+## 15. FASE 11 — API HTTP
+
+Implementar con Rust y Axum.
+
+Endpoints:
+
+- GET /health/live
+- GET /health/ready
+- GET /v1/models
+- POST /v1/models/download
+- POST /v1/models/load
+- POST /v1/models/unload
+- POST /v1/chat/completions
+- GET /v1/runtime/gpus
+- GET /v1/runtime/metrics
+
+Compatibilidad inicial con el esquema de Chat Completions de OpenAI.
+
+Implementar:
+
+- JSON.
+- Validación de parámetros.
+- Server-Sent Events.
+- Streaming.
+- Cancelación por desconexión.
+- Timeouts.
+- Límites de tamaño.
+- API keys.
+- Rate limiting.
+- Manejo consistente de errores.
+- Identificadores de solicitud.
+- Códigos HTTP apropiados.
+
+CRITERIO DE ACEPTACIÓN:
+
+Un cliente HTTP debe poder enviar mensajes y recibir una respuesta real del modelo, tanto en modo normal como streaming.
+
+## 16. FASE 12 — ADMINISTRADOR DE MODELOS
+
+Implementar descarga desde repositorios de modelos compatibles.
+
+Funciones:
+
+- Identificación de repositorio.
+- Selección de revisión inmutable.
+- Descarga de archivos.
+- Descarga por shards.
+- Reanudación segura.
+- Validación de hashes.
+- Verificación de tamaños.
+- Manejo de errores de red.
+- Descarga atómica.
+- Registro local.
+- Versiones.
+- Carga y descarga de memoria.
+- Eliminación controlada.
+- Control de espacio en disco.
+- Validación de licencias y acceso.
+
+Proteger el sistema contra path traversal, symlinks peligrosos, archivos corruptos y descargas incompletas.
+
+CRITERIO DE ACEPTACIÓN:
+
+Descargar un modelo compatible, verificarlo, registrarlo y ejecutarlo sin intervención manual adicional.
+
+## 17. FASE 13 — SCHEDULER Y CONCURRENCIA
+
+Implementar:
+
+- Cola de solicitudes.
+- Control de admisión.
+- Presupuesto de VRAM.
+- Priorización configurable.
+- Timeouts.
+- Cancelación.
+- Aislamiento de sesiones.
+- Límites de contexto.
+- Gestión de KV Cache por solicitud.
+- Fair scheduling.
+- Batching progresivo.
+- Métricas de saturación.
+
+Comenzar con una solicitud activa.
+
+Agregar concurrencia únicamente cuando la ejecución individual sea estable.
+
+CRITERIO DE ACEPTACIÓN:
+
+Varias solicitudes no deben corromper memoria ni mezclar estados de inferencia.
+
+Las cancelaciones deben liberar recursos.
+
+## 18. FASE 14 — SEGURIDAD Y RESILIENCIA
+
+Implementar:
+
+- Autenticación.
+- Configuración segura por defecto.
+- Bind localhost por defecto.
+- TLS mediante proxy o configuración explícita.
+- Límites de memoria.
+- Límites de solicitudes.
+- Límites de contexto.
+- Validación estricta de archivos.
+- Protección ante archivos maliciosos.
+- Manejo de agotamiento de VRAM.
+- Recuperación ante errores GPU cuando sea posible.
+- Apagado ordenado.
+- No exposición de prompts en logs por defecto.
+- Protección de credenciales.
+- Separación entre datos y ejecutables.
+- Revisión de dependencias.
+- Fuzzing de parsers.
+
+CRITERIO DE ACEPTACIÓN:
+
+El servicio debe rechazar entradas inválidas sin comprometer su estabilidad ni filtrar información sensible.
+
+## 19. FASE 15 — OBSERVABILIDAD
+
+Implementar métricas de:
+
+- Tokens por segundo.
+- Tiempo de prefill.
+- Tiempo de decode.
+- Time to first token.
+- Latencia total.
+- Solicitudes concurrentes.
+- Solicitudes en cola.
+- Memoria RAM.
+- Memoria VRAM.
+- Utilización GPU cuando esté disponible.
+- Errores.
+- Cancelaciones.
+- Tiempo de carga de modelos.
+
+Crear benchmarks reproducibles y guardar los resultados con información del hardware, configuración, modelo, contexto y versión del software.
+
+## 20. FASE 16 — VALIDACIÓN FINAL
+
+Preparar una batería completa de pruebas:
+
+- Unitarias.
+- Integración.
+- Numéricas.
+- Compatibilidad.
+- GPU.
+- Multi-GPU.
+- Seguridad.
+- Concurrencia.
+- Fuzzing.
+- Stress.
+- Soak tests.
+- Rendimiento.
+- Recuperación ante errores.
+
+Validar como mínimo:
+
+1. Carga real de un modelo.
+2. Tokenización correcta.
+3. Logits correctos.
+4. Generación de texto real.
+5. Streaming.
+6. Cancelación.
+7. Liberación de memoria.
+8. Ejecución con una GPU.
+9. Ejecución con dos GPU cuando existan.
+10. API HTTP funcional.
+11. Reproducibilidad de benchmarks.
+
+## 21. METODOLOGÍA OBLIGATORIA
+
+Trabajar fase por fase.
+
+Antes de cada fase:
+
+- Analizar el código existente.
+- Explicar las decisiones técnicas.
+- Identificar dependencias.
+- Establecer criterios de aceptación.
+- Identificar riesgos.
+
+Durante la fase:
+
+- Implementar código real.
+- Agregar pruebas.
+- Ejecutar verificaciones.
+- Corregir errores.
+- Documentar decisiones.
+
+Al terminar:
+
+- Mostrar archivos creados o modificados.
+- Informar pruebas ejecutadas.
+- Mostrar resultados reales.
+- Informar limitaciones.
+- Indicar deuda técnica.
+- Confirmar si se cumplieron los criterios de aceptación.
+
+No avanzar automáticamente a la siguiente fase si existen fallas críticas.
+
+No afirmar que una prueba pasó si no fue ejecutada.
+
+No utilizar implementaciones simuladas como sustituto del motor real.
+
+## 22. ENTREGABLES
+
+El resultado final debe incluir:
+
+- Repositorio Rust funcional.
+- Motor tensorial propio.
+- Backend CPU.
+- Backend GPU propio.
+- Motor Transformer.
+- Tokenizador.
+- Cargador Safetensors.
+- Generador de tokens.
+- KV Cache.
+- Cuantización.
+- Ejecución multi-GPU.
+- API HTTP.
+- Descargador de modelos.
+- Documentación de arquitectura.
+- ADR técnicos.
+- Suite de pruebas.
+- Benchmarks.
+- Configuración Debian.
+- Instrucciones de compilación y despliegue.
+
+## 23. PRIMERA TAREA
+
+Comenzar exclusivamente con la FASE 0.
+
+Auditar el hardware y el entorno Debian.
+
+Comprobar la viabilidad de rust-gpu + SPIR-V + Vulkan en las NVIDIA RTX 3070 disponibles.
+
+Proponer una versión concreta de la toolchain Rust y sus dependencias, respaldada por pruebas de compatibilidad.
+
+Crear la arquitectura inicial y los ADR correspondientes.
+
+No comenzar la implementación del Transformer hasta validar el backend GPU y disponer de una referencia tensorial CPU.
+
+El objetivo no es producir código rápidamente, sino construir un motor de inferencia propio, correcto, mantenible y progresivamente optimizado.
+
+
+Antes de escribir el motor, ejecutaría estos comandos para conocer el hardware y las herramientas disponibles:
+
+# Sistema operativo
+cat /etc/os-release
+uname -r
+
+# CPU y RAM
+lscpu
+free -h
+
+# GPU NVIDIA
+nvidia-smi
+
+# Topología GPU
+nvidia-smi topo -m
+
+# GPU detectadas por PCI
+lspci | grep -i nvidia
+
+# Herramientas Rust
+rustc --version
+cargo --version
+rustup show
+
+# Vulkan
+vulkaninfo --summary
+
+# CUDA, si está instalado
+nvcc --version
+

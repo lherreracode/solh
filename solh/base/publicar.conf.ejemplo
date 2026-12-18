@@ -1,0 +1,8 @@
+# Datos del servidor donde se publica el repositorio apt. Copiá este archivo a publicar.conf (no se versiona) y completalo.
+# Destino de rsync: usuario@host:/ruta/de/la/raíz/web/   (o una carpeta local, para probar)
+PUBLICAR_DESTINO="solhrepo@EL-SERVIDOR:/RUTA/RAIZ/WEB/"
+# URL pública (para comprobar que lo subido se sirve igual que el original)
+PUBLICAR_URL="https://solh.miraquehay.com/"
+# Puerto SSH y clave privada con la que se sube (la que acordaste con quien configuró el servidor)
+PUBLICAR_PUERTO=22
+PUBLICAR_CLAVE="~/.ssh/id_ed25519_solhrepo"

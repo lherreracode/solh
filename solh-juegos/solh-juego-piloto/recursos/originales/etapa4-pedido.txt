@@ -1,0 +1,408 @@
+# LH PILOTO 2.0 — ETAPA 4: BOMBARDEROS
+
+## 1. Objetivo
+
+Rediseñar gráficamente el bombardero existente e incorporar cinco nuevos modelos de bombarderos enemigos, alcanzando un catálogo de seis aeronaves pesadas con características diferenciadas.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre la implementación existente y reutilizar los sistemas desarrollados durante las etapas anteriores.
+
+No reconstruir el videojuego.
+
+Verificar el estado de las etapas 1, 2 y 3 antes de comenzar.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor gráfico propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640, si ya está implementado.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Compatibilidad con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Compatibilidad con los récords existentes.
+
+## 3. Recursos gráficos
+
+Guardar la imagen adjunta en:
+
+`ui/piloto/sprites/enemies/bombers/bombers-original.png`
+
+Crear la estructura:
+
+    ui/piloto/sprites/enemies/bombers/
+      bombers-original.png
+      classic/
+        aircraft.png
+        animations.json
+      heavy/
+        aircraft.png
+        animations.json
+      naval/
+        aircraft.png
+        animations.json
+      fortress/
+        aircraft.png
+        animations.json
+      phantom/
+        aircraft.png
+        animations.json
+      titan/
+        aircraft.png
+        animations.json
+      preview.png
+      README.md
+
+Reutilizar la herramienta de procesamiento de imágenes creada en las etapas anteriores.
+
+Conservar siempre la imagen original.
+
+## 4. Dirección artística
+
+Todos los bombarderos deben presentar:
+
+- Pixel art arcade de 16 bits.
+- Vista superior ortográfica.
+- Nariz orientada hacia abajo.
+- Fuselajes de gran tamaño.
+- Alas anchas.
+- Motores diferenciados.
+- Cabinas detalladas.
+- Remaches y paneles metálicos.
+- Hélices animadas cuando corresponda.
+- Siluetas fácilmente reconocibles.
+- Colores diferenciados.
+- Sombras dinámicas generadas por el motor.
+
+Utilizar celdas de 96 × 96 o 128 × 128 píxeles según el modelo.
+
+No confundir el tamaño gráfico de la celda con las dimensiones lógicas de la aeronave.
+
+Los bombarderos deben ser más grandes que los cazas, pero inferiores a los jefes principales.
+
+No utilizar símbolos militares históricos reales ni recursos gráficos extraídos de otros videojuegos.
+
+## 5. Catálogo de bombarderos
+
+### B-01 Clásico
+
+- Color verde militar.
+- Cuatro motores.
+- Vida: 18 + 1 cada tres niveles.
+- Puntos: 2.000.
+- Aparición desde el nivel 4.
+- Cruza lateralmente el escenario.
+- Permanece aproximadamente siete segundos.
+- Disparo en abanico de tres proyectiles.
+- Probabilidad original del 35 % de entregar un premio.
+
+Conservar el comportamiento original.
+
+### B-02 Pesado
+
+- Color gris metálico.
+- Cuatro motores reforzados.
+- Fuselaje ancho.
+- Vida base: 30.
+- Puntos: 3.000.
+- Aparición desde el nivel 6.
+- Movimiento lento.
+- Ráfagas dobles.
+- Dos posiciones de disparo.
+- Probabilidad inicial de premio: 40 %.
+
+### B-03 Naval
+
+- Color azul y gris.
+- Dos motores de gran tamaño.
+- Vida base: 25.
+- Puntos: 2.500.
+- Aparición desde el nivel 8.
+- Trayectorias diagonales.
+- Disparos desde ambos extremos de las alas.
+- Ataques alternados.
+- Probabilidad inicial de premio: 35 %.
+
+### B-04 Fortaleza
+
+- Color marrón y arena.
+- Seis motores.
+- Fuselaje de gran tamaño.
+- Vida base: 45.
+- Puntos: 4.500.
+- Aparición desde el nivel 11.
+- Movimiento lento y controlado.
+- Abanicos de cinco proyectiles.
+- Torretas visualmente diferenciadas.
+- Probabilidad inicial de premio: 45 %.
+
+### B-05 Fantasma
+
+- Color negro y violeta.
+- Cuatro motores.
+- Diseño angular.
+- Vida base: 35.
+- Puntos: 4.000.
+- Aparición desde el nivel 16.
+- Entradas laterales.
+- Cambios de trayectoria.
+- Ataques intermitentes.
+- Advertencias visuales antes de disparar.
+- Probabilidad inicial de premio: 40 %.
+
+Garantizar que sea visible durante los escenarios nocturnos.
+
+### B-06 Titán
+
+- Color blanco metálico y rojo.
+- Seis motores.
+- Fuselaje experimental.
+- Vida base: 60.
+- Puntos: 6.000.
+- Aparición desde el nivel 18.
+- Ataques desde diferentes posiciones.
+- Ráfagas alternadas.
+- Patrones de disparo combinados.
+- Probabilidad inicial de premio: 50 %.
+
+No convertirlo en un jefe principal.
+
+## 6. Animaciones
+
+Implementar para cada bombardero:
+
+- Vuelo normal.
+- Inclinación izquierda.
+- Inclinación derecha.
+- Hélices en movimiento.
+- Preparación de ataque.
+- Disparo.
+- Impacto.
+- Daño crítico.
+- Destrucción.
+
+Utilizar los fotogramas disponibles en la imagen adjunta.
+
+Cuando falten recursos, utilizar temporalmente transformaciones de Canvas y efectos procedurales.
+
+No declarar como terminadas animaciones que no posean recursos definitivos.
+
+## 7. Sistema de daños visuales
+
+Implementar estados visuales según el porcentaje de vida restante:
+
+- 100–76 %: aeronave intacta.
+- 75–51 %: daños leves.
+- 50–26 %: humo intermitente.
+- 25–1 %: humo intenso, chispas y fuego localizado.
+- 0 %: secuencia de destrucción.
+
+Los efectos visuales no deben modificar automáticamente la resistencia ni el comportamiento del bombardero.
+
+Preparar la arquitectura para futuros componentes destructibles, pero no introducir todavía hitboxes independientes por motor o torreta.
+
+## 8. Movimiento y ataques
+
+Crear comportamientos reutilizables:
+
+- Cruce horizontal.
+- Entrada vertical.
+- Entrada diagonal.
+- Movimiento sinusoidal.
+- Posicionamiento temporal.
+- Ataque alternado.
+- Retirada lateral.
+- Retirada vertical.
+
+Separar los patrones de movimiento de las definiciones de cada bombardero.
+
+Todos los ataques deben ser deterministas cuando se utilice la misma semilla y secuencia de entradas.
+
+Los proyectiles deben generarse desde puntos de anclaje definidos para cada aeronave.
+
+No utilizar posiciones de disparo fijas que queden fuera del sprite.
+
+## 9. Advertencias visuales
+
+Antes de la aparición de bombarderos especialmente grandes, incorporar:
+
+- Indicador discreto de dirección.
+- Advertencia visual de entrada.
+- Señal sonora reutilizando el sistema existente.
+
+No utilizar advertencias que bloqueen la visión del jugador.
+
+Evitar apariciones repentinas sobre la posición del jugador.
+
+## 10. Destrucción
+
+Al destruir un bombardero:
+
+- Detener inmediatamente sus ataques.
+- Desactivar sus colisiones.
+- Generar explosiones sucesivas.
+- Crear fragmentos visuales.
+- Generar humo y chispas.
+- Aplicar una onda expansiva visual.
+- Entregar los puntos una sola vez.
+- Evaluar la recompensa una sola vez.
+- Eliminar correctamente la entidad.
+
+La animación de destrucción no debe generar impactos invisibles ni daños adicionales al jugador.
+
+Reutilizar los efectos actuales hasta la etapa específica de explosiones.
+
+## 11. Arquitectura
+
+Integrar los bombarderos en el registro centralizado de enemigos.
+
+Cada modelo debe admitir:
+
+- Identificador.
+- Nombre.
+- Sprite.
+- Animaciones.
+- Dimensiones gráficas.
+- Dimensiones lógicas.
+- Hitbox.
+- Vida.
+- Puntuación.
+- Velocidad.
+- Motores.
+- Puntos de disparo.
+- Patrón de movimiento.
+- Patrón de ataque.
+- Nivel mínimo.
+- Probabilidad de recompensa.
+- Estados visuales de daño.
+- Efectos de destrucción.
+
+Evitar duplicar código entre modelos.
+
+Mantener la separación entre simulación y renderizado.
+
+## 12. Integración con la campaña
+
+Conservar las oleadas existentes como referencia.
+
+Introducir los nuevos bombarderos progresivamente.
+
+Evitar que coincidan demasiados bombarderos pesados en los primeros niveles.
+
+No aumentar excesivamente la duración de los niveles.
+
+Mantener la dificultad progresiva.
+
+No modificar todavía los jefes principales, los escenarios ni los enemigos terrestres o marítimos.
+
+## 13. Procesamiento de imágenes
+
+Realizar obligatoriamente:
+
+1. Inspección de la imagen original.
+2. Identificación de los seis modelos.
+3. Verificación del canal alfa.
+4. Eliminación de fondos cuando corresponda.
+5. Recorte individual.
+6. Normalización de dimensiones.
+7. Corrección de orientación.
+8. Ajuste de puntos de anclaje.
+9. Generación de spritesheets.
+10. Generación de animations.json.
+11. Creación de vistas previas.
+12. Validación visual.
+
+No asumir que la imagen generada posee una cuadrícula perfecta.
+
+Si faltan modelos o fotogramas, informar cuáles necesitan regenerarse.
+
+No utilizar imágenes deformadas ni fondos visibles durante la partida.
+
+## 14. Rendimiento
+
+Reutilizar los sistemas de:
+
+- Caché de imágenes.
+- Animaciones.
+- Partículas.
+- Colisiones.
+- Object pooling, si está disponible.
+
+Limitar la cantidad de partículas simultáneas.
+
+Eliminar entidades y efectos fuera de pantalla.
+
+Evitar crear recursos gráficos en cada fotograma.
+
+Mantener 60 FPS como objetivo.
+
+## 15. Pruebas obligatorias
+
+Verificar:
+
+- Aparición de los seis bombarderos.
+- Orientación y escala.
+- Animaciones.
+- Movimiento.
+- Puntos de disparo.
+- Patrones de ataque.
+- Colisiones.
+- Resistencia.
+- Estados de daño.
+- Destrucción.
+- Puntuación sin duplicaciones.
+- Entrega de premios.
+- Retirada fuera de pantalla.
+- Pausa y reanudación.
+- Determinismo.
+- Rendimiento.
+- Ausencia de fugas de memoria.
+- Compatibilidad con las etapas anteriores.
+
+Ejecutar nuevamente las pruebas de los 20 niveles.
+
+Realizar pruebas con pilotos automáticos invulnerables y no invulnerables.
+
+Registrar los resultados reales y diferenciar las pruebas automatizadas de las realizadas manualmente.
+
+## 16. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los seis bombarderos estén implementados.
+- Cada modelo tenga una identidad gráfica propia.
+- El bombardero original conserve su comportamiento.
+- Los nuevos modelos posean ataques diferenciados.
+- Los efectos de daño sean visibles.
+- Las colisiones sean coherentes.
+- Los puntos y premios se entreguen correctamente.
+- Los 20 niveles continúen siendo funcionales.
+- No existan regresiones.
+- Se mantenga la integración con SOLH.
+
+## 17. Instrucción final
+
+Implementar exclusivamente la etapa 4.
+
+Actualizar PROGRESS.md y la documentación correspondiente.
+
+Generar capturas individuales de los seis bombarderos y capturas durante una partida.
+
+Informar los recursos gráficos pendientes y cualquier problema detectado.
+
+No declarar aprobada la etapa sin ejecutar las pruebas correspondientes.
+
+Esperar autorización antes de comenzar la etapa 5: enemigos terrestres y marítimos.
+
+No publicar el paquete en producción sin autorización.

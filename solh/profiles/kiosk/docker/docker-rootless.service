@@ -1,0 +1,25 @@
+# El motor de Docker sin root (dockerd-rootless.sh de docker.io, con rootlesskit y slirp4netns). Las imágenes y los contenedores quedan en
+# ~/.local/share/docker. Escucha en un socket propio; el de DOCKER_HOST es de docker-rootless.socket (ver docker-rootless-proxy.service).
+# Límites del modo rootless: los puertos menores a 1024 no se pueden publicar y --privileged no da privilegios sobre el equipo.
+[Unit]
+Description=Motor de Docker sin root (rootless) de SOLH
+Documentation=https://docs.docker.com/engine/security/rootless/
+
+[Service]
+Type=notify
+NotifyAccess=all
+Environment=PATH=/usr/share/docker.io/contrib:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStartPre=/bin/mkdir -p %t/docker-rootless
+ExecStart=/usr/share/docker.io/contrib/dockerd-rootless.sh -H unix://%t/docker-rootless/motor.sock
+ExecReload=/bin/kill -s HUP $MAINPID
+TimeoutSec=0
+Restart=on-failure
+RestartSec=2
+StartLimitBurst=3
+StartLimitInterval=60s
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+TasksMax=infinity
+Delegate=yes
+KillMode=mixed

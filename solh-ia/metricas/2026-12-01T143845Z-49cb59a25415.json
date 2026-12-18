@@ -1,0 +1,145 @@
+{
+  "fecha": "2026-12-01T14:38:45Z",
+  "version": "1.4.11",
+  "commit": "49cb59a25415",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.local/share/solh-ia/modelos/Qwen--Qwen2.5-Coder-7B-Instruct/c03e6d358207e414f1eca0bb1891e29f1db0e242/",
+    "descarga": {
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "archivos": [
+        {
+          "ruta": "LICENSE",
+          "tamano": 11343,
+          "git": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+        },
+        {
+          "ruta": "config.json",
+          "tamano": 663,
+          "git": "1a2ea88621f4248fccfb575beaf64c1ea5d9587f"
+        },
+        {
+          "ruta": "generation_config.json",
+          "tamano": 242,
+          "git": "b7849b3dad857bc1e227afd6ca21d1e4cb3f8f82"
+        },
+        {
+          "ruta": "model-00001-of-00004.safetensors",
+          "tamano": 4877660776,
+          "sha256": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+          "git": "0bdac2c748c298a520c6e91dc4194dc2984349a8"
+        },
+        {
+          "ruta": "model-00002-of-00004.safetensors",
+          "tamano": 4932751008,
+          "sha256": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+          "git": "03c643b956c343266860a4a037c56d1f81d9dfca"
+        },
+        {
+          "ruta": "model-00003-of-00004.safetensors",
+          "tamano": 4330865200,
+          "sha256": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+          "git": "d50d253b55e5d97e0e277e97a38d92b6d95dc359"
+        },
+        {
+          "ruta": "model-00004-of-00004.safetensors",
+          "tamano": 1089994880,
+          "sha256": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+          "git": "eb75c022771ad104dd0432cb85f0fc2b1550554f"
+        },
+        {
+          "ruta": "model.safetensors.index.json",
+          "tamano": 27752,
+          "git": "6ca5084b88f1a95fef37f1b94c6e87ff69422bb7"
+        },
+        {
+          "ruta": "tokenizer.json",
+          "tamano": 7031645,
+          "git": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "ruta": "tokenizer_config.json",
+          "tamano": 7305,
+          "git": "acee076f49bf3c0298e15de0909d1da7b392f0c3"
+        }
+      ],
+      "descargado": 1796135190
+    },
+    "capas": 28,
+    "hidden": 3584,
+    "vocab": 152064,
+    "bytes_pesos": 5509590016,
+    "cuantizacion": {
+      "formato": "q4",
+      "version": 1,
+      "grupo": 32,
+      "capas_cuantizadas": 197,
+      "bytes": 5509673152,
+      "bytes_original": 15231271864,
+      "segundos": 697.16415153,
+      "origen": {
+        "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "archivos": [
+          {
+            "ruta": "model-00001-of-00004.safetensors",
+            "tamano": 4877660776,
+            "sha256": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef",
+            "git": "0bdac2c748c298a520c6e91dc4194dc2984349a8"
+          },
+          {
+            "ruta": "model-00002-of-00004.safetensors",
+            "tamano": 4932751008,
+            "sha256": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62",
+            "git": "03c643b956c343266860a4a037c56d1f81d9dfca"
+          },
+          {
+            "ruta": "model-00003-of-00004.safetensors",
+            "tamano": 4330865200,
+            "sha256": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446",
+            "git": "d50d253b55e5d97e0e277e97a38d92b6d95dc359"
+          },
+          {
+            "ruta": "model-00004-of-00004.safetensors",
+            "tamano": 1089994880,
+            "sha256": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2",
+            "git": "eb75c022771ad104dd0432cb85f0fc2b1550554f"
+          }
+        ]
+      }
+    },
+    "carga_ms": 14186.01
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      1704.36,
+      1690.88,
+      1728.42
+    ],
+    "mediana_ms": 1704.36,
+    "tokens_s": 300.41
+  },
+  "decode": {
+    "mediana_ms": 19.52,
+    "p10_ms": 18.91,
+    "p90_ms": 19.73,
+    "tokens_s": 51.24,
+    "grabar_mediana_ms": 5.71,
+    "bytes_por_token": 4419595264,
+    "gb_s_efectivos": 226.46
+  },
+  "perfil": null
+}

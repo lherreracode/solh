@@ -1,0 +1,34 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs escenarios auto",
+  "niveles": [
+    "docs/capturas/etapa11-correccion-nivel-11.png",
+    "docs/capturas/etapa11-correccion-nivel-12.png",
+    "docs/capturas/etapa11-correccion-nivel-13.png",
+    "docs/capturas/etapa11-correccion-nivel-14.png",
+    "docs/capturas/etapa11-correccion-nivel-15.png"
+  ],
+  "movimiento14": {
+    "fotogramas": [
+      "etapa11-correccion-movimiento-00.png",
+      "etapa11-correccion-movimiento-01.png",
+      "etapa11-correccion-movimiento-02.png",
+      "etapa11-correccion-movimiento-03.png",
+      "etapa11-correccion-movimiento-04.png",
+      "etapa11-correccion-movimiento-05.png",
+      "etapa11-correccion-movimiento-06.png",
+      "etapa11-correccion-movimiento-07.png",
+      "etapa11-correccion-movimiento-08.png",
+      "etapa11-correccion-movimiento-09.png",
+      "etapa11-correccion-movimiento-10.png",
+      "etapa11-correccion-movimiento-11.png",
+      "etapa11-correccion-movimiento-12.png",
+      "etapa11-correccion-movimiento-13.png",
+      "etapa11-correccion-movimiento-14.png",
+      "etapa11-correccion-movimiento-15.png"
+    ],
+    "scrollInicial": 300,
+    "paso": 150,
+    "cuadrosPorSegundo": 8
+  },
+  "nota": "Los fotogramas se unen con ffmpeg en docs/capturas/etapa11-correccion-movimiento-14.mp4 y .gif."
+}

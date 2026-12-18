@@ -1,0 +1,28 @@
+{
+  "paquete": "solh-juego-mundo",
+  "version": "1.4.0",
+  "arquitectura": "all",
+  "seccion": "games",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "LH Mundo: juego de la mascota de LH para SOLH",
+  "detalle": "LH Mundo (plataformas: recorré el mundo, juntá monedas y llegá a la meta), con la mascota de LH. Funciona únicamente dentro de SOLH: no tiene servicio, solo interfaz, y los récords se guardan en el navegador del shell.",
+  "depende": [],
+  "reemplaza": [
+    "solh-juegos (<< 1.2.0)"
+  ],
+  "rompe": [
+    "solh-juegos (<< 1.2.0)"
+  ],
+  "solo_en_solh": true,
+  "archivos": [
+    {
+      "origen": "ui",
+      "destino": "usr/share/solh/shell/apps/world"
+    },
+    {
+      "origen": "manifiesto.json",
+      "destino": "usr/share/solh/apps/world.json"
+    }
+  ]
+}

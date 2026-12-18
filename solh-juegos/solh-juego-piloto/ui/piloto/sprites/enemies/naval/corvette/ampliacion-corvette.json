@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            133,
+            19,
+            229,
+            334
+          ],
+          "dimensiones_px": [
+            18,
+            59
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            496,
+            19,
+            592,
+            334
+          ],
+          "dimensiones_px": [
+            18,
+            59
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            858,
+            19,
+            953,
+            334
+          ],
+          "dimensiones_px": [
+            18,
+            59
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            1220,
+            19,
+            1316,
+            337
+          ],
+          "dimensiones_px": [
+            18,
+            60
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            133,
+            383,
+            229,
+            698
+          ],
+          "dimensiones_px": [
+            18,
+            59
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            496,
+            392,
+            591,
+            697
+          ],
+          "dimensiones_px": [
+            18,
+            58
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            858,
+            409,
+            953,
+            698
+          ],
+          "dimensiones_px": [
+            18,
+            55
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-corvette.png",
+      "fila": 5,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            1220,
+            449,
+            1316,
+            698
+          ],
+          "dimensiones_px": [
+            18,
+            47
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            137,
+            820,
+            226,
+            1059
+          ],
+          "dimensiones_px": [
+            17,
+            45
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            501,
+            845,
+            586,
+            1048
+          ],
+          "dimensiones_px": [
+            16,
+            38
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            868,
+            878,
+            945,
+            1044
+          ],
+          "dimensiones_px": [
+            15,
+            31
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/corvette.png",
+          "recorte_xyxy": [
+            1237,
+            921,
+            1298,
+            1041
+          ],
+          "dimensiones_px": [
+            12,
+            23
+          ]
+        }
+      ]
+    }
+  }
+}

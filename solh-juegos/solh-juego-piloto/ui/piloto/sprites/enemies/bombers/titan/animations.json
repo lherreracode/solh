@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "fuente": {
+    "fortaleza": "originales/etapa4-fortaleza.png",
+    "titan": "originales/etapa4-titan-b06.png"
+  },
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa4-fortaleza-titan.json",
+  "celda": 128,
+  "escalaDesdeFuente": 0.5657,
+  "ancla": [
+    64,
+    64
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 5,
+      "ciclo": true
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "ciclo": false
+    },
+    "ataque": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "destruccion": {
+      "fila": 5,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 16,
+      "ciclo": false,
+      "escala": 1
+    }
+  },
+  "notas": "Lámina de Titán B-06. El aviso usa el reactor encendido y los proyectiles son los del motor."
+}

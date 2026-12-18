@@ -1,0 +1,202 @@
+# LH PILOTO 2.0 — ETAPA 1: AERONAVE PRINCIPAL
+
+## Objetivo
+
+Integrar los nuevos recursos gráficos del avión principal LH Classic en el videojuego existente, mejorando considerablemente su calidad visual y sus animaciones sin alterar negativamente la jugabilidad.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+No reconstruir el videojuego. Trabajar sobre la implementación actual.
+
+## 1. Recursos gráficos
+
+Utilizar la imagen PNG adjunta como spritesheet de referencia para la nueva aeronave.
+
+Crear la siguiente estructura de recursos:
+
+    ui/piloto/sprites/
+      player/
+        lh-classic/
+          aircraft.png
+          propeller.png
+          animations.json
+
+Analizar la imagen recibida, comprobar sus dimensiones, transparencia, distribución de fotogramas y consistencia.
+
+Recortar, alinear y normalizar los fotogramas cuando sea necesario.
+
+No asumir que la imagen generada tiene una cuadrícula perfectamente alineada. Verificarla antes de utilizarla.
+
+Mantener el recurso original sin modificaciones y generar los archivos procesados por separado.
+
+## 2. Resolución
+
+Mantener las coordenadas lógicas actuales de 240 × 320.
+
+Preparar un modo de renderizado mejorado de 480 × 640.
+
+Utilizar una escala gráfica de 2× sin modificar la velocidad, las colisiones ni las dimensiones lógicas del avión.
+
+Desactivar el suavizado de imágenes mediante:
+
+    ctx.imageSmoothingEnabled = false;
+
+Utilizar celdas normalizadas de 64 × 64 píxeles como objetivo inicial, ajustando el área visible del avión para mantener las proporciones originales dentro del juego.
+
+## 3. Animaciones
+
+Implementar los siguientes estados gráficos:
+
+- Vuelo normal.
+- Inclinación leve hacia la izquierda.
+- Inclinación pronunciada hacia la izquierda.
+- Inclinación leve hacia la derecha.
+- Inclinación pronunciada hacia la derecha.
+- Ascenso.
+- Descenso.
+- Rizo.
+- Daño.
+- Destrucción.
+
+Si la imagen adjunta no contiene todos los estados, implementar los disponibles y conservar temporalmente las animaciones procedurales existentes para los restantes.
+
+No inventar fotogramas inexistentes ni marcar como terminadas animaciones que todavía no tienen recursos definitivos.
+
+Las transiciones entre estados deben ser fluidas.
+
+## 4. Hélice
+
+Implementar la hélice como una capa animada independiente cuando sea posible.
+
+Debe girar continuamente durante el vuelo.
+
+Utilizar entre tres y seis fotogramas o una animación procedural equivalente.
+
+La animación debe detenerse cuando el juego está pausado.
+
+## 5. Mascota LH
+
+Conservar la mascota original disponible en:
+
+`ui/piloto/sprites/lh-reposo.png`
+
+Utilizar el recurso existente como referencia para preservar su identidad.
+
+Si la mascota generada dentro de la cabina no coincide con la original, componer la cabina utilizando el recurso existente, siempre que resulte visualmente adecuado.
+
+No modificar arbitrariamente el rostro ni la gorra de la mascota.
+
+## 6. Sombras
+
+Mantener las sombras dinámicas generadas por el motor.
+
+La sombra debe desplazarse y cambiar de escala durante el rizo.
+
+No incorporar una sombra fija dentro de los sprites.
+
+## 7. Efectos complementarios
+
+Implementar mediante Canvas:
+
+- Destellos de disparo.
+- Reflejos de cabina.
+- Humo por daño cuando corresponda.
+- Estela de movimiento.
+- Destello de invulnerabilidad.
+- Efectos visuales durante el rizo.
+- Fragmentos durante la destrucción.
+
+No introducir nuevas reglas de daño ni modificar el sistema de vidas durante esta etapa.
+
+## 8. Arquitectura
+
+Crear un sistema reutilizable de sprites y animaciones que posteriormente pueda utilizarse para enemigos, escoltas, jefes y explosiones.
+
+Debe admitir:
+
+- Carga de PNG.
+- Spritesheets.
+- Definiciones de fotogramas.
+- Animaciones cíclicas.
+- Animaciones de una sola ejecución.
+- Velocidad de animación configurable.
+- Puntos de anclaje.
+- Escala.
+- Rotación.
+- Transparencia.
+- Estados gráficos.
+- Caché de recursos.
+- Alternativa procedural si falla la carga de una imagen.
+
+No utilizar bibliotecas externas.
+
+## 9. Compatibilidad
+
+Mantener:
+
+- Los controles actuales.
+- Las tres vidas iniciales.
+- Los cuatro niveles de potencia.
+- El sistema de rizos.
+- Las escoltas.
+- Los 20 niveles.
+- Los cuatro jefes.
+- La puntuación.
+- Los récords.
+- La pausa automática.
+- El funcionamiento offline.
+- El empaquetado Debian.
+- La integración con SOLH.
+
+## 10. Pruebas
+
+Verificar:
+
+- Movimiento en ocho direcciones.
+- Inclinación correcta del avión.
+- Animación de hélice.
+- Disparos alineados con el avión.
+- Rizo completo.
+- Colisiones originales.
+- Invulnerabilidad.
+- Destrucción.
+- Reaparición.
+- Pausa y reanudación.
+- Escalado correcto.
+- Transparencia real de los sprites.
+- Ausencia de recortes incorrectos.
+- Ausencia de deformaciones.
+- Rendimiento de 60 FPS como objetivo.
+
+Ejecutar las pruebas existentes y comprobar que los 20 niveles continúan siendo funcionales.
+
+Generar capturas comparativas del avión anterior y del nuevo.
+
+## 11. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- El nuevo avión esté integrado y sea jugable.
+- Los sprites tengan una calidad visual superior.
+- Las animaciones disponibles funcionen correctamente.
+- Las hitboxes mantengan su comportamiento.
+- No existan regresiones en la campaña.
+- No existan dependencias externas nuevas.
+- Se mantenga la compatibilidad con SOLH.
+- Se documenten los recursos y las animaciones pendientes.
+
+## 12. Instrucción final
+
+Implementar exclusivamente la etapa 1.
+
+No comenzar todavía el rediseño de enemigos, escenarios, jefes ni interfaces.
+
+Actualizar PROGRESS.md con los archivos modificados, las pruebas ejecutadas, los resultados reales y cualquier limitación encontrada.
+
+Al finalizar, entregar un informe técnico, capturas del resultado y una evaluación del rendimiento.
+
+Esperar la aprobación de esta etapa antes de continuar con los siguientes recursos gráficos.
+
+No publicar el paquete en producción sin autorización.

@@ -1,0 +1,27 @@
+{
+  "id": "lh-phoenix",
+  "nombre": "LH-05 Phoenix",
+  "descripcion": "Cazas rojo, naranja y dorado con alas escalonadas y doble timón. Renace de sus cenizas.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 10,
+    "h": 9
+  },
+  "tamano": {
+    "w": 23,
+    "h": 24
+  },
+  "color": "#f07a26",
+  "motores": "dos turbinas de postcombustión",
+  "sonidos": [
+    "disparo",
+    "rizo",
+    "reaparicion",
+    "destruccion"
+  ],
+  "estado": "habilitado"
+}

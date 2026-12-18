@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>LH Piloto — laboratorio de jefes (etapa 14)</title>
+<style>
+  body { margin: 0; display: flex; gap: 12px; background: #15171d; color: #dde3ee; font: 13px sans-serif; }
+  canvas { image-rendering: pixelated; background: #000; }
+  aside { width: 380px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; height: 660px; }
+  label { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  input[type=number] { width: 70px; } select, input { max-width: 230px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 4px; } button { font-size: 12px; }
+  pre { margin: 0; white-space: pre-wrap; font-size: 11px; background: #0e1015; padding: 6px; border: 1px solid #303542; }
+  small { color: #9aa3b6; }
+</style></head>
+<body>
+<canvas id="pantalla" width="480" height="640"></canvas>
+<aside>
+  <strong>Laboratorio de jefes — etapa 14</strong>
+  <small>Herramienta de desarrollo: no se instala en el .deb ni aparece en el juego. Los jefes son experimentales.</small>
+  <label>Jefe <select id="id"></select></label>
+  <label>Semilla <input id="semilla" type="number" value="14"></label>
+  <label>Vida total <input id="vida" type="range" min="0" max="100" value="100"></label>
+  <div class="fila">
+    <button id="reiniciar">Reiniciar</button><button id="paso">Un paso</button><button id="play">Reproducir</button>
+    <button id="matarComponente">Destruir componente</button><button id="matarNucleo">Núcleo a 0</button>
+  </div>
+  <div class="fila">
+    <button data-fase="0">F1</button><button data-fase="1">F2</button><button data-fase="2">F3</button>
+    <button data-fase="3">F4</button><button data-fase="4">F5</button>
+  </div>
+  <div class="fila">
+    <button data-estado="advertencia">Aviso</button><button data-estado="preparacion">Preparación</button>
+    <button data-estado="combate">Combate</button><button data-estado="transicionFase">Transición</button>
+    <button data-estado="transformacion">Transformación</button><button data-estado="danoCritico">Crítico</button>
+    <button data-estado="derrota">Derrota</button><button data-estado="destruccion">Destrucción</button>
+    <button data-estado="recompensa">Recompensa</button><button data-estado="finalizacionNivel">Fin nivel</button>
+  </div>
+  <div class="fila">
+    <label><input id="hitboxes" type="checkbox" checked> Hitboxes</label>
+    <label><input id="anclas" type="checkbox" checked> Anclas</label>
+    <label><input id="patrones" type="checkbox" checked> Patrones</label>
+    <label><input id="componentes" type="checkbox" checked> Componentes</label>
+    <label><input id="escudo" type="checkbox" checked> Escudo</label>
+    <label><input id="recompensas" type="checkbox" checked> Recompensas</label>
+  </div>
+  <pre id="estado"></pre>
+</aside>
+<script type="module" src="/herramientas/jefes14.js"></script>
+</body>
+</html>

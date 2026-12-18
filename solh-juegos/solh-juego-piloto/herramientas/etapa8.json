@@ -1,0 +1,683 @@
+{
+ "fuente": "originales/etapa8-premios.png",
+ "alfaMinimo": 200,
+ "zonas": [
+  {
+   "nombre": "pr1-alas",
+   "x0": 0,
+   "y0": 20,
+   "x1": 830,
+   "y1": 150,
+   "cuadros": 4
+  },
+  {
+   "nombre": "pr1-brillo",
+   "x0": 830,
+   "y0": 10,
+   "x1": 1536,
+   "y1": 160,
+   "cuadros": 4
+  },
+  {
+   "nombre": "pr2-fichas",
+   "x0": 0,
+   "y0": 185,
+   "x1": 1536,
+   "y1": 335,
+   "cuadros": 10
+  },
+  {
+   "nombre": "pr3-vida",
+   "x0": 0,
+   "y0": 360,
+   "x1": 265,
+   "y1": 505,
+   "cuadros": 1
+  },
+  {
+   "nombre": "pr3-fichas",
+   "x0": 265,
+   "y0": 360,
+   "x1": 1350,
+   "y1": 505,
+   "cuadros": 7
+  },
+  {
+   "nombre": "pr3-lh",
+   "x0": 1350,
+   "y0": 355,
+   "x1": 1536,
+   "y1": 510,
+   "cuadros": 1
+  },
+  {
+   "nombre": "pr4-moneda",
+   "x0": 0,
+   "y0": 525,
+   "x1": 1536,
+   "y1": 660,
+   "cuadros": 9
+  },
+  {
+   "nombre": "pr5-escudo",
+   "x0": 0,
+   "y0": 680,
+   "x1": 1536,
+   "y1": 815,
+   "cuadros": 9
+  },
+  {
+   "nombre": "pr6-estrella",
+   "x0": 0,
+   "y0": 840,
+   "x1": 1536,
+   "y1": 1010,
+   "cuadros": 9
+  }
+ ],
+ "salidas": [
+  {
+   "carpeta": "ui/piloto/sprites/powerups/power",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr1-brillo",
+       "cuadros": [
+        0
+       ]
+      },
+      {
+       "nombre": "alas",
+       "zona": "pr1-alas",
+       "cuadros": [
+        0
+       ],
+       "igualarAncho": true
+      },
+      {
+       "nombre": "giro",
+       "zona": "pr4-moneda",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "alas": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "giro": {
+     "pasosPorCuadro": 4,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/escort",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr1-brillo",
+       "cuadros": [
+        1
+       ]
+      },
+      {
+       "nombre": "alas",
+       "zona": "pr1-alas",
+       "cuadros": [
+        1
+       ],
+       "igualarAncho": true
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "alas": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/roll",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr1-brillo",
+       "cuadros": [
+        2
+       ]
+      },
+      {
+       "nombre": "alas",
+       "zona": "pr1-alas",
+       "cuadros": [
+        2
+       ],
+       "igualarAncho": true
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "alas": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/life",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr1-brillo",
+       "cuadros": [
+        3
+       ]
+      },
+      {
+       "nombre": "alas",
+       "zona": "pr1-alas",
+       "cuadros": [
+        3
+       ],
+       "igualarAncho": true
+      },
+      {
+       "nombre": "unoArriba",
+       "zona": "pr3-vida",
+       "cuadros": [
+        0
+       ],
+       "igualarAncho": true
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "alas": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "unoArriba": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/shield",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "activation.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "activacion",
+       "zona": "pr5-escudo",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "ajuste": 2
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "activacion": {
+     "pasosPorCuadro": 4,
+     "ciclo": false
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/missiles",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/laser",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        6
+       ]
+      },
+      {
+       "nombre": "alternativo",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "alternativo": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/slow-time",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr3-fichas",
+       "cuadros": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/bomb",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        7
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/double-score",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr3-fichas",
+       "cuadros": [
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/rapid-fire",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/max-power",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr2-fichas",
+       "cuadros": [
+        9
+       ],
+       "matiz": {
+        "desde": 15,
+        "hasta": 75,
+        "a": 305
+       }
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/mystery",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr6-estrella",
+       "cuadros": [
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "reveal.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "revelar",
+       "zona": "pr6-estrella",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "ajuste": 2
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    },
+    "revelar": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/lh-special",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "icon.png",
+     "celda": 32,
+     "filas": [
+      {
+       "nombre": "normal",
+       "zona": "pr3-lh",
+       "cuadros": [
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "normal": {
+     "pasosPorCuadro": 8,
+     "ciclo": true
+    }
+   }
+  },
+  {
+   "carpeta": "ui/piloto/sprites/powerups/effects",
+   "referencia": {
+    "zona": "pr2-fichas",
+    "cuadro": 0
+   },
+   "anchoAvion": 28,
+   "alfaEscalonado": 0,
+   "atlas": [
+    {
+     "archivo": "pickup.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "recogida",
+       "zona": "pr6-estrella",
+       "cuadros": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "ajuste": 2
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "recogida": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    }
+   }
+  }
+ ]
+}

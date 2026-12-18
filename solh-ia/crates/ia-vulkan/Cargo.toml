@@ -1,0 +1,16 @@
+[package]
+name = "ia-vulkan"
+version = "0.1.0"
+edition = "2021"
+description = "Base Vulkan del motor de IA LH: RTX 3070, allocator propio, buffers, pipelines y sincronización"
+
+[dependencies]
+ash = { version = "0.38", default-features = false, features = ["loaded", "std"] }
+log = "0.4"
+thiserror = "2"
+
+[dev-dependencies]
+ia-shaders = { path = "../ia-shaders" }
+
+[lints]
+workspace = true

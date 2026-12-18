@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" class="solh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>winbox-lh</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/solh.css">
+</head>
+<body>
+<div id="app">
+  <!-- Barra superior -->
+  <header class="topbar">
+    <span class="solh-titulo" hidden>Winboy</span>
+    <div class="brand"><span class="brand-mark" aria-hidden="true" style="background:none;border:none;box-shadow:none;padding:0"><img src="assets/logo.png" alt="" style="width:100%;height:100%;object-fit:contain"></span>winbox<span>-lh</span></div>
+    <span class="topbar-label">NETWORK MANAGER</span>
+    <div class="conninfo" id="conninfo">Desconectado</div>
+    <button id="btnDisconnect" class="btn ghost" data-icon="logout" hidden>Desconectar</button>
+  </header>
+
+  <!-- Dialogo de conexion -->
+  <div id="connectModal" class="modal">
+    <div class="connection-layout">
+      <aside class="connection-intro">
+        <span class="eyebrow">CONTROL DE RED</span>
+        <h1>Tu red.<br>Todo bajo control.</h1>
+        <p>Un espacio para administrar tu router, explorar su configuración y mantener tu red en marcha.</p>
+        <div class="network-art" aria-hidden="true"><span class="network-orbit orbit-one"></span><span class="network-orbit orbit-two"></span><span class="network-node node-one"></span><span class="network-node node-two"></span><span class="network-node node-three"></span><span class="network-core" style="padding:6px"><img src="assets/logo.png" alt="" style="width:100%;height:100%;object-fit:contain"></span></div>
+        <div class="intro-footer"><span class="status-dot"></span> Administración mediante RouterOS API</div>
+      </aside>
+      <form class="dialog connect" id="connectForm" aria-labelledby="connectTitle">
+      <span class="eyebrow">BIENVENIDO A WINBOX-LH</span>
+      <h2 id="connectTitle" data-icon="port">Conecta tu router</h2>
+      <p class="dialog-description">Ingresa los datos del equipo para comenzar.</p>
+      <label>Dirección del router <input name="host" value="192.168.86.1" placeholder="192.168.88.1" autocomplete="hostname" required></label>
+      <div class="row">
+        <label class="grow">Usuario <input name="user" value="admin" autocomplete="username" required></label>
+        <label class="port">Puerto <input name="port" type="number" min="1" max="65535" value="8729"></label>
+      </div>
+      <label>Contraseña <input name="pass" type="password" autocomplete="current-password"></label>
+      <label class="check"><input type="checkbox" name="tls" checked><span data-icon="lock"> API-SSL (8729)</span></label>
+      <p class="connection-note" id="sinCifrar" hidden>Sin API-SSL la contraseña y los datos viajan sin cifrar por la red.</p>
+      <div class="err" id="connectErr" role="alert"></div>
+      <label class="check" id="confiarFila" hidden><input type="checkbox" name="confiar"><span>El cambio es esperado: confiar en el certificado nuevo</span></label>
+      <button class="btn primary" type="submit">Conectar al router <span data-icon="arrow"></span></button>
+      <p class="connection-note">Las credenciales se mantienen solo en memoria mientras la app está abierta.</p>
+    </form>
+    </div>
+  </div>
+
+  <!-- Area principal -->
+  <main class="workspace" hidden id="workspace">
+    <aside class="sidebar"><div class="sidebar-heading"><span class="eyebrow">EXPLORADOR</span><strong>Configuración de red</strong></div><nav class="tree" id="tree" aria-label="Menús de RouterOS"></nav><div class="sidebar-footer">winbox-lh <span>RouterOS API</span></div></aside>
+    <section class="content">
+      <div class="toolbar" id="toolbar" hidden>
+        <div class="section-heading"><span class="eyebrow">CONFIGURACIÓN</span><span class="menu-title" id="menuTitle"></span></div>
+        <span class="spacer"></span>
+        <button class="btn" id="btnAdd" data-icon="plus" hidden>Añadir</button>
+        <button class="btn" id="btnRefresh" data-icon="refresh">Actualizar</button>
+        <input class="filter" id="filter" placeholder="Buscar en esta tabla…" aria-label="Filtrar elementos">
+        <label class="check auto"><input type="checkbox" id="autoRefresh"> En vivo</label>
+      </div>
+      <div class="tablewrap" id="tablewrap">
+        <div class="welcome" id="welcome">
+          <div class="welcome-symbol" data-icon="network" aria-hidden="true"></div>
+          <span class="eyebrow">ESPACIO DE TRABAJO</span>
+          <h1>Una vista clara de tu red.</h1>
+          <p>Selecciona una sección del explorador para consultar<br>y administrar la configuración de tu router.</p>
+          <div class="welcome-features"><span>Interfaces</span><span>Conectividad IP</span><span>Firewall</span><span>Sistema</span></div>
+        </div>
+      </div>
+      <div class="statusbar" id="statusbar" role="status" aria-live="polite">Selecciona una sección para comenzar</div>
+    </section>
+  </main>
+</div>
+
+<!-- Dialogo generico de edicion/alta -->
+<div id="editModal" class="modal">
+  <form class="dialog edit" id="editForm" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <span class="eyebrow">CONFIGURACIÓN DEL ELEMENTO</span>
+    <h2 id="editTitle">Editar</h2>
+    <div class="fields" id="editFields"></div>
+    <div class="err" id="editErr" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="editCancel" data-icon="close">Cancelar</button>
+      <button type="submit" class="btn primary" id="editSave" data-icon="save">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<script src="assets/puente.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/herramientas.js"></script>
+<script src="assets/tabla.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

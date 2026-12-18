@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- labwc de SOLH: el compositor de la sesión. Se instala en /etc/solh/labwc/ y se elige con `labwc -C /etc/solh/labwc`.
+     El escritorio es una ventana sin marco al fondo (el Navegador SOLH es una ventana del shell, dentro de él); los programas sueltos llevan el marco de labwc. -->
+<labwc_config>
+  <core><gap>0</gap></core>
+  <focus><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
+  <placement><policy>center</policy></placement>
+  <!-- Tema SOLH: labwc usa el formato de temas de Openbox (/usr/share/themes/SOLH/openbox-3/themerc, de profiles/kiosk/labwc/tema, que trae solh-base): barra azul
+       oscuro y botones de 12 px. -->
+  <theme>
+    <name>SOLH</name>
+    <titlebar><layout>icon:iconify,max,close</layout></titlebar>
+    <cornerRadius>0</cornerRadius>
+    <keepBorder>no</keepBorder>
+    <font place="ActiveWindow"><name>Noto Sans</name><size>10</size><weight>Bold</weight></font>
+    <font place="InactiveWindow"><name>Noto Sans</name><size>10</size><weight>Bold</weight></font>
+    <font place="MenuItem"><name>Noto Sans</name><size>10</size></font>
+    <font place="OnScreenDisplay"><name>Noto Sans</name><size>10</size><weight>Bold</weight></font>
+  </theme>
+  <desktops><number>1</number></desktops>
+  <!-- Bloq Num encendido al iniciar. -->
+  <keyboard>
+    <numlock>on</numlock>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- &amp;&amp; exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; volumen-osd'"/></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="sh -c 'wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+ &amp;&amp; exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; volumen-osd'"/></keybind>
+    <keybind key="F9"><action name="Execute" command="sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle &amp;&amp; exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; volumen-osd'"/></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle &amp;&amp; exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; volumen-osd'"/></keybind>
+    <keybind key="Print"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solhd&quot; --ayudante captura region atajo'"/></keybind>
+    <keybind key="S-Print"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solhd&quot; --ayudante captura pantalla atajo'"/></keybind>
+    <keybind key="A-Print"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solhd&quot; --ayudante captura enfocada atajo'"/></keybind>
+    <!-- Ctrl+F11: cuadrado de 150×150 px alrededor del puntero, sin selección. -->
+    <keybind key="C-F11"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solhd&quot; --ayudante captura puntero-chico atajo'"/></keybind>
+    <!-- Ctrl+F12: cuadrado de 400×400 px alrededor del puntero, sin selección. -->
+    <keybind key="C-F12"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solhd&quot; --ayudante captura puntero atajo'"/></keybind>
+    <keybind key="W-l"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; bloquear'"/></keybind>
+    <keybind key="C-A-l"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-sesion&quot; bloquear'"/></keybind>
+    <!-- Alt+Tab: el selector es del shell (shell/alternador.js); la orden de solh-visor solo avisa al escritorio. -->
+    <keybind key="A-Tab"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-visor&quot; --alt-tab'"/></keybind>
+    <keybind key="A-S-Tab"><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-visor&quot; --alt-tab atras'"/></keybind>
+    <!-- Alt+F4: el escritorio es una sola ventana con las aplicaciones dentro, así que no se cierra: el shell cierra su ventana activa. Cualquier otra, se cierra. -->
+    <keybind key="A-F4">
+      <action name="If">
+        <query identifier="ar.com.solh.Escritorio"/>
+        <then><action name="Execute" command="sh -c 'exec &quot;${SOLH_BIN:-/usr/local/bin}/solh-visor&quot; --cerrar-ventana'"/></then>
+        <else><action name="Close"/></else>
+      </action>
+    </keybind>
+  </keyboard>
+  <!-- Barra de título: mover, minimizar, maximizar y cerrar con el mouse. -->
+  <mouse><default/></mouse>
+  <windowRules>
+    <!-- El escritorio (solh-visor, GTK 4 + WebKitGTK): sin marco, al fondo y en 0,0. Su tamaño no se fija aquí: labwc lo encoge a una sola salida al abrirlo y al desconectar
+         un monitor, así que el visor se redimensiona al rectángulo de todas las salidas (tarea 3.6; ver medicion-wayland.md, escenarios A a C). -->
+    <windowRule identifier="ar.com.solh.Escritorio">
+      <serverDecoration>no</serverDecoration>
+      <skipTaskbar>yes</skipTaskbar>
+      <action name="ToggleAlwaysOnBottom"/>
+      <action name="MoveTo" x="0" y="0"/>
+    </windowRule>
+  </windowRules>
+</labwc_config>

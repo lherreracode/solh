@@ -1,0 +1,60 @@
+// El diálogo de impresión de SOLH. CEF no trae uno en Linux: cuando una página o el visor de PDF piden imprimir, el visor manda `solh:imprimir`
+// `{pedido}` y espera por el canal `imprimir` `{pedido, opciones}` (`opciones: null` cancela). Ver visor/src/imprimir.rs.
+
+import { h } from './dom.js';
+import { api } from './api.js';
+import { enviar, escuchar } from './puente.js';
+
+const CARAS = [['', 'Como diga la impresora'], ['one-sided', 'Una cara'], ['two-sided-long-edge', 'Doble faz, borde largo'], ['two-sided-short-edge', 'Doble faz, borde corto']];
+export const MAX_COPIAS = 99;
+
+/** `1-3, 5` → `1-3,5` (vacío: todas); null si no se entiende. */
+export function paginas(texto) {
+  const t = String(texto ?? '').replace(/\s/g, '');
+  if (!t) return '';
+  const bien = t.split(',').every(tramo => {
+    const m = /^(\d{1,6})(?:-(\d{1,6}))?$/.exec(tramo);
+    return m !== null && Number(m[1]) >= 1 && (m[2] === undefined || Number(m[2]) >= Number(m[1]));
+  });
+  return bien ? t : null;
+}
+
+export function iniciarDialogoImprimir({ modal }) {
+  escuchar('imprimir', async d => {
+    if (!Number.isInteger(d?.pedido)) return;
+    let opciones = null;
+    try { opciones = await preguntar(); } catch (e) { console.error('Diálogo de impresión:', e); }
+    enviar('imprimir', { pedido: d.pedido, opciones });
+  });
+
+  async function preguntar() {
+    const estado = await api('/api/ajustes/impresoras').catch(e => ({ disponible: false, motivo: e.message }));
+    const colas = estado.disponible ? estado.colas : [];
+    const titulo = 'Imprimir';
+    if (!colas.length) {
+      const motivo = estado.disponible ? 'No hay ninguna impresora configurada. Agrégala en Ajustes → Impresoras.' : `No se puede imprimir: ${estado.motivo ?? 'el servicio de impresión no responde.'}`;
+      await modal({ titulo, ancho: 440, pantalla: true, cuerpoNodo: h('p', { texto: motivo }), botones: [{ texto: 'Cerrar', valor: null }] });
+      return null;
+    }
+    const elegir = (nombre, opciones) => h('select', { class: 'aj-select', name: nombre }, ...opciones.map(([valor, texto, elegida]) => h('option', { value: valor, texto, selected: Boolean(elegida) })));
+    const impresora = elegir('impresora', colas.map(c => [c.nombre, c.descripcion || c.nombre.replaceAll('_', ' '), c.predeterminada]));
+    const copias = h('input', { class: 'aj-campo', name: 'copias', type: 'number', min: '1', max: String(MAX_COPIAS), value: '1' });
+    const cuales = h('input', { class: 'aj-campo', name: 'paginas', type: 'text', placeholder: 'Todas (ejemplo: 1-3, 5)', spellcheck: 'false', autocomplete: 'off' });
+    const caras = elegir('caras', CARAS);
+    const grises = h('input', { type: 'checkbox', name: 'grises' });
+    const error = h('p', { class: 'aj-aviso', role: 'alert', hidden: true });
+    const fila = (texto, control) => h('label', { class: 'imp-fila' }, h('span', { texto }), control);
+    const elegido = () => ({ impresora: impresora.value, copias: Number(copias.value), paginas: paginas(cuales.value), caras: caras.value, grises: grises.checked });
+    const validar = () => {
+      const o = elegido();
+      error.textContent = !Number.isInteger(o.copias) || o.copias < 1 || o.copias > MAX_COPIAS ? `Las copias van de 1 a ${MAX_COPIAS}.`
+        : o.paginas === null ? 'Escribe las páginas como 1-3, 5.' : '';
+      error.hidden = !error.textContent;
+      return error.hidden;
+    };
+    const r = await modal({ titulo, ancho: 440, pantalla: true, enfocar: () => impresora,
+      cuerpoNodo: h('div', { class: 'imp-form' }, fila('Impresora', impresora), fila('Copias', copias), fila('Páginas', cuales), fila('Caras', caras), fila('En blanco y negro', grises), error),
+      botones: [{ texto: 'Cancelar', valor: null }, { texto: 'Imprimir', valor: 'imprimir', principal: true, validar }] });
+    return r === 'imprimir' ? elegido() : null;
+  }
+}

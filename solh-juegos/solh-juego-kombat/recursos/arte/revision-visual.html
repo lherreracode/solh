@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LH Umbral — Revisión visual</title>
+<style>
+body { margin: 2rem auto; padding: 0 1rem; max-width: 46rem; background: #171a23; color: #f2f3f7; font: 1rem system-ui; }
+canvas { display: block; margin: 1rem 0; max-width: 100%; height: auto; border: 1px solid #9098ac; }
+label { display: block; margin-block: .5rem; }
+</style>
+<h1>LH Umbral — Revisión visual</h1>
+<p>Prueba de lectura a 640 × 360. No es una ronda jugable.</p>
+<label>Cuadro <input type="range" id="cuadro" min="1" max="8" value="1"> <output id="numero">1</output></label>
+<label>Ubicación <select id="ubicacion"><option value="centro">Centro</option><option value="bordes">Bordes</option></select></label>
+<label><input type="checkbox" id="guias"> Mostrar suelo y pivotes</label>
+<canvas id="escena" width="640" height="360" aria-label="Nara y Yago sobre la arena de la Dársena"></canvas>
+<p id="estado" role="status">Cargando imágenes…</p>
+<script>
+const buscar = (id) => document.getElementById(id);
+const escena = buscar('escena').getContext('2d');
+const suelo = 304;
+
+function cargar(nombre) {
+  return new Promise((resolver, rechazar) => {
+    const imagen = new Image();
+    imagen.onload = () => resolver(imagen);
+    imagen.onerror = () => rechazar(new Error(nombre));
+    imagen.src = nombre;
+  });
+}
+
+function cuadrosDelAtlas(imagen) {
+  const superficie = document.createElement('canvas');
+  superficie.width = imagen.width;
+  superficie.height = imagen.height;
+  const ctx = superficie.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(imagen, 0, 0);
+  return Array.from({ length: 8 }, (_, i) => {
+    const columna = i % 4, fila = Math.floor(i / 4);
+    const x = Math.floor(imagen.width * columna / 4);
+    const y = Math.floor(imagen.height * fila / 2);
+    const ancho = Math.floor(imagen.width * (columna + 1) / 4) - x;
+    const alto = Math.floor(imagen.height * (fila + 1) / 2) - y;
+    const rgba = ctx.getImageData(x, y, ancho, alto).data;
+    let izq = ancho, der = -1, arriba = alto, abajo = -1;
+    for (let v = 0; v < alto; v++) {
+      for (let u = 0; u < ancho; u++) {
+        if (rgba[(v * ancho + u) * 4 + 3] < 128) continue;
+        izq = Math.min(izq, u);
+        der = Math.max(der, u);
+        arriba = Math.min(arriba, v);
+        abajo = Math.max(abajo, v);
+      }
+    }
+    if (der < 0) throw new Error('Cuadro vacío: ' + (i + 1));
+    return { x, y, ancho, alto, pivote: (izq + der + 1) / 2,
+      piso: abajo + 1, borde: !izq || !arriba || der === ancho - 1 || abajo === alto - 1 };
+  });
+}
+
+function dibujar(imagen, cuadro, x, espejo) {
+  escena.save();
+  escena.translate(x, suelo);
+  escena.scale(espejo ? -0.31 : 0.31, 0.31);
+  escena.drawImage(imagen, cuadro.x, cuadro.y, cuadro.ancho, cuadro.alto,
+    -cuadro.pivote, -cuadro.piso, cuadro.ancho, cuadro.alto);
+  escena.restore();
+}
+
+async function iniciar() {
+  const [fondo, nara, yago] = await Promise.all([
+    cargar('darsena-apagon.png'), cargar('nara-atlas-parcial.png'), cargar('yago-atlas-parcial.png')
+  ]);
+  const cuadrosNara = cuadrosDelAtlas(nara);
+  const cuadrosYago = cuadrosDelAtlas(yago);
+  function actualizar() {
+    const i = Number(buscar('cuadro').value) - 1;
+    buscar('numero').value = i + 1;
+    const bordes = buscar('ubicacion').value === 'bordes';
+    const xNara = bordes ? 64 : 244, xYago = bordes ? 576 : 396;
+    escena.drawImage(fondo, 0, 0, 640, 360);
+    dibujar(nara, cuadrosNara[i], xNara, false);
+    dibujar(yago, cuadrosYago[i], xYago, true);
+    if (buscar('guias').checked) {
+      escena.fillStyle = '#7ef9e8';
+      escena.fillRect(0, suelo, 640, 1);
+      for (const x of [xNara, xYago]) escena.fillRect(x - 2, suelo - 2, 5, 5);
+    }
+    const avisos = [cuadrosNara[i].borde && 'Nara', cuadrosYago[i].borde && 'Yago'].filter(Boolean);
+    buscar('estado').textContent = (i < 4 ? 'Reposo' : 'Guardia') + ' · cuadro ' + (i + 1)
+      + (avisos.length ? '. Píxeles opacos junto al borde de la celda: ' + avisos.join(', ') + '.' : '.');
+  }
+  for (const id of ['cuadro', 'ubicacion', 'guias']) buscar(id).addEventListener('input', actualizar);
+  actualizar();
+}
+
+iniciar().catch((error) => {
+  buscar('estado').textContent = 'No se pudo montar la prueba visual: ' + error.message
+    + '. Abrir desde un servidor local si el navegador bloquea la lectura de PNG.';
+});
+</script>
+</html>

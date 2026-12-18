@@ -1,0 +1,19 @@
+{
+  "paquete": "solh-discos",
+  "version": "1.4.12",
+  "arquitectura": "amd64",
+  "seccion": "utils",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "Discos para SOLH: formatear pendrives y crear USB arrancables",
+  "detalle": "Aplicación opcional de SOLH para listar y formatear unidades extraíbles (FAT32, exFAT, NTFS, ext4, con cifrado LUKS2 opcional) crear USB arrancables desde imágenes ISO, IMG o DMG y desde ISO de Windows (UEFI), y buscar archivos borrados en una imagen de un disco (PhotoRec; o con sus nombres y carpetas, Sleuth Kit). Funciona únicamente dentro de SOLH: la interfaz se instala en el shell y el servicio lo arranca solhd.",
+  "depende": ["udisks2", "dosfstools", "exfatprogs", "ntfs-3g", "xz-utils", "zstd", "wimtools", "dmg2img", "testdisk", "sleuthkit"],
+  "solo_en_solh": true,
+  "cargo": { "binario": "solh-discos", "destino": "usr/bin/solh-discos" },
+  "archivos": [
+    { "origen": "ui/discos.js", "destino": "usr/share/solh/shell/apps/discos/discos.js" },
+    { "origen": "ui/discos.css", "destino": "usr/share/solh/shell/apps/discos/discos.css" },
+    { "origen": "manifiesto.json", "destino": "usr/share/solh/apps/discos.json" },
+    { "origen": "polkit/50-solh-discos.rules", "destino": "etc/polkit-1/rules.d/50-solh-discos.rules" }
+  ]
+}

@@ -1,0 +1,1 @@
+16 recortes de referencia, no sprites definitivos. Contienen fondos y efectos incorporados. Los diseños y niveles de la composición no coinciden con el catálogo del prompt; este último es la fuente de verdad. No contiene animaciones ni JSON. Requiere regeneración o limpieza y validación.

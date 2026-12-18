@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "fuente": "dibujo procedural de la etapa 14",
+  "generadoPor": "herramientas/generar-jefes.mjs + pintar-jefes.py",
+  "celda": 32,
+  "ancla": [
+    16,
+    16
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "body": {
+      "archivo": "body.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "turrets": {
+      "archivo": "turrets.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "engines": {
+      "archivo": "engines.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "components": {
+      "archivo": "components.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "core": {
+      "archivo": "core.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "shield": {
+      "archivo": "shield.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "armor": {
+      "archivo": "armor.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "warning": {
+      "archivo": "warning.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 6,
+      "ciclo": true
+    },
+    "energy": {
+      "archivo": "energy.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 6,
+      "ciclo": true
+    },
+    "debris": {
+      "archivo": "debris.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 10,
+      "ciclo": true
+    }
+  }
+}

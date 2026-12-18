@@ -1,0 +1,870 @@
+{
+  "fuente": "originales/etapa3-cazas.png",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "r1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 1536,
+      "y1": 135,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r2",
+      "x0": 0,
+      "y0": 159,
+      "x1": 1536,
+      "y1": 274,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r3",
+      "x0": 0,
+      "y0": 297,
+      "x1": 1536,
+      "y1": 414,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r4",
+      "x0": 0,
+      "y0": 436,
+      "x1": 1536,
+      "y1": 559,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r5",
+      "x0": 0,
+      "y0": 575,
+      "x1": 1536,
+      "y1": 697,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r6",
+      "x0": 0,
+      "y0": 719,
+      "x1": 1536,
+      "y1": 842,
+      "cuadros": 16
+    },
+    {
+      "nombre": "r7",
+      "x0": 0,
+      "y0": 865,
+      "x1": 1536,
+      "y1": 989,
+      "cuadros": 16
+    }
+  ],
+  "nota": "Lámina de cazas (7 filas de 16 cuadros: 4 vuelo, 3 giro a la derecha, 3 giro a la izquierda, 1 daño, 5 explosión), con la nariz hacia arriba: se gira 180° (los giros quedan invertidos). Falta el caza nocturno.",
+  "salidas": [
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/light",
+      "referencia": {
+        "zona": "r1",
+        "cuadro": 0
+      },
+      "anchoAvion": 28,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r1",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r1",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r1",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r1",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r1",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza ligero (verde)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/red",
+      "referencia": {
+        "zona": "r2",
+        "cuadro": 0
+      },
+      "anchoAvion": 28,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r2",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r2",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r2",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r2",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r2",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza rojo",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/heavy",
+      "referencia": {
+        "zona": "r3",
+        "cuadro": 0
+      },
+      "anchoAvion": 36,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r3",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r3",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r3",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r3",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r3",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza pesado (gris)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/interceptor",
+      "referencia": {
+        "zona": "r4",
+        "cuadro": 0
+      },
+      "anchoAvion": 26,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r4",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r4",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r4",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r4",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r4",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Interceptor (azul)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/assault",
+      "referencia": {
+        "zona": "r5",
+        "cuadro": 0
+      },
+      "anchoAvion": 32,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r5",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r5",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r5",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r5",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r5",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza de ataque (beige: lo más cercano a naranja y marrón)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/elite",
+      "referencia": {
+        "zona": "r6",
+        "cuadro": 0
+      },
+      "anchoAvion": 32,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r6",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r6",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r6",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r6",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r6",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza de élite (negro; el pedido decía negro y violeta)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/fighters/experimental",
+      "referencia": {
+        "zona": "r7",
+        "cuadro": 0
+      },
+      "anchoAvion": 34,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 48,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "r7",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "r7",
+              "cuadros": [
+                7,
+                8,
+                9
+              ]
+            },
+            {
+              "nombre": "derecha",
+              "zona": "r7",
+              "cuadros": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "nombre": "dano",
+              "zona": "r7",
+              "cuadros": [
+                10
+              ]
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "r7",
+              "cuadros": [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "derecha": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "pasosPorCuadro": 3,
+          "ciclo": true
+        },
+        "dano": {
+          "usar": [
+            0
+          ],
+          "ciclo": false,
+          "nota": "daño crítico (humo): con poca vida"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 5,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "Caza experimental (plateado; el pedido decía blanco y violeta)",
+        "Girado 180° desde la lámina: los cuadros 4–6 de la lámina (nariz arriba-izquierda) quedan con la nariz abajo-derecha = movimiento hacia la derecha de la pantalla; los 7–9, hacia la izquierda."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "m13-fantasma",
+  "nombre": "Fantasma",
+  "nivel": 16,
+  "capitulo": "noche",
+  "tipo": "furtivo",
+  "etapa13": true,
+  "tamano": {
+    "w": 54,
+    "h": 28
+  },
+  "aviso": 22,
+  "movimiento": "rapido",
+  "anclas": {
+    "nariz": [
+      0,
+      13
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje oscuro",
+      "dx": 0,
+      "dy": 0,
+      "w": 14,
+      "h": 16,
+      "hp": 30,
+      "puntos": 1900,
+      "sprite": "body",
+      "ancla": [
+        7,
+        8
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 14,
+        "h": 16
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -19,
+      "dy": 2,
+      "w": 12,
+      "h": 9,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "components",
+      "ancla": [
+        6,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -19,
+        "dy": 2,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 19,
+      "dy": 2,
+      "w": 12,
+      "h": 9,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "components",
+      "ancla": [
+        6,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 19,
+        "dy": 2,
+        "w": 12,
+        "h": 9
+      }
+    },
+    {
+      "id": "motores",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": 10,
+      "w": 14,
+      "h": 8,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 10,
+        "w": 14,
+        "h": 8
+      }
+    },
+    {
+      "id": "armamento",
+      "nombre": "Armamento energético",
+      "dx": 0,
+      "dy": -8,
+      "w": 10,
+      "h": 8,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 10,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 44,
+      "movimiento": "rapido",
+      "patrones": [
+        "energia",
+        "apuntado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 30,
+      "movimiento": "rapido",
+      "patrones": [
+        "rafaga",
+        "lateral",
+        "energia"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 10500,
+    "premio": "V",
+    "componentes": 1400
+  },
+  "efectos": [
+    "ocultacionTemporal",
+    "brillos"
+  ],
+  "sonidos": [
+    "presentacion",
+    "plasma",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 16; la ocultación dura menos de 60 pasos y nunca impide ver los disparos",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

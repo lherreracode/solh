@@ -1,0 +1,1572 @@
+/* Carcasas CSS del simulador Device SLH, acotadas al marco de dispositivos (Editor y Navegador). */
+/* Device picker, size label and frame placement, shared by the Editor and the Browser (see simulador.js). */
+.disp-ancho { align-self: center; margin-inline: 6px; color: var(--suave); white-space: nowrap; font-size: 11px; font-variant-numeric: tabular-nums; }
+.disp-ancho[hidden] { display: none; }
+.disp-control {
+  position: relative; align-self: center; display: flex; min-width: 0;
+  width: clamp(140px, 18vw, 215px); margin-inline: 6px;
+}
+.disp-control > .ico, .disp-control::after {
+  position: absolute; top: 50%; z-index: 1; pointer-events: none; color: var(--suave);
+}
+.disp-control > .ico { inset-inline-start: 9px; transform: translateY(-50%); }
+.disp-control::after {
+  content: ''; inset-inline-end: 12px; width: 6px; height: 6px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+.disp-control .disp-selector {
+  appearance: none; width: 100%; min-width: 0; min-height: 0; height: 28px;
+  padding: 0 27px; text-overflow: ellipsis; font-size: 13px; font-weight: 600;
+  background: color-mix(in srgb, var(--acento) 8%, var(--bg));
+  border-color: color-mix(in srgb, var(--acento) 22%, var(--borde));
+  cursor: pointer;
+}
+.disp-control .disp-selector:hover:enabled {
+  background: color-mix(in srgb, var(--acento) 14%, var(--bg));
+  border-color: var(--acento);
+}
+.disp-control .disp-selector:focus-visible {
+  border-color: var(--foco); outline: 2px solid var(--foco); outline-offset: 1px;
+}
+.disp-control .disp-selector:disabled { cursor: default; }
+.disp-control button.disp-selector {
+  display: flex; align-items: center; border: 1px solid color-mix(in srgb, var(--acento) 22%, var(--borde)); border-radius: 7px;
+  max-width: none; color: var(--texto); text-align: start;
+}
+.disp-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.disp-boton[hidden] { display: none; }
+.disp-boton.disp-grabando { color: #e5484d; animation: disp-latido 1.2s ease-in-out infinite; }
+@keyframes disp-latido { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .disp-boton.disp-grabando { animation: none; } }
+
+/* Device list: one row per device with a small drawing of its frame. */
+.disp-lista {
+  position: fixed; inset: auto; margin: 0; width: 290px; max-height: 70vh; padding: 4px; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--borde); border-radius: 9px; background: var(--panel-bg); color: var(--texto); box-shadow: 0 14px 40px #0006; font-size: 13px;
+}
+.disp-grupo-titulo { padding: 8px 10px 4px; color: var(--suave); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.disp-opcion { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 6px; cursor: pointer; outline: none; }
+.disp-opcion:hover { background: var(--hover); }
+.disp-opcion:focus-visible { background: var(--hover); box-shadow: inset 0 0 0 2px var(--foco); }
+.disp-opcion[aria-selected="true"] { background: color-mix(in srgb, var(--acento) 22%, transparent); }
+.disp-opcion-texto { display: flex; flex-direction: column; min-width: 0; }
+.disp-opcion-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.disp-opcion-medida { color: var(--suave); font-size: 11px; font-variant-numeric: tabular-nums; }
+.disp-lista .device-mini {
+  position: relative; display: block; flex: none; width: 40px; height: 48px; overflow: hidden; pointer-events: none;
+  border-radius: 8px; background: color-mix(in srgb, var(--texto) 7%, transparent);
+}
+.disp-lista .device-mini.disp-sin { display: grid; place-items: center; color: var(--suave); }
+.disp-lista .device-mini.disp-sin .ico { width: 20px; height: 20px; }
+.disp-lista .device-mini .device-preview {
+  position: absolute; top: 50%; left: 50%; display: block; width: max-content; min-width: 0; max-width: none; margin: 0;
+  transform-origin: center; transform: translate(-50%, -50%) scale(var(--preview-scale, 0));
+}
+.disp-lista .device-mini .phone-screen { display: block; box-sizing: border-box; background: #e8edf5; }
+.disp-lista .device-mini .home-button { display: block; }
+
+/* Photo menu: current view or whole page. */
+.disp-menu-foto { position: fixed; inset: auto; margin: 0; width: 230px; color: var(--texto); }
+.disp-menu-foto button { flex-direction: column; align-items: flex-start; gap: 1px; color: inherit; }
+.disp-menu-foto small { color: var(--suave); font-size: 11px; }
+.disp-control:focus-within > .ico,
+.disp-control:focus-within::after { color: var(--acento); }
+.disp-selector :is(option, optgroup) { background: var(--bg); color: var(--texto); }
+.disp-marco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  transform: translate(-50%, -50%) scale(var(--disp-marco-escala, 1));
+}
+.disp-marco[hidden] { display: none; }
+.disp-marco .phone-shell { display: block; min-width: 0; max-width: none; }
+.disp-marco .phone-screen { box-sizing: border-box; }
+.disp-marco .status-bar { position: absolute; inset: 0 0 auto; box-sizing: border-box; }
+.disp-marco .status-indicators { display: flex; gap: 5px; }
+.disp-marco .status-indicators svg { width: 16px; height: 12px; }
+
+:where(.disp-marco, .disp-lista) .phone-shell {
+  position: relative;
+  background: #303238;
+  box-shadow:
+    inset 0 0 0 2px #050505,
+    inset 0 0 0 5px #5a5a5f,
+    0 18px 45px rgba(20, 20, 30, 0.3);
+}
+
+:where(.disp-marco, .disp-lista) .phone-screen {
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+
+
+:where(.disp-marco, .disp-lista) .status-bar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 24px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #111;
+  background: #fafafa;
+}
+
+:where(.disp-marco, .disp-lista) .android-navigation {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 48px;
+  background: #fafafa;
+  color: #273e59;
+}
+:where(.disp-marco, .disp-lista) .android-navigation > button, :where(.disp-marco, .disp-lista) .android-recents > summary {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+:where(.disp-marco, .disp-lista) .android-recents > summary { list-style: none; }
+:where(.disp-marco, .disp-lista) .android-recents > summary::-webkit-details-marker { display: none; }
+:where(.disp-marco, .disp-lista) .android-navigation svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+:where(.disp-marco, .disp-lista) .android-navigation button:hover, :where(.disp-marco, .disp-lista) .android-recents > summary:hover, :where(.disp-marco, .disp-lista) .android-recents[open] > summary { background: var(--accent-soft); color: var(--accent); }
+:where(.disp-marco, .disp-lista) .android-navigation button:active, :where(.disp-marco, .disp-lista) .android-recents > summary:active { transform: scale(.98); }
+:where(.disp-marco, .disp-lista) .android-navigation button:focus-visible, :where(.disp-marco, .disp-lista) .android-recents > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+:where(.disp-marco, .disp-lista) .android-navigation button:disabled { opacity: .4; cursor: default; }
+/* notch (iPhone moderno, sin botón home) */
+:where(.disp-marco, .disp-lista) .shape-notch {
+  border-radius: 46px;
+  padding: 10px;
+}
+:where(.disp-marco, .disp-lista) .shape-notch .phone-screen {
+  border-radius: 34px;
+}
+:where(.disp-marco, .disp-lista) .shape-notch .notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 22px;
+  border-radius: 12px;
+  background: #050505;
+  z-index: 2;
+}
+
+/* dynamic-island (14 Pro en adelante: isla flotante, separada del borde) */
+:where(.disp-marco, .disp-lista) .shape-dynamic-island {
+  border-radius: 48px;
+  padding: 10px;
+}
+:where(.disp-marco, .disp-lista) .shape-dynamic-island .phone-screen {
+  border-radius: 36px;
+}
+:where(.disp-marco, .disp-lista) .shape-dynamic-island .dynamic-island {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 20px;
+  border-radius: 14px;
+  background: #050505;
+  z-index: 2;
+}
+
+/* home-button (iPhone clásico) */
+:where(.disp-marco, .disp-lista) .shape-home-button {
+  border-radius: 34px;
+  padding: 30px 10px;
+}
+:where(.disp-marco, .disp-lista) .shape-home-button .phone-screen {
+  border-radius: 4px;
+}
+:where(.disp-marco, .disp-lista) .shape-home-button .earpiece {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 4px;
+  border-radius: 3px;
+  background: #050505;
+}
+:where(.disp-marco, .disp-lista) .shape-home-button .home-button {
+  width: 38px;
+  height: 38px;
+  margin: 12px auto 0;
+  border-radius: 50%;
+  border: 2px solid #050505;
+}
+
+/* Galaxy S7 Edge: marco plateado y controles físicos en el bisel. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge { padding: 56px 8px; border: 1px solid #7d8489; border-radius: 40px; background: #bac0c4; box-shadow: inset 0 0 0 2px #f1f3f4, inset 4px 0 3px #7b8289, inset -4px 0 3px #747c83, inset 0 4px 4px #e9ecee, inset 0 -4px 4px #8d959a, 0 18px 40px #14283c30; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::before, :where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #9ca4a9; box-shadow: inset 1px 0 #e7eaec; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::before { left: -3px; top: 104px; height: 64px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::after { right: -3px; top: 128px; height: 40px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge .phone-screen { overflow: visible; border-radius: 8px; background: #171a1c; box-shadow: -2px 0 3px #f3f6f880, 2px 0 3px #f3f6f880, 0 0 0 1px #656c71; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge .status-bar { border-radius: 8px 8px 0 0; background: #171a1c; color: #fff; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge 
+:is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .phone-screen {
+  box-sizing: border-box;
+  height: var(--display-height);
+  padding: var(--safe-top) 0 var(--safe-bottom) var(--safe-left);
+  border-radius: var(--screen-radius);
+  background: #fafafa;
+}
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .status-bar {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  padding: 0 20px;
+  align-items: center;
+  font-size: 12px;
+  line-height: 16px;
+}
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .android-navigation {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--safe-bottom);
+  color: #44484e;
+}
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .android-back { grid-column: 3; grid-row: 1; }
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .android-home { grid-column: 2; grid-row: 1; }
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8) .android-recents { grid-column: 1; grid-row: 1; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-a17 .infinity-u {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-y);
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 20px;
+  border-radius: 0 0 13px 13px;
+  background: #08090b;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-a17 .infinity-u::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0d1620;
+  box-shadow: inset 0 0 0 3px #111319;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-a17.is-rotated .infinity-u {
+  top: calc(50% - 13px);
+  left: calc(var(--bezel-x) - 3px);
+  transform: rotate(-90deg);
+}
+:where(.disp-marco, .disp-lista) :is(.samsung-frame:where(:has(.frame-hardware)), .shape-galaxy-a17, .shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s, .shape-galaxy-j6, .shape-galaxy-j8, .shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus, .shape-galaxy-s10, .shape-galaxy-s10-plus, .shape-galaxy-s22-ultra, .shape-galaxy-s26-ultra, .shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra, .shape-galaxy-a12, .shape-galaxy-z-flip, .shape-galaxy-fold-inner, .shape-galaxy-fold-cover, .shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover, .google-frame, .huawei-frame, .xiaomi-frame, .oneplus-frame, .motorola-frame, .honor-frame, .htc-frame, .sony-frame, .lg-frame, .microsoft-frame, .oppo-frame, .special-frame, .shape-galaxy-tab-s7, .shape-galaxy-tab-s8).is-rotated .status-bar { padding-left: calc(var(--safe-left) + 16px); }
+
+/* Galaxy A12 SM-A125F: Infinity-V, con hombros inclinados y punta suave. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-a12 {
+  padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left);
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-a12 .infinity-v {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-top);
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 18px;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-a12 .infinity-v path { fill: #08090b; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-a12 .infinity-v circle { fill: #101923; stroke: #171b22; stroke-width: 2; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-a12.is-rotated .infinity-v {
+  top: calc(50% - 9px);
+  left: calc(var(--bezel-left) - 7px);
+  transform: rotate(-90deg);
+}
+
+/* Z Flip original abierto: un solo panel con pliegue horizontal en retrato. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3)::before, :where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 12px);
+  width: 3px;
+  height: 24px;
+  border-radius: 2px;
+  background: #25272a;
+  box-shadow: inset 0 0 0 1px #3b3d40;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3)::before { left: -1px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3)::after { right: -1px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3) .flip-crease {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 2px);
+  left: var(--bezel-x);
+  right: var(--bezel-x);
+  height: 4px;
+  background: #0000000a;
+  box-shadow: 0 1px 3px #0000000a;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip .flip-camera {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bezel-y) + 8px);
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #07080a;
+  box-shadow: inset 0 0 0 3px #111821, 0 0 0 1px #33373c;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3).is-rotated .flip-crease {
+  top: var(--bezel-y);
+  bottom: var(--bezel-y);
+  left: calc(50% - 2px);
+  right: auto;
+  width: 4px;
+  height: auto;
+  box-shadow: 1px 0 3px #0000000a;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip.is-rotated .flip-camera {
+  top: calc(50% - 6px);
+  left: calc(var(--bezel-x) + 8px);
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3).is-rotated::before, :where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3).is-rotated::after {
+  left: calc(50% - 12px);
+  right: auto;
+  width: 24px;
+  height: 3px;
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3).is-rotated::before { top: -1px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-z-flip, .shape-galaxy-z-flip3).is-rotated::after { top: auto; bottom: -1px; }
+
+/* S22 Ultra: frente rectangular y laterales de cristal curvo.
+   Los reflejos son capas decorativas; no reducen el viewport del sitio. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra {
+  box-shadow: inset 0 0 0 1px #08090a, inset 0 0 0 2px #43464a, inset 4px 0 2px #222528, inset -4px 0 2px #222528, 0 18px 45px #14141e40;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra .phone-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 4px 0 3px #00000026, inset -4px 0 3px #00000026;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .s22-ultra-camera {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bezel-y) + 8px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #07080a;
+  box-shadow: inset 0 0 0 3px #12161c, 0 0 0 1px #292c30;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .s22-ultra-side-controls {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  height: 100%;
+  width: 3px;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .s22-ultra-side-controls span { position: absolute; width: 100%; border-radius: 2px; background: #27292c; box-shadow: inset -1px 0 #4b4e52; }
+:where(.disp-marco, .disp-lista) .s22-ultra-volume { top: 14%; height: 48px; }
+:where(.disp-marco, .disp-lista) .s22-ultra-power { top: 25%; height: 28px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .s22-ultra-camera { top: calc(50% - 5px); left: calc(var(--bezel-x) + 8px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .s22-ultra-side-controls { top: -2px; right: auto; left: 0; width: 100%; height: 3px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .s22-ultra-side-controls span { height: 100%; box-shadow: inset 0 1px #4b4e52; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .s22-ultra-volume { top: 0; left: 14%; width: 48px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .s22-ultra-power { top: 0; left: 25%; width: 28px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s22-ultra.is-rotated .phone-screen::after { box-shadow: inset 0 4px 3px #00000026, inset 0 -4px 3px #00000026; }
+
+/* punch-hole (Android moderno, sin bordes) */
+:where(.disp-marco, .disp-lista) .shape-punch-hole {
+  border-radius: 28px;
+  padding: 6px;
+}
+:where(.disp-marco, .disp-lista) .shape-punch-hole .phone-screen {
+  border-radius: 22px;
+}
+/* base genérica — el foldable la reusa con otra posición (ver .shape-foldable) */
+:where(.disp-marco, .disp-lista) .punch-hole {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #050505;
+  z-index: 2;
+}
+/* Barra de gestos de Android moderno / iOS sin home button — se repite en
+   varios shapes (punch-hole, dynamic-island, foldable), misma posición. */
+:where(.disp-marco, .disp-lista) .gesture-bar {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+/* tablet (marco uniforme, sin notch ni botón) */
+:where(.disp-marco, .disp-lista) .shape-tablet {
+  border-radius: 22px;
+  padding: 22px 16px;
+  background: #42444b;
+}
+:where(.disp-marco, .disp-lista) .shape-tablet .phone-screen {
+  border-radius: 4px;
+}
+:where(.disp-marco, .disp-lista) .shape-tablet .camera-dot {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #050505;
+}
+
+/* monitor de escritorio genérico: bisel fino + pie central */
+:where(.disp-marco, .disp-lista) .shape-monitor {
+  border-radius: 10px;
+  padding: 8px 8px 20px;
+  background: #303238;
+}
+:where(.disp-marco, .disp-lista) .shape-monitor .phone-screen {
+  border-radius: 3px;
+}
+:where(.disp-marco, .disp-lista) .shape-monitor::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 10px;
+  border-radius: 0 0 6px 6px;
+  background: #2a2a2d;
+}
+
+/* laptop-apple (MacBook Air/Pro/Neo): bisel negro fino, esquinas superiores
+   más redondeadas, sin pie — la notebook se apoya en el teclado que no
+   dibujamos, así que el borde inferior queda chato. */
+:where(.disp-marco, .disp-lista) .shape-laptop-apple {
+  border-radius: 14px 14px 5px 5px;
+  padding: 10px 10px 16px;
+  background: #1d1d1f;
+}
+:where(.disp-marco, .disp-lista) .shape-laptop-apple .phone-screen {
+  border-radius: 3px;
+}
+
+/* laptop-pc (Dell y notebooks Windows en general): bisel más grueso y
+   esquinas casi rectas, look más utilitario que el de Apple. */
+:where(.disp-marco, .disp-lista) .shape-laptop-pc {
+  border-radius: 6px 6px 3px 3px;
+  padding: 14px 14px 20px;
+  background: #1a1a1a;
+}
+:where(.disp-marco, .disp-lista) .shape-laptop-pc .phone-screen {
+  border-radius: 2px;
+}
+
+/* iMac: carcasa negra; generación y geometría fina pendientes de confirmar. */
+:where(.disp-marco, .disp-lista) .shape-imac {
+  border-radius: 16px;
+  padding: 16px 16px 46px;
+  background: #181818;
+  box-shadow:
+    inset 0 0 0 2px #313131,
+    inset 0 0 0 3px #000000,
+    0 18px 45px rgba(20, 20, 30, 0.3);
+}
+:where(.disp-marco, .disp-lista) .shape-imac .phone-screen {
+  border-radius: 4px;
+}
+:where(.disp-marco, .disp-lista) .shape-imac::after {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 14px;
+  border-radius: 0 0 10px 10px;
+  background: #272727;
+}
+
+/* Smart TV: bisel casi inexistente (pantalla borde a borde) y dos patas
+   angostas en vez del pie único de un monitor. */
+:where(.disp-marco, .disp-lista) .shape-tv {
+  border-radius: 6px;
+  padding: 4px;
+  background: #16171a;
+}
+:where(.disp-marco, .disp-lista) .shape-tv .phone-screen {
+  border-radius: 2px;
+}
+:where(.disp-marco, .disp-lista) .shape-tv::before, :where(.disp-marco, .disp-lista) .shape-tv::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: #1c1d20;
+}
+:where(.disp-marco, .disp-lista) .shape-tv::before { left: 18%; }
+:where(.disp-marco, .disp-lista) .shape-tv::after { right: 18%; }
+
+/* Kiosco self-service: marco grueso tipo totem, sin pie — la base es parte
+   del mismo gabinete que ya ocupa todo el alto del device. */
+:where(.disp-marco, .disp-lista) .shape-kiosk {
+  border-radius: 4px;
+  padding: 24px 20px;
+  background: #3a3d42;
+}
+:where(.disp-marco, .disp-lista) .shape-kiosk .phone-screen {
+  border-radius: 2px;
+}
+
+/* Panel inteligente de pared (Sonoff NSPanel): bisel blanco fino, sin pie,
+   va empotrado/atornillado a la pared. */
+:where(.disp-marco, .disp-lista) .shape-smart-panel {
+  border-radius: 20px;
+  padding: 6px;
+  background: #e9eaec;
+  box-shadow:
+    inset 0 0 0 2px #cdd1d6,
+    inset 0 0 0 3px #ffffff,
+    0 10px 28px rgba(20, 20, 30, 0.22);
+}
+:where(.disp-marco, .disp-lista) .shape-smart-panel .phone-screen {
+  border-radius: 14px;
+}
+
+/* foldable (iPhone Duo): línea de bisagra al medio, punch-hole + gesture bar */
+:where(.disp-marco, .disp-lista) .shape-foldable {
+  border-radius: 28px;
+  padding: 8px;
+}
+:where(.disp-marco, .disp-lista) .shape-foldable .phone-screen {
+  border-radius: 20px;
+}
+:where(.disp-marco, .disp-lista) .shape-foldable .hinge-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(5, 5, 5, 0.5);
+  z-index: 2;
+}
+:where(.disp-marco, .disp-lista) .shape-foldable.is-rotated .hinge-line {
+  top: 50%;
+  bottom: auto;
+  left: 8px;
+  right: 8px;
+  width: auto;
+  height: 2px;
+  transform: translateY(-50%);
+}
+:where(.disp-marco, .disp-lista) .shape-foldable .punch-hole {
+  top: 14px;
+  left: auto;
+  right: 16px;
+  transform: none;
+}
+
+/* watch (Apple Watch y afines): caja chica, esquinas redondeadas, corona lateral */
+:where(.disp-marco, .disp-lista) .shape-watch {
+  border-radius: 34px;
+  padding: 8px;
+}
+:where(.disp-marco, .disp-lista) .shape-watch .phone-screen {
+  border-radius: 24px;
+}
+:where(.disp-marco, .disp-lista) .shape-watch .crown {
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 20px;
+  border-radius: 3px;
+  background: #5a5a5f;
+  box-shadow: inset 0 0 0 1px #050505;
+}
+
+:where(.disp-marco, .disp-lista) .runtime-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px var(--canvas-inset); padding: 16px; background: white; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: 14px; line-height: 20px; }
+:where(.disp-marco, .disp-lista) .runtime-notice button { background: var(--accent); color: white; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 600; }
+:where(.disp-marco, .disp-lista) .runtime-notice button:hover { background: #1575f4; }
+
+
+:where(.disp-marco, .disp-lista) .native-surface { display: block; flex: none; background: white; touch-action: none; cursor: crosshair; }
+:where(.disp-marco, .disp-lista) .native-keyboard { position: absolute; left: 4px; top: 4px; width: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .high-fidelity-btn.active { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px #b4d5ff; }
+
+/* Apple: pantalla lógica completa y siluetas por generación.
+   Las zonas del sistema se reservan dentro de la pantalla, nunca se suman. */
+:where(.disp-marco, .disp-lista) .apple-frame {
+  padding: var(--bezel-y) var(--bezel-x);
+  border-radius: var(--shell-radius);
+  background: #101113;
+  box-shadow: inset 0 0 0 1px #090a0b, inset 0 0 0 3px var(--frame-edge), inset 0 0 0 5px #202226, 0 18px 45px #14141e40;
+}
+:where(.disp-marco, .disp-lista) .apple-frame .phone-screen {
+  box-sizing: border-box;
+  height: var(--display-height);
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  border-radius: var(--screen-radius);
+  background: #fafafa;
+}
+:where(.disp-marco, .disp-lista) .apple-frame .status-bar {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  align-items: center;
+  padding: 0 28px;
+  font-size: 14px;
+  line-height: 18px;
+  background: transparent;
+}
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .status-bar { display: none; }
+:where(.disp-marco, .disp-lista) .apple-frame .gesture-bar { width: 134px; height: 5px; bottom: 8px; background: #1d2026; }
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .gesture-bar { bottom: 6px; }
+:where(.disp-marco, .disp-lista) .apple-frame .notch {
+  top: var(--bezel-y);
+  width: var(--cutout-width);
+  height: var(--cutout-height);
+  border-radius: 0 0 21px 21px;
+  background: #050506;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .apple-frame .notch::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 4px;
+  border-radius: 3px;
+  background: #202125;
+}
+:where(.disp-marco, .disp-lista) .apple-notch-small .notch::after { top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .apple-frame .dynamic-island {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bezel-y) + var(--cutout-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--cutout-width);
+  height: var(--cutout-height);
+  border-radius: 30px;
+  background: #050506;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .apple-frame .dynamic-island::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #24354c, #080c15 65%);
+}
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .notch, :where(.disp-marco, .disp-lista) .apple-frame.is-rotated .dynamic-island {
+  left: calc(var(--bezel-x) + var(--cutout-top) + var(--cutout-height) / 2);
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+:where(.disp-marco, .disp-lista) .apple-frame .apple-side-controls {
+  position: absolute;
+  right: -2px;
+  top: 120px;
+  height: 56px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--frame-edge);
+  box-shadow: calc(-1 * var(--display-width) - 2 * var(--bezel-x) + 1px) 5px var(--frame-edge), calc(-1 * var(--display-width) - 2 * var(--bezel-x) + 1px) 69px var(--frame-edge);
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .apple-side-controls {
+  right: auto;
+  top: -2px;
+  left: 120px;
+  width: 56px;
+  height: 3px;
+  box-shadow: 5px calc(var(--display-height) + 2 * var(--bezel-y) - 1px) var(--frame-edge), 69px calc(var(--display-height) + 2 * var(--bezel-y) - 1px) var(--frame-edge);
+}
+/* D099–D130: controles de cada generación, compartidos con el catálogo. */
+:where(.disp-marco, .disp-lista) .iphone-modern-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .iphone-modern-controls span { position: absolute; width: 3px; border-radius: 2px; background: #25272b; box-shadow: inset 0 0 0 1px #363a3f; }
+:where(.disp-marco, .disp-lista) .iphone-modern-power { right: -2px; top: 28%; height: 56px; }
+:where(.disp-marco, .disp-lista) .iphone-modern-volume-up { left: -2px; top: 25%; height: 32px; }
+:where(.disp-marco, .disp-lista) .iphone-modern-volume-down { left: -2px; top: 32%; height: 32px; }
+:where(.disp-marco, .disp-lista) .iphone-modern-mute { left: -2px; top: 18%; height: 16px; }
+:where(.disp-marco, .disp-lista) .iphone-modern-action { left: -2px; top: 18%; height: 24px; }
+:where(.disp-marco, .disp-lista) .iphone-camera-control { right: -2px; top: 65%; height: 40px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-controls span { top: auto; height: 3px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-power { top: -2px; left: 28%; right: auto; width: 56px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-volume-up { left: 25%; bottom: -2px; width: 32px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-volume-down { left: 32%; bottom: -2px; width: 32px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-mute { left: 18%; bottom: -2px; width: 16px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-modern-action { left: 18%; bottom: -2px; width: 24px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-camera-control { left: 65%; top: -2px; right: auto; width: 40px; }
+:where(.disp-marco, .disp-lista) .iphone-notch-camera { --notch-camera-offset: 55px; position: absolute; z-index: 5; left: calc(50% + var(--notch-camera-offset) - 4px); top: calc(var(--bezel-y) + 9px); width: 8px; height: 8px; border-radius: 50%; background: #101a25; box-shadow: inset 0 0 0 2px #1e2731; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .apple-notch-small .iphone-notch-camera { --notch-camera-offset: -48px; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-notch-camera { left: calc(var(--bezel-x) + 9px); top: calc(50% - var(--notch-camera-offset) - 4px); }
+:where(.disp-marco, .disp-lista) .iphone-edge-earpiece { position: absolute; z-index: 5; top: calc(var(--bezel-y) - 2px); left: calc(50% - 20px); width: 40px; height: 2px; border-radius: 2px; background: #25272b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .iphone-edge-earpiece { top: calc(50% - 20px); left: calc(var(--bezel-x) - 2px); width: 2px; height: 40px; }
+:where(.disp-marco, .disp-lista) .apple-classic-flat, :where(.disp-marco, .disp-lista) .apple-classic-color, :where(.disp-marco, .disp-lista) .apple-classic-round { background: #161719; }
+:where(.disp-marco, .disp-lista) .apple-classic-color { box-shadow: inset 0 0 0 5px var(--frame-edge), inset 0 0 0 7px #25292d, 0 18px 45px #14141e40; }
+:where(.disp-marco, .disp-lista) .apple-frame .apple-top-hardware {
+  position: absolute;
+  top: 0;
+  left: var(--bezel-x);
+  width: var(--display-width);
+  height: var(--hardware-bezel);
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .apple-frame .apple-top-hardware .earpiece {
+  top: 58%;
+  left: 50%;
+  width: 42px;
+  height: 5px;
+  border: 1px solid #030405;
+  background: repeating-linear-gradient(90deg, #26282b 0 1px, #08090a 1px 3px);
+}
+:where(.disp-marco, .disp-lista) .apple-top-hardware .apple-camera, :where(.disp-marco, .disp-lista) .apple-top-hardware .apple-sensor {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: calc(58% - 1px);
+  left: calc(50% - 48px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c304b, #030508 70%);
+  box-shadow: 0 0 0 2px #202226;
+}
+:where(.disp-marco, .disp-lista) .apple-top-hardware .apple-sensor { width: 4px; height: 4px; left: calc(50% - 2px); top: 25%; background: #0a0b0d; box-shadow: none; }
+:where(.disp-marco, .disp-lista) .apple-classic-flat .apple-camera, :where(.disp-marco, .disp-lista) .apple-classic-color .apple-camera { left: calc(50% - 3px); top: 21%; }
+:where(.disp-marco, .disp-lista) .apple-frame.shape-home-button .status-bar { font-size: 12px; line-height: 14px; padding: 0 8px; }
+:where(.disp-marco, .disp-lista) .apple-frame .home-button {
+  position: absolute;
+  bottom: calc((var(--hardware-bezel) - var(--home-size)) / 2);
+  left: calc(50% - var(--home-size) / 2);
+  width: var(--home-size);
+  height: var(--home-size);
+  margin: 0;
+  border: 2px solid #6c6e73;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #090a0c, #222427);
+  box-shadow: 0 0 0 1px #08090b;
+}
+:where(.disp-marco, .disp-lista) .apple-home-emblem .home-button { border-color: #090a0c; }
+:where(.disp-marco, .disp-lista) .apple-home-emblem .home-button::after { content: ""; position: absolute; inset: 32%; border: 1px solid #92969c; border-radius: 4px; }
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .apple-top-hardware {
+  top: 50%;
+  left: calc(var(--hardware-bezel) / 2);
+  width: var(--display-height);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+:where(.disp-marco, .disp-lista) .apple-frame.is-rotated .home-button {
+  bottom: auto;
+  top: calc(50% - var(--home-size) / 2);
+  left: auto;
+  right: calc((var(--hardware-bezel) - var(--home-size)) / 2);
+}
+
+/* iPhone 7 Plus negro: cristal frontal, Touch ID y controles propios. */
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) { background: #111214; box-shadow: inset 0 0 0 1px #08090a, inset 0 0 0 3px var(--frame-edge), inset 0 0 0 5px #1b1d20, 0 18px 45px #14141e40; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .phone-screen { box-shadow: 0 0 0 1px #08090a; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-top-hardware .earpiece { width: 50px; height: 5px; border-color: #050607; border-radius: 4px; background: #090a0b; box-shadow: inset 0 0 0 1px #25272a; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-camera { left: calc(50% - 64px); top: calc(58% - 3px); width: 11px; height: 11px; background: #0c151e; box-shadow: inset 0 0 0 2px #171f27, inset 0 0 0 4px #080c11, 0 0 0 1px #25272a; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-sensor { width: 5px; height: 5px; left: calc(50% - 2.5px); top: 28%; background: #090a0b; box-shadow: none; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .home-button { border: 1px solid #33363a; background: #101113; box-shadow: inset 0 0 0 1px #08090a, 0 0 0 1px #08090a; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-bar-classic { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; padding-inline: 8px; font-weight: 600; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-left, :where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-right { display: flex; align-items: center; gap: 4px; min-width: 0; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-left { justify-self: start; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-time { justify-self: center; font-variant-numeric: tabular-nums; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-right { justify-self: end; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-left svg { width: 14px; height: 12px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .status-classic-right svg { width: 24px; height: 12px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-side-controls { top: calc(var(--hardware-bezel) + 64px); height: 44px; width: 3px; background: #303236; box-shadow: none; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-side-controls::before, :where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-side-controls::after { content: ""; position: absolute; left: calc(-1 * var(--display-width) - 2 * var(--bezel-x) + 1px); width: 3px; border-radius: 2px; background: #303236; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-side-controls::before { top: -16px; height: 32px; box-shadow: 0 48px #303236; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .apple-side-controls::after { top: -64px; height: 20px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .apple-side-controls { top: -2px; left: calc(var(--hardware-bezel) + 64px); width: 44px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .apple-side-controls::before, :where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .apple-side-controls::after { top: calc(var(--display-height) + 2 * var(--bezel-y) - 1px); height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .apple-side-controls::before { left: -16px; width: 32px; box-shadow: 48px 0 #303236; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .apple-side-controls::after { left: -64px; width: 20px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7-plus, .apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016, .apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se).is-rotated .status-bar-classic { display: none; }
+/* Duo: barra superior compacta, sin columna que estreche el viewport web. */
+:where(.disp-marco, .disp-lista) .apple-duo .phone-screen { border-radius: 14px var(--screen-radius) var(--screen-radius) 14px; }
+:where(.disp-marco, .disp-lista) .apple-duo.apple-unfolded .phone-screen { border-radius: var(--screen-radius); }
+:where(.disp-marco, .disp-lista) .apple-duo .status-bar {
+  inset: 0 0 auto;
+  width: auto;
+  height: var(--safe-top);
+  flex-direction: row;
+  padding: 0 16px;
+  font-size: 12px;
+  line-height: 16px;
+}
+:where(.disp-marco, .disp-lista) .apple-duo .status-indicators { flex-direction: row; gap: 4px; }
+:where(.disp-marco, .disp-lista) .duo-outer-camera { position: absolute; z-index: 2; top: calc(var(--bezel-y) + 12px); right: calc(var(--bezel-x) + 14px); width: 28px; height: 28px; border-radius: 50%; background: #050608; box-shadow: inset 0 0 0 9px #080a0e, inset 0 0 0 11px #121d29; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer:not(.is-rotated) .status-bar { padding-left: 28px; padding-right: 64px; }
+:where(.disp-marco, .disp-lista) .apple-duo .hinge-line {
+  top: var(--bezel-y);
+  bottom: var(--bezel-y);
+  width: 8px;
+  left: calc(50% - 4px);
+  background: linear-gradient(90deg, transparent, #0000000c, #ffffff10, transparent);
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .apple-duo.is-rotated .phone-screen { border-radius: var(--screen-radius) 14px 14px var(--screen-radius); }
+:where(.disp-marco, .disp-lista) .apple-duo.apple-unfolded.is-rotated .phone-screen { border-radius: var(--screen-radius); }
+:where(.disp-marco, .disp-lista) .apple-duo.is-rotated .status-bar { display: flex; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer.is-rotated .status-bar { padding-left: 64px; padding-right: 28px; }
+:where(.disp-marco, .disp-lista) .apple-duo.is-rotated .status-indicators { flex-direction: row; }
+:where(.disp-marco, .disp-lista) .apple-duo.is-rotated .duo-outer-camera { top: calc(var(--bezel-y) + 14px); left: calc(var(--bezel-x) + 12px); right: auto; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-inner.is-rotated .status-bar { padding-inline: 16px; font-size: 12px; line-height: 16px; }
+:where(.disp-marco, .disp-lista) .apple-duo.is-rotated .hinge-line { top: calc(50% - 4px); bottom: auto; left: var(--bezel-x); right: var(--bezel-x); width: auto; height: 8px; background: linear-gradient(transparent, #0000000c, #ffffff10, transparent); }
+:where(.disp-marco, .disp-lista) .apple-model-duo-inner .hinge-line { left: calc(50% - 1px); width: 2px; background: #00000008; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-inner.is-rotated .hinge-line { top: calc(50% - 1px); left: var(--bezel-x); width: auto; height: 2px; background: #00000008; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer { border-radius: var(--hinge-radius) var(--shell-radius) var(--shell-radius) var(--hinge-radius); }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer .phone-screen { border-radius: var(--hinge-screen-radius) var(--screen-radius) var(--screen-radius) var(--hinge-screen-radius); }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer::before { content: ""; position: absolute; z-index: 2; top: 4px; bottom: 4px; left: -2px; width: 3px; border-radius: 2px; background: #303236; box-shadow: inset 1px 0 #484b50; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer.is-rotated { border-radius: var(--shell-radius) var(--shell-radius) var(--hinge-radius) var(--hinge-radius); }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer.is-rotated .phone-screen { border-radius: var(--screen-radius) var(--screen-radius) var(--hinge-screen-radius) var(--hinge-screen-radius); }
+:where(.disp-marco, .disp-lista) .apple-model-duo-outer.is-rotated::before { top: auto; bottom: -2px; left: 4px; right: 4px; width: auto; height: 3px; box-shadow: inset 0 -1px #484b50; }
+:where(.disp-marco, .disp-lista) .device-viewport-size { display: block; margin-top: 6px; color: var(--text-soft); font-size: 11px; }
+:where(.disp-marco, .disp-lista) .apple-notch-round .status-bar, :where(.disp-marco, .disp-lista) .apple-notch-flat .status-bar { padding-inline: 16px; }
+
+/* Cambio de pantalla: vista principal y secundaria de una sola tarjeta. */
+:where(.disp-marco, .disp-lista) .screen-switch-btn[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+:where(.disp-marco, .disp-lista) .alternate-display-frame {
+  padding: 12px;
+  border-radius: 28px;
+  background: #101113;
+  box-shadow: inset 0 0 0 1px #08090a, inset 0 0 0 3px #303236, 0 18px 45px #14141e40;
+}
+:where(.disp-marco, .disp-lista) .alternate-display-frame .phone-screen {
+  box-sizing: border-box;
+  height: var(--display-height);
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  border-radius: 20px;
+  background: #fafafa;
+}
+:where(.disp-marco, .disp-lista) .alternate-display-frame .status-bar { position: absolute; inset: 0 0 auto; height: var(--safe-top); box-sizing: border-box; padding: 0 16px; align-items: center; }
+:where(.disp-marco, .disp-lista) .alternate-display-frame .android-navigation { position: absolute; inset: auto 0 0; height: var(--safe-bottom); }
+:where(.disp-marco, .disp-lista) .alternate-display-frame.shape-compact-cover { min-width: 320px; min-height: 320px; padding: 32px; border-radius: 28px; }
+:where(.disp-marco, .disp-lista) .alternate-display-frame.shape-compact-cover .phone-screen { border-radius: 8px; }
+:where(.disp-marco, .disp-lista) .alternate-display-frame.shape-compact-cover .device-welcome { display: none; }
+
+/* Galaxy Fold de 2019: recorte L-cut interior y frente exterior propio. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-inner .fold-inner-cutout {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-y);
+  right: var(--bezel-x);
+  width: var(--cutout-width);
+  height: var(--cutout-height);
+  border-radius: 0 0 0 20px;
+  background: #101113;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .fold-lens { width: 12px; height: 12px; border-radius: 50%; background: #0a1017; box-shadow: inset 0 0 0 3px #1d2229, 0 0 0 1px #2a2d31; }
+:where(.disp-marco, .disp-lista) .fold-sensor { width: 5px; height: 5px; border-radius: 50%; background: #24272c; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-inner:not(.is-rotated) .status-bar { padding-right: calc(var(--cutout-width) + 16px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-inner .hinge-line {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-y);
+  bottom: var(--bezel-y);
+  left: calc(50% - 1px);
+  width: 2px;
+  background: #0000000b;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-inner.is-rotated .fold-inner-cutout {
+  left: var(--bezel-x);
+  right: auto;
+  width: var(--cutout-height);
+  height: var(--cutout-width);
+  border-radius: 0 0 20px 0;
+  flex-direction: column;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-inner.is-rotated .hinge-line {
+  top: calc(50% - 1px);
+  bottom: auto;
+  left: var(--bezel-x);
+  right: var(--bezel-x);
+  width: auto;
+  height: 2px;
+}
+:where(.disp-marco, .disp-lista) .fold-cover-hardware {
+  position: absolute;
+  top: 0;
+  left: var(--bezel-x);
+  width: var(--display-width);
+  height: var(--hardware-bezel);
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .fold-cover-earpiece { position: absolute; top: 55%; left: calc(50% - 18px); width: 36px; height: 4px; border-radius: 2px; background: #22252a; box-shadow: inset 0 1px #35383c; }
+:where(.disp-marco, .disp-lista) .fold-cover-camera { position: absolute; top: calc(55% - 2px); left: calc(50% + 72px); width: 8px; height: 8px; border-radius: 50%; background: #121a23; box-shadow: inset 0 0 0 2px #252a30; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold-cover.is-rotated .fold-cover-hardware {
+  top: 50%;
+  left: calc(var(--hardware-bezel) / 2);
+  width: var(--display-height);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* Z Fold2: perforación interior centrada en el panel derecho, exterior central. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover) .fold2-camera {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bezel-y) + 8px);
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #060709;
+  box-shadow: inset 0 0 0 3px #131a23, 0 0 0 1px #2d3035;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold2-inner .fold2-camera { left: calc(var(--bezel-x) + 0.75 * var(--display-width) - 6px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold2-inner .hinge-line {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-y);
+  bottom: var(--bezel-y);
+  left: calc(50% - 1px);
+  width: 2px;
+  background: #0000000b;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-fold2-inner, .shape-galaxy-fold2-cover).is-rotated .fold2-camera {
+  top: calc(50% - 6px);
+  left: calc(var(--bezel-x) + 8px);
+}
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold2-inner.is-rotated .fold2-camera { top: calc(var(--bezel-y) + 0.25 * var(--display-height) - 6px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-fold2-inner.is-rotated .hinge-line {
+  top: calc(50% - 1px);
+  bottom: auto;
+  left: var(--bezel-x);
+  right: var(--bezel-x);
+  width: auto;
+  height: 2px;
+}
+
+/* Frontal Infinity-U: hardware compartido y geometría propia de cada modelo. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s) { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s) .a50-notch {
+  position: absolute;
+  z-index: 2;
+  top: var(--bezel-top);
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 28px;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .a50-notch path { fill: #101113; }
+:where(.disp-marco, .disp-lista) .a50-notch circle { fill: #0c141d; stroke: #23272d; stroke-width: 2; }
+:where(.disp-marco, .disp-lista) .a50-side-controls { position: absolute; top: 0; right: -2px; width: 3px; height: 100%; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .a50-side-controls span { position: absolute; width: 100%; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .a50-volume { top: 22%; height: 50px; }
+:where(.disp-marco, .disp-lista) .a50-power { top: 33%; height: 28px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s).is-rotated .a50-notch { top: calc(50% - 14px); left: calc(var(--bezel-left) - 6px); transform: rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s).is-rotated .a50-side-controls { top: -2px; right: auto; left: 0; width: 100%; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s).is-rotated .a50-side-controls span { height: 100%; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s).is-rotated .a50-volume { top: 0; left: 22%; width: 50px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-a50, .shape-galaxy-a50s, .shape-galaxy-a30, .shape-galaxy-a70s).is-rotated .a50-power { top: 0; left: 33%; width: 28px; }
+
+/* A70s: recorte algo más compacto, con geometría visual de sus referencias. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-a70s .a50-notch { left: calc(50% - 18px); width: 36px; height: 24px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-a70s.is-rotated .a50-notch { top: calc(50% - 12px); left: calc(var(--bezel-left) - 6px); }
+
+/* Familia S10: marco curvo compartido, perforación propia de cada variante. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus) { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus) .s10-camera {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bezel-top) + 8px);
+  right: calc(var(--bezel-right) + 20px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #040507;
+  box-shadow: inset 0 0 0 4px #10161e, 0 0 0 1px #2a2d32;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus):not(.is-rotated) .status-bar { padding-right: 56px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus) .phone-screen::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 3px 0 3px #00000024, inset -3px 0 3px #00000024;
+  pointer-events: none;
+}
+:where(.disp-marco, .disp-lista) .s10-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .s10-side-controls span { position: absolute; width: 3px; border-radius: 2px; background: #292b2e; }
+:where(.disp-marco, .disp-lista) .s10-power { right: -2px; top: 18%; height: 32px; }
+:where(.disp-marco, .disp-lista) .s10-volume { left: -2px; top: 20%; height: 48px; }
+:where(.disp-marco, .disp-lista) .s10-bixby { left: -2px; top: 32%; height: 28px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .s10-camera { top: calc(var(--bezel-top) + 20px); right: auto; left: calc(var(--bezel-left) + 8px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .phone-screen::after { box-shadow: inset 0 3px 3px #00000024, inset 0 -3px 3px #00000024; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .s10-side-controls span { height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .s10-power { right: auto; left: 18%; top: -2px; width: 32px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .s10-volume { left: 20%; top: auto; bottom: -2px; width: 48px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s10, .shape-galaxy-s10-plus).is-rotated .s10-bixby { left: 32%; top: auto; bottom: -2px; width: 28px; }
+
+:where(.disp-marco, .disp-lista) .shape-galaxy-s10-plus .s10-plus-camera {
+  box-sizing: border-box;
+  width: 40px;
+  height: 16px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #24272b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px;
+}
+:where(.disp-marco, .disp-lista) .s10-plus-camera span { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #0b141e; box-shadow: inset 0 0 0 3px #171b23; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s10-plus:not(.is-rotated) .status-bar { padding-right: 80px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s10-plus.is-rotated .s10-plus-camera { width: 16px; height: 40px; flex-direction: column; }
+
+/* Galaxy J6/J8 (2018): pantalla rectangular, sin Home físico ni perforación. */
+:where(.disp-marco, .disp-lista) .j6-top-hardware { position: absolute; top: 0; left: var(--bezel-x); width: var(--display-width); height: var(--hardware-bezel); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .j6-speaker { position: absolute; top: calc(50% - 2px); left: calc(50% - 24px); width: 48px; height: 4px; border-radius: 2px; background: #111315; box-shadow: inset 0 1px #303236; }
+:where(.disp-marco, .disp-lista) .j6-camera { position: absolute; top: calc(50% - 4px); left: calc(50% - 84px); width: 8px; height: 8px; border-radius: 50%; background: #0c131b; box-shadow: inset 0 0 0 2px #252930; }
+:where(.disp-marco, .disp-lista) .j6-sensor { position: absolute; top: calc(50% - 2px); left: calc(50% + 66px); width: 14px; height: 5px; border-radius: 3px; background: #181a1d; }
+:where(.disp-marco, .disp-lista) .j6-flash { position: absolute; top: calc(50% - 6px); left: calc(50% + 104px); width: 12px; height: 12px; border-radius: 50%; background: #969590; box-shadow: inset 0 0 0 3px #4e5051, 0 0 0 1px #27292d; }
+:where(.disp-marco, .disp-lista) .j6-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .j6-side-controls span { position: absolute; width: 3px; height: 32px; border-radius: 2px; background: #303236; }
+:where(.disp-marco, .disp-lista) .j6-volume-up { left: -2px; top: 18%; }
+:where(.disp-marco, .disp-lista) .j6-volume-down { left: -2px; top: 25%; }
+:where(.disp-marco, .disp-lista) .j6-power { right: -2px; top: 32%; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-j6, .shape-galaxy-j8).is-rotated .j6-top-hardware { top: 50%; left: calc(var(--hardware-bezel) / 2); width: var(--display-height); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-j6, .shape-galaxy-j8).is-rotated .j6-side-controls span { width: 32px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-j6, .shape-galaxy-j8).is-rotated .j6-volume-up { left: 18%; top: auto; bottom: -2px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-j6, .shape-galaxy-j8).is-rotated .j6-volume-down { left: 25%; top: auto; bottom: -2px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-j6, .shape-galaxy-j8).is-rotated .j6-power { left: 32%; right: auto; top: -2px; }
+
+:where(.disp-marco, .disp-lista) .shape-galaxy-j8 .j6-camera { top: calc(50% - 6px); left: calc(50% - 86px); width: 12px; height: 12px; }
+
+/* Galaxy Infinity sin perforación: hardware compartido y perfiles por modelo. */
+:where(.disp-marco, .disp-lista) .note9-top-hardware { position: absolute; top: 0; left: var(--bezel-x); width: var(--display-width); height: var(--hardware-bezel); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .note9-speaker { position: absolute; top: calc(50% - 2px); left: calc(50% - 24px); width: 48px; height: 4px; border-radius: 2px; background: #111315; box-shadow: inset 0 1px #303236; }
+:where(.disp-marco, .disp-lista) .note9-left-lens, :where(.disp-marco, .disp-lista) .note9-right-lens { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #0d1420; box-shadow: inset 0 0 0 3px #1c2430; }
+:where(.disp-marco, .disp-lista) .note9-left-lens { left: calc(50% - 120px); }
+:where(.disp-marco, .disp-lista) .note9-right-lens { left: calc(50% + 72px); }
+:where(.disp-marco, .disp-lista) .note9-sensors { position: absolute; top: calc(50% - 3px); left: calc(50% - 94px); width: 7px; height: 7px; border-radius: 50%; background: #171b20; box-shadow: 14px 0 #171b20; }
+:where(.disp-marco, .disp-lista) .note9-led { position: absolute; top: calc(50% - 2px); left: calc(50% + 106px); width: 5px; height: 5px; border-radius: 50%; background: #1a1d23; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus) .phone-screen::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; box-shadow: inset 3px 0 3px #00000024, inset -3px 0 3px #00000024; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .note9-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .note9-side-controls span { position: absolute; width: 3px; border-radius: 2px; background: #292b2e; }
+:where(.disp-marco, .disp-lista) .note9-volume { left: -2px; top: 18%; height: 48px; }
+:where(.disp-marco, .disp-lista) .note9-bixby { left: -2px; top: 31%; height: 28px; }
+:where(.disp-marco, .disp-lista) .note9-power { right: -2px; top: 27%; height: 32px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .note9-top-hardware { top: 50%; left: calc(var(--hardware-bezel) / 2); width: var(--display-height); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .phone-screen::after { box-shadow: inset 0 3px 3px #00000024, inset 0 -3px 3px #00000024; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .note9-side-controls span { height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .note9-volume { left: 18%; top: auto; bottom: -2px; width: 48px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .note9-bixby { left: 31%; top: auto; bottom: -2px; width: 28px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note8, .shape-galaxy-note9, .shape-galaxy-s8, .shape-galaxy-s8-plus, .shape-galaxy-s9, .shape-galaxy-s9-plus).is-rotated .note9-power { left: 27%; right: auto; top: -2px; width: 32px; }
+
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s9, .shape-galaxy-s9-plus) .note9-left-lens { left: calc(50% - 106px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s9, .shape-galaxy-s9-plus) .note9-sensors { left: calc(50% - 84px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s9, .shape-galaxy-s9-plus) .note9-right-lens { left: calc(50% + 58px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s9, .shape-galaxy-s9-plus) .note9-led { left: calc(50% + 92px); }
+
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s8, .shape-galaxy-s8-plus) .note9-left-lens { left: calc(50% - 116px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s8, .shape-galaxy-s8-plus) .note9-sensors { left: calc(50% - 86px); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s8, .shape-galaxy-s8-plus) .note9-right-lens { left: calc(50% + 68px); }
+
+/* S7 normal: frente negro plano y controles físicos en el bisel inferior. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .s7-top-hardware { left: var(--bezel-x); width: var(--display-width); height: var(--hardware-bezel); transform: none; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .s7-speaker { top: 30%; width: 64px; height: 6px; border-color: #303238; background: #0b0d10; box-shadow: inset 0 1px #4a4d52; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .s7-sensors { top: calc(30% + 1px); left: calc(50% - 78px); background: #12171d; box-shadow: 12px 0 #1c222a; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .s7-camera { top: calc(30% - 3px); right: auto; left: calc(50% + 88px); width: 14px; height: 14px; border-color: #30343a; background: #111b26; box-shadow: inset 0 0 0 2px #0b1017, 0 0 0 1px #454a50; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .s7-brand { top: 56%; color: #8f9399; font-size: 14px; line-height: 20px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge) .android-home svg { width: 76px; height: 32px; }
+:where(.disp-marco, .disp-lista) .s7-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .s7-side-controls span { position: absolute; width: 3px; height: 32px; border-radius: 2px; background: #303238; }
+:where(.disp-marco, .disp-lista) .s7-volume-up { left: -2px; top: 18%; }
+:where(.disp-marco, .disp-lista) .s7-volume-down { left: -2px; top: 25%; }
+:where(.disp-marco, .disp-lista) .s7-power { right: -2px; top: 26%; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge).is-rotated .s7-top-hardware { top: 50%; left: calc(var(--hardware-bezel) / 2); width: var(--display-height); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge).is-rotated .s7-side-controls span { width: 32px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge).is-rotated .s7-volume-up { left: 18%; top: auto; bottom: -2px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge).is-rotated .s7-volume-down { left: 25%; top: auto; bottom: -2px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7, .shape-galaxy-s7-edge, .shape-galaxy-s6, .shape-galaxy-s6-edge).is-rotated .s7-power { left: 26%; right: auto; top: -2px; }
+:where(.disp-marco, .disp-lista) .device-mini .preview-s7-regular-home { position: absolute; bottom: calc(var(--bezel-y) / 2 - 16px); left: calc(50% - 38px); width: 76px; height: 32px; border: 1px solid var(--j4-rim); border-radius: 12px; background: var(--j4-control); }
+
+/* Pixel 4a/5: perforación izquierda y gestos; geometría propia por modelo. */
+:where(.disp-marco, .disp-lista) .google-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .google-frame .gesture-bar { width: 108px; height: 4px; bottom: 8px; background: #262a30; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-4a, .shape-pixel-5):not(.is-rotated) .status-bar { padding-left: 48px; padding-right: 16px; }
+:where(.disp-marco, .disp-lista) .pixel-4a-camera { position: absolute; z-index: 2; top: calc(var(--bezel-top) + 8px); left: calc(var(--bezel-left) + 10px); width: 14px; height: 14px; border-radius: 50%; background: #030507; box-shadow: inset 0 0 0 4px #111c28, 0 0 0 1px #343940; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .pixel-4a-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .pixel-4a-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; }
+:where(.disp-marco, .disp-lista) .pixel-4a-power { top: 22%; height: 36px; background: #686c70; }
+:where(.disp-marco, .disp-lista) .pixel-4a-volume { top: 40%; height: 64px; background: #25272b; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-4a, .shape-pixel-5).is-rotated .pixel-4a-camera { top: auto; left: calc(var(--bezel-left) + 8px); bottom: calc(var(--bezel-bottom) + 10px); }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-4a, .shape-pixel-5, .shape-pixel-3a, .shape-pixel-3a-xl, .shape-pixel-4, .shape-pixel-4-xl, .shape-pixel-3-xl, .shape-pixel-3, .shape-pixel-2, .shape-pixel-2-xl, .shape-pixel-original, .shape-pixel-original-xl).is-rotated .pixel-4a-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-4a, .shape-pixel-5, .shape-pixel-3a, .shape-pixel-3a-xl, .shape-pixel-4, .shape-pixel-4-xl, .shape-pixel-3-xl, .shape-pixel-3, .shape-pixel-2, .shape-pixel-2-xl, .shape-pixel-original, .shape-pixel-original-xl).is-rotated .pixel-4a-power { left: 22%; width: 36px; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-4a, .shape-pixel-5, .shape-pixel-3a, .shape-pixel-3a-xl, .shape-pixel-4, .shape-pixel-4-xl, .shape-pixel-3-xl, .shape-pixel-3, .shape-pixel-2, .shape-pixel-2-xl, .shape-pixel-original, .shape-pixel-original-xl).is-rotated .pixel-4a-volume { left: 40%; width: 64px; }
+:where(.disp-marco, .disp-lista) .device-mini .google-frame .gesture-bar { bottom: calc(var(--bezel-bottom) + 8px); }
+
+:where(.disp-marco, .disp-lista) .shape-pixel-5 .pixel-4a-power { background: #303438; }
+
+/* Pixel 3a/XL: cámara y auricular en el bisel, píldora corta en el panel. */
+:where(.disp-marco, .disp-lista) .pixel-3a-top-hardware { position: absolute; top: 0; left: var(--bezel-left); width: var(--display-width); height: var(--bezel-top); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .pixel-3a-camera { position: absolute; top: calc(50% - 6px); left: calc(50% - 142px); width: 12px; height: 12px; border-radius: 50%; background: #131a24; box-shadow: inset 0 0 0 3px #292d33; }
+:where(.disp-marco, .disp-lista) .pixel-3a-earpiece { position: absolute; top: calc(50% - 3px); left: calc(50% - 40px); width: 80px; height: 6px; border-radius: 3px; background: #181a1d; box-shadow: inset 0 1px #36393e; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-3a, .shape-pixel-3a-xl, .shape-pixel-3) .gesture-bar { width: 28px; height: 5px; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-3a, .shape-pixel-3a-xl, .shape-pixel-4, .shape-pixel-4-xl, .shape-pixel-3, .shape-pixel-2, .shape-pixel-2-xl, .shape-pixel-original, .shape-pixel-original-xl).is-rotated .pixel-3a-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+
+:where(.disp-marco, .disp-lista) .shape-pixel-3a-xl .pixel-3a-earpiece { left: calc(50% - 44px); width: 88px; }
+
+/* Pixel 4: cámara y auricular dentro del bisel superior, sin recorte. */
+:where(.disp-marco, .disp-lista) .shape-pixel-4 .pixel-3a-camera { left: calc(50% - 96px); }
+:where(.disp-marco, .disp-lista) .shape-pixel-4 .pixel-3a-earpiece { left: calc(50% - 24px); width: 48px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-4 .pixel-4a-power { background: #303438; }
+
+/* Pixel 4 XL: proporciones y hardware del frente de la variante grande. */
+:where(.disp-marco, .disp-lista) .shape-pixel-4-xl .pixel-3a-camera { left: calc(50% - 100px); }
+:where(.disp-marco, .disp-lista) .shape-pixel-4-xl .pixel-3a-earpiece { left: calc(50% - 25px); width: 50px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-4-xl .pixel-4a-power { background: #303438; }
+
+/* Pixel 3 XL: muesca profunda con dos cámaras y altavoz en el mentón. */
+:where(.disp-marco, .disp-lista) .pixel-3-xl-notch { position: absolute; z-index: 2; top: var(--bezel-top); left: 50%; width: var(--cutout-width); height: var(--cutout-height); transform: translateX(-50%); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .pixel-3-xl-notch svg { display: block; width: 100%; height: 100%; fill: #101113; }
+:where(.disp-marco, .disp-lista) .pixel-3-xl-lens { position: absolute; top: 15px; left: 26px; width: 13px; height: 13px; border-radius: 50%; background: #121820; box-shadow: inset 0 0 0 3px #2b2e33; }
+:where(.disp-marco, .disp-lista) .pixel-3-xl-lens + .pixel-3-xl-lens { left: auto; right: 26px; }
+:where(.disp-marco, .disp-lista) .pixel-3-xl-earpiece { position: absolute; left: calc(50% - 23px); top: 24px; width: 46px; height: 5px; border-radius: 3px; background: #08090b; box-shadow: 0 1px #33373b; }
+:where(.disp-marco, .disp-lista) .pixel-3-xl-speaker { position: absolute; left: calc(50% - 65px); bottom: calc(var(--bezel-bottom) / 2 - 3px); width: 130px; height: 6px; border-radius: 3px; background: #08090b; box-shadow: 0 1px #33373b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3-xl .gesture-bar { width: 28px; height: 5px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3-xl .pixel-4a-power { background: #303438; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3-xl:not(.is-rotated) .status-bar { padding-left: 12px; padding-right: 12px; align-items: flex-start; padding-top: 8px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3-xl.is-rotated .pixel-3-xl-notch { top: 50%; left: calc(var(--bezel-left) + var(--cutout-height) / 2); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-3-xl, .shape-pixel-3, .shape-pixel-2, .shape-pixel-2-xl).is-rotated .pixel-3-xl-speaker { left: auto; right: calc(var(--bezel-right) / 2 - 3px); bottom: auto; top: calc(50% - 65px); width: 6px; height: 130px; }
+
+/* Pixel 3: dos cámaras a la izquierda y altavoces en ambos biseles. */
+:where(.disp-marco, .disp-lista) .shape-pixel-3 .pixel-3a-camera { left: calc(50% - 142px); top: calc(50% + 2px); }
+:where(.disp-marco, .disp-lista) .shape-pixel-3 .pixel-3-second-camera { left: calc(50% - 92px); }
+:where(.disp-marco, .disp-lista) .shape-pixel-3 .pixel-3a-earpiece { left: calc(50% - 48px); width: 96px; top: calc(50% - 12px); }
+:where(.disp-marco, .disp-lista) .shape-pixel-3 .pixel-3-xl-speaker { left: calc(50% - 48px); width: 96px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3.is-rotated .pixel-3-xl-speaker { left: auto; top: calc(50% - 48px); width: 6px; height: 96px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-3 .pixel-4a-power { background: #303438; }
+
+/* Pixel 2: pantalla rectangular y altavoces frontales en biseles amplios. */
+:where(.disp-marco, .disp-lista) .shape-pixel-2 .pixel-3a-earpiece { left: calc(50% - 80px); width: 160px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2 .pixel-3-xl-speaker { left: calc(50% - 80px); width: 160px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2.is-rotated .pixel-3-xl-speaker { left: auto; top: calc(50% - 80px); width: 6px; height: 160px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2 .pixel-4a-power { background: #303438; }
+
+/* Pixel 2 XL: panel 18:9 con esquinas redondeadas y altavoces frontales. */
+:where(.disp-marco, .disp-lista) .shape-pixel-2-xl .pixel-3a-earpiece { left: calc(50% - 72px); width: 144px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2-xl .pixel-3-xl-speaker { left: calc(50% - 72px); width: 144px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2-xl.is-rotated .pixel-3-xl-speaker { left: auto; top: calc(50% - 72px); width: 6px; height: 144px; }
+:where(.disp-marco, .disp-lista) .shape-pixel-2-xl .pixel-4a-power { background: #303438; }
+
+/* Pixel original: cámara, auricular y sensor en el bisel; mentón liso. */
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-original, .shape-pixel-original-xl) .pixel-3a-camera { left: calc(50% - 146px); top: calc(50% - 16px); width: 16px; height: 16px; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-original, .shape-pixel-original-xl) .pixel-3a-earpiece { left: calc(50% - 50px); top: calc(50% - 14px); width: 100px; }
+:where(.disp-marco, .disp-lista) .pixel-original-sensor { position: absolute; left: calc(50% - 17px); top: calc(50% + 22px); width: 34px; height: 12px; border-radius: 6px; background: #050608; pointer-events: none; }
+:where(.disp-marco, .disp-lista) :is(.shape-pixel-original, .shape-pixel-original-xl) .pixel-4a-power { background: #303438; }
+
+/* P30 Pro: gota central, mentón mayor y curvatura lateral del cristal. */
+:where(.disp-marco, .disp-lista) .huawei-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .huawei-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .huawei-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .p30-pro-notch { position: absolute; z-index: 3; top: var(--bezel-top); left: calc(50% - 18px); width: var(--cutout-width); height: var(--cutout-height); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .p30-pro-notch path { fill: #101113; }
+:where(.disp-marco, .disp-lista) .p30-pro-notch circle { fill: #0c141d; stroke: #23272d; stroke-width: 2px; }
+:where(.disp-marco, .disp-lista) .p30-pro-curved-glass { position: absolute; z-index: 2; inset: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); border-radius: var(--screen-radius); box-shadow: inset 8px 0 7px -5px #05060990, inset -8px 0 7px -5px #05060990, inset 2px 0 2px #ffffff30, inset -2px 0 2px #ffffff30; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .p30-pro-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .p30-pro-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .p30-pro-volume { top: 22%; height: 54px; }
+:where(.disp-marco, .disp-lista) .p30-pro-power { top: 35%; height: 28px; }
+:where(.disp-marco, .disp-lista) .shape-huawei-p30-pro.is-rotated .p30-pro-notch { top: 50%; left: calc(var(--bezel-left) + 12px); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-huawei-p30-pro.is-rotated .p30-pro-curved-glass { box-shadow: inset 0 8px 7px -5px #05060990, inset 0 -8px 7px -5px #05060990, inset 0 2px 2px #ffffff30, inset 0 -2px 2px #ffffff30; }
+:where(.disp-marco, .disp-lista) :is(.shape-huawei-p30-pro, .shape-huawei-y9-prime, .shape-huawei-y9s).is-rotated .p30-pro-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-huawei-p30-pro, .shape-huawei-y9-prime, .shape-huawei-y9s).is-rotated .p30-pro-volume { left: 22%; width: 54px; }
+:where(.disp-marco, .disp-lista) :is(.shape-huawei-p30-pro, .shape-huawei-y9-prime, .shape-huawei-y9s).is-rotated .p30-pro-power { left: 35%; width: 28px; }
+
+/* Redmi Note 7: Dot Drop pequeña y bisel inferior más ancho. */
+:where(.disp-marco, .disp-lista) .xiaomi-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .redmi-dot-drop { position: absolute; z-index: 2; top: var(--bezel-top); left: calc(50% - var(--cutout-width) / 2); width: var(--cutout-width); height: var(--cutout-height); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .redmi-dot-drop path { fill: #101113; }
+:where(.disp-marco, .disp-lista) .redmi-dot-drop circle { fill: #0c141d; stroke: #23272d; stroke-width: 2px; }
+:where(.disp-marco, .disp-lista) .redmi-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .redmi-side-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .redmi-volume { top: 22%; height: 54px; }
+:where(.disp-marco, .disp-lista) .redmi-power { top: 35%; height: 28px; }
+:where(.disp-marco, .disp-lista) :is(.shape-redmi-note-7, .shape-redmi-note-8, .shape-redmi-note-8-pro).is-rotated .redmi-dot-drop { top: 50%; left: calc(var(--bezel-left) + var(--cutout-height) / 2); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) :is(.shape-redmi-note-7, .shape-redmi-note-8, .shape-redmi-note-8-pro).is-rotated .redmi-side-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-redmi-note-7, .shape-redmi-note-8, .shape-redmi-note-8-pro).is-rotated .redmi-volume { left: 22%; width: 54px; }
+:where(.disp-marco, .disp-lista) :is(.shape-redmi-note-7, .shape-redmi-note-8, .shape-redmi-note-8-pro).is-rotated .redmi-power { left: 35%; width: 28px; }
+
+/* OnePlus 8: cámara izquierda, cristal curvo y controles en ambos laterales. */
+:where(.disp-marco, .disp-lista) .oneplus-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .oneplus-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .oneplus-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .shape-oneplus-8:not(.is-rotated) .status-bar { padding-left: 52px; padding-right: 16px; }
+:where(.disp-marco, .disp-lista) .oneplus-camera { position: absolute; z-index: 3; top: calc(var(--bezel-top) + 8px); left: calc(var(--bezel-left) + 12px); width: 16px; height: 16px; border-radius: 50%; background: #050608; box-shadow: inset 0 0 0 4px #17202b, 0 0 0 1px #343940; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .oneplus-curved-glass { position: absolute; z-index: 2; inset: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); border-radius: var(--screen-radius); box-shadow: inset 9px 0 8px -5px #05060990, inset -9px 0 8px -5px #05060990, inset 2px 0 2px #ffffff30, inset -2px 0 2px #ffffff30; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .oneplus-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .oneplus-side-controls span { position: absolute; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .oneplus-volume { left: -2px; top: 25%; height: 64px; }
+:where(.disp-marco, .disp-lista) .oneplus-alert-slider { right: -2px; top: 21%; height: 20px; }
+:where(.disp-marco, .disp-lista) .oneplus-power { right: -2px; top: 32%; height: 36px; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2).is-rotated .oneplus-camera { top: auto; left: calc(var(--bezel-left) + 8px); bottom: calc(var(--bezel-bottom) + 12px); }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2, .shape-oneplus-7t-pro, .shape-oneplus-7-pro).is-rotated .oneplus-curved-glass { box-shadow: inset 0 9px 8px -5px #05060990, inset 0 -9px 8px -5px #05060990, inset 0 2px 2px #ffffff30, inset 0 -2px 2px #ffffff30; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2, .shape-oneplus-7t, .shape-oneplus-7t-pro, .shape-oneplus-7-pro, .shape-oneplus-6t, .shape-oneplus-7).is-rotated .oneplus-side-controls span { height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2, .shape-oneplus-7t, .shape-oneplus-7t-pro, .shape-oneplus-7-pro, .shape-oneplus-6t, .shape-oneplus-7).is-rotated .oneplus-volume { top: auto; bottom: -2px; left: 25%; width: 64px; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2, .shape-oneplus-7t, .shape-oneplus-7t-pro, .shape-oneplus-7-pro, .shape-oneplus-6t, .shape-oneplus-7).is-rotated .oneplus-alert-slider { right: auto; top: -2px; left: 21%; width: 20px; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-8, .shape-oneplus-8-pro, .shape-oneplus-8t, .shape-oneplus-nord-2, .shape-oneplus-7t, .shape-oneplus-7t-pro, .shape-oneplus-7-pro, .shape-oneplus-6t, .shape-oneplus-7).is-rotated .oneplus-power { right: auto; top: -2px; left: 32%; width: 36px; }
+
+/* Nord: referencia central elegida expresamente por el usuario. */
+:where(.disp-marco, .disp-lista) .shape-oneplus-nord-reference .oneplus-camera { top: calc(var(--bezel-top) + 14px); left: calc(50% - 7px); width: 14px; height: 14px; }
+:where(.disp-marco, .disp-lista) .nord-reference-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .nord-reference-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .nord-reference-volume { top: 25%; height: 60px; }
+:where(.disp-marco, .disp-lista) .nord-reference-power { top: 40%; height: 32px; }
+:where(.disp-marco, .disp-lista) .shape-oneplus-nord-reference.is-rotated .oneplus-camera { top: calc(50% - 7px); left: calc(var(--bezel-left) + 14px); }
+:where(.disp-marco, .disp-lista) .shape-oneplus-nord-reference.is-rotated .nord-reference-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .shape-oneplus-nord-reference.is-rotated .nord-reference-volume { left: 25%; width: 60px; }
+:where(.disp-marco, .disp-lista) .shape-oneplus-nord-reference.is-rotated .nord-reference-power { left: 40%; width: 32px; }
+
+/* OnePlus 7T: gota central pequeña; panel sin curvatura lateral del 8. */
+:where(.disp-marco, .disp-lista) .oneplus-7t-notch { position: absolute; z-index: 3; top: var(--bezel-top); left: calc(50% - var(--cutout-width) / 2); width: var(--cutout-width); height: var(--cutout-height); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .oneplus-7t-notch path { fill: #101113; }
+:where(.disp-marco, .disp-lista) .oneplus-7t-notch circle { fill: #0c141d; stroke: #23272d; stroke-width: 2px; }
+:where(.disp-marco, .disp-lista) :is(.shape-oneplus-7t, .shape-oneplus-6t, .shape-oneplus-7).is-rotated .oneplus-7t-notch { top: 50%; left: calc(var(--bezel-left) + var(--cutout-height) / 2); transform: translate(-50%, -50%) rotate(-90deg); }
+
+/* Moto E5 Plus: cámara y flash en el bisel; navegación virtual. */
+:where(.disp-marco, .disp-lista) .motorola-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .motorola-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .motorola-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .moto-e5-top-hardware { position: absolute; top: 0; left: var(--bezel-left); width: var(--display-width); height: var(--bezel-top); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .moto-e5-camera { position: absolute; left: calc(50% - 72px); top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: #101822; box-shadow: inset 0 0 0 4px #303237; }
+:where(.disp-marco, .disp-lista) .moto-e5-earpiece { position: absolute; left: calc(50% - 31px); top: calc(50% - 3px); width: 62px; height: 5px; border-radius: 3px; background: #07090b; box-shadow: inset 0 1px #303237; }
+:where(.disp-marco, .disp-lista) .moto-e5-flash { position: absolute; left: calc(50% + 58px); top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #b6b3a2; box-shadow: inset 0 0 0 3px #68685f; }
+:where(.disp-marco, .disp-lista) .moto-e5-brand { position: absolute; left: 50%; bottom: calc(var(--bezel-bottom) / 2 - 10px); transform: translateX(-50%); color: #4a4d51; font: 18px/20px Arial, sans-serif; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .moto-e5-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .moto-e5-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .moto-e5-volume { top: 25%; height: 54px; }
+:where(.disp-marco, .disp-lista) .moto-e5-power { top: 39%; height: 28px; }
+:where(.disp-marco, .disp-lista) .shape-moto-e5-plus.is-rotated .moto-e5-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-moto-e5-plus.is-rotated .moto-e5-brand { left: auto; right: calc(var(--bezel-right) / 2); top: 50%; bottom: auto; transform: translate(50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-moto-e5-plus.is-rotated .moto-e5-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .shape-moto-e5-plus.is-rotated .moto-e5-volume { left: 25%; width: 54px; }
+:where(.disp-marco, .disp-lista) .shape-moto-e5-plus.is-rotated .moto-e5-power { left: 39%; width: 28px; }
+
+/* Honor 9X: FullView sin recortes, cámara retráctil guardada. */
+:where(.disp-marco, .disp-lista) .honor-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .honor-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .honor-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .honor-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .honor-side-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .honor-volume { top: 25%; height: 54px; }
+:where(.disp-marco, .disp-lista) .honor-power { top: 39%; height: 28px; }
+:where(.disp-marco, .disp-lista) .shape-honor-9x.is-rotated .honor-side-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .shape-honor-9x.is-rotated .honor-volume { left: 25%; width: 54px; }
+:where(.disp-marco, .disp-lista) .shape-honor-9x.is-rotated .honor-power { left: 39%; width: 28px; }
+
+/* Desire 628: rejillas frontales, cámara y marca; sin Home físico. */
+:where(.disp-marco, .disp-lista) .htc-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .htc-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .htc-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .htc-628-top-hardware, :where(.disp-marco, .disp-lista) .htc-628-bottom-hardware { position: absolute; left: var(--bezel-left); width: var(--display-width); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .htc-628-top-hardware { top: 0; height: var(--bezel-top); }
+:where(.disp-marco, .disp-lista) .htc-628-bottom-hardware { bottom: 0; height: var(--bezel-bottom); }
+:where(.disp-marco, .disp-lista) .htc-628-speaker { position: absolute; left: calc(50% - 100px); width: 200px; height: 8px; border-radius: 3px; background: #07090b; box-shadow: inset 0 1px #34373b, 0 1px #202327; }
+:where(.disp-marco, .disp-lista) .htc-628-top-hardware .htc-628-speaker { top: 12px; }
+:where(.disp-marco, .disp-lista) .htc-628-bottom-hardware .htc-628-speaker { bottom: 12px; }
+:where(.disp-marco, .disp-lista) .htc-628-camera { position: absolute; top: 32px; left: calc(50% - 136px); width: 16px; height: 16px; border-radius: 50%; background: #111820; box-shadow: inset 0 0 0 4px #303337; }
+:where(.disp-marco, .disp-lista) .htc-628-sensor { position: absolute; top: 62px; left: calc(50% - 14px); width: 28px; height: 10px; border-radius: 5px; background: #171a1d; }
+:where(.disp-marco, .disp-lista) .htc-628-brand { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); color: #82878a; font: 26px/30px Arial, sans-serif; letter-spacing: 2px; }
+:where(.disp-marco, .disp-lista) .shape-htc-desire-628.is-rotated .htc-628-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-htc-desire-628.is-rotated .htc-628-bottom-hardware { top: 50%; left: auto; right: calc(var(--bezel-right) / 2); bottom: auto; width: var(--display-height); height: var(--bezel-right); transform: translate(50%, -50%) rotate(-90deg); }
+
+/* Xperia XZ: cuerpo rectangular, biseles planos y controles derechos. */
+:where(.disp-marco, .disp-lista) .sony-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .sony-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .sony-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .xperia-xz-top-hardware { position: absolute; top: 0; left: var(--bezel-left); width: var(--display-width); height: var(--bezel-top); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .xperia-xz-speaker { position: absolute; top: 22px; left: calc(50% - 25px); width: 50px; height: 5px; border-radius: 2px; background: #06080a; box-shadow: inset 0 1px #303337; }
+:where(.disp-marco, .disp-lista) .xperia-xz-camera { position: absolute; top: calc(50% - 8px); left: calc(50% - 88px); width: 16px; height: 16px; border-radius: 50%; background: #121a22; box-shadow: inset 0 0 0 4px #2d3135; }
+:where(.disp-marco, .disp-lista) .xperia-xz-brand { position: absolute; top: calc(50% - 10px); left: 50%; transform: translateX(-50%); font: 18px/20px Georgia, serif; letter-spacing: 1px; color: #9ca1a5; }
+:where(.disp-marco, .disp-lista) .xperia-xz-sensor { position: absolute; top: calc(50% - 4px); left: calc(50% + 64px); width: 20px; height: 8px; border-radius: 4px; background: #111416; }
+:where(.disp-marco, .disp-lista) .xperia-xz-bottom-speaker { position: absolute; bottom: calc(var(--bezel-bottom) / 2 - 2px); left: calc(50% - 25px); width: 50px; height: 5px; border-radius: 2px; background: #06080a; box-shadow: inset 0 1px #303337; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .xperia-xz-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .xperia-xz-controls span { position: absolute; right: -2px; width: 3px; background: #25272b; border-radius: 2px; }
+:where(.disp-marco, .disp-lista) .xperia-xz-power { top: 42%; height: 56px; }
+:where(.disp-marco, .disp-lista) .xperia-xz-volume { top: 62%; height: 70px; }
+:where(.disp-marco, .disp-lista) .xperia-xz-shutter { top: 84%; height: 32px; }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-bottom-speaker { left: auto; right: calc(var(--bezel-right) / 2 - 2px); top: calc(50% - 25px); bottom: auto; width: 5px; height: 50px; }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-power { left: 42%; width: 56px; }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-volume { left: 62%; width: 70px; }
+:where(.disp-marco, .disp-lista) .shape-sony-xperia-xz.is-rotated .xperia-xz-shutter { left: 84%; width: 32px; }
+
+/* LG G5: frente redondeado y mentón modular negro, sin Home físico. */
+:where(.disp-marco, .disp-lista) .lg-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .lg-frame .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .lg-frame .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .lg-g5-top-hardware { position: absolute; top: 0; left: var(--bezel-left); width: var(--display-width); height: var(--bezel-top); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .lg-g5-camera { position: absolute; top: calc(50% - 8px); left: calc(50% - 120px); width: 16px; height: 16px; border-radius: 50%; background: #121a22; box-shadow: inset 0 0 0 4px #303438; }
+:where(.disp-marco, .disp-lista) .lg-g5-sensor { position: absolute; top: calc(50% - 5px); left: calc(50% - 75px); width: 22px; height: 10px; border-radius: 5px; background: #171a1d; }
+:where(.disp-marco, .disp-lista) .lg-g5-earpiece { position: absolute; top: calc(50% - 3px); left: calc(50% - 35px); width: 70px; height: 6px; border-radius: 3px; background: #080a0c; box-shadow: inset 0 1px #35383b; }
+:where(.disp-marco, .disp-lista) .lg-g5-chin { position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: 100%; height: var(--bezel-bottom); background: #17191c; border-top: 1px solid #303337; border-radius: 0 0 var(--shell-radius) var(--shell-radius); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .lg-g5-brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #a4a8ab; font: bold 22px/26px Arial, sans-serif; }
+:where(.disp-marco, .disp-lista) .lg-g5-volume { position: absolute; left: -2px; top: 25%; width: 3px; height: 60px; border-radius: 2px; background: #25272b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .shape-lg-g5.is-rotated .lg-g5-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-lg-g5.is-rotated .lg-g5-chin { left: auto; right: 0; top: 0; bottom: auto; width: var(--bezel-right); height: 100%; border-top: 0; border-left: 1px solid #303337; border-radius: 0 var(--shell-radius) var(--shell-radius) 0; }
+:where(.disp-marco, .disp-lista) .shape-lg-g5.is-rotated .lg-g5-brand { transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-lg-g5.is-rotated .lg-g5-volume { left: 25%; top: auto; bottom: -2px; width: 60px; height: 3px; }
+
+/* Surface Duo: dos marcos rígidos y separación física, vista web extendida. */
+:where(.disp-marco, .disp-lista) .microsoft-frame { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+:where(.disp-marco, .disp-lista) .microsoft-frame .gesture-bar { width: 108px; height: 4px; bottom: 8px; background: #262a30; }
+:where(.disp-marco, .disp-lista) .device-mini .microsoft-frame .gesture-bar { bottom: calc(var(--bezel-bottom) + 8px); }
+:where(.disp-marco, .disp-lista) .surface-duo-panel-rims { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .surface-duo-panel-rims::before, :where(.disp-marco, .disp-lista) .surface-duo-panel-rims::after { content: ""; position: absolute; top: 0; bottom: 0; width: calc(50% - 4px); box-sizing: border-box; border: 2px solid #34373b; border-radius: 32px; box-shadow: inset 0 0 0 2px #08090b; }
+:where(.disp-marco, .disp-lista) .surface-duo-panel-rims::before { left: 0; }
+:where(.disp-marco, .disp-lista) .surface-duo-panel-rims::after { right: 0; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open { background: linear-gradient(to right, #101113 calc(50% - 4px), #050607 calc(50% - 4px), #050607 calc(50% + 4px), #101113 calc(50% + 4px)); box-shadow: 0 18px 45px #14141e40; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open .surface-duo-gap { position: absolute; z-index: 4; top: 0; bottom: 0; left: calc(50% - var(--panel-gap) / 2); right: auto; width: var(--panel-gap); height: auto; transform: none; opacity: 1; background: linear-gradient(to right, #101113 13px, #050607 13px, #050607 21px, #101113 21px); pointer-events: auto; }
+:where(.disp-marco, .disp-lista) .surface-duo-hinges { position: absolute; z-index: 5; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .surface-duo-hinges span { position: absolute; left: calc(50% - 12px); width: 24px; height: 18px; border-radius: 3px; background: #25282c; box-shadow: inset 0 0 0 2px #41454a, inset 7px 0 #121416, inset -7px 0 #121416; }
+:where(.disp-marco, .disp-lista) .surface-duo-hinges span:first-child { top: 4px; }
+:where(.disp-marco, .disp-lista) .surface-duo-hinges span:last-child { bottom: 4px; }
+:where(.disp-marco, .disp-lista) .surface-duo-top-hardware { position: absolute; top: 0; left: calc(var(--bezel-left) + (var(--display-width) + var(--panel-gap)) / 2); width: calc((var(--display-width) - var(--panel-gap)) / 2); height: var(--bezel-top); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .surface-duo-earpiece { position: absolute; top: calc(50% - 3px); left: calc(50% - 70px); width: 64px; height: 6px; border-radius: 3px; background: #07090b; box-shadow: inset 0 1px #35383b; }
+:where(.disp-marco, .disp-lista) .surface-duo-camera { position: absolute; top: calc(50% - 8px); left: calc(50% + 30px); width: 16px; height: 16px; border-radius: 50%; background: #111a24; box-shadow: inset 0 0 0 4px #303438; }
+:where(.disp-marco, .disp-lista) .surface-duo-flash { position: absolute; top: calc(50% - 8px); left: calc(50% + 98px); width: 16px; height: 16px; border-radius: 50%; background: #c9cccb; box-shadow: inset 0 0 0 3px #777d80; }
+:where(.disp-marco, .disp-lista) .surface-duo-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .surface-duo-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; }
+:where(.disp-marco, .disp-lista) .surface-duo-volume { top: 25%; height: 54px; }
+:where(.disp-marco, .disp-lista) .surface-duo-power { top: 39%; height: 28px; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open:not(.is-rotated) .gesture-bar { left: calc(75% + var(--panel-gap) / 4); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open:not(.is-rotated) .gesture-bar::after { content: ""; position: absolute; right: calc((var(--display-width) + var(--panel-gap)) / 2); width: 100%; height: 100%; border-radius: inherit; background: inherit; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-single .surface-duo-top-hardware { left: var(--bezel-left); width: var(--display-width); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated { background: linear-gradient(to bottom, #101113 calc(50% - 4px), #050607 calc(50% - 4px), #050607 calc(50% + 4px), #101113 calc(50% + 4px)); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-panel-rims::before, :where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-panel-rims::after { left: 0; right: 0; width: 100%; height: calc(50% - 4px); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-panel-rims::before { top: 0; bottom: auto; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-panel-rims::after { top: auto; bottom: 0; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-gap { left: 0; right: 0; top: calc(50% - var(--panel-gap) / 2); bottom: auto; width: auto; height: var(--panel-gap); background: linear-gradient(to bottom, #101113 13px, #050607 13px, #050607 21px, #101113 21px); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-hinges span { top: calc(50% - 12px); bottom: auto; width: 18px; height: 24px; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-hinges span:first-child { left: 4px; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-hinges span:last-child { left: auto; right: 4px; }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-open.is-rotated .surface-duo-top-hardware { top: calc(var(--bezel-top) + var(--display-height) * 0.75 + var(--panel-gap) / 4); left: calc(var(--bezel-left) / 2); width: calc((var(--display-height) - var(--panel-gap)) / 2); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-surface-duo-single.is-rotated .surface-duo-top-hardware { top: 50%; left: calc(var(--bezel-left) / 2); width: var(--display-height); height: var(--bezel-left); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .microsoft-frame.is-rotated .surface-duo-controls span { right: auto; top: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) .microsoft-frame.is-rotated .surface-duo-volume { left: 25%; width: 54px; }
+:where(.disp-marco, .disp-lista) .microsoft-frame.is-rotated .surface-duo-power { left: 39%; width: 28px; }
+
+/* iPhone 5 negro: Home con cuadrado, cámara sobre el auricular y botones propios. */
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) { background: #090a0c; box-shadow: inset 0 0 0 1px #08090a, inset 0 0 0 3px var(--frame-edge), inset 0 0 0 5px #15171a, 0 18px 45px #14141e40; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .apple-camera { left: calc(50% - 5px); top: 21%; width: 10px; height: 10px; background: #0c151e; box-shadow: inset 0 0 0 3px #19222d, 0 0 0 1px #303438; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .apple-sensor { display: none; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .apple-top-hardware .earpiece { width: 56px; height: 6px; border-radius: 3px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .home-button { box-sizing: border-box; border: 1px solid #26292d; background: #08090b; box-shadow: inset 0 -5px 6px #ffffff08; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .home-button::after { inset: 33%; border-color: #858b91; border-radius: 4px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .status-bar-classic { font-size: 11px; font-weight: 500; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016) .iphone5-controls { inset: 0; width: auto; height: auto; background: none; box-shadow: none; }
+:where(.disp-marco, .disp-lista) .iphone5-controls span { position: absolute; left: -2px; width: 3px; border-radius: 2px; background: #303438; }
+:where(.disp-marco, .disp-lista) .iphone5-mute { top: 14%; height: 16px; }
+:where(.disp-marco, .disp-lista) .iphone5-volume-up { top: 24%; height: 18px; }
+:where(.disp-marco, .disp-lista) .iphone5-volume-down { top: 31%; height: 18px; }
+:where(.disp-marco, .disp-lista) .iphone5-controls .iphone5-sleep { left: auto; right: 14%; top: -2px; width: 44px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-controls { inset: 0; width: auto; height: auto; background: none; box-shadow: none; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-controls span { left: auto; top: auto; bottom: -2px; height: 3px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-mute { left: 14%; width: 16px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-volume-up { left: 24%; width: 18px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-volume-down { left: 31%; width: 18px; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5, .apple-model-iphone-5s, .apple-model-iphone-5c, .apple-model-iphone-se-2016).is-rotated .iphone5-controls .iphone5-sleep { right: auto; left: -2px; bottom: 14%; width: 3px; height: 44px; }
+
+/* iPhone 5s: Touch ID negro con aro discreto, sin emblema cuadrado. */
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5s, .apple-model-iphone-se-2016) .home-button { border-color: #4c5055; background: #08090b; box-shadow: inset 0 0 0 2px #131516, 0 0 0 1px #050608; }
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-5s, .apple-model-iphone-se-2016) .home-button::after { content: none; }
+
+/* iPhone 5c: carcasa plástica redondeada negra y volumen alargado. */
+:where(.disp-marco, .disp-lista) .apple-model-iphone-5c { background: #090a0c; box-shadow: inset 0 0 0 2px #08090a, inset 0 0 0 5px var(--frame-edge), inset 0 0 0 7px #101215, 0 18px 45px #14141e40; }
+:where(.disp-marco, .disp-lista) .apple-model-iphone-5c .iphone5-volume-up, :where(.disp-marco, .disp-lista) .apple-model-iphone-5c .iphone5-volume-down { height: 28px; }
+:where(.disp-marco, .disp-lista) .apple-model-iphone-5c.is-rotated .iphone5-volume-up, :where(.disp-marco, .disp-lista) .apple-model-iphone-5c.is-rotated .iphone5-volume-down { width: 28px; height: 3px; }
+
+/* iPhone 6: Touch ID y cantos negros, tamaño propio del modelo de 4,7 pulgadas. */
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-6, .apple-model-iphone-6s, .apple-model-iphone-6s-plus, .apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .home-button { box-sizing: border-box; border-color: #41464b; background: #08090b; box-shadow: inset 0 0 0 2px #131516, 0 0 0 1px #050608; }
+
+/* iPhone 7: botón de inicio negro de superficie lisa, sin símbolo cuadrado. */
+:where(.disp-marco, .disp-lista) :is(.apple-model-iphone-7, .apple-model-iphone-8, .apple-model-iphone-8-plus, .apple-model-iphone-se) .home-button { box-sizing: border-box; border-color: #33363a; background: #101113; box-shadow: inset 0 0 0 1px #08090a, 0 0 0 1px #08090a; }
+
+/* Galaxy S26 Ultra: pantalla plana, esquinas redondeadas y controles derechos. */
+:where(.disp-marco, .disp-lista) .s26-ultra-camera { position: absolute; z-index: 5; top: calc(var(--bezel-y) + 8px); left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: #080b10; box-shadow: inset 0 0 0 3px #141a21, 0 0 0 1px #08090a; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .s26-ultra-side-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .s26-ultra-side-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; box-shadow: inset -1px 0 #41464b; }
+:where(.disp-marco, .disp-lista) .s26-ultra-volume { top: 20%; height: 52px; }
+:where(.disp-marco, .disp-lista) .s26-ultra-power { top: 32%; height: 30px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s26-ultra.is-rotated .s26-ultra-camera { top: calc(50% - 7px); left: calc(var(--bezel-x) + 8px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s26-ultra.is-rotated .s26-ultra-side-controls span { right: auto; top: -2px; height: 3px; box-shadow: inset 0 1px #41464b; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s26-ultra.is-rotated .s26-ultra-volume { left: 20%; width: 52px; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s26-ultra.is-rotated .s26-ultra-power { left: 32%; width: 30px; }
+
+/* S24 Ultra, Note20 y Flip3: geometrías independientes, hardware central compartido. */
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra) { --camera-size: 12px; --volume-top: 20%; --power-top: 32%; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3 { --volume-top: 15%; --power-top: 27%; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-note20 { --volume-top: 22%; --power-top: 34%; }
+:where(.disp-marco, .disp-lista) .samsung-center-camera { position: absolute; z-index: 5; top: calc(var(--bezel-top) + 8px); left: calc(var(--bezel-left) + var(--display-width) / 2 - var(--camera-size) / 2); width: var(--camera-size); height: var(--camera-size); border-radius: 50%; background: #07090c; box-shadow: inset 0 0 0 3px #141a21, 0 0 0 1px #090a0b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .samsung-right-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .samsung-right-controls span { position: absolute; right: -2px; width: 3px; border-radius: 2px; background: #25272b; box-shadow: inset -1px 0 #41464b; }
+:where(.disp-marco, .disp-lista) .samsung-volume { top: var(--volume-top); height: 48px; }
+:where(.disp-marco, .disp-lista) .samsung-power { top: var(--power-top); height: 28px; }
+:where(.disp-marco, .disp-lista) .is-rotated .samsung-center-camera { top: calc(var(--bezel-top) + var(--display-height) / 2 - var(--camera-size) / 2); left: calc(var(--bezel-left) + 8px); }
+:where(.disp-marco, .disp-lista) .is-rotated .samsung-right-controls span { right: auto; top: -2px; height: 3px; box-shadow: inset 0 1px #41464b; }
+:where(.disp-marco, .disp-lista) .is-rotated .samsung-volume { left: var(--volume-top); width: 48px; }
+:where(.disp-marco, .disp-lista) .is-rotated .samsung-power { left: var(--power-top); width: 28px; }
+/* El Ultra de 2020 conserva cristal curvo; el S24 Ultra es plano. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-note20-ultra .phone-screen::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; box-shadow: inset 4px 0 3px #00000026, inset -4px 0 3px #00000026; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-note20-ultra.is-rotated .phone-screen::after { box-shadow: inset 0 4px 3px #00000026, inset 0 -4px 3px #00000026; }
+/* Flip3 plegado: panel pequeño abajo a la izquierda, lentes a la derecha. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover { background: linear-gradient(#111214 62%, #08090b 62%); }
+:where(.disp-marco, .disp-lista) .flip3-cover-hardware { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .flip3-cover-lens { position: absolute; z-index: 3; left: calc(85% - 16px); top: calc(70% - 16px); width: 32px; height: 32px; border-radius: 50%; background: #080b10; box-shadow: inset 0 0 0 3px #303438, inset 0 0 0 9px #10151b, 0 0 0 1px #050607; }
+:where(.disp-marco, .disp-lista) .flip3-cover-lens:nth-child(2) { top: calc(86% - 16px); }
+:where(.disp-marco, .disp-lista) .flip3-cover-flash { position: absolute; left: calc(85% - 5px); top: calc(57% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #d4d3bd; box-shadow: inset 0 0 0 2px #777c7e; }
+:where(.disp-marco, .disp-lista) .flip3-cover-hinge { position: absolute; top: -5px; left: 8px; right: 8px; height: 7px; border-radius: 4px 4px 0 0; background: #25272b; box-shadow: inset 0 1px #41464b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated { background: linear-gradient(to right, #111214 62%, #08090b 62%); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated .flip3-cover-lens { left: calc(70% - 16px); top: calc(15% - 16px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated .flip3-cover-lens:nth-child(2) { left: calc(86% - 16px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated .flip3-cover-flash { left: calc(57% - 5px); top: calc(15% - 5px); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated .flip3-cover-hinge { top: 8px; bottom: 8px; left: -5px; right: auto; width: 7px; height: auto; border-radius: 4px 0 0 4px; }
+
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s24-ultra, .shape-galaxy-z-flip3, .shape-galaxy-z-flip3-cover, .shape-galaxy-note20, .shape-galaxy-note10, .shape-galaxy-note10-plus, .shape-galaxy-note20-ultra) { padding: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); }
+
+:where(.disp-marco, .disp-lista) .flip3-cover-power { position: absolute; right: -2px; top: 53%; width: 3px; height: 20%; border-radius: 2px; background: #25272b; box-shadow: inset -1px 0 #41464b; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-z-flip3-cover.is-rotated .flip3-cover-power { right: auto; top: -2px; left: 53%; width: 20%; height: 3px; box-shadow: inset 0 1px #41464b; }
+
+/* Note10: perforación central, cristal curvo y las dos teclas a la izquierda. */
+:where(.disp-marco, .disp-lista) .note10-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .note10-controls span { position: absolute; left: -2px; width: 3px; border-radius: 2px; background: #25272b; box-shadow: inset 1px 0 #41464b; }
+:where(.disp-marco, .disp-lista) .note10-volume { top: 17%; height: 48px; }
+:where(.disp-marco, .disp-lista) .note10-power { top: 30%; height: 28px; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note10, .shape-galaxy-note10-plus) .phone-screen::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; box-shadow: inset 4px 0 3px #00000026, inset -4px 0 3px #00000026; pointer-events: none; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-note10, .shape-galaxy-note10-plus).is-rotated .phone-screen::after { box-shadow: inset 0 4px 3px #00000026, inset 0 -4px 3px #00000026; }
+:where(.disp-marco, .disp-lista) .is-rotated .note10-controls span { left: auto; top: auto; bottom: -2px; height: 3px; box-shadow: inset 0 -1px #41464b; }
+:where(.disp-marco, .disp-lista) .is-rotated .note10-volume { left: 17%; width: 48px; }
+:where(.disp-marco, .disp-lista) .is-rotated .note10-power { left: 30%; width: 28px; }
+/* S7 edge negro: sustituye el acabado plateado y las medidas fijas antiguas. */
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge { border: 0; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::before, :where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge::after { content: none; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge.is-rotated { padding: var(--bezel-y) var(--bezel-x); }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge .status-bar { border-radius: 0; background: #fafafa; color: #111; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge .android-home:hover rect { fill: #202327; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7-edge, .shape-galaxy-s6-edge) .phone-screen { border-radius: var(--screen-radius); }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7-edge, .shape-galaxy-s6-edge) .phone-screen::after { content: ""; position: absolute; z-index: 4; inset: 0; border-radius: inherit; box-shadow: inset 5px 0 4px #00000030, inset -5px 0 4px #00000030; pointer-events: none; }
+:where(.disp-marco, .disp-lista) :is(.shape-galaxy-s7-edge, .shape-galaxy-s6-edge).is-rotated .phone-screen::after { box-shadow: inset 0 5px 4px #00000030, inset 0 -5px 4px #00000030; }
+:where(.disp-marco, .disp-lista) .shape-galaxy-s7-edge 
+.special-frame .android-back, :where(.disp-marco, .disp-lista) .shape-razr-70-inner .android-back, :where(.disp-marco, .disp-lista) .shape-honor-8x .android-back { grid-column: 1; }
+:where(.disp-marco, .disp-lista) .special-frame .android-recents, :where(.disp-marco, .disp-lista) .shape-razr-70-inner .android-recents, :where(.disp-marco, .disp-lista) .shape-honor-8x .android-recents { grid-column: 3; }
+:where(.disp-marco, .disp-lista) .special-frame .gesture-bar { width: 134px; height: 4px; bottom: 8px; background: #15171a; }
+:where(.disp-marco, .disp-lista) .bezel-camera { position: absolute; z-index: 5; top: calc(var(--bezel-top) / 2 - 6px); left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #080b10; box-shadow: inset 0 0 0 3px #1d252e; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .bezel-camera { top: calc(50% - 6px); left: calc(var(--bezel-left) / 2 - 6px); }
+:where(.disp-marco, .disp-lista) .ipad-controls, :where(.disp-marco, .disp-lista) .tab-controls { position: absolute; inset: 0; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .ipad-controls span, :where(.disp-marco, .disp-lista) .tab-controls span { position: absolute; background: #1d2023; box-shadow: inset 0 0 0 1px #363b40; border-radius: 3px; }
+:where(.disp-marco, .disp-lista) .ipad-power { top: -3px; right: 11%; width: 42px; height: 4px; }
+:where(.disp-marco, .disp-lista) .ipad-volume-up, :where(.disp-marco, .disp-lista) .ipad-volume-down { right: -3px; width: 4px; height: 34px; }
+:where(.disp-marco, .disp-lista) .ipad-volume-up { top: 7%; }
+:where(.disp-marco, .disp-lista) .ipad-volume-down { top: 11%; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6 .ipad-volume-up, :where(.disp-marco, .disp-lista) .shape-ipad-mini-6 .ipad-volume-down { top: -3px; width: 36px; height: 4px; right: auto; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6 .ipad-volume-up { left: 13%; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6 .ipad-volume-down { left: 20%; }
+:where(.disp-marco, .disp-lista) .is-rotated .ipad-power { top: 11%; left: -3px; right: auto; width: 4px; height: 42px; }
+:where(.disp-marco, .disp-lista) .shape-ipad-pro-11.is-rotated .ipad-volume-up, :where(.disp-marco, .disp-lista) .shape-ipad-pro-11.is-rotated .ipad-volume-down { top: -3px; right: auto; width: 34px; height: 4px; }
+:where(.disp-marco, .disp-lista) .shape-ipad-pro-11.is-rotated .ipad-volume-up { left: 7%; }
+:where(.disp-marco, .disp-lista) .shape-ipad-pro-11.is-rotated .ipad-volume-down { left: 11%; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6.is-rotated .ipad-volume-up, :where(.disp-marco, .disp-lista) .shape-ipad-mini-6.is-rotated .ipad-volume-down { left: -3px; top: auto; width: 4px; height: 36px; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6.is-rotated .ipad-volume-up { bottom: 13%; }
+:where(.disp-marco, .disp-lista) .shape-ipad-mini-6.is-rotated .ipad-volume-down { bottom: 20%; }
+:where(.disp-marco, .disp-lista) .tab-edge-camera { position: absolute; z-index: 5; right: calc(var(--bezel-right) / 2 - 6px); top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #080b10; box-shadow: inset 0 0 0 3px #1e2832; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .tab-edge-camera { top: calc(var(--bezel-top) / 2 - 6px); left: calc(50% - 6px); right: auto; }
+:where(.disp-marco, .disp-lista) .tab-controls span { right: -3px; width: 4px; }
+:where(.disp-marco, .disp-lista) .tab-power { top: 4%; height: 24px; }
+:where(.disp-marco, .disp-lista) .tab-volume { top: 8%; height: 64px; }
+:where(.disp-marco, .disp-lista) .is-rotated .tab-controls span { right: auto; top: -3px; height: 4px; }
+:where(.disp-marco, .disp-lista) .is-rotated .tab-power { left: 4%; width: 24px; }
+:where(.disp-marco, .disp-lista) .is-rotated .tab-volume { left: 8%; width: 64px; }
+:where(.disp-marco, .disp-lista) .honor8x-notch { position: absolute; z-index: 5; top: var(--bezel-top); left: calc(50% - 48px); width: 96px; height: 28px; border-radius: 0 0 13px 13px; background: #08090b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .honor8x-notch span { position: absolute; top: 6px; left: 18px; width: 10px; height: 10px; border-radius: 50%; background: #14202d; box-shadow: inset 0 0 0 2px #252d35; }
+:where(.disp-marco, .disp-lista) .honor8x-notch i { position: absolute; top: 10px; right: 17px; width: 34px; height: 4px; background: #24272b; border-radius: 2px; }
+:where(.disp-marco, .disp-lista) .is-rotated .honor8x-notch { top: 50%; left: calc(var(--bezel-left) + 14px); transform: translate(-50%, -50%) rotate(-90deg); }
+:where(.disp-marco, .disp-lista) .shape-razr-70-inner .review-volume { top: 21%; }
+:where(.disp-marco, .disp-lista) .shape-razr-70-inner .review-power { top: 33%; }
+:where(.disp-marco, .disp-lista) .shape-razr-70-inner.is-rotated .review-volume { left: 21%; }
+:where(.disp-marco, .disp-lista) .razr-ai-key { position: absolute; left: -2px; top: 34%; width: 3px; height: 28px; border-radius: 2px; background: #282b2e; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-ai-key { left: 34%; top: auto; bottom: -2px; width: 28px; height: 3px; }
+:where(.disp-marco, .disp-lista) .razr-crease { position: absolute; z-index: 4; top: calc(50% - 10px); left: var(--bezel-left); right: var(--bezel-right); height: 20px; background: linear-gradient(transparent, #06090c12, #ffffff35, transparent); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-crease { top: var(--bezel-top); bottom: var(--bezel-bottom); left: calc(50% - 10px); right: auto; width: 20px; height: auto; background: linear-gradient(90deg, transparent, #06090c12, #ffffff35, transparent); }
+:where(.disp-marco, .disp-lista) .razr-hinges { position: absolute; top: calc(50% - 14px); left: -2px; right: -2px; height: 28px; border-left: 4px solid #282b2e; border-right: 4px solid #282b2e; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-hinges { top: -2px; bottom: -2px; left: calc(50% - 14px); right: auto; height: auto; width: 28px; border: 0; border-top: 4px solid #282b2e; border-bottom: 4px solid #282b2e; }
+:where(.disp-marco, .disp-lista) .razr-cover-cameras { position: absolute; z-index: 5; inset: var(--bezel-top) var(--bezel-right) var(--bezel-bottom) var(--bezel-left); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .razr-cover-cameras span { position: absolute; top: calc(87% - 21px); left: calc(68% - 21px); width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle, #121d2b 12%, #050609 18%, #142131 25%, #070809 37%, #24262a 43%, #060708 48%); box-shadow: 0 0 0 2px #303438; }
+:where(.disp-marco, .disp-lista) .razr-cover-cameras span:nth-child(2) { left: calc(86% - 21px); }
+:where(.disp-marco, .disp-lista) .razr-cover-cameras i { position: absolute; top: calc(87% - 5px); left: calc(53% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #c4c3b9; border: 2px solid #383b3e; }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-cover-cameras span { top: calc(32% - 21px); left: calc(87% - 21px); }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-cover-cameras span:nth-child(2) { top: calc(14% - 21px); }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-cover-cameras i { top: calc(47% - 5px); left: calc(87% - 5px); }
+:where(.disp-marco, .disp-lista) .razr-cover-hinge { position: absolute; top: 0; left: 20%; right: 20%; height: 6px; border-radius: 4px; background: #25282b; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .razr-cover-hinge { left: 0; right: auto; top: 20%; bottom: 20%; width: 6px; height: auto; }
+:where(.disp-marco, .disp-lista) .panel-light-sensor { position: absolute; z-index: 5; top: 21px; left: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: #080b0f; box-shadow: inset 0 0 0 1px #252a30; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .panel-light-sensor { top: calc(50% - 3px); left: 21px; }
+:where(.disp-marco, .disp-lista) .watch6-crown { position: absolute; top: 25%; right: -10px; width: 14px; height: 36px; border: 2px solid #111315; border-radius: 6px; background: repeating-linear-gradient(0deg, #35383b 0 1px, #111315 1px 3px); pointer-events: none; }
+:where(.disp-marco, .disp-lista) .watch6-side-button { position: absolute; top: 57%; right: -4px; width: 6px; height: 40px; border-radius: 4px; background: #202326; box-shadow: inset 0 0 0 1px #3d4247; pointer-events: none; }
+:where(.disp-marco, .disp-lista) .is-rotated .watch6-crown { top: -10px; left: 25%; right: auto; width: 36px; height: 14px; background: repeating-linear-gradient(90deg, #35383b 0 1px, #111315 1px 3px); }
+:where(.disp-marco, .disp-lista) .is-rotated .watch6-side-button { top: -4px; left: 57%; right: auto; width: 40px; height: 6px; }
+:where(.disp-marco, .disp-lista) .shape-apple-watch-series6 .device-welcome { inset: 0; padding: 8px; }
+:where(.disp-marco, .disp-lista) .shape-apple-watch-series6 .welcome-icon, :where(.disp-marco, .disp-lista) .shape-apple-watch-series6 .device-welcome p { display: none; }
+:where(.disp-marco, .disp-lista) .shape-apple-watch-series6 .device-welcome strong { font-size: 14px; line-height: 20px; }
+:where(.disp-marco, .disp-lista) .shape-apple-watch-series6 .welcome-size { margin-top: 8px; }
+:where(.disp-marco, .disp-lista) .shape-macbook-neo-2026 { border-radius: 24px 24px 14px 14px; }
+:where(.disp-marco, .disp-lista) .shape-macbook-neo-2026.is-rotated { border-radius: 24px 14px 14px 24px; }

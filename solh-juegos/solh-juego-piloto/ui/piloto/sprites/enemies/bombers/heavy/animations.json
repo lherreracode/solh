@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa4-bombarderos.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa4.json",
+  "celda": 128,
+  "escalaDesdeFuente": 0.3744,
+  "ancla": [
+    64,
+    64
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": true
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": true,
+      "nota": "giro leve: un solo cuadro"
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": true,
+      "nota": "giro leve: un solo cuadro"
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "ciclo": false,
+      "nota": "humo/fuego creciente: se elige según el % de vida (ver bombarderos.js estadoDano)"
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 13,
+      "ciclo": false
+    }
+  },
+  "notas": [
+    "B-02 Pesado (gris)",
+    "El cuadro de vuelo 2 de la lámina tiene el ala izquierda recortada: solo se usa el 1.º, así que no hay hélice animada (viene dibujada, fija). Giro: 1 cuadro por lado (cuadros 2 y 3 de la zona de giro, nariz hacia abajo)."
+  ]
+}

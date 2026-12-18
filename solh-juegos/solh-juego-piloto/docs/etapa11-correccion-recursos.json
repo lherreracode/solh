@@ -1,0 +1,50 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs herramienta:etapa11-correccion",
+  "fuentes": {
+    "tormenta": "etapa11-complemento-level-14.png",
+    "duna": "etapa11-complemento-dunes.png",
+    "ruina": "etapa11-complemento-ruins.png",
+    "acantilado": "etapa11-complemento-cliffs.png",
+    "edificio": "etapa11-complemento-buildings.png"
+  },
+  "tormenta": {
+    "ancho": 469,
+    "alto": 1004,
+    "fondoAlto": 1027,
+    "filaSuavizada": 898,
+    "filaDesnivel": 1026,
+    "saltoAntes": 10.48,
+    "saltoDespues": 5.89,
+    "energiaAntes": 82.9,
+    "energiaDespues": 47.2
+  },
+  "atlas": {
+    "ancho": 2048,
+    "alto": 329,
+    "recortes": 45,
+    "limpieza": {
+      "motas": 37,
+      "huecos": 679,
+      "pixelesHueco": 3898
+    },
+    "pixelesOpacos": 361986,
+    "pixelesSemitransparentes": 0,
+    "porNivel": {
+      "11": 5,
+      "12": 8,
+      "13": 7,
+      "14": 6,
+      "15": 7
+    }
+  },
+  "informe": [
+    "nivel 14: 469×1004 → fondo 480×1027 sin deformar; reserva conservada en background-reserva.png y originals/level-14-reserva.png",
+    "nivel 14: franja de más energía en la fila 898 y mayor desnivel en la fila 1026 suavizadas 13 filas cada una; salto máximo de brillo 10.48 → 5.89, energía 82.9 → 47.2",
+    "nivel 14: empalme en espejo exacto (borde con borde y cima con cima); el motor alterna la imagen y su reflejo, sin salto de desplazamiento",
+    "dunes: 6 objetos recortados de 682×244 (bandas 6)",
+    "ruins: 19 objetos recortados de 1046×209 (bandas 19)",
+    "cliffs: 6 objetos recortados de 616×237 (bandas 6)",
+    "buildings: 14 objetos recortados de 1046×244 (bandas 14)",
+    "atlas: 361986 píxeles opacos y 0 semitransparentes en el PNG final (alfa binaria verificada, sin cuadriculado semitransparente)"
+  ]
+}

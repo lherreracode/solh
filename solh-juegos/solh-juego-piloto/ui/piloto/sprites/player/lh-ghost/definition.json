@@ -1,0 +1,26 @@
+{
+  "id": "lh-ghost",
+  "nombre": "LH-03 Ghost",
+  "descripcion": "Ala voladora furtiva negra y violeta, sin cola y con bordes angulosos. Difícil de ver.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 8,
+    "h": 9
+  },
+  "tamano": {
+    "w": 20,
+    "h": 23
+  },
+  "color": "#8a5bd6",
+  "motores": "propulsor de plano oculto",
+  "sonidos": [
+    "disparo",
+    "habilidad",
+    "reaparicion"
+  ],
+  "estado": "habilitado"
+}

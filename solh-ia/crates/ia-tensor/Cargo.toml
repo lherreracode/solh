@@ -1,0 +1,17 @@
+[package]
+name = "ia-tensor"
+version = "0.1.0"
+edition = "2021"
+description = "Tensores y operaciones del motor de IA LH sobre la RTX 3070 (Vulkan)"
+
+[dependencies]
+ia-shaders = { path = "../ia-shaders" }
+ia-vulkan = { path = "../ia-vulkan" }
+log = "0.4"
+thiserror = "2"
+
+[dev-dependencies]
+half = "2"
+
+[lints]
+workspace = true

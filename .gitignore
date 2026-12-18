@@ -1,0 +1,46 @@
+# Artefactos generados o pesados
+target/
+node_modules/
+__pycache__/
+*.pyc
+/imagenes/
+/cache/
+/dist/
+/.dist.estado
+**/base/stage/
+
+# Credenciales y configuración privada (NUNCA subir)
+/configuraciones/
+/publicar.conf
+**/publicar.conf
+/solh-repo/gnupg/
+.env
+.env.*
+*.pem
+*.key
+
+# Descargas grandes: se bajan al construir (ver solh-cef/README.md)
+/cef-propio/
+/solh-cef/cef-propio/
+/solh-cef/descargas/
+/solh-cef/arbol/
+/solh-ia/docsentre/
+
+# Material de trabajo y copias
+/hlpiloto/
+/solh-prueba/
+.claude/
+
+# Imágenes de disco y paquetes construidos
+*.qcow2
+*.img
+*.iso
+*.deb
+
+# Scripts de shell (decisión del autor: no se publican)
+*.sh
+
+# Documentación y herramientas del espacio de trabajo (no se publican)
+/docs/
+/openspec/
+/.githooks/

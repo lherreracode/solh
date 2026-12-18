@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            138,
+            74,
+            227,
+            303
+          ],
+          "dimensiones_px": [
+            14,
+            36
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            500,
+            74,
+            589,
+            303
+          ],
+          "dimensiones_px": [
+            14,
+            36
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            862,
+            74,
+            951,
+            303
+          ],
+          "dimensiones_px": [
+            14,
+            36
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            1223,
+            74,
+            1314,
+            302
+          ],
+          "dimensiones_px": [
+            14,
+            35
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            139,
+            423,
+            227,
+            664
+          ],
+          "dimensiones_px": [
+            14,
+            37
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            501,
+            424,
+            589,
+            664
+          ],
+          "dimensiones_px": [
+            14,
+            37
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            862,
+            424,
+            951,
+            669
+          ],
+          "dimensiones_px": [
+            14,
+            38
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-torpedo-boat.png",
+      "fila": 5,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            1225,
+            444,
+            1313,
+            669
+          ],
+          "dimensiones_px": [
+            14,
+            35
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            140,
+            827,
+            225,
+            1018
+          ],
+          "dimensiones_px": [
+            13,
+            30
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            504,
+            867,
+            585,
+            1005
+          ],
+          "dimensiones_px": [
+            13,
+            21
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            868,
+            893,
+            945,
+            997
+          ],
+          "dimensiones_px": [
+            12,
+            16
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/torpedo-boat.png",
+          "recorte_xyxy": [
+            1243,
+            933,
+            1295,
+            994
+          ],
+          "dimensiones_px": [
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "fuente": "originales/lh-viper-referencia.png (referencia opaca) + dibujo procedural",
+  "generadoPor": "herramientas/pintar-aviones.py",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "archivo": "aircraft.png",
+      "inicio": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "izquierda": {
+      "archivo": "aircraft.png",
+      "inicio": 4,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "derecha": {
+      "archivo": "aircraft.png",
+      "inicio": 8,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "ascenso": {
+      "archivo": "aircraft.png",
+      "inicio": 12,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "descenso": {
+      "archivo": "aircraft.png",
+      "inicio": 16,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "rizo": {
+      "archivo": "aircraft.png",
+      "inicio": 20,
+      "cuadros": 8,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pasosPorCuadro": 8,
+      "ciclo": false
+    },
+    "disparo": {
+      "archivo": "aircraft.png",
+      "inicio": 28,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "habilidad": {
+      "archivo": "special.png",
+      "inicio": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "dano": {
+      "archivo": "damaged.png",
+      "inicio": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 8,
+      "ciclo": false
+    },
+    "destruccion": {
+      "archivo": "destruction.png",
+      "inicio": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 12,
+      "ciclo": false
+    },
+    "reaparicion": {
+      "archivo": "aircraft.png",
+      "inicio": 48,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    }
+  },
+  "helice": {
+    "archivo": "propeller.png",
+    "celda": 64,
+    "cuadros": 4
+  },
+  "capas": {
+    "engines": {
+      "archivo": "engines.png",
+      "cuadros": 4
+    },
+    "damaged": {
+      "archivo": "damaged.png",
+      "cuadros": 2
+    },
+    "destruction": {
+      "archivo": "destruction.png",
+      "cuadros": 4
+    },
+    "special": {
+      "archivo": "special.png",
+      "cuadros": 4
+    },
+    "portrait": {
+      "archivo": "portrait.png",
+      "cuadros": 1
+    }
+  },
+  "notas": [
+    "La inclinación leve se obtiene girando el cuadro en Canvas; izquierda y derecha son cuadros con sesgo.",
+    "Habilidad y reaparición son derivadas: no estaban en el ZIP y se pintan desde el casco.",
+    "El alfa de todos los PNG generados es 0 o 255."
+  ]
+}

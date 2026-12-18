@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "fuente": "ImageGen",
+  "celda": 32,
+  "ancla": [16, 16],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": { "fila": 0, "cuadros": 1, "pasosPorCuadro": 8, "ciclo": true }
+  }
+}

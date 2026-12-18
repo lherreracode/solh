@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "celda": 4,
+  "semilla": 2011,
+  "clases": {
+    "0": "hondo",
+    "1": "bajo",
+    "2": "arena",
+    "3": "tierra",
+    "4": "denso"
+  },
+  "tipos": {
+    "arena": [
+      2
+    ],
+    "tierra": [
+      3
+    ],
+    "caminos": [
+      2
+    ],
+    "agua": [
+      1,
+      0
+    ],
+    "rocas": [
+      4
+    ],
+    "acantilados": [
+      4
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      1,
+      0
+    ],
+    "vehiculos": [
+      2,
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "segmentos": [
+    {
+      "longitud": 1370,
+      "zonas": [
+        {
+          "desde": 0,
+          "hasta": 650,
+          "nombre": "Entrada al desierto",
+          "clases": [
+            "arena",
+            "tierra",
+            "caminos",
+            "rocas",
+            "estructuras"
+          ]
+        },
+        {
+          "hasta": 1500,
+          "nombre": "Grandes extensiones de arena",
+          "desde": 650,
+          "clases": [
+            "arena",
+            "tierra",
+            "caminos",
+            "rocas",
+            "estructuras"
+          ]
+        },
+        {
+          "hasta": 2400,
+          "nombre": "Formaciones rocosas",
+          "desde": 1500,
+          "clases": [
+            "arena",
+            "tierra",
+            "caminos",
+            "rocas",
+            "estructuras"
+          ]
+        },
+        {
+          "hasta": 3300,
+          "nombre": "Caminos y puestos militares",
+          "desde": 2400,
+          "clases": [
+            "arena",
+            "tierra",
+            "caminos",
+            "rocas",
+            "estructuras"
+          ]
+        },
+        {
+          "hasta": 4200,
+          "nombre": "Transición hacia el oasis",
+          "desde": 3300,
+          "clases": [
+            "arena",
+            "tierra",
+            "caminos",
+            "rocas",
+            "estructuras"
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Las celdas de ui/piloto/niveles.js siguen siendo la máscara lógica; este archivo la documenta. El fondo del nivel 14 usa la lámina AI del complemento y su reserva queda en background-reserva.png."
+}

@@ -1,0 +1,12 @@
+[package]
+name = "ia-pth"
+version = "0.1.0"
+edition = "2021"
+description = "Lector seguro de pesos de PyTorch (.pth y .pt) para IA LH: ZIP sin comprimir y pickle restringido, sin ejecutar código"
+
+[dependencies]
+ia-safetensors = { path = "../safetensors" }
+thiserror = "2"
+
+[lints]
+workspace = true

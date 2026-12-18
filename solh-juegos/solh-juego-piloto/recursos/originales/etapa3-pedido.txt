@@ -1,0 +1,454 @@
+# LH PILOTO 2.0 — ETAPA 3: CAZAS ENEMIGOS
+
+## 1. Objetivo
+
+Rediseñar gráficamente los cazas enemigos existentes y ampliar el catálogo de aeronaves enemigas hasta alcanzar ocho modelos diferenciados.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre el videojuego existente.
+
+Reutilizar el motor de sprites, animaciones y recursos gráficos implementado durante las etapas 1 y 2.
+
+No reconstruir el videojuego ni incorporar motores externos.
+
+## 2. Restricciones
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Compatibilidad con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles existentes.
+- Los cuatro jefes principales.
+- Las partidas guardadas.
+- Las funcionalidades implementadas en etapas anteriores.
+
+## 3. Recursos gráficos
+
+Guardar la imagen adjunta en:
+
+`ui/piloto/sprites/enemies/fighters/fighters-original.png`
+
+Crear la estructura:
+
+    ui/piloto/sprites/enemies/fighters/
+      fighters-original.png
+      light/
+        aircraft.png
+        animations.json
+      red/
+        aircraft.png
+        animations.json
+      heavy/
+        aircraft.png
+        animations.json
+      interceptor/
+        aircraft.png
+        animations.json
+      elite/
+        aircraft.png
+        animations.json
+      assault/
+        aircraft.png
+        animations.json
+      night/
+        aircraft.png
+        animations.json
+      experimental/
+        aircraft.png
+        animations.json
+      preview.png
+      README.md
+
+Utilizar la herramienta de procesamiento de imágenes desarrollada durante las etapas anteriores.
+
+Conservar la imagen original.
+
+Comprobar la transparencia, recortar los sprites, normalizar sus dimensiones y generar los metadatos de animación.
+
+No asumir que la imagen posee una cuadrícula exacta.
+
+## 4. Dirección artística
+
+Todos los enemigos deben utilizar:
+
+- Pixel art arcade de 16 bits.
+- Vista superior.
+- Nariz orientada hacia abajo en su posición de ataque frontal.
+- Cabinas detalladas.
+- Hélices o motores según el modelo.
+- Alas diferenciadas.
+- Detalles metálicos.
+- Siluetas reconocibles.
+- Paletas de colores diferenciadas.
+- Sombras dinámicas generadas mediante Canvas.
+
+No crear ocho aviones idénticos cambiando únicamente su color.
+
+Cada modelo debe tener una silueta y estructura propias.
+
+Utilizar celdas gráficas de 32 × 32, 48 × 48 o 64 × 64 píxeles según el tamaño de la aeronave.
+
+Mantener las dimensiones lógicas originales de los enemigos existentes.
+
+## 5. Catálogo de enemigos
+
+### Caza ligero — Verde militar
+
+Conservar las características originales:
+
+- Vida: 1.
+- Puntos: 100.
+- Escuadrillas de 3 a 7 unidades.
+- Disparo apuntado.
+- Trayectorias ondulantes.
+- Picadas.
+- Ataques laterales.
+- Rizos.
+- Zigzag.
+
+### Caza rojo — Escuadrilla especial
+
+Conservar:
+
+- Vida: 1.
+- Puntos: 150.
+- Formación de cinco unidades.
+- Premio al destruir la formación completa.
+- Secuencia original de premios P, E, P y R.
+
+No modificar la lógica existente de recompensas.
+
+### Caza pesado — Gris metálico
+
+Conservar:
+
+- Vida: 4.
+- Puntos: 400.
+- Formaciones de dos o tres unidades.
+- Disparo doble.
+
+Diseño de fuselaje ancho, doble motor y alas reforzadas.
+
+### Interceptor — Azul oscuro
+
+Características iniciales:
+
+- Vida: 2.
+- Puntos: 250.
+- Velocidad elevada.
+- Fuselaje estrecho.
+- Ataques rápidos.
+- Entradas laterales.
+- Disparos cortos.
+
+Introducir progresivamente desde el nivel 4.
+
+### Caza de élite — Negro y violeta
+
+Características iniciales:
+
+- Vida: 6.
+- Puntos: 750.
+- Evasión limitada.
+- Ráfagas de proyectiles.
+- Cambios de trayectoria.
+- Alas angulares.
+
+Introducir desde el nivel 9.
+
+### Caza de ataque — Naranja y marrón
+
+Características iniciales:
+
+- Vida: 3.
+- Puntos: 350.
+- Ataques diagonales.
+- Formaciones cruzadas.
+- Disparo en abanico.
+- Fuselaje reforzado.
+
+Introducir desde el nivel 6.
+
+### Caza nocturno — Gris oscuro
+
+Características iniciales:
+
+- Vida: 3.
+- Puntos: 450.
+- Ataques laterales.
+- Emboscadas con advertencia visual.
+- Cabina iluminada.
+- Silueta de alto contraste.
+
+Introducir desde el nivel 16.
+
+Debe permanecer claramente visible en escenarios nocturnos.
+
+### Caza experimental — Blanco y violeta
+
+Características iniciales:
+
+- Vida: 8.
+- Puntos: 1.200.
+- Motores experimentales.
+- Trayectorias complejas.
+- Ataques coordinados.
+- Ráfagas especiales.
+
+Introducir desde el nivel 18.
+
+Todas las estadísticas nuevas son valores iniciales sujetos a balance.
+
+## 6. Animaciones
+
+Preparar los siguientes estados para cada modelo:
+
+- Vuelo normal.
+- Inclinación izquierda.
+- Inclinación derecha.
+- Ataque.
+- Impacto.
+- Daño crítico.
+- Destrucción.
+
+Utilizar los fotogramas disponibles en las imágenes adjuntas.
+
+Cuando falten fotogramas, reutilizar temporalmente transformaciones de Canvas y efectos procedurales.
+
+No inventar recursos inexistentes.
+
+Documentar las animaciones pendientes.
+
+Las transformaciones visuales no deben alterar las hitboxes ni las trayectorias lógicas.
+
+## 7. Inteligencia artificial
+
+Crear comportamientos reutilizables mediante máquinas de estados.
+
+Estados:
+
+- Entrada.
+- Formación.
+- Patrullaje.
+- Ataque.
+- Evasión.
+- Reagrupación.
+- Retirada.
+- Destrucción.
+
+Separar la definición de cada enemigo de sus patrones de movimiento.
+
+Permitir combinar diferentes comportamientos sin duplicar código.
+
+No incorporar servicios externos de inteligencia artificial.
+
+## 8. Patrones de movimiento
+
+Conservar los patrones existentes y preparar:
+
+- Movimiento recto.
+- Ondas sinusoidales.
+- Zigzag.
+- Picadas.
+- Ataques laterales.
+- Ataques diagonales.
+- Formaciones en V.
+- Formaciones en rombo.
+- Formaciones cruzadas.
+- Formaciones divididas.
+- Ataques coordinados.
+- Retirada progresiva.
+
+Utilizar semillas deterministas para las variaciones.
+
+Evitar movimientos impredecibles que produzcan colisiones injustas.
+
+## 9. Formaciones
+
+Crear un sistema reutilizable de formaciones.
+
+Cada formación debe admitir:
+
+- Tipo de enemigo.
+- Cantidad de integrantes.
+- Separación.
+- Velocidad.
+- Trayectoria.
+- Punto de entrada.
+- Intervalo de aparición.
+- Patrón de disparo.
+- Condición de recompensa.
+- Condición de finalización.
+
+Mantener intacto el funcionamiento de las escuadrillas rojas.
+
+## 10. Efectos gráficos
+
+Implementar mediante los sistemas existentes:
+
+- Hélices animadas.
+- Destellos de disparo.
+- Sombras.
+- Reflejos de cabina.
+- Destellos de impacto.
+- Humo.
+- Fuego.
+- Fragmentos.
+- Explosiones.
+
+No duplicar efectos incorporados en los sprites.
+
+No permitir que las partículas oculten proyectiles peligrosos.
+
+## 11. Integración con los niveles
+
+Conservar las oleadas originales como referencia.
+
+Introducir los cinco nuevos modelos progresivamente.
+
+No saturar los primeros niveles.
+
+Cada nuevo enemigo debe aparecer inicialmente en una situación que permita aprender su comportamiento.
+
+Evitar aumentar simultáneamente la velocidad, cantidad y resistencia de todos los enemigos.
+
+No rediseñar todavía los escenarios, bombarderos ni jefes.
+
+Mantener los 20 niveles completamente jugables.
+
+## 12. Arquitectura
+
+Crear un registro centralizado de enemigos.
+
+Cada definición debe incluir:
+
+- Identificador.
+- Nombre.
+- Categoría.
+- Vida.
+- Puntuación.
+- Velocidad.
+- Hitbox.
+- Sprite.
+- Animaciones.
+- Patrón de movimiento.
+- Patrón de ataque.
+- Frecuencia de disparo.
+- Nivel mínimo de aparición.
+- Comportamiento.
+- Recompensas.
+- Efectos de destrucción.
+
+Separar los datos de los enemigos de la simulación y el renderizado.
+
+Agregar nuevos enemigos no debe requerir modificar el motor principal.
+
+## 13. Procesamiento de imágenes
+
+Realizar:
+
+1. Inspección de las imágenes originales.
+2. Identificación de cada modelo.
+3. Eliminación de fondos cuando corresponda.
+4. Recorte individual.
+5. Normalización de dimensiones.
+6. Corrección de puntos de anclaje.
+7. Validación de orientación.
+8. Generación de spritesheets definitivas.
+9. Generación de animations.json.
+10. Creación de vistas previas.
+11. Validación visual.
+12. Documentación de recursos pendientes.
+
+No utilizar sprites deformados, fondos visibles ni fotogramas inconsistentes.
+
+Si faltan animaciones definitivas, mantener una alternativa procedural.
+
+## 14. Rendimiento
+
+Reutilizar:
+
+- Caché de imágenes.
+- Sistema de animaciones.
+- Object pooling cuando esté disponible.
+- Motor de partículas.
+- Sistema de colisiones.
+
+Evitar crear imágenes o recursos gráficos en cada fotograma.
+
+Eliminar correctamente enemigos fuera de pantalla.
+
+Verificar que no existan fugas de memoria.
+
+Mantener 60 FPS como objetivo de rendimiento.
+
+## 15. Pruebas obligatorias
+
+Verificar:
+
+- Aparición de los ocho modelos.
+- Orientación correcta.
+- Escalas.
+- Animaciones.
+- Colisiones.
+- Puntos de vida.
+- Puntuación.
+- Disparos.
+- Trayectorias.
+- Formaciones.
+- Recompensas de escuadrillas rojas.
+- Destrucción.
+- Eliminación fuera de pantalla.
+- Pausa.
+- Reanudación.
+- Transiciones de nivel.
+- Rendimiento.
+- Determinismo.
+
+Ejecutar nuevamente las pruebas de los 20 niveles.
+
+Realizar pruebas con pilotos automáticos invulnerables y no invulnerables.
+
+Registrar los resultados reales.
+
+## 16. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Existan ocho modelos de cazas enemigos funcionales.
+- Cada modelo tenga una identidad gráfica diferenciada.
+- Los tres enemigos originales mantengan su comportamiento.
+- Los cinco nuevos enemigos tengan comportamientos propios.
+- Las formaciones funcionen correctamente.
+- Los premios originales sigan funcionando.
+- Las colisiones sean coherentes.
+- Los proyectiles sean visibles.
+- Los 20 niveles continúen siendo jugables.
+- No existan regresiones en las etapas anteriores.
+- Se mantenga la integración con SOLH.
+
+## 17. Instrucción final
+
+Implementar exclusivamente la etapa 3.
+
+No comenzar todavía la etapa 4 correspondiente a bombarderos.
+
+Actualizar PROGRESS.md, documentar las decisiones técnicas y registrar las pruebas ejecutadas.
+
+Generar capturas de los ocho modelos individualmente y durante una partida.
+
+Informar cualquier recurso gráfico que necesite regenerarse.
+
+Esperar la aprobación antes de continuar.
+
+No publicar el paquete en producción sin autorización.

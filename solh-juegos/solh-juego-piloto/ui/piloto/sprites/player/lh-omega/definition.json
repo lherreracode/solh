@@ -1,0 +1,26 @@
+{
+  "id": "lh-omega",
+  "nombre": "LH-06 Omega",
+  "descripcion": "Aeronave negra y dorada con alas en media luna, núcleo rojo y doble cola. Arma final.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 10,
+    "h": 10
+  },
+  "tamano": {
+    "w": 24,
+    "h": 25
+  },
+  "color": "#e5b83f",
+  "motores": "anillos de propulsión gemelos",
+  "sonidos": [
+    "disparo",
+    "habilidad",
+    "destruccion"
+  ],
+  "estado": "habilitado"
+}

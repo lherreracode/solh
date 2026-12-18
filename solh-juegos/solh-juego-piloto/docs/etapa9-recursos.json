@@ -1,0 +1,81 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs herramienta:etapa9",
+  "fuentes": {
+    "1": "etapa9-94.png",
+    "2": "etapa9-91.png",
+    "3": "etapa9-95.png",
+    "4": "etapa9-92.png",
+    "5": "etapa9-93.png"
+  },
+  "imagenes": 16,
+  "niveles": {
+    "1": {
+      "id": "mar-abierto",
+      "nombre": "Mar abierto",
+      "semilla": 901,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 2,
+        "estilo": "archipielago",
+        "duracion": 90
+      }
+    },
+    "2": {
+      "id": "archipielago",
+      "nombre": "Archipiélago",
+      "semilla": 902,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 3,
+        "estilo": "arrecife",
+        "duracion": 90
+      }
+    },
+    "3": {
+      "id": "arrecife",
+      "nombre": "Arrecife",
+      "semilla": 903,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 4,
+        "estilo": "bahia",
+        "duracion": 90
+      }
+    },
+    "4": {
+      "id": "bahia-gaviotas",
+      "nombre": "Bahía de las gaviotas",
+      "semilla": 904,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": 5,
+        "estilo": "fortaleza",
+        "duracion": 90
+      }
+    },
+    "5": {
+      "id": "fortaleza-mar",
+      "nombre": "La fortaleza del mar",
+      "semilla": 905,
+      "zonas": 5,
+      "transicion": {
+        "siguiente": null,
+        "estilo": "jefe",
+        "duracion": 90
+      }
+    }
+  },
+  "informe": [
+    "etapa9-94.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "etapa9-91.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "etapa9-95.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "etapa9-92.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "etapa9-93.png → background.png 480×640 (pixelado a 240×320 y ampliado ×2, proporción conservada)",
+    "baldosas compartidas: 11 PNG (water, waves, foam, clouds, rocks, palms, coast, sand, docks, buildings, decorations)",
+    "nivel 1 (mar-abierto): 5 zonas, 36 decoraciones, salida 2",
+    "nivel 2 (archipielago): 5 zonas, 36 decoraciones, salida 3",
+    "nivel 3 (arrecife): 5 zonas, 36 decoraciones, salida 4",
+    "nivel 4 (bahia-gaviotas): 5 zonas, 36 decoraciones, salida 5",
+    "nivel 5 (fortaleza-mar): 5 zonas, 36 decoraciones, salida jefe"
+  ]
+}

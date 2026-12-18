@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "generadoPor": "herramientas/etapa9.js",
+  "celda": 64,
+  "animaciones": {
+    "water": {
+      "ciclo": 180,
+      "capas": 1
+    },
+    "waves": {
+      "ciclo": 96,
+      "desplazamiento": [
+        1,
+        0.35
+      ]
+    },
+    "foam": {
+      "ciclo": 72,
+      "intermitente": true
+    },
+    "clouds": {
+      "ciclo": 240,
+      "parallax": 0.72
+    }
+  },
+  "transiciones": {
+    "1": {
+      "siguiente": 2,
+      "estilo": "archipielago",
+      "duracion": 90
+    },
+    "2": {
+      "siguiente": 3,
+      "estilo": "arrecife",
+      "duracion": 90
+    },
+    "3": {
+      "siguiente": 4,
+      "estilo": "bahia",
+      "duracion": 90
+    },
+    "4": {
+      "siguiente": 5,
+      "estilo": "fortaleza",
+      "duracion": 90
+    },
+    "5": {
+      "siguiente": null,
+      "estilo": "jefe",
+      "duracion": 90
+    }
+  }
+}

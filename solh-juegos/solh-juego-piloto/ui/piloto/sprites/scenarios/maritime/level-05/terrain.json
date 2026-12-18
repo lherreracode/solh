@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "celda": 4,
+  "semilla": 905,
+  "clases": {
+    "0": "hondo",
+    "1": "bajo",
+    "2": "arena",
+    "3": "tierra",
+    "4": "denso"
+  },
+  "tipos": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "segmentos": [
+    {
+      "longitud": 640,
+      "zonas": [
+        {
+          "desde": 0,
+          "hasta": 700,
+          "nombre": "Aproximación",
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 1600,
+          "nombre": "Canales artificiales",
+          "desde": 700,
+          "clases": [
+            "agua",
+            "costa"
+          ]
+        },
+        {
+          "hasta": 2500,
+          "nombre": "Plataformas y puentes",
+          "desde": 1600,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 3300,
+          "nombre": "Islas fortificadas",
+          "desde": 2500,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        },
+        {
+          "hasta": 4200,
+          "nombre": "Área final de enfrentamiento",
+          "desde": 3300,
+          "clases": [
+            "agua",
+            "costa",
+            "tierra",
+            "arrecife"
+          ]
+        }
+      ]
+    }
+  ],
+  "notas": "Las celdas de ui/piloto/niveles.js siguen siendo la máscara lógica; este archivo la documenta, no la sustituye."
+}

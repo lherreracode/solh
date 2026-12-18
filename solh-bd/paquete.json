@@ -1,0 +1,92 @@
+{
+  "paquete": "solh-bd",
+  "version": "1.4.14",
+  "arquitectura": "amd64",
+  "seccion": "database",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "Bases de datos para SOLH: cliente de PostgreSQL, MySQL/MariaDB, SQLite y Oracle",
+  "detalle": "Aplicación opcional de SOLH: explorar y consultar bases PostgreSQL, MySQL/MariaDB, SQLite y Oracle (Oracle en solo lectura), editar celdas y estructura con confirmación, importar y exportar SQL y CSV, diagrama de relaciones y conexiones cifradas. Funciona únicamente dentro de SOLH: la interfaz se instala en el shell y el servicio lo arranca solhd.",
+  "depende": [
+    "libssl3t64",
+    "zlib1g",
+    "libzstd1",
+    "ca-certificates",
+    "python3-oracledb"
+  ],
+  "solo_en_solh": true,
+  "cargo": {
+    "binario": "solh-bd",
+    "destino": "usr/bin/solh-bd"
+  },
+  "archivos": [
+    {
+      "origen": "ui/bd.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd.js"
+    },
+    {
+      "origen": "ui/bd.css",
+      "destino": "usr/share/solh/shell/apps/bd/bd.css"
+    },
+    {
+      "origen": "ui/bd/carpetas-esquema.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/carpetas-esquema.js"
+    },
+    {
+      "origen": "ui/bd/propiedades.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/propiedades.js"
+    },
+    {
+      "origen": "ui/bd/tipos.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/tipos.js"
+    },
+    {
+      "origen": "ui/bd/cargando.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/cargando.js"
+    },
+    {
+      "origen": "ui/bd/error-nodo.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/error-nodo.js"
+    },
+    {
+      "origen": "ui/bd/conexiones.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/conexiones.js"
+    },
+    {
+      "origen": "ui/bd/csv.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/csv.js"
+    },
+    {
+      "origen": "ui/bd/diagrama.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/diagrama.js"
+    },
+    {
+      "origen": "ui/bd/editor.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/editor.js"
+    },
+    {
+      "origen": "ui/bd/explorador.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/explorador.js"
+    },
+    {
+      "origen": "ui/bd/exportar.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/exportar.js"
+    },
+    {
+      "origen": "ui/bd/operaciones.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/operaciones.js"
+    },
+    {
+      "origen": "ui/bd/resultados.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/resultados.js"
+    },
+    {
+      "origen": "ui/bd/sql.js",
+      "destino": "usr/share/solh/shell/apps/bd/bd/sql.js"
+    },
+    {
+      "origen": "manifiesto.json",
+      "destino": "usr/share/solh/apps/bd.json"
+    }
+  ]
+}

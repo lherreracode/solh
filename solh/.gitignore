@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.claude/
+target/
+node_modules/
+base/stage/
+publicar.conf

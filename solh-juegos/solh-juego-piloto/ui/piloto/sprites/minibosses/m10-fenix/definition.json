@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "id": "m10-fenix",
+  "nombre": "Fénix",
+  "nivel": 12,
+  "capitulo": "desierto",
+  "tipo": "bombardero",
+  "etapa13": true,
+  "tamano": {
+    "w": 62,
+    "h": 32
+  },
+  "aviso": 24,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      15
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje",
+      "dx": 0,
+      "dy": 0,
+      "w": 16,
+      "h": 18,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "body",
+      "ancla": [
+        8,
+        9
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 16,
+        "h": 18
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -22,
+      "dy": 2,
+      "w": 14,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "components",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -22,
+        "dy": 2,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 22,
+      "dy": 2,
+      "w": 14,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "components",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 22,
+        "dy": 2,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "motores",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": 12,
+      "w": 18,
+      "h": 8,
+      "hp": 22,
+      "puntos": 1500,
+      "sprite": "engines",
+      "ancla": [
+        9,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 12,
+        "w": 18,
+        "h": 8
+      }
+    },
+    {
+      "id": "armamento",
+      "nombre": "Compartimiento de armamento",
+      "dx": 0,
+      "dy": -8,
+      "w": 12,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1400,
+      "sprite": "components",
+      "ancla": [
+        6,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "secuencial",
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 12,
+        "h": 10
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 52,
+      "movimiento": "seno",
+      "patrones": [
+        "energia",
+        "abanico"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 36,
+      "movimiento": "rapido",
+      "patrones": [
+        "secuencial",
+        "energia",
+        "rafaga"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 10000,
+    "premio": "P",
+    "componentes": 1400
+  },
+  "efectos": [
+    "humoNegro",
+    "alasDanadas",
+    "brillos"
+  ],
+  "sonidos": [
+    "presentacion",
+    "plasma",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 12",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

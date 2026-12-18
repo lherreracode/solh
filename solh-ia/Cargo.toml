@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["crates/ia-audio", "crates/ia-pth", "crates/ia-comun", "crates/safetensors", "crates/ia-shaders", "crates/ia-vulkan", "crates/ia-tensor", "crates/ia-modelo", "crates/ia-tokenizador", "crates/ia-descargas"]
+
+# Todo `unsafe` lleva su `// SAFETY:` (verificar.sh corre clippy con -D warnings).
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[package]
+name = "solh-ia"
+version = "1.4.26"
+edition = "2021"
+description = "Complemento de IA local para SOLH"
+
+[dependencies]
+ash = { version = "0.38", default-features = false, features = ["loaded", "std"] }
+ia-comun = { path = "crates/ia-comun" }
+ia-descargas = { path = "crates/ia-descargas" }
+ia-modelo = { path = "crates/ia-modelo" }
+ia-pth = { path = "crates/ia-pth" }
+ia-shaders = { path = "crates/ia-shaders" }
+ia-tensor = { path = "crates/ia-tensor" }
+ia-tokenizador = { path = "crates/ia-tokenizador" }
+ia-vulkan = { path = "crates/ia-vulkan" }
+ia-safetensors = { path = "crates/safetensors" }
+libc = "0.2"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+solh-complemento = { path = "../solh-complemento" }
+regex = { version = "1.11", default-features = false, features = ["std", "unicode", "perf"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints]
+workspace = true

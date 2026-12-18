@@ -1,0 +1,107 @@
+{
+  "fecha": "2026-11-28T00:40:25.681Z",
+  "navegador": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "nota": "Chromium sin ventana y sin GPU; rasterizado forzado en cada cuadro (getImageData 1×1).",
+  "casos": [
+    {
+      "particulas": 100,
+      "vivas": 97,
+      "dibujoMs": {
+        "prom": 2.762,
+        "p95": 3.1,
+        "max": 3.7
+      },
+      "avanceMs": {
+        "prom": 0.003,
+        "p95": 0,
+        "max": 0.1
+      },
+      "descartadas": 1015,
+      "heapMB": {
+        "antes": 44.1,
+        "despues": 52.8
+      },
+      "fpsEstimado": 362
+    },
+    {
+      "particulas": 250,
+      "vivas": 244,
+      "dibujoMs": {
+        "prom": 3.491,
+        "p95": 3.9,
+        "max": 6.3
+      },
+      "avanceMs": {
+        "prom": 0.008,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "descartadas": 416,
+      "heapMB": {
+        "antes": 31.8,
+        "despues": 23
+      },
+      "fpsEstimado": 286
+    },
+    {
+      "particulas": 500,
+      "vivas": 489,
+      "dibujoMs": {
+        "prom": 8.07,
+        "p95": 13.8,
+        "max": 16.8
+      },
+      "avanceMs": {
+        "prom": 0.016,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "descartadas": 325,
+      "heapMB": {
+        "antes": 37.3,
+        "despues": 47
+      },
+      "fpsEstimado": 124
+    },
+    {
+      "particulas": 1000,
+      "vivas": 971,
+      "dibujoMs": {
+        "prom": 6.267,
+        "p95": 7,
+        "max": 8.9
+      },
+      "avanceMs": {
+        "prom": 0.028,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "descartadas": 241,
+      "heapMB": {
+        "antes": 22.8,
+        "despues": 27
+      },
+      "fpsEstimado": 160
+    },
+    {
+      "particulas": 2000,
+      "vivas": 1944,
+      "dibujoMs": {
+        "prom": 10.383,
+        "p95": 10.8,
+        "max": 185.6
+      },
+      "avanceMs": {
+        "prom": 0.057,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "descartadas": 17,
+      "heapMB": {
+        "antes": 42.2,
+        "despues": 20.9
+      },
+      "fpsEstimado": 96
+    }
+  ]
+}

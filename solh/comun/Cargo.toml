@@ -1,0 +1,27 @@
+[package]
+name = "solh-comun"
+version = "0.1.0"
+edition = "2021"
+description = "Lo que comparten los programas de SOLH (solhd, solh-sesion, solh-visor) y las herramientas de construcción: el validador de direcciones externas y el empaquetador del shell."
+
+# Chico a propósito: solo libc, que ya usan todos los crates que lo consumen (para `procesos`).
+[dependencies]
+libc = "0.2"
+solh-base = { path = "../../solh-base" }
+# Solo para `Imagen::a_png` (característica `png`): la pide `solh-wayland`; el resto de los crates no la paga.
+png = { version = "0.18", optional = true }
+
+[features]
+png = ["dep:png"]
+
+[dev-dependencies]
+png = "0.18"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

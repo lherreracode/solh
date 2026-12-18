@@ -1,0 +1,185 @@
+{
+  "fuente": "originales/etapa1-lh-classic.png",
+  "nota": "Zonas de la lámina de la etapa 1 (1536×1024), sin los rótulos. Cada zona dice cuántos fotogramas debe tener: la herramienta lo verifica.",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "normal",
+      "x0": 345,
+      "y0": 48,
+      "x1": 930,
+      "y1": 192,
+      "cuadros": 4
+    },
+    {
+      "nombre": "izquierda",
+      "x0": 955,
+      "y0": 48,
+      "x1": 1536,
+      "y1": 192,
+      "cuadros": 4
+    },
+    {
+      "nombre": "derecha",
+      "x0": 0,
+      "y0": 262,
+      "x1": 535,
+      "y1": 402,
+      "cuadros": 4
+    },
+    {
+      "nombre": "ascenso",
+      "x0": 540,
+      "y0": 262,
+      "x1": 1030,
+      "y1": 402,
+      "cuadros": 4
+    },
+    {
+      "nombre": "descenso",
+      "x0": 1035,
+      "y0": 262,
+      "x1": 1536,
+      "y1": 402,
+      "cuadros": 4
+    },
+    {
+      "nombre": "rizo",
+      "x0": 0,
+      "y0": 468,
+      "x1": 1536,
+      "y1": 606,
+      "cuadros": 8
+    },
+    {
+      "nombre": "dano",
+      "x0": 0,
+      "y0": 668,
+      "x1": 570,
+      "y1": 812,
+      "cuadros": 4
+    },
+    {
+      "nombre": "destruccion",
+      "x0": 590,
+      "y0": 668,
+      "x1": 1536,
+      "y1": 812,
+      "cuadros": 8
+    },
+    {
+      "nombre": "helice",
+      "x0": 20,
+      "y0": 890,
+      "x1": 560,
+      "y1": 1000,
+      "cuadros": 6
+    }
+  ],
+  "salida": {
+    "carpeta": "ui/piloto/sprites/player/lh-classic",
+    "celda": 64,
+    "referencia": "normal",
+    "anchoAvion": 40,
+    "escalaDibujo": 1,
+    "filas": [
+      "normal",
+      "izquierda",
+      "derecha",
+      "ascenso",
+      "descenso",
+      "rizo",
+      "dano",
+      "destruccion"
+    ],
+    "animaciones": {
+      "normal": {
+        "usar": [
+          0,
+          1,
+          2
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true,
+        "nota": "el 4.º cuadro tiene un defecto de la imagen generada (garabato verde sobre el LH del ala derecha): no se usa"
+      },
+      "izquierda": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true,
+        "nota": "un solo ángulo (giro ~35°): se usa para la inclinación pronunciada"
+      },
+      "derecha": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 3,
+        "ciclo": true,
+        "nota": "un solo ángulo (giro ~35°): se usa para la inclinación pronunciada"
+      },
+      "ascenso": {
+        "usar": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 4,
+        "ciclo": true
+      },
+      "descenso": {
+        "usar": [],
+        "nota": "no se usa: en los 4 cuadros el avión está dado vuelta (nariz y hélice hacia abajo); al bajar se usa el vuelo normal"
+      },
+      "rizo": {
+        "usar": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ciclo": false,
+        "nota": "se reparte a lo largo de la duración del rizo (72 pasos)"
+      },
+      "dano": {
+        "usar": [
+          1,
+          2,
+          3
+        ],
+        "pasosPorCuadro": 4,
+        "ciclo": false,
+        "nota": "comienzo de la caída al ser derribado (no hay reglas de daño nuevas)"
+      },
+      "destruccion": {
+        "usar": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pasosPorCuadro": 6,
+        "ciclo": false
+      }
+    },
+    "notas": [
+      "La hélice viene dibujada dentro de cada cuadro del avión (2 palas, borrosa); la hoja de hélice (3 palas) no coincide y se exporta para usos futuros.",
+      "Inclinación leve: no hay cuadros; el motor rota el cuadro normal hasta 14°."
+    ]
+  }
+}

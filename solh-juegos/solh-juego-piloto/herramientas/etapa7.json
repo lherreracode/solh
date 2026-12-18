@@ -1,0 +1,1113 @@
+{
+ "fuentes": {
+  "expl": "originales/etapa7-explosiones.png",
+  "part": "originales/etapa7-particulas.png"
+ },
+ "alfaMinimo": 140,
+ "zonas": [
+  {
+   "nombre": "e1-chica",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 14,
+   "x1": 772,
+   "y1": 126,
+   "cuadros": 8,
+   "cortes": [
+    100,
+    170,
+    262,
+    358,
+    465,
+    571,
+    668
+   ]
+  },
+  {
+   "nombre": "e1-humo",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 14,
+   "x1": 1536,
+   "y1": 126,
+   "cuadros": 8,
+   "cortes": [
+    866,
+    955,
+    1046,
+    1152,
+    1263,
+    1354,
+    1442
+   ]
+  },
+  {
+   "nombre": "e2-grande",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 134,
+   "x1": 1536,
+   "y1": 276,
+   "cuadros": 11,
+   "cortes": [
+    116,
+    235,
+    361,
+    501,
+    654,
+    804,
+    953,
+    1103,
+    1251,
+    1386
+   ]
+  },
+  {
+   "nombre": "e3-azul",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 288,
+   "x1": 772,
+   "y1": 420,
+   "cuadros": 6,
+   "cortes": [
+    120,
+    233,
+    359,
+    500,
+    652
+   ]
+  },
+  {
+   "nombre": "e3-violeta",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 288,
+   "x1": 1536,
+   "y1": 420,
+   "cuadros": 6,
+   "cortes": [
+    893,
+    1006,
+    1137,
+    1277,
+    1410
+   ]
+  },
+  {
+   "nombre": "e4-anillo-naranja",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 440,
+   "x1": 1240,
+   "y1": 540,
+   "cuadros": 4,
+   "componentes": true,
+   "alfaMinimo": 80,
+   "cortes": [
+    886,
+    987,
+    1111
+   ]
+  },
+  {
+   "nombre": "e5-llama",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 568,
+   "x1": 772,
+   "y1": 628,
+   "cuadros": 5,
+   "cortes": [
+    135,
+    262,
+    402,
+    538
+   ]
+  },
+  {
+   "nombre": "e5-llama-azul",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 568,
+   "x1": 1536,
+   "y1": 628,
+   "cuadros": 5,
+   "cortes": [
+    940,
+    1085,
+    1228,
+    1400
+   ]
+  },
+  {
+   "nombre": "e6-restos",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 644,
+   "x1": 772,
+   "y1": 752,
+   "cuadros": 7,
+   "cortes": [
+    92,
+    170,
+    263,
+    375,
+    506,
+    636
+   ]
+  },
+  {
+   "nombre": "e6-chispas",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 644,
+   "x1": 1536,
+   "y1": 752,
+   "cuadros": 7,
+   "cortes": [
+    857,
+    957,
+    1065,
+    1184,
+    1300,
+    1416
+   ]
+  },
+  {
+   "nombre": "e7-humo-fuego",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 768,
+   "x1": 530,
+   "y1": 884,
+   "cuadros": 5,
+   "cortes": [
+    89,
+    187,
+    294,
+    420
+   ]
+  },
+  {
+   "nombre": "e7-anillo-celeste",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 768,
+   "x1": 1536,
+   "y1": 884,
+   "cuadros": 7,
+   "cortes": [
+    881,
+    978,
+    1082,
+    1203,
+    1314,
+    1418
+   ]
+  },
+  {
+   "nombre": "e8-chispas",
+   "fuente": "expl",
+   "x0": 0,
+   "y0": 894,
+   "x1": 772,
+   "y1": 1002,
+   "cuadros": 8,
+   "cortes": [
+    90,
+    168,
+    250,
+    348,
+    454,
+    563,
+    666
+   ]
+  },
+  {
+   "nombre": "e8-destellos",
+   "fuente": "expl",
+   "x0": 776,
+   "y0": 894,
+   "x1": 1411,
+   "y1": 1002,
+   "cuadros": 6,
+   "cortes": [
+    870,
+    957,
+    1066,
+    1185,
+    1310
+   ]
+  },
+  {
+   "nombre": "p1-chica",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 4,
+   "x1": 772,
+   "y1": 96,
+   "cuadros": 8,
+   "componentes": true
+  },
+  {
+   "nombre": "p1-chica-b",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 4,
+   "x1": 1536,
+   "y1": 96,
+   "cuadros": 8,
+   "componentes": true
+  },
+  {
+   "nombre": "p2-mediana",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 94,
+   "x1": 772,
+   "y1": 228,
+   "cuadros": 6,
+   "componentes": true
+  },
+  {
+   "nombre": "p2-bombardero",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 94,
+   "x1": 1536,
+   "y1": 228,
+   "cuadros": 7,
+   "cortes": [
+    845,
+    924,
+    1016,
+    1128,
+    1256,
+    1399
+   ]
+  },
+  {
+   "nombre": "p3-azul",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 226,
+   "x1": 772,
+   "y1": 330,
+   "cuadros": 7,
+   "componentes": true
+  },
+  {
+   "nombre": "p3-violeta",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 226,
+   "x1": 1536,
+   "y1": 330,
+   "cuadros": 8,
+   "cortes": [
+    855,
+    921,
+    992,
+    1075,
+    1182,
+    1303,
+    1418
+   ]
+  },
+  {
+   "nombre": "p4-anillo-naranja",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 330,
+   "x1": 772,
+   "y1": 434,
+   "cuadros": 6,
+   "componentes": true
+  },
+  {
+   "nombre": "p4-anillo-azul",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 330,
+   "x1": 1536,
+   "y1": 434,
+   "cuadros": 5,
+   "cortes": [
+    872,
+    972,
+    1078,
+    1196
+   ]
+  },
+  {
+   "nombre": "p5-restos",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 434,
+   "x1": 772,
+   "y1": 510,
+   "cuadros": 8,
+   "cortes": [
+    110,
+    203,
+    303,
+    413,
+    526,
+    643,
+    710
+   ]
+  },
+  {
+   "nombre": "p5-piedras",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 434,
+   "x1": 1536,
+   "y1": 510,
+   "cuadros": 8,
+   "cortes": [
+    860,
+    949,
+    1030,
+    1122,
+    1223,
+    1336,
+    1417
+   ]
+  },
+  {
+   "nombre": "p6-tierra",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 512,
+   "x1": 772,
+   "y1": 588,
+   "cuadros": 7,
+   "componentes": true
+  },
+  {
+   "nombre": "p6-energia",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 512,
+   "x1": 1536,
+   "y1": 588,
+   "cuadros": 7,
+   "componentes": true
+  },
+  {
+   "nombre": "p7-estrellas",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 600,
+   "x1": 772,
+   "y1": 656,
+   "cuadros": 9,
+   "componentes": true
+  },
+  {
+   "nombre": "p7-brillos",
+   "fuente": "part",
+   "x0": 776,
+   "y0": 600,
+   "x1": 1536,
+   "y1": 656,
+   "cuadros": 9,
+   "componentes": true
+  },
+  {
+   "nombre": "p8-humo",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 664,
+   "x1": 772,
+   "y1": 772,
+   "cuadros": 8,
+   "componentes": true
+  },
+  {
+   "nombre": "p8-fuego",
+   "fuente": "part",
+   "x0": 765,
+   "y0": 664,
+   "x1": 1536,
+   "y1": 772,
+   "cuadros": 8,
+   "cortes": [
+    826,
+    901,
+    990,
+    1088,
+    1190,
+    1290,
+    1390
+   ]
+  },
+  {
+   "nombre": "p11-impactos",
+   "fuente": "part",
+   "x0": 0,
+   "y0": 930,
+   "x1": 772,
+   "y1": 984,
+   "cuadros": 8,
+   "componentes": true
+  }
+ ],
+ "nota": "Etapa 7: dos láminas de efectos con halo de color semitransparente (se descarta con alfa < alfaMinimo).",
+ "salidas": [
+  {
+   "carpeta": "ui/piloto/sprites/effects",
+   "referencia": {
+    "zona": "e2-grande",
+    "cuadro": 4
+   },
+   "anchoAvion": 64,
+   "alfaEscalonado": 4,
+   "atlas": [
+    {
+     "archivo": "explosions/small.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "chica",
+       "zona": "e1-chica",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "explosions/medium.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "mediana",
+       "zona": "p2-mediana",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "explosions/large.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "grande",
+       "zona": "e2-grande",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "explosions/bomber.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "bombardero",
+       "zona": "p2-bombardero",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "explosions/special.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "especialAzul",
+       "zona": "e3-azul",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "nombre": "especialVioleta",
+       "zona": "e3-violeta",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "nombre": "plasmaAzul",
+       "zona": "p3-azul",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "nombre": "plasmaVioleta",
+       "zona": "p3-violeta",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "impacts/small.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "impactoChico",
+       "zona": "p1-chica",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "nombre": "impactoChicoB",
+       "zona": "p1-chica-b",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "impacts/metal.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "impactoMetal",
+       "zona": "e8-chispas",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "impacts/energy.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "impactoEnergia",
+       "zona": "p6-energia",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "nombre": "impactoSuelo",
+       "zona": "p11-impactos",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "smoke/white.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "humoBlanco",
+       "zona": "e1-humo",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "smoke/gray.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "humoGris",
+       "zona": "p8-humo",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "smoke/black.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "humoNegro",
+       "zona": "e7-humo-fuego",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "fire/flame.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "llama",
+       "zona": "p8-fuego",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "nombre": "chorro",
+       "zona": "e5-llama",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "nombre": "chorroAzul",
+       "zona": "e5-llama-azul",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "fire/sparks.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "chispas",
+       "zona": "e6-chispas",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "particles/debris.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "restos",
+       "zona": "e6-restos",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "nombre": "restosB",
+       "zona": "p5-restos",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "particles/dust.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "tierra",
+       "zona": "p6-tierra",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "nombre": "piedras",
+       "zona": "p5-piedras",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "energy/shockwave.png",
+     "celda": 64,
+     "filas": [
+      {
+       "nombre": "ondaNaranja",
+       "zona": "p4-anillo-naranja",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "nombre": "ondaAzul",
+       "zona": "p4-anillo-azul",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "nombre": "ondaNaranjaB",
+       "zona": "e4-anillo-naranja",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "energy/flash.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "estrellas",
+       "zona": "p7-estrellas",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "nombre": "brillos",
+       "zona": "p7-brillos",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "nombre": "destellos",
+       "zona": "e8-destellos",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "archivo": "energy/invulnerability.png",
+     "celda": 48,
+     "filas": [
+      {
+       "nombre": "escudo",
+       "zona": "e7-anillo-celeste",
+       "cuadros": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "animaciones": {
+    "chica": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "mediana": {
+     "pasosPorCuadro": 6,
+     "ciclo": false
+    },
+    "grande": {
+     "pasosPorCuadro": 6,
+     "ciclo": false
+    },
+    "bombardero": {
+     "pasosPorCuadro": 8,
+     "ciclo": false
+    },
+    "especialAzul": {
+     "pasosPorCuadro": 5,
+     "ciclo": false
+    },
+    "especialVioleta": {
+     "pasosPorCuadro": 5,
+     "ciclo": false
+    },
+    "plasmaAzul": {
+     "pasosPorCuadro": 4,
+     "ciclo": false
+    },
+    "plasmaVioleta": {
+     "pasosPorCuadro": 4,
+     "ciclo": false
+    },
+    "impactoChico": {
+     "pasosPorCuadro": 2,
+     "ciclo": false
+    },
+    "impactoChicoB": {
+     "pasosPorCuadro": 2,
+     "ciclo": false
+    },
+    "impactoMetal": {
+     "pasosPorCuadro": 2,
+     "ciclo": false
+    },
+    "impactoEnergia": {
+     "pasosPorCuadro": 2,
+     "ciclo": false
+    },
+    "impactoSuelo": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "humoBlanco": {
+     "pasosPorCuadro": 6,
+     "ciclo": false
+    },
+    "humoGris": {
+     "pasosPorCuadro": 7,
+     "ciclo": false
+    },
+    "humoNegro": {
+     "pasosPorCuadro": 8,
+     "ciclo": false
+    },
+    "llama": {
+     "pasosPorCuadro": 4,
+     "ciclo": true
+    },
+    "chorro": {
+     "pasosPorCuadro": 3,
+     "ciclo": true
+    },
+    "chorroAzul": {
+     "pasosPorCuadro": 3,
+     "ciclo": true
+    },
+    "chispas": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "restos": {
+     "pasosPorCuadro": 5,
+     "ciclo": false
+    },
+    "restosB": {
+     "pasosPorCuadro": 5,
+     "ciclo": false
+    },
+    "tierra": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "piedras": {
+     "pasosPorCuadro": 4,
+     "ciclo": false
+    },
+    "ondaNaranja": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "ondaAzul": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "ondaNaranjaB": {
+     "pasosPorCuadro": 4,
+     "ciclo": false
+    },
+    "estrellas": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "brillos": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "destellos": {
+     "pasosPorCuadro": 3,
+     "ciclo": false
+    },
+    "escudo": {
+     "pasosPorCuadro": 4,
+     "ciclo": true
+    }
+   },
+   "notas": "Etapa 7: dos láminas (explosiones y partículas) con halo de color semitransparente que se descarta (alfa < 140; anillos < 80). Una sola escala para todo (la explosión grande mide 64 px = 32 lógicos); el dibujo agranda o achica según la entidad. Alfa en 4 escalones (gradiente escalonado). Faltan: boss, underwater, sand, water, bubbles, electric (procedurales). Ver README.md."
+  }
+ ]
+}

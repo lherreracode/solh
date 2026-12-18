@@ -1,0 +1,44 @@
+{
+  "fecha": "2026-11-30T18:00:38Z",
+  "version": "1.4.4",
+  "commit": "b1ee2f2d2401",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.cache/solh-ia/modelos/Qwen2.5-Coder-0.5B-Instruct/ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+    "descarga": null,
+    "capas": 24,
+    "hidden": 896,
+    "vocab": 151936,
+    "bytes_pesos": 988065536,
+    "carga_ms": 783.69
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      787.35,
+      593.36,
+      580.57
+    ],
+    "mediana_ms": 593.36,
+    "tokens_s": 862.88
+  },
+  "decode": {
+    "mediana_ms": 61.63,
+    "p10_ms": 58.75,
+    "p90_ms": 84.32,
+    "tokens_s": 16.23,
+    "bytes_por_token": 988065536,
+    "gb_s_efectivos": 16.03
+  }
+}

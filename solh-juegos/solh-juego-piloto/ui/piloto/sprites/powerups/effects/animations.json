@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa8-premios.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa8.json",
+  "celda": 64,
+  "escalaDesdeFuente": 0.2188,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "recogida": {
+      "fila": 0,
+      "cuadros": 6,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    }
+  }
+}

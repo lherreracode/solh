@@ -1,0 +1,575 @@
+# LH PILOTO 2.0 — ETAPA 6: PROYECTILES Y ARMAMENTO
+
+## 1. Objetivo
+
+Rediseñar y ampliar el sistema de armamento y proyectiles de LH Piloto, mejorando considerablemente su calidad gráfica, variedad, arquitectura, rendimiento y jugabilidad.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar exclusivamente sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Reutilizar los sistemas desarrollados durante las etapas anteriores.
+
+Antes de comenzar, inspeccionar el código actual, PROGRESS.md y el estado real de las etapas 1 a 5.
+
+No asumir que todas las etapas anteriores están completamente implementadas.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Los controles originales.
+- Los récords y partidas guardadas.
+
+## 3. Recursos gráficos
+
+Guardar las imágenes originales en:
+
+`ui/piloto/sprites/weapons/`
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/weapons/
+      weapons-original.png
+      player/
+        bullets.png
+        cannon.png
+        plasma.png
+        laser.png
+        missiles.png
+        pulse.png
+        special.png
+      enemy/
+        bullets.png
+        energy.png
+        missiles.png
+        mines.png
+        laser.png
+        waves.png
+      effects/
+        muzzle-flash.png
+        trails.png
+        impacts.png
+        charge.png
+      animations.json
+      preview.png
+      README.md
+
+Reutilizar la herramienta de procesamiento de imágenes desarrollada en las etapas anteriores.
+
+Conservar los recursos originales sin modificaciones.
+
+## 4. Dirección artística
+
+Mantener una estética pixel art arcade de 16 bits.
+
+Los proyectiles deben presentar:
+
+- Contornos definidos.
+- Núcleos luminosos.
+- Colores diferenciados.
+- Efectos de energía.
+- Estelas cuando corresponda.
+- Animaciones fluidas.
+- Siluetas reconocibles.
+- Alto contraste con los escenarios.
+
+Utilizar celdas gráficas de:
+
+- 8 × 8 para proyectiles pequeños.
+- 16 × 16 para proyectiles normales.
+- 32 × 32 para proyectiles pesados.
+- 32 × 64 para misiles.
+- 64 × 64 para efectos especiales.
+
+Estas dimensiones son referencias iniciales.
+
+Las dimensiones gráficas no deben determinar automáticamente las hitboxes.
+
+No incorporar fondos ni sombras fijas dentro de los sprites.
+
+## 5. Registro de armas
+
+Crear un registro centralizado de armas.
+
+Cada definición deberá admitir:
+
+- Identificador.
+- Nombre.
+- Categoría.
+- Propietario.
+- Tipo de proyectil.
+- Daño.
+- Velocidad.
+- Frecuencia de disparo.
+- Tiempo de recarga.
+- Cantidad de proyectiles.
+- Ángulo de dispersión.
+- Alcance.
+- Duración.
+- Penetración.
+- Sprite.
+- Animación.
+- Hitbox.
+- Efecto de impacto.
+- Efecto de disparo.
+- Sonido.
+- Nivel de desbloqueo.
+- Comportamiento especial.
+
+Separar las definiciones de armas de la lógica del motor.
+
+Agregar nuevas armas no debe requerir modificar el bucle principal.
+
+## 6. Armamento del jugador
+
+Implementar las siguientes familias de armas.
+
+### Ametralladora simple
+
+- Disparo frontal.
+- Proyectil amarillo.
+- Cadencia constante.
+- Daño básico.
+
+### Ametralladora doble
+
+- Dos puntos de disparo.
+- Proyectiles paralelos.
+- Mayor cobertura frontal.
+
+### Ametralladora triple
+
+- Tres proyectiles.
+- Cobertura frontal ampliada.
+- Dispersión moderada.
+
+### Cañón pesado
+
+- Proyectiles grandes.
+- Mayor daño individual.
+- Menor cadencia.
+- Impacto visual reforzado.
+
+### Disparo en abanico
+
+- Múltiples proyectiles.
+- Ángulos configurables.
+- Cobertura lateral.
+- Daño individual equilibrado.
+
+### Cañón de plasma
+
+- Proyectiles celestes.
+- Núcleo luminoso.
+- Animación energética.
+- Estela corta.
+
+### Láser concentrado
+
+- Haz frontal.
+- Duración configurable.
+- Daño calculado mediante pasos de simulación.
+- Efectos de carga y activación.
+
+### Misiles guiados
+
+- Seguimiento de enemigos dentro del videojuego.
+- Giro limitado.
+- Tiempo máximo de existencia.
+- Selección determinista de objetivos.
+- Estela de humo.
+
+### Cañón de pulsos
+
+- Proyectiles violetas.
+- Ondas energéticas.
+- Animación de expansión.
+- Impactos diferenciados.
+
+### Superarma LH
+
+- Efecto dorado.
+- Ataque especial.
+- Duración limitada.
+- Activación configurable.
+- Efectos gráficos destacados.
+
+Las nuevas armas deben quedar disponibles inicialmente mediante configuraciones de desarrollo.
+
+No modificar arbitrariamente el sistema original de progresión.
+
+## 7. Niveles de potencia
+
+Conservar los cuatro niveles de potencia originales como configuración predeterminada.
+
+Preparar una configuración ampliada de ocho niveles:
+
+1. Disparo simple.
+2. Disparo doble.
+3. Disparo triple.
+4. Disparo reforzado.
+5. Disparo en abanico.
+6. Plasma.
+7. Plasma reforzado.
+8. Armamento máximo.
+
+La configuración ampliada deberá poder activarse y desactivarse.
+
+No reemplazar automáticamente la progresión original hasta validar el balance.
+
+Mantener el funcionamiento de los premios P, E, R y V.
+
+## 8. Proyectiles enemigos
+
+Implementar familias diferenciadas:
+
+- Bala circular.
+- Bala rápida.
+- Proyectil pesado.
+- Proyectil energético.
+- Misil.
+- Misil perseguidor.
+- Cohete.
+- Mina flotante.
+- Láser.
+- Onda energética.
+- Proyectil fragmentado.
+
+Cada proyectil deberá tener una apariencia fácilmente reconocible.
+
+Los proyectiles enemigos deben distinguirse claramente de los disparos aliados.
+
+No utilizar únicamente diferencias de color: utilizar también diferencias de forma, tamaño y animación.
+
+## 9. Patrones de disparo
+
+Crear un sistema reutilizable de patrones:
+
+- Disparo frontal.
+- Disparo apuntado.
+- Disparo doble.
+- Disparo triple.
+- Abanico.
+- Ráfaga.
+- Disparo circular.
+- Disparo en espiral.
+- Disparo alternado.
+- Disparo cruzado.
+- Ondas.
+- Disparo fragmentado.
+- Ataques secuenciales.
+- Ataques coordinados.
+
+Cada patrón deberá admitir configuración independiente.
+
+Los patrones complejos deberán introducirse progresivamente.
+
+No generar situaciones inevitables para el jugador.
+
+## 10. Sistema de proyectiles
+
+Cada proyectil deberá gestionar:
+
+- Identificador.
+- Propietario.
+- Posición actual.
+- Posición anterior.
+- Velocidad.
+- Dirección.
+- Aceleración.
+- Daño.
+- Hitbox.
+- Tiempo de vida.
+- Sprite.
+- Animación.
+- Estela.
+- Objetivo opcional.
+- Estado.
+- Efecto de impacto.
+
+Utilizar un sistema centralizado para actualizar los proyectiles.
+
+Evitar duplicar la lógica entre jugador, escoltas, cazas, bombarderos, vehículos, embarcaciones y jefes.
+
+## 11. Colisiones
+
+Mantener las reglas originales de colisión.
+
+Separar:
+
+- Proyectiles aliados.
+- Proyectiles enemigos.
+- Entidades aéreas.
+- Entidades terrestres.
+- Entidades marítimas.
+
+Evitar impactos múltiples accidentales.
+
+Los proyectiles de penetración deberán registrar las entidades previamente impactadas.
+
+Implementar detección continua o comprobación de segmentos para proyectiles rápidos cuando sea necesario.
+
+Las hitboxes deben ser coherentes con la representación visual.
+
+Los efectos de luz y las estelas no deben formar parte de la hitbox.
+
+## 12. Láseres
+
+Los láseres deberán implementarse mediante una combinación de Canvas y recursos gráficos.
+
+Permitir:
+
+- Núcleo central.
+- Bordes luminosos.
+- Animación energética.
+- Efecto de carga.
+- Activación.
+- Duración.
+- Desactivación.
+- Impacto.
+
+Los láseres enemigos deberán mostrar una advertencia visual antes de activarse.
+
+No calcular el daño según la frecuencia de renderizado.
+
+Utilizar exclusivamente el tiempo de simulación.
+
+## 13. Misiles
+
+Implementar proyectiles ficticios propios del videojuego.
+
+Permitir:
+
+- Trayectoria recta.
+- Trayectoria curva.
+- Seguimiento limitado.
+- Selección de objetivos.
+- Pérdida del objetivo.
+- Tiempo máximo de existencia.
+- Estela visual.
+- Explosión al impactar.
+
+Los misiles enemigos no deben perseguir indefinidamente al jugador.
+
+Garantizar que puedan esquivarse mediante los controles existentes.
+
+## 14. Efectos de disparo
+
+Agregar:
+
+- Destello de salida.
+- Chispas.
+- Retroceso visual.
+- Luz temporal.
+- Humo.
+- Estelas.
+- Ondas de energía.
+- Efectos de carga.
+
+Cada efecto deberá tener duración configurable.
+
+No introducir retrocesos físicos que modifiquen la posición del jugador sin autorización.
+
+## 15. Efectos de impacto
+
+Crear efectos diferenciados para:
+
+- Impacto metálico.
+- Impacto energético.
+- Impacto sobre aeronaves.
+- Impacto sobre vehículos.
+- Impacto sobre embarcaciones.
+- Impacto sobre estructuras.
+- Impacto de misiles.
+- Impacto de láser.
+
+Reutilizar los sistemas existentes de partículas.
+
+Las explosiones definitivas serán desarrolladas durante la etapa 7.
+
+## 16. Sistema de colores
+
+Utilizar una convención visual consistente.
+
+Armamento aliado:
+
+- Amarillo.
+- Dorado.
+- Verde.
+- Celeste.
+- Blanco.
+
+Armamento enemigo:
+
+- Rojo.
+- Naranja.
+- Violeta.
+- Magenta.
+
+Cuando existan excepciones, utilizar formas y contornos diferenciados.
+
+Los proyectiles deben ser visibles sobre el mar, la selva, el desierto y los escenarios nocturnos.
+
+Preparar una opción de alto contraste.
+
+## 17. Rendimiento
+
+Implementar o reutilizar object pooling.
+
+Evitar:
+
+- Crear objetos innecesarios en cada fotograma.
+- Crear imágenes durante la partida.
+- Realizar búsquedas completas de enemigos para cada proyectil cuando no sea necesario.
+- Mantener proyectiles fuera de pantalla.
+- Acumular partículas indefinidamente.
+- Generar asignaciones excesivas de memoria.
+
+Utilizar estructuras eficientes y reutilizables.
+
+Medir:
+
+- FPS.
+- Tiempo de simulación.
+- Tiempo de renderizado.
+- Cantidad de proyectiles activos.
+- Cantidad de partículas.
+- Consumo de memoria.
+
+Mantener 60 FPS como objetivo.
+
+Realizar pruebas de estrés con 100, 250, 500 y 1.000 proyectiles simultáneos.
+
+Registrar los resultados reales.
+
+## 18. Herramientas de desarrollo
+
+Crear un modo de pruebas de armamento accesible únicamente en desarrollo.
+
+Debe permitir:
+
+- Seleccionar un arma.
+- Modificar temporalmente sus parámetros.
+- Probar proyectiles.
+- Visualizar hitboxes.
+- Visualizar puntos de disparo.
+- Probar patrones.
+- Generar enemigos de prueba.
+- Medir rendimiento.
+- Reiniciar la simulación.
+- Utilizar semillas deterministas.
+
+No incorporar este modo a la interfaz normal de producción.
+
+## 19. Procesamiento de imágenes
+
+Inspeccionar los recursos gráficos adjuntos.
+
+Verificar:
+
+- Dimensiones.
+- Canal alfa.
+- Cantidad de fotogramas.
+- Orientación.
+- Distribución.
+- Proporciones.
+- Consistencia gráfica.
+
+Recortar y normalizar cada sprite.
+
+Generar spritesheets regulares.
+
+Crear animations.json.
+
+No asumir que la imagen original contiene todos los recursos solicitados.
+
+Si faltan proyectiles, utilizar temporalmente gráficos procedurales.
+
+Documentar los recursos pendientes.
+
+No declarar terminadas animaciones inexistentes.
+
+## 20. Pruebas obligatorias
+
+Verificar:
+
+- Armamento original.
+- Cuatro niveles de potencia originales.
+- Configuración ampliada.
+- Disparos del jugador.
+- Disparos de escoltas.
+- Disparos enemigos.
+- Patrones de ataque.
+- Misiles.
+- Láseres.
+- Proyectiles fragmentados.
+- Colisiones.
+- Penetración.
+- Daño.
+- Puntuación.
+- Invulnerabilidad.
+- Rizo.
+- Pausa.
+- Reanudación.
+- Eliminación de proyectiles.
+- Determinismo.
+- Rendimiento.
+- Consumo de memoria.
+- Ausencia de fugas.
+
+Ejecutar las pruebas de regresión de las etapas anteriores.
+
+Comprobar que los 20 niveles continúen siendo jugables.
+
+## 21. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- El armamento original continúe funcionando.
+- Los nuevos tipos de armas estén implementados y disponibles para pruebas.
+- Los proyectiles sean visualmente diferenciables.
+- Las colisiones sean correctas.
+- Los patrones de ataque sean reutilizables.
+- El sistema de proyectiles sea eficiente.
+- No existan regresiones en la campaña.
+- Los 20 niveles continúen siendo funcionales.
+- Se mantenga la compatibilidad con SOLH.
+- Los recursos pendientes estén documentados.
+
+## 22. Instrucción final
+
+Implementar exclusivamente la etapa 6.
+
+No comenzar todavía la etapa 7 correspondiente a explosiones y partículas.
+
+Actualizar PROGRESS.md.
+
+Documentar la arquitectura, los archivos modificados, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas de cada familia de armamento.
+
+Generar una demostración visual de los patrones de disparo.
+
+Informar cualquier limitación gráfica o técnica.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

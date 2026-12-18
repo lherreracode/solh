@@ -1,0 +1,42 @@
+{
+  "paquete": "solh-correo",
+  "version": "1.4.8",
+  "arquitectura": "amd64",
+  "seccion": "mail",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "Correo para SOLH: cuentas IMAP/SMTP con bandeja sin conexión",
+  "detalle": "Aplicación opcional de SOLH: varias cuentas IMAP/SMTP, bandeja que se lee sin conexión, cola de salida con reintentos, OAuth2 (PKCE), contactos, reglas, firmas, importar y exportar EML y mbox. Funciona únicamente dentro de SOLH: la interfaz se instala en el shell y el servicio lo arranca solhd.",
+  "depende": [
+    "libssl3t64",
+    "zlib1g",
+    "libzstd1",
+    "ca-certificates",
+    "xdg-utils",
+    "python3",
+    "libnss3"
+  ],
+  "solo_en_solh": true,
+  "cargo": {
+    "binario": "solh-correo",
+    "destino": "usr/bin/solh-correo"
+  },
+  "archivos": [
+    {
+      "origen": "ui/correo.js",
+      "destino": "usr/share/solh/shell/apps/correo/correo.js"
+    },
+    {
+      "origen": "ui/secciones",
+      "destino": "usr/share/solh/shell/apps/correo/secciones"
+    },
+    {
+      "origen": "ui/correo.css",
+      "destino": "usr/share/solh/shell/apps/correo/correo.css"
+    },
+    {
+      "origen": "manifiesto.json",
+      "destino": "usr/share/solh/apps/correo.json"
+    }
+  ]
+}

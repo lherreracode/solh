@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "id": "selva-espesa",
+  "nombre": "Selva espesa",
+  "capitulo": 2,
+  "nivel": 7,
+  "semilla": 1007,
+  "paleta": {
+    "profundo": "#0a3b2c",
+    "medio": "#1d6b43",
+    "superficial": "#53a85f",
+    "espuma": "#d9f4c8",
+    "arena": "#b8a070",
+    "vegetacion": "#397d38",
+    "sombra": "#041d17",
+    "luz": "#eaffb0"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/river.png",
+    "olas": "shared/vegetation.png",
+    "espuma": "shared/waterfalls.png",
+    "nubes": "shared/mangrove.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Borde del bosque",
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 1500,
+      "nombre": "Copas altas",
+      "desde": 650,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 2400,
+      "nombre": "Claros y ruinas",
+      "desde": 1500,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Vegetación densa",
+      "desde": 2400,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Transición hacia el río",
+      "desde": 3300,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "arbol",
+    "vegetacion",
+    "camino",
+    "ruina",
+    "roca",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ],
+    "selva": [
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "pantanos": [
+      1
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "corriente",
+    "hojas",
+    "cascadas",
+    "niebla",
+    "luz"
+  ],
+  "iluminacion": {
+    "sombra": 0.28,
+    "reflejo": 0.1,
+    "niebla": 0.12
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240,
+    "hoja": 132,
+    "cascada": 48
+  },
+  "transiciones": {
+    "siguiente": 8,
+    "estilo": "selva-espesa",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 44,
+    "maxOndas": 32,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ]
+  },
+  "mascas": [
+    "selva",
+    "caminos",
+    "puentes",
+    "pantanos",
+    "plataformas",
+    "instalaciones",
+    "restringidas"
+  ]
+}

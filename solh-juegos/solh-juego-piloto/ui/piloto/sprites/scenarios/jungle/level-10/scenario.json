@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "id": "fortaleza-selva",
+  "nombre": "El coloso de la selva",
+  "capitulo": 2,
+  "nivel": 10,
+  "semilla": 1010,
+  "paleta": {
+    "profundo": "#263a2c",
+    "medio": "#4d6440",
+    "superficial": "#82925c",
+    "espuma": "#d9e6c0",
+    "arena": "#a29b72",
+    "vegetacion": "#3f7041",
+    "sombra": "#101c15",
+    "luz": "#ffcc7a"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/river.png",
+    "olas": "shared/vegetation.png",
+    "espuma": "shared/waterfalls.png",
+    "nubes": "shared/mangrove.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Aproximación camuflada",
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 1500,
+      "nombre": "Accesos y caminos",
+      "desde": 650,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 2400,
+      "nombre": "Perímetro",
+      "desde": 1500,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Hangares y plataformas",
+      "desde": 2400,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Área final de enfrentamiento",
+      "desde": 3300,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "plataforma",
+    "edificio",
+    "camino",
+    "puente",
+    "luz",
+    "vegetacion",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ],
+    "selva": [
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "pantanos": [
+      1
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "corriente",
+    "hojas",
+    "cascadas",
+    "niebla",
+    "luz"
+  ],
+  "iluminacion": {
+    "sombra": 0.28,
+    "reflejo": 0.1,
+    "niebla": 0.12
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240,
+    "hoja": 132,
+    "cascada": 48
+  },
+  "transiciones": {
+    "siguiente": null,
+    "estilo": "jefe",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 44,
+    "maxOndas": 32,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ]
+  },
+  "mascas": [
+    "selva",
+    "caminos",
+    "puentes",
+    "pantanos",
+    "plataformas",
+    "instalaciones",
+    "restringidas"
+  ]
+}

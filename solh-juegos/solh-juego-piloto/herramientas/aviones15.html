@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>LH Piloto — laboratorio de aeronaves (etapa 15)</title>
+<style>
+  body { margin: 0; display: flex; gap: 12px; background: #080d16; color: #dde3ee; font: 13px sans-serif; }
+  canvas { image-rendering: pixelated; background: #000; }
+  aside { width: 390px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; height: 660px; }
+  label { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  input[type=number] { width: 66px; } input[type=range] { width: 190px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 4px; } button { font-size: 12px; }
+  pre { margin: 0; white-space: pre-wrap; font-size: 11px; background: #14243a; padding: 6px; border: 1px solid #35465a; }
+  small { color: #9aa3b6; }
+</style></head>
+<body>
+<canvas id="pantalla" width="480" height="640"></canvas>
+<aside>
+  <strong>Laboratorio de aeronaves — etapa 15</strong>
+  <small>Herramienta SOLO de desarrollo: no se instala en el .deb ni escribe el perfil real. Los desbloqueos se simulan en memoria.</small>
+  <label>Aeronave <select id="id"></select></label>
+  <label>Semilla <input id="semilla" type="number" value="15"></label>
+  <label>Nivel <input id="nivel" type="number" min="1" max="20" value="6"></label>
+  <label>Velocidad <input id="vel" type="range" min="100" max="250" value="170"></label>
+  <label>Cadencia <input id="cad" type="range" min="50" max="200" value="100"></label>
+  <label>Daño <input id="dan" type="range" min="50" max="200" value="100"></label>
+  <label>Potencia <input id="pot" type="range" min="1" max="4" value="4"></label>
+  <div class="fila">
+    <button id="reiniciar">Reiniciar</button><button id="paso">Un paso</button><button id="play">Reproducir</button>
+    <button id="hab">Activar habilidad</button><button id="rizo">Rizo</button><button id="premios">Dar premios</button>
+  </div>
+  <div class="fila">
+    <button data-estado="normal">Normal</button><button data-estado="disparo">Disparo</button>
+    <button data-estado="habilidad">Habilidad</button><button data-estado="dano">Daño</button>
+    <button data-estado="destruccion">Destrucción</button><button data-estado="reaparicion">Reaparición</button>
+  </div>
+  <div class="fila"><label><input id="cajas" type="checkbox" checked> Hitboxes</label><label><input id="anclas" type="checkbox"> Anclas</label></div>
+  <div class="fila">
+    <button data-desbloqueo="jefe5">Derrotar Poseidón</button><button data-desbloqueo="jefe10">Coloso</button>
+    <button data-desbloqueo="campaña">Campaña limpia</button>
+  </div>
+  <pre id="estado"></pre>
+</aside>
+<script type="module" src="/herramientas/aviones15.js"></script>
+</body>
+</html>

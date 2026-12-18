@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            136,
+            24,
+            246,
+            349
+          ],
+          "dimensiones_px": [
+            37,
+            110
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            492,
+            24,
+            600,
+            347
+          ],
+          "dimensiones_px": [
+            37,
+            109
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            848,
+            24,
+            957,
+            347
+          ],
+          "dimensiones_px": [
+            37,
+            109
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            1205,
+            24,
+            1313,
+            348
+          ],
+          "dimensiones_px": [
+            37,
+            110
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            136,
+            386,
+            244,
+            706
+          ],
+          "dimensiones_px": [
+            37,
+            108
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            492,
+            387,
+            600,
+            706
+          ],
+          "dimensiones_px": [
+            37,
+            108
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            849,
+            388,
+            956,
+            706
+          ],
+          "dimensiones_px": [
+            36,
+            108
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-cruiser.png",
+      "fila": 5,
+      "cuadros": 5,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            1206,
+            413,
+            1314,
+            706
+          ],
+          "dimensiones_px": [
+            37,
+            99
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            137,
+            794,
+            245,
+            1063
+          ],
+          "dimensiones_px": [
+            37,
+            91
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            493,
+            839,
+            600,
+            1061
+          ],
+          "dimensiones_px": [
+            36,
+            75
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            854,
+            895,
+            956,
+            1053
+          ],
+          "dimensiones_px": [
+            35,
+            53
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/cruiser.png",
+          "recorte_xyxy": [
+            1218,
+            938,
+            1301,
+            1046
+          ],
+          "dimensiones_px": [
+            28,
+            37
+          ]
+        }
+      ]
+    }
+  }
+}

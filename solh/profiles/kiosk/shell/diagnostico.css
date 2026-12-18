@@ -1,0 +1,33 @@
+/* SOLH · Diagnóstico */
+.dg { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.dg-barra { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--borde); }
+.dg-barra .aj-boton { height: 30px; padding: 0 12px; }
+.dg-principal { background: var(--acento); border-color: var(--acento); color: #fff; }
+.dg-principal:disabled { opacity: .5; }
+.dg-estado { color: var(--suave); }
+.dg-resumen { flex: none; padding: 8px 12px; border-bottom: 1px solid var(--borde); font-weight: 600; }
+.dg-resumen.correcto { color: #5fd38d; background: color-mix(in srgb, #5fd38d 10%, transparent); }
+.dg-resumen.aviso { color: var(--aviso); background: color-mix(in srgb, var(--aviso) 12%, transparent); }
+.dg-resumen.falla { color: #ff7b72; background: color-mix(in srgb, #ff7b72 12%, transparent); }
+.dg-scroll { flex: 1; min-height: 0; overflow: auto; padding: 4px 12px 16px; }
+.dg-seccion { margin: 14px 0; }
+.dg-seccion h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; color: var(--suave); }
+.dg-seccion ul { margin: 0; padding: 0; list-style: none; }
+.dg-item { display: flex; gap: 10px; padding: 4px 0; line-height: 1.45; border-bottom: 1px solid color-mix(in srgb, var(--borde) 55%, transparent); }
+.dg-marca { flex: none; width: 1.4em; text-align: center; }
+.dg-texto { min-width: 0; overflow-wrap: anywhere; user-select: text; }
+.dg-item.correcto .dg-marca { color: #5fd38d; }
+.dg-item.aviso .dg-marca { color: var(--aviso); }
+.dg-item.falla .dg-marca, .dg-item.falla .dg-texto { color: #ff7b72; }
+.dg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dg-error { margin: 18px 4px; color: #ff7b72; }
+.dg-persistencia { padding-top: 6px; border-top: 1px solid var(--borde); }
+.dg-ayuda { margin: 0 0 8px; color: var(--suave); line-height: 1.45; }
+.dg-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.dg-etiqueta { display: inline-flex; align-items: center; gap: 6px; }
+.dg-paquete { width: 140px; }
+.dg-persistencia .aj-boton { height: 30px; padding: 0 12px; }
+.dg-salida { margin: 10px 0 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--borde); border-radius: 8px; font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; user-select: text; }
+.dg-salida.correcto { border-color: #5fd38d; }
+.dg-salida.aviso { border-color: var(--aviso); }
+.dg-salida.falla { border-color: #ff7b72; }

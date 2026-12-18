@@ -1,0 +1,1 @@
+Referencias conceptuales de interfaz. Reconstruir controles y textos con HTML/CSS/JS. El mapa y las cifras son ilustrativos, no datos reales. Los recortes no son componentes interactivos ni sprites transparentes.

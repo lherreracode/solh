@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "estela": {
+      "archivo": "ampliacion-efectos.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 1,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            36,
+            192,
+            414,
+            553
+          ],
+          "dimensiones_px": [
+            50,
+            48
+          ]
+        }
+      ]
+    },
+    "espuma": {
+      "archivo": "ampliacion-efectos.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 1,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            471,
+            286,
+            847,
+            470
+          ],
+          "dimensiones_px": [
+            50,
+            24
+          ]
+        }
+      ]
+    },
+    "burbujas": {
+      "archivo": "ampliacion-efectos.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 1,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            988,
+            209,
+            1155,
+            526
+          ],
+          "dimensiones_px": [
+            26,
+            50
+          ]
+        }
+      ]
+    },
+    "ondas": {
+      "archivo": "ampliacion-efectos.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 1,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            1313,
+            246,
+            1672,
+            491
+          ],
+          "dimensiones_px": [
+            50,
+            34
+          ]
+        }
+      ]
+    },
+    "restos": {
+      "archivo": "ampliacion-efectos.png",
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 1,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/efectos.png",
+          "recorte_xyxy": [
+            1756,
+            221,
+            2133,
+            501
+          ],
+          "dimensiones_px": [
+            50,
+            37
+          ]
+        }
+      ]
+    }
+  }
+}

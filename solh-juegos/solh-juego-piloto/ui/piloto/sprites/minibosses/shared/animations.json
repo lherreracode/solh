@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "fuente": "dibujo procedural de la etapa 13",
+  "generadoPor": "herramientas/generar-minijefes.mjs + pintar-minijefes.py",
+  "celda": 32,
+  "ancla": [
+    16,
+    16
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "body": {
+      "archivo": "body.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "turrets": {
+      "archivo": "turrets.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "engines": {
+      "archivo": "engines.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "components": {
+      "archivo": "components.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  }
+}

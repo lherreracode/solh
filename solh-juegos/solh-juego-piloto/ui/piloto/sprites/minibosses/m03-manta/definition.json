@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "id": "m03-manta",
+  "nombre": "Manta",
+  "nivel": 3,
+  "capitulo": "mar",
+  "tipo": "hidroavion",
+  "etapa13": true,
+  "tamano": {
+    "w": 62,
+    "h": 30
+  },
+  "aviso": 24,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje",
+      "dx": 0,
+      "dy": 0,
+      "w": 12,
+      "h": 16,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "body",
+      "ancla": [
+        6,
+        8
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 12,
+        "h": 16
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -22,
+      "dy": 2,
+      "w": 14,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "components",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -22,
+        "dy": 2,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 22,
+      "dy": 2,
+      "w": 14,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "components",
+      "ancla": [
+        7,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 22,
+        "dy": 2,
+        "w": 14,
+        "h": 10
+      }
+    },
+    {
+      "id": "motor1",
+      "nombre": "Motor 1",
+      "dx": -16,
+      "dy": 7,
+      "w": 8,
+      "h": 8,
+      "hp": 14,
+      "puntos": 900,
+      "sprite": "engines",
+      "ancla": [
+        4,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": -16,
+        "dy": 7,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "id": "motor2",
+      "nombre": "Motor 2",
+      "dx": -6,
+      "dy": 7,
+      "w": 8,
+      "h": 8,
+      "hp": 14,
+      "puntos": 900,
+      "sprite": "engines",
+      "ancla": [
+        4,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": -6,
+        "dy": 7,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "id": "motor3",
+      "nombre": "Motor 3",
+      "dx": 6,
+      "dy": 7,
+      "w": 8,
+      "h": 8,
+      "hp": 14,
+      "puntos": 900,
+      "sprite": "engines",
+      "ancla": [
+        4,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": 6,
+        "dy": 7,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "id": "motor4",
+      "nombre": "Motor 4",
+      "dx": 16,
+      "dy": 7,
+      "w": 8,
+      "h": 8,
+      "hp": 14,
+      "puntos": 900,
+      "sprite": "engines",
+      "ancla": [
+        4,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": 16,
+        "dy": 7,
+        "w": 8,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 56,
+      "movimiento": "seno",
+      "patrones": [
+        "abanico",
+        "alternado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 40,
+      "movimiento": "seno",
+      "patrones": [
+        "abanico",
+        "frontal",
+        "rafaga"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 8000,
+    "premio": "P",
+    "componentes": 900,
+    "rendimiento": true
+  },
+  "efectos": [
+    "humo",
+    "chispas"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 3",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

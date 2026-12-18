@@ -1,0 +1,33 @@
+[package]
+name = "solh-oficina"
+version = "1.4.17"
+edition = "2021"
+description = "Documentos y Hojas de SOLH: motor de ofimática (DOCX y XLSX sin pérdidas) y su servicio local, que usa el shell a través de solhd"
+
+# Biblioteca (el motor, que se prueba sin escritorio) y programa (el servicio que arranca solhd).
+[lib]
+name = "solh_oficina"
+path = "src/lib.rs"
+
+[[bin]]
+name = "solh-oficina"
+path = "src/main.rs"
+
+[dependencies]
+solh-complemento = { path = "../solh-complemento" }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+roxmltree = "0.21.2"
+serde_json = { version = "1", features = ["preserve_order"] }
+libc = "0.2"
+calamine = "0.39"
+cfb = "0.16"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

@@ -1,0 +1,58 @@
+{
+  "paquete": "solh-oficina-motor",
+  "version": "1.4.17",
+  "arquitectura": "amd64",
+  "seccion": "editors",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "solo_en_solh": true,
+  "descripcion": "Motor compartido de Documentos y Hojas para SOLH",
+  "depende": [
+    "solh-base (>= 1.4.15)",
+    "xvfb",
+    "xauth",
+    "poppler-utils",
+    "fonts-dejavu-core",
+    "hunspell-es"
+  ],
+  "reemplaza": [
+    "solh-oficina (<< 1.4.1)"
+  ],
+  "rompe": [
+    "solh-oficina (<< 1.4.1)"
+  ],
+  "cargo": {
+    "binario": "solh-oficina",
+    "destino": "usr/bin/solh-oficina"
+  },
+  "archivos": [
+    {
+      "origen": "manifiesto-motor.json",
+      "destino": "usr/share/solh/apps/oficina.json"
+    },
+    {
+      "origen": "ui/oficina/bloqueo-oficina.js",
+      "destino": "usr/share/solh/shell/apps/oficina/bloqueo-oficina.js"
+    },
+    {
+      "origen": "ui/oficina/borradores.js",
+      "destino": "usr/share/solh/shell/apps/oficina/borradores.js"
+    },
+    {
+      "origen": "ui/oficina/inicio-oficina.js",
+      "destino": "usr/share/solh/shell/apps/oficina/inicio-oficina.js"
+    },
+    {
+      "origen": "ui/oficina/oficina.css",
+      "destino": "usr/share/solh/shell/apps/oficina/oficina.css"
+    },
+    {
+      "origen": "ui/oficina/selector-archivos.js",
+      "destino": "usr/share/solh/shell/apps/oficina/selector-archivos.js"
+    },
+    {
+      "origen": "ui/oficina/vista-pdf.js",
+      "destino": "usr/share/solh/shell/apps/oficina/vista-pdf.js"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-12-01T11:00:57Z",
+  "version": "1.4.10",
+  "commit": "bad5a9b74921",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.local/share/solh-ia/modelos/unsloth--Llama-3.2-1B-Instruct/5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+    "descarga": {
+      "repo": "unsloth/Llama-3.2-1B-Instruct",
+      "revision": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+      "archivos": [
+        {
+          "ruta": "config.json",
+          "tamano": 894,
+          "git": "efa30582955bb5e3a626981b1b74c6ebb107c02c"
+        },
+        {
+          "ruta": "generation_config.json",
+          "tamano": 239,
+          "git": "d3af262e14cd9f678b04201e6a04ca36ba4ebb48"
+        },
+        {
+          "ruta": "model.safetensors",
+          "tamano": 2471645608,
+          "sha256": "1ff795ff6a07e6a68085d206fb84417da2f083f68391c2843cd2b8ac6df8538f",
+          "git": "5daf23edd80cedb879a4a18e6049a19b2417a3f7"
+        },
+        {
+          "ruta": "tokenizer.json",
+          "tamano": 17209920,
+          "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+          "git": "1c1d8d5c9024994f1d3b00f9662b8dd89ca13cf2"
+        },
+        {
+          "ruta": "tokenizer_config.json",
+          "tamano": 54669,
+          "git": "3dc1faa6025cdb195c0889dd8d3d13ca26af9225"
+        }
+      ],
+      "descargado": 1796122805
+    },
+    "capas": 16,
+    "hidden": 2048,
+    "vocab": 128256,
+    "bytes_pesos": 2471628800,
+    "carga_ms": 2128.89
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      293.13,
+      299.88,
+      305.75
+    ],
+    "mediana_ms": 299.88,
+    "tokens_s": 1707.34
+  },
+  "decode": {
+    "mediana_ms": 9.26,
+    "p10_ms": 9.12,
+    "p90_ms": 9.9,
+    "tokens_s": 107.98,
+    "grabar_mediana_ms": 1.57,
+    "bytes_por_token": 2471628800,
+    "gb_s_efectivos": 266.9
+  },
+  "perfil": null
+}

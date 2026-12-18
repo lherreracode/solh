@@ -1,0 +1,25 @@
+{
+  "id": "lh-classic",
+  "nombre": "LH-01 Classic",
+  "descripcion": "Caza de hélice amarillo y negro, ágil y equilibrado. El primero de la serie LH.",
+  "celda": 64,
+  "ancla": [
+    32,
+    32
+  ],
+  "hitbox": {
+    "w": 8,
+    "h": 8
+  },
+  "tamano": {
+    "w": 18,
+    "h": 22
+  },
+  "color": "#f2c400",
+  "motores": "helice",
+  "sonidos": [
+    "disparo",
+    "rizo"
+  ],
+  "estado": "habilitado"
+}

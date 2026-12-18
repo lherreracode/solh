@@ -1,0 +1,6 @@
+target/
+publicar.conf
+
+# Repositorios independientes de los editores.
+/solh-documentos/
+/solh-hojas/

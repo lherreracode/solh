@@ -1,0 +1,261 @@
+# LH PILOTO 2.0 — ETAPA 2: AVIONES ESCOLTA
+
+## 1. Objetivo
+
+Mejorar visual y funcionalmente los aviones escolta de LH Piloto, utilizando los nuevos recursos gráficos adjuntos y reutilizando el sistema de sprites y animaciones desarrollado durante la etapa 1.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar sobre la implementación existente, sin reconstruir el videojuego.
+
+Antes de comenzar, verificar que la etapa 1 esté correctamente integrada y que sus pruebas hayan sido aprobadas.
+
+## 2. Recursos gráficos
+
+Guardar la imagen original adjunta en:
+
+`ui/piloto/sprites/escorts/lh-escort-original.png`
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/escorts/
+      lh-escort-original.png
+      escort.png
+      propeller.png
+      destruction.png
+      muzzle-flash.png
+      animations.json
+      preview.png
+      README.md
+
+Procesar la imagen original utilizando la herramienta creada durante la etapa 1.
+
+Verificar:
+
+- Transparencia real.
+- Dimensiones.
+- Distribución de fotogramas.
+- Consistencia gráfica.
+- Puntos de anclaje.
+- Orientación.
+- Escala.
+
+No utilizar directamente la imagen original durante la partida si requiere procesamiento.
+
+## 3. Diseño visual
+
+Los aviones escolta deben mantener la misma estética gráfica que LH Classic.
+
+Características:
+
+- Pixel art arcade de 16 bits.
+- Vista superior.
+- Nariz orientada hacia arriba.
+- Fuselaje azul y blanco.
+- Detalles metálicos.
+- Pequeños detalles amarillos.
+- Hélice animada.
+- Cabina visible.
+- Tamaño inferior al avión principal.
+- Silueta fácilmente reconocible.
+- Sombras dinámicas generadas por el motor.
+
+Utilizar celdas de 32 × 32 píxeles como objetivo inicial, conservando las proporciones y dimensiones lógicas existentes.
+
+## 4. Animaciones
+
+Implementar:
+
+- Vuelo normal.
+- Inclinación izquierda.
+- Inclinación derecha.
+- Hélice en movimiento.
+- Disparo.
+- Aparición.
+- Impacto.
+- Destrucción.
+
+Reutilizar los componentes de animación implementados durante la etapa 1.
+
+Las animaciones no deben modificar las hitboxes ni la dirección real de los disparos.
+
+## 5. Comportamiento
+
+Conservar el comportamiento original:
+
+- El premio E proporciona dos aviones escolta.
+- Una escolta se posiciona a cada lado del avión principal.
+- Ambas acompañan al jugador.
+- Ambas disparan.
+- Cada escolta puede recibir un impacto antes de destruirse.
+- Las escoltas se pierden cuando muere el jugador.
+
+No modificar todavía la potencia de fuego, resistencia, frecuencia de disparo ni reglas de obtención.
+
+## 6. Movimiento de formación
+
+Mejorar visualmente el movimiento de las escoltas.
+
+Implementar:
+
+- Entrada progresiva desde la parte inferior de la pantalla.
+- Incorporación suave a la formación.
+- Seguimiento visual interpolado del jugador.
+- Inclinación durante movimientos laterales.
+- Pequeñas oscilaciones visuales.
+- Reposicionamiento después del rizo.
+- Transiciones fluidas.
+
+La interpolación visual no debe introducir diferencias entre la posición lógica, la hitbox y el sprite que perjudiquen la jugabilidad.
+
+Evitar que las escoltas salgan incorrectamente de los límites del escenario.
+
+## 7. Formaciones futuras
+
+Preparar la arquitectura para admitir posteriormente:
+
+- Formación lateral.
+- Formación triangular.
+- Formación defensiva.
+- Formación ofensiva.
+- Formación concentrada.
+- Formación abierta.
+
+Durante esta etapa mantener activa únicamente la formación lateral original.
+
+No incorporar todavía nuevas habilidades ni ventajas competitivas.
+
+## 8. Efectos visuales
+
+Agregar:
+
+- Destellos de disparo.
+- Hélices animadas.
+- Sombras dinámicas.
+- Reflejos de cabina.
+- Destello al recibir un impacto.
+- Explosión individual.
+- Fragmentos.
+- Humo.
+- Estelas suaves.
+
+Reutilizar los sistemas existentes de partículas y explosiones siempre que sea posible.
+
+No generar efectos que dificulten la identificación de proyectiles enemigos.
+
+## 9. Sistema de entidades
+
+Preparar una estructura reutilizable para las escoltas.
+
+Cada entidad deberá poder gestionar:
+
+- Identificador.
+- Posición lógica.
+- Posición visual.
+- Posición dentro de la formación.
+- Estado.
+- Animación.
+- Hitbox.
+- Resistencia.
+- Armamento.
+- Temporizador de disparo.
+- Referencia al jugador.
+- Estado de destrucción.
+
+Evitar duplicar código entre la escolta izquierda y la derecha.
+
+Mantener la separación entre simulación y renderizado.
+
+## 10. Compatibilidad
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas.
+- Motor propio.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Los 20 niveles.
+- Los cuatro jefes.
+- Los premios existentes.
+- El sistema de puntuación.
+- Los récords.
+- La integración con SOLH.
+- El empaquetado Debian.
+
+Mantener una alternativa gráfica procedural si falla la carga de los nuevos recursos.
+
+## 11. Procesamiento de imágenes
+
+Si la imagen adjunta requiere ajustes:
+
+1. Conservar el archivo original.
+2. Identificar cada fotograma.
+3. Eliminar cualquier fondo no transparente.
+4. Recortar y normalizar los sprites.
+5. Mantener las proporciones.
+6. Centrar los fotogramas.
+7. Crear spritesheets regulares.
+8. Generar animations.json.
+9. Verificar visualmente las animaciones.
+10. Documentar los recursos que necesiten regenerarse.
+
+No asumir que la cuadrícula generada es exacta.
+
+No duplicar las hélices si ya están incorporadas a los sprites.
+
+No utilizar recursos deformados o con restos visibles de fondo.
+
+## 12. Pruebas obligatorias
+
+Verificar:
+
+- Recogida del premio E.
+- Aparición de ambas escoltas.
+- Posicionamiento correcto.
+- Seguimiento en ocho direcciones.
+- Movimiento cerca de los bordes.
+- Disparos sincronizados.
+- Colisiones.
+- Destrucción independiente.
+- Pérdida de escoltas al morir.
+- Comportamiento durante el rizo.
+- Pausa y reanudación.
+- Reaparición del jugador.
+- Transición entre niveles.
+- Rendimiento.
+- Ausencia de fugas de memoria.
+
+Ejecutar las pruebas de regresión de la etapa 1 y las pruebas existentes de la campaña completa.
+
+## 13. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Las dos escoltas utilicen los nuevos recursos gráficos.
+- Sus animaciones sean fluidas.
+- Su estética sea coherente con LH Classic.
+- Las colisiones mantengan el comportamiento original.
+- Los disparos estén correctamente alineados.
+- La formación funcione correctamente.
+- No existan regresiones en la campaña.
+- El juego continúe funcionando offline.
+- Se mantenga la integración con SOLH.
+
+## 14. Instrucción final
+
+Implementar exclusivamente la etapa 2.
+
+No comenzar todavía el rediseño de enemigos, bombarderos, escenarios ni jefes.
+
+Actualizar PROGRESS.md, documentar las modificaciones y registrar los resultados reales de las pruebas.
+
+Generar capturas comparativas de las escoltas anteriores y las nuevas.
+
+Informar cualquier problema gráfico o técnico pendiente.
+
+Esperar la aprobación antes de comenzar la etapa 3.
+
+No publicar el paquete en producción sin autorización.

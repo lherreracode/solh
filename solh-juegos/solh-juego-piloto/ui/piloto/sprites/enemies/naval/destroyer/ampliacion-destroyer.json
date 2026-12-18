@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "impactoBabor": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 0,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            107,
+            33,
+            256,
+            331
+          ],
+          "dimensiones_px": [
+            43,
+            86
+          ]
+        }
+      ]
+    },
+    "impactoEstribor": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 1,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            468,
+            33,
+            618,
+            331
+          ],
+          "dimensiones_px": [
+            43,
+            86
+          ]
+        }
+      ]
+    },
+    "impactoCentro": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            831,
+            33,
+            980,
+            331
+          ],
+          "dimensiones_px": [
+            43,
+            86
+          ]
+        }
+      ]
+    },
+    "critico": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 3,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            1193,
+            33,
+            1342,
+            331
+          ],
+          "dimensiones_px": [
+            43,
+            86
+          ]
+        }
+      ]
+    },
+    "propulsion": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 4,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 9,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            107,
+            395,
+            256,
+            694
+          ],
+          "dimensiones_px": [
+            43,
+            86
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            468,
+            399,
+            618,
+            694
+          ],
+          "dimensiones_px": [
+            43,
+            85
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            831,
+            407,
+            980,
+            694
+          ],
+          "dimensiones_px": [
+            43,
+            83
+          ]
+        }
+      ]
+    },
+    "hundimiento": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 5,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 24,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            1193,
+            435,
+            1342,
+            672
+          ],
+          "dimensiones_px": [
+            43,
+            68
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            109,
+            818,
+            253,
+            1025
+          ],
+          "dimensiones_px": [
+            41,
+            60
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            485,
+            859,
+            600,
+            1022
+          ],
+          "dimensiones_px": [
+            33,
+            47
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            861,
+            895,
+            950,
+            1016
+          ],
+          "dimensiones_px": [
+            26,
+            35
+          ]
+        }
+      ]
+    },
+    "derecha": {
+      "archivo": "ampliacion-destroyer.png",
+      "fila": 6,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/destroyer.png",
+          "recorte_xyxy": [
+            1177,
+            761,
+            1352,
+            1054
+          ],
+          "dimensiones_px": [
+            50,
+            84
+          ]
+        }
+      ]
+    }
+  }
+}

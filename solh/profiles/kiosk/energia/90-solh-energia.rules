@@ -1,0 +1,5 @@
+# SOLH: perfil de energía según la fuente. Sin cargador, `power-saver` (baja la frecuencia y el EPP de la CPU Intel/AMD); enchufado, `balanced`.
+# Solo actúa al enchufar o desenchufar (y al arrancar): el perfil que se elija a mano después se respeta hasta el próximo cambio.
+# systemd-run evita bloquear a udev si power-profiles-daemon aún no arrancó.
+SUBSYSTEM=="power_supply", ACTION=="add|change", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="/usr/bin/systemd-run --no-block --quiet /usr/bin/powerprofilesctl set power-saver"
+SUBSYSTEM=="power_supply", ACTION=="add|change", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="/usr/bin/systemd-run --no-block --quiet /usr/bin/powerprofilesctl set balanced"

@@ -1,0 +1,55 @@
+[package]
+name = "solhd"
+version = "0.1.0"
+edition = "2021"
+description = "Servicio local de SOLH: sirve el shell y expone datos del sistema y archivos por HTTP en loopback."
+
+# Casi todo es la biblioteca estándar. Las bases de datos usan los drivers oficiales (mismas versiones que codelh);
+# `serde_json` lee la configuración y las peticiones con datos.
+[dependencies]
+native-tls = "0.2.18"
+rusqlite = { version = "0.42.0", features = ["bundled"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+libc = "0.2"
+getrandom = "0.4"
+# Ya estaba en Cargo.lock (por russh): HMAC y SHA-256 de Equipos enlazados.
+ring = "0.17.14"
+base64 = "0.23"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = { version = "0.4.46", default-features = false }
+flate2 = "1.1.11"
+roxmltree = "0.21.2"
+bzip2-rs = "0.1.2"
+lzma-rust2 = "0.25.0"
+zbus = "6.3.0"
+suppaftp = { version = "13.0.0", features = ["native-tls"] }
+russh-sftp = "3.0.1"
+tokio = { version = "1.54.1", features = ["rt", "io-util", "time", "net"] }
+russh = { version = "0.65.2", default-features = false, features = ["ring", "flate2", "rsa"] }
+solh-comun = { version = "0.1.0", path = "../comun" }
+solh-base = { path = "../../solh-base", features = ["secretos"] }
+solh-wayland = { version = "0.1.0", path = "../wayland" }
+
+[dev-dependencies]
+# Solo en las pruebas: ningún hilo sin entorno inyectado ve la carpeta personal real ni la sesión gráfica (ver `solh_base::entorno`).
+solh-base = { path = "../../solh-base", features = ["aislar-pruebas"] }
+
+# `panic` se deja en el valor por omisión (unwind) a propósito: `responder_sin_caer` (main.rs) atrapa el pánico de un manejador con `catch_unwind` para que una petición mala
+# no tumbe el servicio ni a las demás conexiones. Con `panic = "abort"` eso dejaría de funcionar.
+# Perfil de desarrollo (cargo check/build/test sin --release, rust-analyzer): solo líneas en la depuración y sin caché incremental. Cada binario de pruebas
+# pasa de ~250 MB a bastante menos y no se acumulan copias en target/debug; los backtraces siguen mostrando archivo y línea.
+[profile.dev]
+debug = "line-tables-only"
+incremental = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# Medido: subir `opt-level` a 2 en flate2, miniz_oxide, bzip2-rs y lzma-rust2 acelera la descompresión menos de un 3 % (con LTO, `s` ya rinde igual), así que no se hace.
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

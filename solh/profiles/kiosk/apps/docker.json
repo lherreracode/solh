@@ -1,0 +1,11 @@
+{
+  "id": "docker",
+  "nombre": "Docker",
+  "icono": "docker",
+  "color": ["#2f9cf2", "#1565b8"],
+  "version": "1.1.0",
+  "modulo": "apps/docker/docker.js",
+  "css": ["apps/docker/docker.css"],
+  "servicio": { "ejecutable": "/usr/lib/solh/solh-docker" },
+  "precarga": "/api/docker/exposiciones/inicio"
+}

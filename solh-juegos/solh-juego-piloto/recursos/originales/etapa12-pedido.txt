@@ -1,0 +1,779 @@
+# LH PILOTO 2.0 — ETAPA 12: ESCENARIOS NOCTURNOS
+
+## 1. Objetivo
+
+Rediseñar completamente los escenarios correspondientes a los niveles 16 a 20 de LH Piloto.
+
+Crear cinco entornos nocturnos visualmente diferenciados, con iluminación dinámica, tormentas, lluvia, relámpagos, reflejos, profundidad y desplazamiento vertical continuo.
+
+El último capítulo debe transmitir una sensación de progresión hacia una gran batalla final.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar exclusivamente sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 11.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Compatibilidad con las etapas anteriores.
+
+No modificar los escenarios marítimos, selváticos ni desérticos ya implementados.
+
+## 3. Recursos gráficos
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/scenarios/
+      night/
+        originals/
+          level-16.png
+          level-17.png
+          level-18.png
+          level-19.png
+          level-20.png
+        shared/
+          water.png
+          waves.png
+          foam.png
+          clouds.png
+          rain.png
+          lightning.png
+          reflections.png
+          lights.png
+          buildings.png
+          hangars.png
+          radar.png
+          platforms.png
+          decorations.png
+        level-16/
+          background.png
+          terrain.json
+          decorations.json
+          scenario.json
+        level-17/
+        level-18/
+        level-19/
+        level-20/
+        animations.json
+        README.md
+
+Cada nivel deberá disponer de sus propios archivos de configuración.
+
+Conservar las imágenes originales sin modificaciones.
+
+Generar los recursos procesados por separado.
+
+## 4. Dirección artística
+
+Utilizar pixel art arcade de 16 bits de alta calidad.
+
+Características:
+
+- Vista superior cenital.
+- Tonalidades azul oscuro, negro, violeta y gris.
+- Iluminación ambiental fría.
+- Reflejos lunares.
+- Luces artificiales cálidas.
+- Luces de advertencia rojas.
+- Contrastes definidos.
+- Agua detallada.
+- Infraestructura militar ficticia.
+- Efectos atmosféricos.
+- Sensación cinematográfica.
+- Profundidad visual.
+
+Evitar:
+
+- Horizontes visibles.
+- Perspectiva frontal.
+- Textos incorporados.
+- Interfaces dibujadas.
+- Aviones incorporados al fondo.
+- Enemigos activos incorporados permanentemente.
+- Oscuridad excesiva.
+- Destellos que dificulten la jugabilidad.
+
+El jugador, los enemigos y los proyectiles deben distinguirse claramente en todo momento.
+
+## 5. Resolución
+
+Mantener las coordenadas lógicas de 240 × 320.
+
+Preparar segmentos gráficos de referencia:
+
+- 480 × 640.
+- 480 × 1280.
+- 480 × 2560.
+
+Utilizar tiles reutilizables de 32 × 32, 64 × 64 y 128 × 128 cuando corresponda.
+
+Adaptar las imágenes originales conservando sus proporciones.
+
+No deformar estructuras ni elementos naturales.
+
+Desactivar el suavizado de imágenes cuando corresponda.
+
+## 6. Nivel 16 — Mar nocturno
+
+Crear un escenario oceánico durante la noche.
+
+Elementos:
+
+- Océano azul oscuro.
+- Reflejos lunares sobre el agua.
+- Olas suaves.
+- Espuma.
+- Islas rocosas.
+- Faros.
+- Pequeños puertos.
+- Luces de navegación.
+- Nubes dispersas.
+- Instalaciones costeras iluminadas.
+
+Progresión visual:
+
+1. Entrada al océano nocturno.
+2. Mar abierto.
+3. Islas y faros.
+4. Instalaciones costeras.
+5. Formación progresiva de nubes.
+
+Mantener una excelente visibilidad de los proyectiles.
+
+No incorporar una luna ni un horizonte dentro de la perspectiva cenital.
+
+## 7. Nivel 17 — Tormenta
+
+Crear un escenario de tormenta marítima.
+
+Elementos:
+
+- Mar agitado.
+- Olas grandes.
+- Espuma abundante.
+- Lluvia.
+- Nubes oscuras.
+- Rocas.
+- Plataformas marítimas.
+- Instalaciones costeras.
+- Luces de emergencia.
+- Neblina ligera.
+
+Implementar estados ambientales:
+
+- Lluvia ligera.
+- Lluvia moderada.
+- Tormenta intensa.
+- Disminución progresiva.
+
+La tormenta será inicialmente visual.
+
+No modificar las trayectorias, velocidad, controles ni colisiones del jugador.
+
+## 8. Nivel 18 — Rayos
+
+Crear un escenario de tormenta eléctrica.
+
+Elementos:
+
+- Océano oscuro.
+- Islas rocosas.
+- Instalaciones eléctricas.
+- Torres.
+- Antenas.
+- Plataformas metálicas.
+- Reflejos violetas y azules.
+- Relámpagos.
+- Lluvia.
+- Luces intermitentes.
+
+Implementar un sistema de relámpagos reutilizable.
+
+Los relámpagos deberán ser exclusivamente decorativos durante esta etapa.
+
+No introducir daño eléctrico ni obstáculos nuevos sin autorización.
+
+Evitar destellos intensos repetitivos.
+
+Incorporar una alternativa visual de intensidad reducida.
+
+## 9. Nivel 19 — Último frente
+
+Crear un escenario industrial y militar nocturno.
+
+Elementos:
+
+- Grandes hangares.
+- Pistas de aterrizaje.
+- Depósitos.
+- Edificios industriales.
+- Torres de vigilancia.
+- Radares.
+- Antenas.
+- Caminos iluminados.
+- Puentes.
+- Plataformas.
+- Reflectores.
+- Luces de advertencia.
+- Muros defensivos.
+
+Progresión visual:
+
+1. Instalaciones periféricas.
+2. Complejo industrial.
+3. Base aérea.
+4. Zona defensiva.
+5. Acceso a la fortaleza final.
+
+Transmitir una sensación de aproximación al último enfrentamiento.
+
+No incorporar enemigos activos dentro del fondo.
+
+## 10. Nivel 20 — La gran escuadra
+
+Crear el escenario más espectacular de toda la campaña.
+
+Diseñar una gran fortaleza marítima ficticia durante la noche.
+
+Elementos:
+
+- Plataformas blindadas.
+- Estructuras metálicas.
+- Pistas de aterrizaje.
+- Hangares gigantes.
+- Instalaciones industriales.
+- Torres de comunicación.
+- Radares.
+- Canales marítimos.
+- Puentes reforzados.
+- Luces de emergencia.
+- Reflectores.
+- Luces azules y rojas.
+- Área final de combate.
+
+Progresión visual:
+
+1. Aproximación marítima.
+2. Instalaciones defensivas exteriores.
+3. Plataformas militares.
+4. Complejo central.
+5. Arena del jefe final.
+
+El escenario deberá transmitir una escala considerablemente superior a los niveles anteriores.
+
+No incorporar el jefe final dentro del fondo.
+
+No modificar todavía su diseño, estadísticas ni comportamiento.
+
+## 11. Motor de escenarios
+
+Reutilizar el motor desarrollado durante las etapas 9, 10 y 11.
+
+Cada escenario deberá admitir:
+
+- Identificador.
+- Nombre.
+- Capítulo.
+- Segmentos gráficos.
+- Paleta.
+- Velocidad de desplazamiento.
+- Capas.
+- Máscaras de terreno.
+- Decoraciones.
+- Animaciones.
+- Iluminación.
+- Clima.
+- Puntos de aparición.
+- Eventos ambientales.
+- Transiciones.
+- Configuración de rendimiento.
+- Semilla determinista.
+
+No duplicar el motor para los escenarios nocturnos.
+
+## 12. Sistema de iluminación dinámica
+
+Crear o ampliar un gestor centralizado de fuentes de luz.
+
+Cada fuente deberá admitir:
+
+- Posición.
+- Radio.
+- Color.
+- Intensidad.
+- Opacidad.
+- Duración.
+- Animación.
+- Dirección.
+- Capa.
+- Modo de mezcla.
+- Estado.
+
+Preparar fuentes de iluminación:
+
+- Faros.
+- Luces de edificios.
+- Reflectores.
+- Luces de pistas.
+- Luces de emergencia.
+- Luces de navegación.
+- Explosiones.
+- Proyectiles energéticos.
+- Relámpagos.
+
+Utilizar texturas luminosas precalculadas cuando sea conveniente.
+
+Evitar crear gradientes complejos en cada fotograma.
+
+Restaurar correctamente el estado del contexto Canvas después de cada efecto.
+
+## 13. Reflectores
+
+Implementar reflectores ambientales animados.
+
+Permitir:
+
+- Rotación.
+- Oscilación.
+- Ángulo configurable.
+- Alcance visual.
+- Intensidad.
+- Color.
+- Transparencia.
+- Velocidad de movimiento.
+
+Los reflectores serán decorativos.
+
+No introducir sistemas de detección del jugador ni modificar la inteligencia artificial de los enemigos.
+
+## 14. Sistema de lluvia
+
+Crear un sistema eficiente de partículas de lluvia.
+
+Cada configuración deberá admitir:
+
+- Intensidad.
+- Dirección.
+- Velocidad.
+- Longitud.
+- Opacidad.
+- Densidad.
+- Variación ambiental.
+- Presupuesto máximo de partículas.
+
+Utilizar object pooling.
+
+Permitir diferentes capas de lluvia para simular profundidad.
+
+No permitir que la lluvia oculte proyectiles peligrosos.
+
+## 15. Sistema de relámpagos
+
+Implementar:
+
+- Destellos ambientales.
+- Iluminación localizada.
+- Ramificaciones visuales.
+- Reflejos sobre el agua.
+- Transiciones suaves.
+- Sonidos opcionales de tormenta.
+
+Separar la frecuencia visual de la simulación de combate.
+
+Evitar secuencias rápidas de destellos.
+
+Incorporar un modo sin relámpagos intensos.
+
+Los efectos eléctricos no deberán generar daño.
+
+## 16. Agua nocturna
+
+Ampliar el sistema de agua existente.
+
+Preparar:
+
+- Agua nocturna tranquila.
+- Agua con oleaje.
+- Agua durante tormentas.
+- Reflejos lunares.
+- Reflejos artificiales.
+- Espuma.
+- Ondas.
+- Salpicaduras.
+- Estelas de embarcaciones.
+
+Los reflejos deberán desplazarse de forma coherente con las fuentes luminosas y el escenario.
+
+No alterar las máscaras de terreno ni las trayectorias de las entidades.
+
+## 17. Capas de renderizado
+
+Utilizar como referencia:
+
+1. Terreno base.
+2. Agua y texturas.
+3. Estructuras.
+4. Decoraciones.
+5. Sombras.
+6. Enemigos terrestres y marítimos.
+7. Aeronaves.
+8. Iluminación ambiental.
+9. Reflectores.
+10. Nubes.
+11. Lluvia.
+12. Explosiones y partículas.
+13. Proyectiles peligrosos.
+14. Indicadores críticos.
+15. Interfaz.
+
+Adaptar el orden al motor existente.
+
+Los proyectiles, premios y advertencias deberán conservar su visibilidad incluso durante tormentas intensas.
+
+## 18. Máscaras de terreno
+
+Reutilizar las superficies de las etapas anteriores.
+
+Preparar:
+
+- Agua navegable.
+- Tierra.
+- Costa.
+- Caminos.
+- Puentes.
+- Muelles.
+- Plataformas.
+- Pistas.
+- Instalaciones.
+- Zonas restringidas.
+
+Validar los puntos de aparición y desplazamiento de enemigos.
+
+No permitir embarcaciones sobre tierra ni vehículos terrestres sobre agua.
+
+No modificar las reglas originales de sobrevuelo del jugador.
+
+## 19. Decoraciones reutilizables
+
+Preparar recursos independientes para:
+
+- Faros.
+- Torres.
+- Radares.
+- Antenas.
+- Reflectores.
+- Hangares.
+- Edificios industriales.
+- Puentes.
+- Plataformas.
+- Contenedores.
+- Luces.
+- Nubes.
+- Rocas.
+- Boyas.
+- Instalaciones eléctricas.
+
+Cada decoración deberá admitir posición, escala, rotación, capa, animación y fuente de luz opcional.
+
+Las decoraciones no deberán poseer hitboxes salvo definición explícita.
+
+## 20. Integración con enemigos
+
+Reutilizar los enemigos desarrollados durante las etapas anteriores.
+
+Preparar posiciones compatibles para:
+
+- Cazas.
+- Cazas pesados.
+- Bombarderos.
+- Tanques.
+- Lanzamisiles.
+- Torretas.
+- Submarinos.
+- Destructores.
+- Corbetas.
+- Cruceros.
+- Baterías antiaéreas.
+
+Conservar las oleadas originales como referencia.
+
+No modificar arbitrariamente las estadísticas de combate.
+
+Los enemigos deberán continuar siendo entidades independientes del escenario.
+
+## 21. Integración con efectos visuales
+
+Reutilizar el motor de la etapa 7.
+
+Incorporar:
+
+- Reflejos de explosiones.
+- Humo iluminado.
+- Chispas eléctricas.
+- Salpicaduras.
+- Espuma.
+- Ondas expansivas.
+- Iluminación temporal.
+- Fragmentos.
+- Destellos energéticos.
+
+Las explosiones deberán destacar sobre los fondos oscuros sin impedir la identificación de proyectiles.
+
+## 22. Desplazamiento vertical
+
+Mantener el desplazamiento continuo.
+
+Evitar:
+
+- Saltos entre segmentos.
+- Líneas visibles de unión.
+- Repeticiones evidentes.
+- Espacios vacíos.
+- Cambios bruscos de iluminación.
+- Desalineación de estructuras.
+- Interrupciones de animaciones ambientales.
+
+Crear segmentos de transición cuando sea necesario.
+
+Los elementos fijos deberán desplazarse junto con el mundo.
+
+## 23. Transiciones entre niveles
+
+Preparar transiciones coherentes:
+
+- Desierto hacia mar nocturno.
+- Mar nocturno hacia tormenta.
+- Tormenta hacia actividad eléctrica.
+- Tormenta eléctrica hacia complejo industrial.
+- Complejo industrial hacia fortaleza final.
+
+Mantener las reglas originales de finalización de nivel.
+
+No consumir tiempo de power-ups durante transiciones pausadas.
+
+Conservar la secuencia original de finalización de campaña.
+
+## 24. Accesibilidad
+
+Implementar opciones para:
+
+- Reducir destellos.
+- Desactivar relámpagos intensos.
+- Reducir partículas de lluvia.
+- Reducir movimiento ambiental.
+- Aumentar contraste de proyectiles.
+- Aumentar visibilidad de premios.
+- Desactivar vibraciones de cámara.
+- Ajustar iluminación ambiental.
+
+Las opciones de accesibilidad no deberán modificar la dificultad lógica ni el resultado de la simulación.
+
+## 25. Perfiles gráficos
+
+### Bajo
+
+- Lluvia reducida.
+- Iluminación estática.
+- Sin reflejos dinámicos.
+- Sin relámpagos intensos.
+
+### Medio
+
+- Lluvia moderada.
+- Iluminación localizada.
+- Reflejos simplificados.
+- Nubes animadas.
+
+### Alto
+
+- Lluvia detallada.
+- Reflectores animados.
+- Iluminación dinámica.
+- Reflejos sobre agua.
+- Tormentas completas.
+
+### Ultra
+
+- Múltiples capas atmosféricas.
+- Iluminación avanzada.
+- Mayor cantidad de partículas.
+- Reflejos ampliados.
+- Efectos ambientales cinematográficos.
+
+Respetar siempre las opciones de accesibilidad, independientemente del perfil seleccionado.
+
+## 26. Procesamiento de imágenes
+
+Inspeccionar los recursos originales.
+
+Verificar:
+
+- Dimensiones.
+- Orientación.
+- Perspectiva.
+- Proporciones.
+- Calidad gráfica.
+- Paleta.
+- Contraste.
+- Continuidad de bordes.
+- Presencia de elementos incompatibles.
+- Coherencia entre niveles.
+
+Los fondos completos deberán ser opacos.
+
+Los recursos independientes deberán utilizar transparencia real.
+
+Generar segmentos procesados y máscaras de terreno.
+
+No asumir que las imágenes originales son perfectamente repetibles.
+
+Documentar cualquier recurso faltante.
+
+## 27. Rendimiento
+
+Implementar o reutilizar:
+
+- Caché de texturas.
+- Precarga de segmentos.
+- Object pooling.
+- Renderizado de regiones visibles.
+- Presupuestos de partículas.
+- Texturas de iluminación precalculadas.
+- Eliminación de elementos fuera de pantalla.
+- Perfiles gráficos.
+
+Mantener 60 FPS como objetivo.
+
+Realizar pruebas especialmente durante:
+
+- Tormentas intensas.
+- Explosiones múltiples.
+- Combates con numerosos proyectiles.
+- Iluminación simultánea.
+- Enfrentamiento contra el jefe final.
+
+No eliminar entidades de combate para compensar efectos visuales costosos.
+
+## 28. Determinismo
+
+Separar la aleatoriedad ambiental de la simulación.
+
+Los cambios gráficos no deberán modificar:
+
+- Aparición de enemigos.
+- Trayectorias.
+- Disparos.
+- Colisiones.
+- Premios.
+- Puntuación.
+- Resultado de la partida.
+
+Verificar mediante pruebas automatizadas con semillas idénticas.
+
+## 29. Laboratorio de escenarios
+
+Ampliar la herramienta de desarrollo existente.
+
+Permitir:
+
+- Seleccionar niveles 16 a 20.
+- Ajustar iluminación.
+- Activar y desactivar capas.
+- Modificar intensidad de lluvia.
+- Probar relámpagos.
+- Probar reflectores.
+- Inspeccionar máscaras.
+- Visualizar fuentes de luz.
+- Probar transiciones.
+- Medir rendimiento.
+- Avanzar fotograma por fotograma.
+
+Mantener esta herramienta fuera de la interfaz normal de producción.
+
+## 30. Pruebas obligatorias
+
+Verificar:
+
+- Los cinco escenarios nocturnos.
+- Continuidad del desplazamiento.
+- Agua nocturna.
+- Lluvia.
+- Tormentas.
+- Relámpagos.
+- Reflectores.
+- Iluminación dinámica.
+- Máscaras de terreno.
+- Aparición de enemigos.
+- Visibilidad de proyectiles.
+- Visibilidad de premios.
+- Perfiles gráficos.
+- Accesibilidad.
+- Transiciones.
+- Pausa y reanudación.
+- Combate contra el cuarto jefe.
+- Finalización de campaña.
+- Determinismo.
+- Rendimiento.
+- Ausencia de fugas de memoria.
+
+Ejecutar pruebas visuales manuales de los cinco escenarios.
+
+Ejecutar nuevamente las pruebas de regresión de los 20 niveles.
+
+Registrar los resultados reales.
+
+## 31. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los cinco escenarios nocturnos tengan una identidad gráfica propia.
+- Los cuatro capítulos tengan escenarios diferenciados.
+- El motor de escenarios sea reutilizable.
+- El desplazamiento vertical sea continuo.
+- Las tormentas funcionen correctamente.
+- La iluminación dinámica sea configurable.
+- Los proyectiles permanezcan visibles.
+- Las opciones de accesibilidad funcionen.
+- El jefe final continúe siendo funcional.
+- Los 20 niveles continúen siendo jugables.
+- No existan regresiones.
+- Se mantenga la integración con SOLH.
+- Los recursos pendientes estén documentados.
+
+## 32. Instrucción final
+
+Implementar exclusivamente la etapa 12.
+
+No comenzar todavía la etapa 13 correspondiente a minijefes.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas individuales de los cinco niveles y demostraciones del desplazamiento vertical.
+
+Informar cualquier recurso gráfico pendiente.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

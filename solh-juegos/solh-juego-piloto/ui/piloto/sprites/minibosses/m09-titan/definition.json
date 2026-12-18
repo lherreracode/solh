@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "id": "m09-titan",
+  "nombre": "Titán",
+  "nivel": 11,
+  "capitulo": "desierto",
+  "tipo": "tanque",
+  "etapa13": true,
+  "tamano": {
+    "w": 68,
+    "h": 36
+  },
+  "aviso": 30,
+  "movimiento": "linea",
+  "anclas": {
+    "nariz": [
+      0,
+      17
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "chasis",
+      "nombre": "Chasis",
+      "dx": 0,
+      "dy": 0,
+      "w": 20,
+      "h": 22,
+      "hp": 36,
+      "puntos": 2200,
+      "sprite": "body",
+      "ancla": [
+        10,
+        11
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "pesado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 20,
+        "h": 22
+      }
+    },
+    {
+      "id": "orugaIzq",
+      "nombre": "Oruga izquierda",
+      "dx": -24,
+      "dy": 0,
+      "w": 10,
+      "h": 28,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "components",
+      "ancla": [
+        5,
+        14
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": -24,
+        "dy": 0,
+        "w": 10,
+        "h": 28
+      }
+    },
+    {
+      "id": "orugaDer",
+      "nombre": "Oruga derecha",
+      "dx": 24,
+      "dy": 0,
+      "w": 10,
+      "h": 28,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "components",
+      "ancla": [
+        5,
+        14
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 24,
+        "dy": 0,
+        "w": 10,
+        "h": 28
+      }
+    },
+    {
+      "id": "canonIzq",
+      "nombre": "Cañón izquierdo",
+      "dx": -10,
+      "dy": 10,
+      "w": 10,
+      "h": 12,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "doble",
+      "hitbox": {
+        "dx": -10,
+        "dy": 10,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "canonDer",
+      "nombre": "Cañón derecho",
+      "dx": 10,
+      "dy": 10,
+      "w": 10,
+      "h": 12,
+      "hp": 24,
+      "puntos": 1600,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "doble",
+      "hitbox": {
+        "dx": 10,
+        "dy": 10,
+        "w": 10,
+        "h": 12
+      }
+    },
+    {
+      "id": "blindaje",
+      "nombre": "Blindaje lateral",
+      "dx": 0,
+      "dy": -10,
+      "w": 22,
+      "h": 8,
+      "hp": 26,
+      "puntos": 1600,
+      "sprite": "body",
+      "ancla": [
+        11,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": -10,
+        "w": 22,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 64,
+      "movimiento": "linea",
+      "patrones": [
+        "pesado",
+        "doble"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 44,
+      "movimiento": "linea",
+      "patrones": [
+        "cruzado",
+        "doble",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 11000,
+    "premio": "V",
+    "componentes": 1600,
+    "rendimiento": true
+  },
+  "efectos": [
+    "polvo",
+    "chispas",
+    "blindajeDanado"
+  ],
+  "sonidos": [
+    "presentacion",
+    "cañon",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 11",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

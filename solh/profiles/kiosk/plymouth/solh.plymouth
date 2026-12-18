@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SOLH
+Description=Arranque de SOLH
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/solh
+ScriptFile=/usr/share/plymouth/themes/solh/solh.script

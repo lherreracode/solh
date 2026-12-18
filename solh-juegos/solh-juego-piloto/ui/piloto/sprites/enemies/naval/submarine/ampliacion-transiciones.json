@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "preparando": {
+      "archivo": "ampliacion-transiciones.png",
+      "fila": 0,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 23,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            176,
+            102,
+            334,
+            404
+          ],
+          "dimensiones_px": [
+            26,
+            49
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            689,
+            79,
+            849,
+            404
+          ],
+          "dimensiones_px": [
+            26,
+            53
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            1204,
+            35,
+            1363,
+            404
+          ],
+          "dimensiones_px": [
+            26,
+            60
+          ]
+        }
+      ]
+    },
+    "preparandoInmersion": {
+      "archivo": "ampliacion-transiciones.png",
+      "fila": 1,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 8,
+      "ciclo": false,
+      "origen": [
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            176,
+            595,
+            334,
+            919
+          ],
+          "dimensiones_px": [
+            26,
+            53
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            688,
+            619,
+            849,
+            919
+          ],
+          "dimensiones_px": [
+            26,
+            49
+          ]
+        },
+        {
+          "fuente": "recursos/originales/maritimos/ampliacion/transiciones.png",
+          "recorte_xyxy": [
+            1204,
+            628,
+            1363,
+            921
+          ],
+          "dimensiones_px": [
+            26,
+            48
+          ]
+        }
+      ]
+    }
+  }
+}

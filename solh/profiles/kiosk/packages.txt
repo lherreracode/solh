@@ -1,0 +1,86 @@
+# Base mínima de SOLH (el kernel se elige según arquitectura). Sin Python: todo el sistema propio es Rust (solhd y solh-sesion).
+initramfs-tools
+zstd
+systemd-sysv
+systemd-resolved
+dbus
+iproute2
+sudo
+curl
+udisks2
+# Discos (formatear pendrives) ya no viene con la imagen: es el paquete solh-discos del repositorio de SOLH, que se instala desde la Tienda y trae sus herramientas
+# (dosfstools, exfatprogs, ntfs-3g). Aquí solo queda udisks2, que usa Archivos para montar y expulsar unidades.
+e2fsprogs
+xdg-utils
+libssl3t64
+# Hora: zonas horarias y sincronización automática (NTP)
+tzdata
+systemd-timesyncd
+locales
+# Pantalla de arranque
+plymouth
+plymouth-label
+# Audio y energía de la sesión gráfica
+pipewire-alsa
+pipewire-pulse
+wireplumber
+pulseaudio-utils
+power-profiles-daemon
+# Control térmico de Intel: evita el calentamiento (y los ventiladores) que gasta batería; sin soporte en el equipo termina solo.
+thermald
+polkitd
+# Notificaciones y portapapeles los atiende solhd (D-Bus y Wayland directos). libnotify-bin aporta notify-send para scripts y pruebas.
+libnotify-bin
+# Herramientas de portapapeles para los programas de terminal (los agentes de IA, mc): opencode pega y copia con wl-copy en Wayland;
+# xclip cubre Xwayland cuando algún programa X11 habla con el portapapeles. Sin alguna de las dos, copiar en opencode no sale de la app.
+wl-clipboard
+xclip
+
+# Pantalla: Wayland con labwc. El escritorio, el Navegador y las vistas web los muestra el visor (solh-visor, sobre CEF);
+# no hay otro navegador en la imagen. Pantallas, capturas, ventanas, portapapeles, inactividad y el bloqueo de sesión (ext-session-lock + PAM) los maneja solhd/solh-sesion
+# directamente por protocolos Wayland (sin wlr-randr, grim, swaylock ni swayidle). Xwayland queda para los programas que solo hablan X11.
+labwc
+xwayland
+network-manager
+wpasupplicant
+wireless-regdb
+libpam-systemd
+dbus-user-session
+libgl1-mesa-dri
+# Swap comprimido en memoria (zram): evita los cuelgues con la RAM llena sin escribir nada al disco ni al pendrive. Se configura en build-debian.sh.
+systemd-zram-generator
+fonts-dejavu-core
+# El motor web es solh-cef, que build-debian.sh instala junto con solh-base (no está en los repositorios de Debian).
+# gstreamer1.0-libav (decodificadores H.264/AAC) y los plugins base y good (mp4, mp3, id3) los usa solhd para extraer el audio de un vídeo. Los portales XDG
+# permiten compartir la pantalla en las llamadas. xdg-utils: xdg-open y la asociación de http/https con el Navegador SOLH.
+gstreamer1.0-libav
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+slurp
+bubblewrap
+# gst-launch-1.0: el Reproductor convierte vídeos a mp3 con él (solhd, acción «convertir-mp3»); pesa menos de 1 MB.
+gstreamer1.0-tools
+# yt-dlp: el Reproductor descarga el vídeo de YouTube que se está viendo (solhd, acción «descargar-youtube»); trae Python como dependencia. Sale de trixie-backports
+# (fijado en /etc/apt/preferences.d/solh-yt-dlp por scripts/build-debian.sh): el de trixie ya no anda con YouTube. Resuelve los desafíos de YouTube con el Node de SOLH.
+yt-dlp
+xdg-utils
+
+
+# Detección y aceleración de GPU (AMD y NVIDIA, p. ej. una RTX 3070). pciutils: lspci. Mesa trae el controlador libre de AMD (radeonsi/RADV) y de NVIDIA (nouveau/NVK);
+# libdrm-amdgpu1 y los códecs por hardware (VA-API/VDPAU) completan la aceleración. El firmware va en packages-usb.txt; el driver propietario de NVIDIA lo instala
+# `solh-sesion` solo si detecta la placa (drivers.rs), así que aquí no se incluye.
+pciutils
+libdrm-amdgpu1
+mesa-vulkan-drivers
+mesa-va-drivers
+# Decodificación de video por hardware en Intel (Broadwell o más nuevo): menos CPU y batería al ver video.
+intel-media-va-driver
+mesa-vdpau-drivers
+vainfo
+
+# Herramientas de terminal: Midnight Commander (mc) y SSH (cliente y servidor). El servidor viene apagado (se activa en Ajustes → Bloqueo) y entra con la contraseña del usuario solh («admin» por omisión: cámbiala con SOLH_PASSWORD o passwd); root no puede entrar.
+mc
+openssh-client
+openssh-server

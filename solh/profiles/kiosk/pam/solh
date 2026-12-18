@@ -1,0 +1,4 @@
+# Servicio PAM de SOLH: lo usan la pantalla de acceso del arranque y el bloqueo de sesión (`solh-sesion acceso` y `solh-sesion bloquear`), tanto en X11 como en Wayland.
+# Valida la contraseña de la cuenta (la misma que pide `sudo`) para la pantalla de acceso y el bloqueo de sesión.
+@include common-auth
+@include common-account

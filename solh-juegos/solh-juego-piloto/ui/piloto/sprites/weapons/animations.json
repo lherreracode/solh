@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "nota": "No hay lámina de armas: todos los proyectiles son procedurales (dibujoProyectiles.js) y se generan una sola vez al crear el pintor. Este archivo describe esas animaciones para reemplazarlas cuando llegue la lámina.",
+  "escalaMejorado": 2,
+  "proyectiles": {
+    "ametralladora": {
+      "nombre": "Bala de ametralladora",
+      "propietario": "aliado",
+      "forma": "trazadora",
+      "color": "amarillo",
+      "celda": 8,
+      "caja": {
+        "w": 3,
+        "h": 6
+      },
+      "origen": "procedural",
+      "cuadros": 1,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "canon": {
+      "nombre": "Obús de cañón",
+      "propietario": "aliado",
+      "forma": "obus",
+      "color": "dorado",
+      "celda": 16,
+      "caja": {
+        "w": 5,
+        "h": 7
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "chispas",
+      "haz": null,
+      "crece": null
+    },
+    "plasma": {
+      "nombre": "Plasma",
+      "propietario": "aliado",
+      "forma": "plasma",
+      "color": "celeste",
+      "celda": 16,
+      "caja": {
+        "w": 4,
+        "h": 6
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "corta",
+      "haz": null,
+      "crece": null
+    },
+    "laser": {
+      "nombre": "Láser concentrado",
+      "propietario": "aliado",
+      "forma": "haz",
+      "color": "verde",
+      "celda": 16,
+      "caja": {
+        "w": 5,
+        "h": 0
+      },
+      "origen": "procedural",
+      "cuadros": "al vuelo",
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": {
+        "ancho": 5,
+        "carga": 14,
+        "activo": 48,
+        "toque": 5
+      },
+      "crece": null
+    },
+    "misil": {
+      "nombre": "Misil guiado",
+      "propietario": "aliado",
+      "forma": "misil",
+      "color": "blanco",
+      "celda": "32x64",
+      "caja": {
+        "w": 3,
+        "h": 5
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "humo",
+      "haz": null,
+      "crece": null
+    },
+    "pulso": {
+      "nombre": "Pulso",
+      "propietario": "aliado",
+      "forma": "anillo",
+      "color": "violetaAliado",
+      "celda": 32,
+      "caja": {
+        "w": 4,
+        "h": 4
+      },
+      "origen": "procedural",
+      "cuadros": "al vuelo",
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": {
+        "de": 4,
+        "a": 12,
+        "en": 30
+      }
+    },
+    "super": {
+      "nombre": "Onda dorada LH",
+      "propietario": "aliado",
+      "forma": "onda",
+      "color": "dorado",
+      "celda": 64,
+      "caja": {
+        "w": 12,
+        "h": 6
+      },
+      "origen": "procedural",
+      "cuadros": "al vuelo",
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": {
+        "de": 12,
+        "a": 150,
+        "en": 60
+      }
+    },
+    "circular": {
+      "nombre": "Bala circular",
+      "propietario": "enemigo",
+      "forma": "bola",
+      "color": "magenta",
+      "celda": 8,
+      "caja": {
+        "w": 3,
+        "h": 3
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": false,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "rapida": {
+      "nombre": "Bala rápida",
+      "propietario": "enemigo",
+      "forma": "dardo",
+      "color": "rojo",
+      "celda": 8,
+      "caja": {
+        "w": 2,
+        "h": 4
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "pesada": {
+      "nombre": "Proyectil pesado",
+      "propietario": "enemigo",
+      "forma": "bolaGrande",
+      "color": "naranja",
+      "celda": 16,
+      "caja": {
+        "w": 6,
+        "h": 6
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": false,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "energia": {
+      "nombre": "Proyectil energético",
+      "propietario": "enemigo",
+      "forma": "rombo",
+      "color": "violeta",
+      "celda": 16,
+      "caja": {
+        "w": 4,
+        "h": 4
+      },
+      "origen": "procedural",
+      "cuadros": 4,
+      "pasosPorCuadro": 4,
+      "gira": false,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "misilEnemigo": {
+      "nombre": "Misil",
+      "propietario": "enemigo",
+      "forma": "misil",
+      "color": "naranja",
+      "celda": "32x64",
+      "caja": {
+        "w": 3,
+        "h": 3
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "humo",
+      "haz": null,
+      "crece": null
+    },
+    "perseguidor": {
+      "nombre": "Misil perseguidor",
+      "propietario": "enemigo",
+      "forma": "misil",
+      "color": "rojo",
+      "celda": "32x64",
+      "caja": {
+        "w": 3,
+        "h": 4
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "humo",
+      "haz": null,
+      "crece": null
+    },
+    "cohete": {
+      "nombre": "Cohete",
+      "propietario": "enemigo",
+      "forma": "cohete",
+      "color": "naranja",
+      "celda": "32x64",
+      "caja": {
+        "w": 3,
+        "h": 5
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": "humo",
+      "haz": null,
+      "crece": null
+    },
+    "mina": {
+      "nombre": "Mina flotante",
+      "propietario": "enemigo",
+      "forma": "mina",
+      "color": "rojo",
+      "celda": 16,
+      "caja": {
+        "w": 6,
+        "h": 6
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": 16,
+      "gira": false,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    },
+    "laserEnemigo": {
+      "nombre": "Láser",
+      "propietario": "enemigo",
+      "forma": "haz",
+      "color": "magenta",
+      "celda": 16,
+      "caja": {
+        "w": 5,
+        "h": 0
+      },
+      "origen": "procedural",
+      "cuadros": "al vuelo",
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": {
+        "ancho": 5,
+        "carga": 45,
+        "activo": 40,
+        "toque": 1
+      },
+      "crece": null
+    },
+    "onda": {
+      "nombre": "Onda energética",
+      "propietario": "enemigo",
+      "forma": "onda",
+      "color": "violeta",
+      "celda": 64,
+      "caja": {
+        "w": 4,
+        "h": 3
+      },
+      "origen": "procedural",
+      "cuadros": "al vuelo",
+      "pasosPorCuadro": 4,
+      "gira": true,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": {
+        "de": 4,
+        "a": 26,
+        "en": 120
+      }
+    },
+    "fragmentada": {
+      "nombre": "Proyectil fragmentado",
+      "propietario": "enemigo",
+      "forma": "bolaGrande",
+      "color": "magenta",
+      "celda": 16,
+      "caja": {
+        "w": 5,
+        "h": 5
+      },
+      "origen": "procedural",
+      "cuadros": 2,
+      "pasosPorCuadro": "8 → 2 antes de partirse",
+      "gira": false,
+      "ancla": "centro",
+      "estela": null,
+      "haz": null,
+      "crece": null
+    }
+  }
+}

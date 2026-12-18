@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa1-lh-classic.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa1.json",
+  "celda": 64,
+  "escalaDesdeFuente": 0.3008,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true,
+      "nota": "el 4.º cuadro tiene un defecto de la imagen generada (garabato verde sobre el LH del ala derecha): no se usa"
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true,
+      "nota": "un solo ángulo (giro ~35°): se usa para la inclinación pronunciada"
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true,
+      "nota": "un solo ángulo (giro ~35°): se usa para la inclinación pronunciada"
+    },
+    "ascenso": {
+      "fila": 3,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "descenso": {
+      "fila": 4,
+      "cuadros": 4,
+      "usar": [],
+      "nota": "no se usa: en los 4 cuadros el avión está dado vuelta (nariz y hélice hacia abajo); al bajar se usa el vuelo normal"
+    },
+    "rizo": {
+      "fila": 5,
+      "cuadros": 8,
+      "usar": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ciclo": false,
+      "nota": "se reparte a lo largo de la duración del rizo (72 pasos)"
+    },
+    "dano": {
+      "fila": 6,
+      "cuadros": 4,
+      "usar": [
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": false,
+      "nota": "comienzo de la caída al ser derribado (no hay reglas de daño nuevas)"
+    },
+    "destruccion": {
+      "fila": 7,
+      "cuadros": 8,
+      "usar": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": false
+    },
+    "disparo": {
+      "archivo": "estados-extra.png",
+      "inicio": 0,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "habilidad": {
+      "archivo": "estados-extra.png",
+      "inicio": 4,
+      "cuadros": 4,
+      "usar": [],
+      "pasosPorCuadro": 4,
+      "ciclo": false,
+      "nota": "Classic no tiene habilidad jugable; estos cuadros quedan como referencia."
+    },
+    "reaparicion": {
+      "archivo": "estados-extra.png",
+      "inicio": 8,
+      "cuadros": 4,
+      "usar": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    }
+  },
+  "helice": {
+    "archivo": "propeller.png",
+    "celda": 32,
+    "cuadros": 6
+  },
+  "notas": [
+    "La hélice viene dibujada dentro de cada cuadro del avión (2 palas, borrosa); la hoja de hélice (3 palas) no coincide y se exporta para usos futuros.",
+    "Inclinación leve: no hay cuadros; el motor rota el cuadro normal hasta 14°."
+  ]
+}

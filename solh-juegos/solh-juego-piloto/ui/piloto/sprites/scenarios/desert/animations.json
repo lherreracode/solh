@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "generadoPor": "herramientas/etapa11.js",
+  "celda": 64,
+  "animaciones": {
+    "sand": {
+      "ciclo": 180,
+      "desplazamiento": [
+        0.26,
+        0.06
+      ]
+    },
+    "dunes": {
+      "ciclo": 240,
+      "desplazamiento": [
+        0.38,
+        -0.1
+      ]
+    },
+    "dust": {
+      "ciclo": 48,
+      "vaiven": false
+    },
+    "storm": {
+      "ciclo": 36,
+      "desplazamiento": [
+        1.4,
+        0
+      ],
+      "estados": [
+        "tranquilo",
+        "viento",
+        "moderada",
+        "intensa",
+        "disminucion"
+      ]
+    },
+    "palms": {
+      "ciclo": 132,
+      "vaiven": true
+    },
+    "oasis": {
+      "ciclo": 96,
+      "reflejo": true
+    },
+    "light": {
+      "ciclo": 96,
+      "intermitente": true
+    }
+  },
+  "transiciones": {
+    "10": {
+      "siguiente": null,
+      "estilo": "jefe",
+      "duracion": 90
+    },
+    "11": {
+      "siguiente": 12,
+      "estilo": "oasis",
+      "duracion": 90
+    },
+    "12": {
+      "siguiente": 13,
+      "estilo": "canones",
+      "duracion": 90
+    },
+    "13": {
+      "siguiente": 14,
+      "estilo": "tormenta",
+      "duracion": 90
+    },
+    "14": {
+      "siguiente": 15,
+      "estilo": "fortaleza",
+      "duracion": 90
+    },
+    "15": {
+      "siguiente": null,
+      "estilo": "jefe",
+      "duracion": 90
+    }
+  }
+}

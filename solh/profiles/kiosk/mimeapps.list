@@ -1,0 +1,14 @@
+# Asociaciones de SOLH para enlaces web y archivos locales.
+[Default Applications]
+x-scheme-handler/http=ar.com.solh.Navegador.desktop
+x-scheme-handler/https=ar.com.solh.Navegador.desktop
+text/html=ar.com.solh.ArchivoLocal.desktop
+application/xhtml+xml=ar.com.solh.ArchivoLocal.desktop
+application/pdf=ar.com.solh.ArchivoLocal.desktop
+
+[Added Associations]
+x-scheme-handler/http=ar.com.solh.Navegador.desktop;
+x-scheme-handler/https=ar.com.solh.Navegador.desktop;
+text/html=ar.com.solh.ArchivoLocal.desktop;
+application/xhtml+xml=ar.com.solh.ArchivoLocal.desktop;
+application/pdf=ar.com.solh.ArchivoLocal.desktop;

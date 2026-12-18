@@ -1,0 +1,35 @@
+/* IA LH: pestañas Modelos, Rendimiento y Diagnóstico. El chat está en el Editor (ia/chat.css). */
+.ia { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.ia-titulo { align-self: center; margin-right: 14px; font-weight: 600; }
+.ia-resumen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 20px; border-bottom: 1px solid var(--borde); font-size: 13px; }
+.ia-resumen .aj-sub { flex: 1; }
+.ia-principal { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.ia-pestanas { display: flex; gap: 2px; padding: 6px 10px 0; border-bottom: 1px solid var(--borde); background: var(--barra); }
+.ia-pestana { padding: 6px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--suave); cursor: pointer; }
+.ia-pestana[aria-selected="true"] { border-bottom-color: var(--acento); color: var(--texto); }
+.ia-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+.ia-panel[hidden] { display: none; }
+.ia-panel h2 { margin: 12px 0 6px; font-size: 16px; }
+.ia-panel h2:first-child { margin-top: 0; }
+.ia-panel .error { color: var(--peligro); }
+
+/* Modelos */
+.ia-lista { display: flex; flex-direction: column; gap: 8px; }
+.ia-modelo { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; }
+.ia-modelo-datos { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.ia-acciones { display: flex; gap: 6px; }
+.ia-estado { font-size: 12px; color: var(--suave); }
+.ia-estado.ok { color: var(--ok); }
+.ia-estado.aviso { color: var(--aviso); }
+.ia-progreso { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ia-progreso progress { width: 200px; }
+.ia-otro { display: flex; gap: 8px; }
+.ia-otro .aj-campo:first-child { flex: 1; }
+.ia-revision { width: 160px; }
+.ia-examen { margin-top: 10px; }
+.ia-examen:empty { display: none; }
+
+/* Rendimiento */
+.ia-metricas { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.ia-metricas dt { color: var(--suave); }
+.ia-metricas dd { margin: 0; }

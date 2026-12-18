@@ -1,0 +1,13 @@
+# Docker sin root (rootless) para el usuario de la sesión. Este socket es la dirección de DOCKER_HOST ($XDG_RUNTIME_DIR/docker.sock): no gasta memoria
+# hasta que algo lo usa (la app Docker, la CLI, la Terminal). La primera conexión arranca el proxy, que arranca el motor (docker-rootless.service).
+# El motor corre con los permisos del usuario, dentro de un espacio de nombres propio: ser «root» en un contenedor no es ser root en el equipo.
+[Unit]
+Description=Socket de Docker sin root (rootless) de SOLH
+
+[Socket]
+ListenStream=%t/docker.sock
+SocketMode=0600
+Service=docker-rootless-proxy.service
+
+[Install]
+WantedBy=sockets.target

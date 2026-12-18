@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Visor de archivos web de SOLH
+Exec=/usr/local/bin/solh-visor --archivo-local %f
+Icon=web-browser
+Terminal=false
+NoDisplay=true
+MimeType=text/html;application/xhtml+xml;application/pdf;

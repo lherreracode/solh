@@ -1,0 +1,1410 @@
+{
+    "toolping": {
+        "group": "En vivo",
+        "title": "Ping",
+        "tool": "ping"
+    },
+    "tooltrace": {
+        "group": "En vivo",
+        "title": "Traceroute",
+        "tool": "traceroute"
+    },
+    "tooltraffic": {
+        "group": "En vivo",
+        "title": "Tráfico",
+        "tool": "traffic"
+    },
+    "toolresource": {
+        "group": "En vivo",
+        "title": "CPU / Memoria",
+        "tool": "resource"
+    },
+    "toolsystem": {
+        "group": "En vivo",
+        "title": "Acciones",
+        "tool": "sysaction"
+    },
+    "resource": {
+        "group": "System",
+        "title": "Resources",
+        "path": "/system/resource",
+        "cols": [
+            "uptime",
+            "version",
+            "board-name",
+            "cpu",
+            "cpu-load",
+            "free-memory",
+            "total-memory",
+            "free-hdd-space",
+            "total-hdd-space",
+            "architecture-name"
+        ]
+    },
+    "identity": {
+        "group": "System",
+        "title": "Identity",
+        "path": "/system/identity",
+        "cols": [
+            "name"
+        ],
+        "edit": true,
+        "fields": {
+            "name": [
+                "text"
+            ]
+        }
+    },
+    "clock": {
+        "group": "System",
+        "title": "Clock",
+        "path": "/system/clock",
+        "cols": [
+            "time",
+            "date",
+            "time-zone-name"
+        ]
+    },
+    "routerboard": {
+        "group": "System",
+        "title": "RouterBOARD",
+        "path": "/system/routerboard",
+        "cols": [
+            "model",
+            "serial-number",
+            "firmware-type",
+            "current-firmware",
+            "upgrade-firmware"
+        ]
+    },
+    "packages": {
+        "group": "System",
+        "title": "Packages",
+        "path": "/system/package",
+        "cols": [
+            "name",
+            "version",
+            "build-time",
+            "disabled"
+        ]
+    },
+    "users": {
+        "group": "System",
+        "title": "Users",
+        "path": "/user",
+        "cols": [
+            "name",
+            "group",
+            "address",
+            "last-logged-in"
+        ],
+        "toggle": true
+    },
+    "groups": {
+        "group": "System",
+        "title": "Groups",
+        "path": "/user/group",
+        "cols": [
+            "name",
+            "policy"
+        ]
+    },
+    "interfaces": {
+        "group": "Interfaces",
+        "title": "Interface List",
+        "path": "/interface",
+        "cols": [
+            "name",
+            "type",
+            "mtu",
+            "mac-address",
+            "running",
+            "disabled",
+            "rx-byte",
+            "tx-byte"
+        ],
+        "edit": true,
+        "toggle": true
+    },
+    "ethernet": {
+        "group": "Interfaces",
+        "title": "Ethernet",
+        "path": "/interface/ethernet",
+        "cols": [
+            "name",
+            "mac-address",
+            "speed",
+            "full-duplex",
+            "auto-negotiation",
+            "disabled"
+        ],
+        "edit": true,
+        "toggle": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "mtu": [
+                "num"
+            ],
+            "arp": [
+                "enum",
+                [
+                    "enabled",
+                    "disabled",
+                    "proxy-arp",
+                    "reply-only"
+                ]
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "bridge": {
+        "group": "Interfaces",
+        "title": "Bridge",
+        "path": "/interface/bridge",
+        "cols": [
+            "name",
+            "mtu",
+            "mac-address",
+            "protocol-mode",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "bridgeport": {
+        "group": "Interfaces",
+        "title": "Bridge Ports",
+        "path": "/interface/bridge/port",
+        "cols": [
+            "interface",
+            "bridge",
+            "pvid",
+            "horizon",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "vlan": {
+        "group": "Interfaces",
+        "title": "VLAN",
+        "path": "/interface/vlan",
+        "cols": [
+            "name",
+            "vlan-id",
+            "interface",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "vlan-id": [
+                "num"
+            ],
+            "interface": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "wireless": {
+        "group": "Interfaces",
+        "title": "Wireless",
+        "path": "/interface/wireless",
+        "cols": [
+            "name",
+            "mode",
+            "ssid",
+            "band",
+            "frequency",
+            "disabled"
+        ],
+        "edit": true,
+        "toggle": true
+    },
+    "addresses": {
+        "group": "IP",
+        "title": "Addresses",
+        "path": "/ip/address",
+        "cols": [
+            "address",
+            "network",
+            "interface",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "address": [
+                "text"
+            ],
+            "network": [
+                "text"
+            ],
+            "interface": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "routes": {
+        "group": "IP",
+        "title": "Routes",
+        "path": "/ip/route",
+        "cols": [
+            "dst-address",
+            "gateway",
+            "distance",
+            "active",
+            "static",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "dst-address": [
+                "text"
+            ],
+            "gateway": [
+                "text"
+            ],
+            "distance": [
+                "num"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "pool": {
+        "group": "IP",
+        "title": "Pool",
+        "path": "/ip/pool",
+        "cols": [
+            "name",
+            "ranges",
+            "next-pool"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "ranges": [
+                "text"
+            ],
+            "next-pool": [
+                "text"
+            ]
+        }
+    },
+    "dns": {
+        "group": "IP",
+        "title": "DNS",
+        "path": "/ip/dns",
+        "cols": [
+            "servers",
+            "dynamic-servers",
+            "allow-remote-requests",
+            "cache-size",
+            "cache-used"
+        ],
+        "edit": true
+    },
+    "dhcpserver": {
+        "group": "IP",
+        "title": "DHCP Server",
+        "path": "/ip/dhcp-server",
+        "cols": [
+            "name",
+            "interface",
+            "lease-time",
+            "address-pool",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "interface": [
+                "text"
+            ],
+            "address-pool": [
+                "text"
+            ],
+            "lease-time": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "dhcplease": {
+        "group": "IP",
+        "title": "DHCP Leases",
+        "path": "/ip/dhcp-server/lease",
+        "cols": [
+            "address",
+            "mac-address",
+            "host-name",
+            "server",
+            "status",
+            "expires-after"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "address": [
+                "text"
+            ],
+            "mac-address": [
+                "text"
+            ],
+            "server": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "dhcpclient": {
+        "group": "IP",
+        "title": "DHCP Client",
+        "path": "/ip/dhcp-client",
+        "cols": [
+            "interface",
+            "status",
+            "address",
+            "gateway",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "services": {
+        "group": "IP",
+        "title": "Services",
+        "path": "/ip/service",
+        "cols": [
+            "name",
+            "port",
+            "address",
+            "disabled"
+        ],
+        "edit": true,
+        "toggle": true,
+        "fields": {
+            "port": [
+                "num"
+            ],
+            "address": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "connection": {
+        "group": "IP",
+        "title": "Connections",
+        "path": "/ip/firewall/connection",
+        "cols": [
+            "protocol",
+            "src-address",
+            "dst-address",
+            "tcp-state",
+            "timeout"
+        ]
+    },
+    "neighbors": {
+        "group": "IP",
+        "title": "Neighbors",
+        "path": "/ip/neighbor",
+        "cols": [
+            "interface",
+            "address",
+            "mac-address",
+            "identity",
+            "platform",
+            "board",
+            "version"
+        ]
+    },
+    "arp": {
+        "group": "IP",
+        "title": "ARP",
+        "path": "/ip/arp",
+        "cols": [
+            "address",
+            "mac-address",
+            "interface",
+            "published",
+            "dynamic"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true
+    },
+    "fwfilter": {
+        "group": "Firewall",
+        "title": "Filter Rules",
+        "path": "/ip/firewall/filter",
+        "cols": [
+            "chain",
+            "action",
+            "src-address",
+            "dst-address",
+            "protocol",
+            "dst-port",
+            "in-interface",
+            "out-interface",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "chain": [
+                "enum",
+                [
+                    "forward",
+                    "input",
+                    "output"
+                ]
+            ],
+            "action": [
+                "enum",
+                [
+                    "accept",
+                    "drop",
+                    "reject",
+                    "log",
+                    "jump",
+                    "return",
+                    "passthrough",
+                    "fasttrack-connection",
+                    "add-src-to-address-list",
+                    "add-dst-to-address-list",
+                    "tarpit"
+                ]
+            ],
+            "protocol": [
+                "enum",
+                [
+                    "",
+                    "tcp",
+                    "udp",
+                    "icmp",
+                    "gre",
+                    "ipsec-esp",
+                    "ipsec-ah",
+                    "ospf",
+                    "vrrp",
+                    "all"
+                ]
+            ],
+            "src-address": [
+                "text"
+            ],
+            "dst-address": [
+                "text"
+            ],
+            "src-port": [
+                "text"
+            ],
+            "dst-port": [
+                "text"
+            ],
+            "in-interface": [
+                "text"
+            ],
+            "out-interface": [
+                "text"
+            ],
+            "connection-state": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "log": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "fwnat": {
+        "group": "Firewall",
+        "title": "NAT",
+        "path": "/ip/firewall/nat",
+        "cols": [
+            "chain",
+            "action",
+            "src-address",
+            "dst-address",
+            "protocol",
+            "dst-port",
+            "to-addresses",
+            "to-ports",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "chain": [
+                "enum",
+                [
+                    "srcnat",
+                    "dstnat"
+                ]
+            ],
+            "action": [
+                "enum",
+                [
+                    "accept",
+                    "masquerade",
+                    "src-nat",
+                    "dst-nat",
+                    "redirect",
+                    "netmap",
+                    "same",
+                    "drop",
+                    "jump",
+                    "return",
+                    "log"
+                ]
+            ],
+            "protocol": [
+                "enum",
+                [
+                    "",
+                    "tcp",
+                    "udp",
+                    "icmp",
+                    "gre",
+                    "ipsec-esp",
+                    "ipsec-ah",
+                    "ospf",
+                    "vrrp",
+                    "all"
+                ]
+            ],
+            "src-address": [
+                "text"
+            ],
+            "dst-address": [
+                "text"
+            ],
+            "dst-port": [
+                "text"
+            ],
+            "to-addresses": [
+                "text"
+            ],
+            "to-ports": [
+                "text"
+            ],
+            "in-interface": [
+                "text"
+            ],
+            "out-interface": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "fwmangle": {
+        "group": "Firewall",
+        "title": "Mangle",
+        "path": "/ip/firewall/mangle",
+        "cols": [
+            "chain",
+            "action",
+            "new-packet-mark",
+            "new-connection-mark",
+            "src-address",
+            "dst-address",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "chain": [
+                "enum",
+                [
+                    "prerouting",
+                    "postrouting",
+                    "input",
+                    "output",
+                    "forward"
+                ]
+            ],
+            "action": [
+                "enum",
+                [
+                    "mark-connection",
+                    "mark-packet",
+                    "mark-routing",
+                    "accept",
+                    "change-mss",
+                    "change-ttl",
+                    "jump",
+                    "return",
+                    "log",
+                    "passthrough"
+                ]
+            ],
+            "protocol": [
+                "enum",
+                [
+                    "",
+                    "tcp",
+                    "udp",
+                    "icmp",
+                    "gre",
+                    "ipsec-esp",
+                    "ipsec-ah",
+                    "ospf",
+                    "vrrp",
+                    "all"
+                ]
+            ],
+            "passthrough": [
+                "bool"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "fwaddrlist": {
+        "group": "Firewall",
+        "title": "Address Lists",
+        "path": "/ip/firewall/address-list",
+        "cols": [
+            "list",
+            "address",
+            "timeout",
+            "dynamic",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "list": [
+                "text"
+            ],
+            "address": [
+                "text"
+            ],
+            "timeout": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "pppactive": {
+        "group": "PPP",
+        "title": "Active",
+        "path": "/ppp/active",
+        "cols": [
+            "name",
+            "service",
+            "caller-id",
+            "address",
+            "uptime"
+        ]
+    },
+    "pppsecret": {
+        "group": "PPP",
+        "title": "Secrets",
+        "path": "/ppp/secret",
+        "cols": [
+            "name",
+            "service",
+            "profile",
+            "remote-address",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "pppprofile": {
+        "group": "PPP",
+        "title": "Profiles",
+        "path": "/ppp/profile",
+        "cols": [
+            "name",
+            "local-address",
+            "remote-address",
+            "rate-limit"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true
+    },
+    "queuesimple": {
+        "group": "Queues",
+        "title": "Simple Queues",
+        "path": "/queue/simple",
+        "cols": [
+            "name",
+            "target",
+            "max-limit",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "target": [
+                "text"
+            ],
+            "max-limit": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "snmp": {
+        "group": "Tools",
+        "title": "SNMP",
+        "path": "/snmp",
+        "cols": [
+            "enabled",
+            "contact",
+            "location",
+            "trap-community"
+        ],
+        "edit": true
+    },
+    "ntpclient": {
+        "group": "Tools",
+        "title": "NTP Client",
+        "path": "/system/ntp/client",
+        "cols": [
+            "enabled",
+            "server-dns-names",
+            "primary-ntp",
+            "status"
+        ],
+        "edit": true
+    },
+    "scheduler": {
+        "group": "Tools",
+        "title": "Scheduler",
+        "path": "/system/scheduler",
+        "cols": [
+            "name",
+            "start-time",
+            "interval",
+            "next-run",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "scripts": {
+        "group": "Tools",
+        "title": "Scripts",
+        "path": "/system/script",
+        "cols": [
+            "name",
+            "owner",
+            "run-count",
+            "last-started"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true
+    },
+    "health": {
+        "group": "System",
+        "title": "Health",
+        "path": "/system/health",
+        "cols": [
+            "voltage",
+            "temperature",
+            "state",
+            "active-fan"
+        ]
+    },
+    "history": {
+        "group": "System",
+        "title": "History",
+        "path": "/system/history",
+        "cols": [
+            "action",
+            "by",
+            "policy"
+        ]
+    },
+    "logging": {
+        "group": "System",
+        "title": "Logging",
+        "path": "/system/logging",
+        "cols": [
+            "topics",
+            "action",
+            "prefix",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "topics": [
+                "text"
+            ],
+            "action": [
+                "enum",
+                [
+                    "memory",
+                    "disk",
+                    "echo",
+                    "remote"
+                ]
+            ],
+            "prefix": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "files": {
+        "group": "System",
+        "title": "Files",
+        "path": "/file",
+        "cols": [
+            "name",
+            "type",
+            "size",
+            "creation-time"
+        ],
+        "remove": true
+    },
+    "cloud": {
+        "group": "IP",
+        "title": "Cloud",
+        "path": "/ip/cloud",
+        "cols": [
+            "ddns-enabled",
+            "public-address",
+            "dns-name",
+            "status",
+            "update-time"
+        ],
+        "edit": true,
+        "fields": {
+            "ddns-enabled": [
+                "bool"
+            ],
+            "update-time": [
+                "bool"
+            ]
+        }
+    },
+    "dnsstatic": {
+        "group": "IP",
+        "title": "DNS Static",
+        "path": "/ip/dns/static",
+        "cols": [
+            "name",
+            "address",
+            "cname",
+            "ttl",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "address": [
+                "text"
+            ],
+            "cname": [
+                "text"
+            ],
+            "ttl": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "fwraw": {
+        "group": "Firewall",
+        "title": "Raw",
+        "path": "/ip/firewall/raw",
+        "cols": [
+            "chain",
+            "action",
+            "src-address",
+            "dst-address",
+            "protocol",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "chain": [
+                "enum",
+                [
+                    "prerouting",
+                    "output"
+                ]
+            ],
+            "action": [
+                "enum",
+                [
+                    "accept",
+                    "drop",
+                    "notrack",
+                    "jump",
+                    "return",
+                    "log",
+                    "passthrough"
+                ]
+            ],
+            "protocol": [
+                "enum",
+                [
+                    "",
+                    "tcp",
+                    "udp",
+                    "icmp",
+                    "gre",
+                    "ipsec-esp",
+                    "ipsec-ah",
+                    "ospf",
+                    "vrrp",
+                    "all"
+                ]
+            ],
+            "src-address": [
+                "text"
+            ],
+            "dst-address": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "fwsvcport": {
+        "group": "Firewall",
+        "title": "Service Ports",
+        "path": "/ip/firewall/service-port",
+        "cols": [
+            "name",
+            "ports",
+            "disabled"
+        ],
+        "toggle": true
+    },
+    "ipsettings": {
+        "group": "IP",
+        "title": "Settings",
+        "path": "/ip/settings",
+        "cols": [
+            "ip-forward",
+            "send-redirects",
+            "rp-filter",
+            "tcp-syncookies"
+        ],
+        "edit": true,
+        "fields": {
+            "ip-forward": [
+                "bool"
+            ],
+            "send-redirects": [
+                "bool"
+            ],
+            "tcp-syncookies": [
+                "bool"
+            ],
+            "rp-filter": [
+                "enum",
+                [
+                    "no",
+                    "loose",
+                    "strict"
+                ]
+            ]
+        }
+    },
+    "upnp": {
+        "group": "IP",
+        "title": "UPnP",
+        "path": "/ip/upnp",
+        "cols": [
+            "enabled",
+            "allow-disable-external-interface"
+        ],
+        "edit": true,
+        "fields": {
+            "enabled": [
+                "bool"
+            ],
+            "allow-disable-external-interface": [
+                "bool"
+            ]
+        }
+    },
+    "socks": {
+        "group": "IP",
+        "title": "SOCKS",
+        "path": "/ip/socks",
+        "cols": [
+            "enabled",
+            "port",
+            "connection-idle-timeout",
+            "max-connections"
+        ],
+        "edit": true,
+        "fields": {
+            "enabled": [
+                "bool"
+            ],
+            "port": [
+                "num"
+            ],
+            "max-connections": [
+                "num"
+            ]
+        }
+    },
+    "trafficflow": {
+        "group": "IP",
+        "title": "Traffic Flow",
+        "path": "/ip/traffic-flow",
+        "cols": [
+            "enabled",
+            "interfaces",
+            "cache-entries",
+            "active-flow-timeout"
+        ],
+        "edit": true
+    },
+    "swchip": {
+        "group": "Interfaces",
+        "title": "Switch",
+        "path": "/interface/ethernet/switch",
+        "cols": [
+            "name",
+            "type",
+            "mirror-source",
+            "mirror-target"
+        ]
+    },
+    "swport": {
+        "group": "Interfaces",
+        "title": "Switch Ports",
+        "path": "/interface/ethernet/switch/port",
+        "cols": [
+            "name",
+            "switch",
+            "vlan-mode",
+            "vlan-header",
+            "default-vlan-id"
+        ],
+        "edit": true
+    },
+    "iflist": {
+        "group": "Interfaces",
+        "title": "Interface Lists",
+        "path": "/interface/list",
+        "cols": [
+            "name",
+            "include",
+            "exclude"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "include": [
+                "text"
+            ],
+            "exclude": [
+                "text"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "iflistmem": {
+        "group": "Interfaces",
+        "title": "List Members",
+        "path": "/interface/list/member",
+        "cols": [
+            "list",
+            "interface",
+            "disabled"
+        ],
+        "add": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "list": [
+                "text"
+            ],
+            "interface": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "bridgevlan": {
+        "group": "Interfaces",
+        "title": "Bridge VLANs",
+        "path": "/interface/bridge/vlan",
+        "cols": [
+            "bridge",
+            "vlan-ids",
+            "tagged",
+            "untagged",
+            "current-tagged"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true,
+        "fields": {
+            "bridge": [
+                "text"
+            ],
+            "vlan-ids": [
+                "text"
+            ],
+            "tagged": [
+                "text"
+            ],
+            "untagged": [
+                "text"
+            ]
+        }
+    },
+    "ospfinst": {
+        "group": "Routing",
+        "title": "OSPF Instances",
+        "path": "/routing/ospf/instance",
+        "cols": [
+            "name",
+            "router-id",
+            "distribute-default",
+            "redistribute-connected",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true
+    },
+    "netwatch": {
+        "group": "Tools",
+        "title": "Netwatch",
+        "path": "/tool/netwatch",
+        "cols": [
+            "host",
+            "interval",
+            "status",
+            "since",
+            "up-script",
+            "down-script",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "host": [
+                "text"
+            ],
+            "interval": [
+                "text"
+            ],
+            "timeout": [
+                "text"
+            ],
+            "up-script": [
+                "text"
+            ],
+            "down-script": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ],
+            "comment": [
+                "text"
+            ]
+        }
+    },
+    "graphing": {
+        "group": "Tools",
+        "title": "Graphing",
+        "path": "/tool/graphing/interface",
+        "cols": [
+            "interface",
+            "allow-address",
+            "store-on-disk"
+        ],
+        "add": true,
+        "edit": true,
+        "remove": true
+    },
+    "queuetree": {
+        "group": "Queues",
+        "title": "Queue Tree",
+        "path": "/queue/tree",
+        "cols": [
+            "name",
+            "parent",
+            "packet-mark",
+            "max-limit",
+            "disabled"
+        ],
+        "add": true,
+        "edit": true,
+        "toggle": true,
+        "remove": true,
+        "fields": {
+            "name": [
+                "text"
+            ],
+            "parent": [
+                "text"
+            ],
+            "packet-mark": [
+                "text"
+            ],
+            "max-limit": [
+                "text"
+            ],
+            "disabled": [
+                "bool"
+            ]
+        }
+    },
+    "queuetype": {
+        "group": "Queues",
+        "title": "Queue Types",
+        "path": "/queue/type",
+        "cols": [
+            "name",
+            "kind"
+        ]
+    },
+    "log": {
+        "group": "Log",
+        "title": "Log",
+        "path": "/log",
+        "cols": [
+            "time",
+            "topics",
+            "message"
+        ]
+    }
+}

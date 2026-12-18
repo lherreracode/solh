@@ -1,0 +1,396 @@
+{
+  "esquema": 1,
+  "nota": "15 pistas originales MUS-01..MUS-15, generadas y mezcladas por herramientas/generar-musica-audio.py con las asignaciones de los estados existentes.",
+  "pistas": [
+    {
+      "id": "MUS-01",
+      "nombre": "LH Piloto Theme",
+      "archivo": "music/menu/MUS-01-lh-piloto-theme.wav",
+      "fuente": "music/MUS-01-theme.wav",
+      "categoria": "menu",
+      "estado": "menu",
+      "estados": [
+        "menu",
+        "creditos"
+      ],
+      "bucle": true,
+      "duracion": 39.588,
+      "ganancia": 0.42,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-01 — LH Piloto Theme, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-02",
+      "nombre": "Military Hangar",
+      "archivo": "music/menu/MUS-02-military-hangar.wav",
+      "fuente": "music/MUS-02-hangar.wav",
+      "categoria": "menu",
+      "estado": "hangar",
+      "estados": [
+        "hangar",
+        "menu"
+      ],
+      "bucle": true,
+      "duracion": 35.888,
+      "ganancia": 0.34,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-02 — Military Hangar, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-03",
+      "nombre": "Ocean Warriors",
+      "archivo": "music/campaign/MUS-03-ocean-warriors.wav",
+      "fuente": "music/MUS-03-ocean.wav",
+      "categoria": "campaign",
+      "estado": "campana-1",
+      "estados": [
+        "mision",
+        "combate"
+      ],
+      "bucle": true,
+      "duracion": 39.588,
+      "ganancia": 0.4,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-03 — Ocean Warriors, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-04",
+      "nombre": "Jungle Assault",
+      "archivo": "music/campaign/MUS-04-jungle-assault.wav",
+      "fuente": "music/MUS-04-jungle.wav",
+      "categoria": "campaign",
+      "estado": "campana-2",
+      "estados": [
+        "mision",
+        "combate"
+      ],
+      "bucle": true,
+      "duracion": 36.923,
+      "ganancia": 0.4,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-04 — Jungle Assault, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-05",
+      "nombre": "Desert Fury",
+      "archivo": "music/campaign/MUS-05-desert-fury.wav",
+      "fuente": "music/MUS-05-desert.wav",
+      "categoria": "campaign",
+      "estado": "campana-3",
+      "estados": [
+        "mision",
+        "combate"
+      ],
+      "bucle": true,
+      "duracion": 34.595,
+      "ganancia": 0.4,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-05 — Desert Fury, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-06",
+      "nombre": "Midnight Storm",
+      "archivo": "music/campaign/MUS-06-midnight-storm.wav",
+      "fuente": "music/MUS-06-midnight.wav",
+      "categoria": "campaign",
+      "estado": "campana-4",
+      "estados": [
+        "mision",
+        "combate"
+      ],
+      "bucle": true,
+      "duracion": 40.0,
+      "ganancia": 0.4,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-06 — Midnight Storm, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-07",
+      "nombre": "Miniboss Encounter",
+      "archivo": "music/bosses/MUS-07-miniboss-encounter.wav",
+      "fuente": "music/MUS-07-miniboss.wav",
+      "categoria": "bosses",
+      "estado": "minijefe",
+      "estados": [
+        "minijefe"
+      ],
+      "bucle": true,
+      "duracion": 34.909,
+      "ganancia": 0.46,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-07 — Miniboss Encounter, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-08",
+      "nombre": "Poseidon Rising",
+      "archivo": "music/bosses/MUS-08-poseidon-rising.wav",
+      "fuente": "music/MUS-08-poseidon.wav",
+      "categoria": "bosses",
+      "estado": "jefe-1",
+      "estados": [
+        "jefe",
+        "critica"
+      ],
+      "bucle": true,
+      "duracion": 35.556,
+      "ganancia": 0.46,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-08 — Poseidon Rising, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-09",
+      "nombre": "Colossus Awakening",
+      "archivo": "music/bosses/MUS-09-colossus-awakening.wav",
+      "fuente": "music/MUS-09-coloso.wav",
+      "categoria": "bosses",
+      "estado": "jefe-2",
+      "estados": [
+        "jefe",
+        "critica"
+      ],
+      "bucle": true,
+      "duracion": 39.184,
+      "ganancia": 0.46,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-09 — Colossus Awakening, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-10",
+      "nombre": "Anubis Reactor",
+      "archivo": "music/bosses/MUS-10-anubis-reactor.wav",
+      "fuente": "music/MUS-10-anubis.wav",
+      "categoria": "bosses",
+      "estado": "jefe-3",
+      "estados": [
+        "jefe",
+        "critica"
+      ],
+      "bucle": true,
+      "duracion": 32.0,
+      "ganancia": 0.46,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-10 — Anubis Reactor, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-11",
+      "nombre": "Omega Protocol",
+      "archivo": "music/bosses/MUS-11-omega-protocol.wav",
+      "fuente": "music/MUS-11-omega.wav",
+      "categoria": "bosses",
+      "estado": "jefe-4",
+      "estados": [
+        "jefe",
+        "critica"
+      ],
+      "bucle": true,
+      "duracion": 33.684,
+      "ganancia": 0.46,
+      "fundido": 0.65,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-11 — Omega Protocol, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-12",
+      "nombre": "Mission Complete",
+      "archivo": "music/events/MUS-12-mission-complete.wav",
+      "fuente": "music/MUS-12-mission-complete.wav",
+      "categoria": "events",
+      "estado": "evento",
+      "estados": [
+        "victoria"
+      ],
+      "bucle": false,
+      "duracion": 33.684,
+      "ganancia": 0.52,
+      "fundido": 0.18,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-12 — Mission Complete, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-13",
+      "nombre": "Game Over",
+      "archivo": "music/events/MUS-13-game-over.wav",
+      "fuente": "music/MUS-13-game-over.wav",
+      "categoria": "events",
+      "estado": "evento",
+      "estados": [
+        "derrota"
+      ],
+      "bucle": false,
+      "duracion": 39.588,
+      "ganancia": 0.52,
+      "fundido": 0.18,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-13 — Game Over, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-14",
+      "nombre": "Campaign Victory",
+      "archivo": "music/events/MUS-14-campaign-victory.wav",
+      "fuente": "music/MUS-14-victory.wav",
+      "categoria": "events",
+      "estado": "evento",
+      "estados": [
+        "victoria"
+      ],
+      "bucle": false,
+      "duracion": 38.02,
+      "ganancia": 0.52,
+      "fundido": 0.18,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-14 — Campaign Victory, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    },
+    {
+      "id": "MUS-15",
+      "nombre": "Credits",
+      "archivo": "music/events/MUS-15-credits.wav",
+      "fuente": "music/MUS-15-credits.wav",
+      "categoria": "events",
+      "estado": "evento",
+      "estados": [
+        "creditos"
+      ],
+      "bucle": true,
+      "duracion": 38.4,
+      "ganancia": 0.38,
+      "fundido": 0.18,
+      "capas": [
+        "base",
+        "critica"
+      ],
+      "descripcion": "Composición y mezcla originales MUS-15 — Credits, generadas de forma determinista; conserva la referencia de fuente para trazabilidad."
+    }
+  ],
+  "estados": [
+    {
+      "id": "menu",
+      "pista": "MUS-01",
+      "prioridad": 1
+    },
+    {
+      "id": "hangar",
+      "pista": "MUS-02",
+      "prioridad": 1
+    },
+    {
+      "id": "mision",
+      "pista": [
+        "MUS-03",
+        "MUS-04",
+        "MUS-05",
+        "MUS-06"
+      ],
+      "prioridad": 2,
+      "seleccion": "capitulo"
+    },
+    {
+      "id": "combate",
+      "pista": [
+        "MUS-03",
+        "MUS-04",
+        "MUS-05",
+        "MUS-06"
+      ],
+      "prioridad": 2,
+      "seleccion": "capitulo"
+    },
+    {
+      "id": "minijefe",
+      "pista": "MUS-07",
+      "prioridad": 3,
+      "variacion": "capitulo"
+    },
+    {
+      "id": "jefe",
+      "pista": [
+        "MUS-08",
+        "MUS-09",
+        "MUS-10",
+        "MUS-11"
+      ],
+      "prioridad": 4,
+      "seleccion": "jefe"
+    },
+    {
+      "id": "critica",
+      "pista": null,
+      "prioridad": 5,
+      "capa": "critica",
+      "hereda": true
+    },
+    {
+      "id": "pausa",
+      "pista": null,
+      "prioridad": 0,
+      "suspende": true
+    },
+    {
+      "id": "victoria",
+      "pista": "MUS-12",
+      "prioridad": 6,
+      "alternativa": "MUS-14"
+    },
+    {
+      "id": "derrota",
+      "pista": "MUS-13",
+      "prioridad": 6
+    },
+    {
+      "id": "creditos",
+      "pista": "MUS-15",
+      "prioridad": 5
+    }
+  ]
+}

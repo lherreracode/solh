@@ -1,0 +1,67 @@
+{
+  "navegador": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "escala": 1,
+  "escenas": [
+    {
+      "nombre": "nivel 1 (mar)",
+      "prom": "0.400",
+      "p50": "0.100",
+      "p95": "0.300",
+      "p99": "7.100",
+      "max": "10.700",
+      "entidades": 4,
+      "balas": 60
+    },
+    {
+      "nombre": "nivel 1 minijefe",
+      "prom": "0.540",
+      "p50": "0.200",
+      "p95": "6.400",
+      "p99": "6.800",
+      "max": "7.700",
+      "entidades": 4,
+      "balas": 42
+    },
+    {
+      "nombre": "nivel 7 (selva)",
+      "prom": "0.332",
+      "p50": "0.100",
+      "p95": "0.200",
+      "p99": "6.600",
+      "max": "8.300",
+      "entidades": 7,
+      "balas": 34
+    },
+    {
+      "nombre": "nivel 14 (desierto)",
+      "prom": "0.345",
+      "p50": "0.100",
+      "p95": "0.200",
+      "p99": "6.700",
+      "max": "6.900",
+      "entidades": 8,
+      "balas": 49
+    },
+    {
+      "nombre": "nivel 18 (tormenta noche)",
+      "prom": "0.425",
+      "p50": "0.100",
+      "p95": "0.300",
+      "p99": "7.000",
+      "max": "7.200",
+      "entidades": 11,
+      "balas": 51
+    },
+    {
+      "nombre": "nivel 20 jefe final",
+      "prom": "0.404",
+      "p50": "0.100",
+      "p95": "0.300",
+      "p99": "7.000",
+      "max": "7.500",
+      "entidades": 7,
+      "balas": 103
+    }
+  ],
+  "simulacion": "5.1"
+}

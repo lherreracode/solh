@@ -1,0 +1,9 @@
+[package]
+name = "solh-repo"
+version = "0.1.0"
+edition = "2021"
+description = "Arma los paquetes .deb de SOLH y mantiene su repositorio apt firmado (https://solh.miraquehay.com/)"
+
+# Sin dependencias de Rust: usa dpkg-deb, apt-ftparchive, gzip, xz y gpg del sistema.
+[dependencies]
+serde_json = "1"

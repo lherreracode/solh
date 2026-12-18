@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "id": "m05-cobra",
+  "nombre": "Cobra",
+  "nivel": 6,
+  "capitulo": "selva",
+  "tipo": "helicoptero",
+  "etapa13": true,
+  "tamano": {
+    "w": 56,
+    "h": 30
+  },
+  "aviso": 20,
+  "movimiento": "rapido",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "rotorPrincipal",
+      "nombre": "Rotor principal",
+      "dx": 0,
+      "dy": -12,
+      "w": 26,
+      "h": 6,
+      "hp": 20,
+      "puntos": 1500,
+      "sprite": "components",
+      "ancla": [
+        13,
+        3
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": -12,
+        "w": 26,
+        "h": 6
+      }
+    },
+    {
+      "id": "rotorPosterior",
+      "nombre": "Rotor posterior",
+      "dx": 0,
+      "dy": 14,
+      "w": 6,
+      "h": 8,
+      "hp": 12,
+      "puntos": 900,
+      "sprite": "components",
+      "ancla": [
+        3,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": 14,
+        "w": 6,
+        "h": 8
+      }
+    },
+    {
+      "id": "armamentoIzq",
+      "nombre": "Armamento lateral izquierdo",
+      "dx": -20,
+      "dy": 4,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "rafaga",
+      "hitbox": {
+        "dx": -20,
+        "dy": 4,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "armamentoDer",
+      "nombre": "Armamento lateral derecho",
+      "dx": 20,
+      "dy": 4,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "rafaga",
+      "hitbox": {
+        "dx": 20,
+        "dy": 4,
+        "w": 9,
+        "h": 9
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 46,
+      "movimiento": "rapido",
+      "patrones": [
+        "rafaga",
+        "apuntado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 32,
+      "movimiento": "rapido",
+      "patrones": [
+        "rafaga",
+        "misiles",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 8000,
+    "premio": "P",
+    "componentes": 1200
+  },
+  "efectos": [
+    "rotor",
+    "humo"
+  ],
+  "sonidos": [
+    "rotor",
+    "presentacion",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 6",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

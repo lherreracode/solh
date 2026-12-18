@@ -1,0 +1,24 @@
+{
+  "generadoPor": "node pruebas/navegador.mjs escenarios auto",
+  "niveles": [
+    "mar-nocturno",
+    "tormenta",
+    "rayos",
+    "ultimo-frente",
+    "gran-escuadra"
+  ],
+  "determinismo": true,
+  "pausa": true,
+  "jefe": true,
+  "informe": [
+    "nivel 16 (mar-nocturno): dibujo {\"prom\":2.776,\"p50\":0.2,\"p95\":0.9,\"max\":65.1} ms · heap 83.2→80.2 MB",
+    "nivel 17 (tormenta): dibujo {\"prom\":2.814,\"p50\":0.2,\"p95\":5.6,\"max\":64.7} ms · heap 87.3→86.0 MB",
+    "nivel 18 (rayos): dibujo {\"prom\":4.446,\"p50\":0.2,\"p95\":15,\"max\":287} ms · heap 92.8→91.3 MB",
+    "nivel 19 (ultimo-frente): dibujo {\"prom\":2.661,\"p50\":0.2,\"p95\":1,\"max\":62} ms · heap 80.8→78.9 MB",
+    "nivel 20 (gran-escuadra): dibujo {\"prom\":2.531,\"p50\":0.2,\"p95\":1,\"max\":61.5} ms · heap 86.0→83.9 MB",
+    "lluvia nocturna (nivel 18, intensa, 76 gotas): dibujo {\"prom\":2.904,\"p50\":0.2,\"p95\":1.1,\"max\":71.5} ms",
+    "determinismo nocturno con el pintor real: IDÉNTICO · 400|200|0|0|97.89999999999996|280|2|7|0|jugando",
+    "pausa y reanudación nocturna: sin cambios · 0|0|0|0|120|280|0|0|0|jugando",
+    "cuarto jefe: aparece · variante 4 · hp 640"
+  ]
+}

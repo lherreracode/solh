@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "id": "manglar",
+  "nombre": "Manglar",
+  "capitulo": 2,
+  "nivel": 9,
+  "semilla": 1009,
+  "paleta": {
+    "profundo": "#0a3a36",
+    "medio": "#175f55",
+    "superficial": "#3f9a82",
+    "espuma": "#b8e6cc",
+    "arena": "#8c8b64",
+    "vegetacion": "#2e6d4a",
+    "sombra": "#031e1c",
+    "luz": "#d8f6b4"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/river.png",
+    "olas": "shared/vegetation.png",
+    "espuma": "shared/waterfalls.png",
+    "nubes": "shared/mangrove.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 650,
+      "nombre": "Canales de marea",
+      "clases": [
+        "agua",
+        "costa",
+        "puentes"
+      ]
+    },
+    {
+      "hasta": 1500,
+      "nombre": "Raíces y barro",
+      "desde": 650,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 2400,
+      "nombre": "Islas de manglar",
+      "desde": 1500,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Pasarelas",
+      "desde": 2400,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Transición hacia la base",
+      "desde": 3300,
+      "clases": [
+        "tierra",
+        "selva",
+        "caminos",
+        "plataformas",
+        "instalaciones"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "manglar",
+    "vegetacion",
+    "camino",
+    "roca",
+    "luz",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ],
+    "selva": [
+      4
+    ],
+    "caminos": [
+      2
+    ],
+    "puentes": [
+      2,
+      3
+    ],
+    "pantanos": [
+      1
+    ],
+    "plataformas": [
+      3
+    ],
+    "instalaciones": [
+      3,
+      4
+    ],
+    "restringidas": [
+      0
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4,
+      2
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "corriente",
+    "hojas",
+    "cascadas",
+    "niebla",
+    "luz"
+  ],
+  "iluminacion": {
+    "sombra": 0.28,
+    "reflejo": 0.1,
+    "niebla": 0.12
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240,
+    "hoja": 132,
+    "cascada": 48
+  },
+  "transiciones": {
+    "siguiente": 10,
+    "estilo": "manglar",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 44,
+    "maxOndas": 32,
+    "superficies": 3,
+    "precarga": [
+      640,
+      1280,
+      2560
+    ]
+  },
+  "mascas": [
+    "selva",
+    "caminos",
+    "puentes",
+    "pantanos",
+    "plataformas",
+    "instalaciones",
+    "restringidas"
+  ]
+}

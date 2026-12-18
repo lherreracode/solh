@@ -1,0 +1,636 @@
+# LH PILOTO 2.0 — ETAPA 9: ESCENARIOS MARÍTIMOS
+
+## 1. Objetivo
+
+Rediseñar gráficamente los primeros cinco niveles de LH Piloto, creando escenarios marítimos detallados, dinámicos y visualmente diferenciados.
+
+Desarrollar un sistema modular de escenarios que posteriormente pueda reutilizarse para los capítulos selvático, desértico y nocturno.
+
+Proyecto:
+
+`/var/www/html/ideas/solh-juego-piloto/`
+
+Trabajar exclusivamente sobre la implementación existente.
+
+No reconstruir el videojuego.
+
+Inspeccionar previamente el código, PROGRESS.md y el estado real de las etapas 1 a 8.
+
+## 2. Restricciones técnicas
+
+Mantener:
+
+- JavaScript nativo.
+- Canvas API.
+- Motor propio.
+- Simulación determinista.
+- 60 pasos de simulación por segundo.
+- Resolución lógica de 240 × 320.
+- Renderizado mejorado de 480 × 640.
+- Funcionamiento offline.
+- Ausencia de dependencias externas de ejecución.
+- Integración con SOLH.
+- Empaquetado Debian.
+- Los 20 niveles.
+- Los cuatro jefes principales.
+- Las funcionalidades de las etapas anteriores.
+
+No modificar todavía los escenarios de los niveles 6 a 20.
+
+## 3. Recursos gráficos
+
+Crear la siguiente estructura:
+
+    ui/piloto/sprites/scenarios/
+      maritime/
+        originals/
+        shared/
+          water.png
+          waves.png
+          foam.png
+          clouds.png
+          rocks.png
+          palms.png
+          coast.png
+          sand.png
+          docks.png
+          buildings.png
+          decorations.png
+        level-01/
+          background.png
+          terrain.json
+          decorations.json
+          scenario.json
+        level-02/
+        level-03/
+        level-04/
+        level-05/
+        animations.json
+        README.md
+
+Cada nivel deberá disponer de sus propios recursos y archivos de configuración.
+
+Conservar las imágenes originales sin modificaciones.
+
+## 4. Dirección artística
+
+Utilizar una estética pixel art arcade de 16 bits de alta calidad.
+
+Características:
+
+- Vista superior ortográfica.
+- Desplazamiento vertical continuo.
+- Agua detallada.
+- Costas naturales.
+- Vegetación tropical.
+- Sombras coherentes.
+- Texturas pixeladas.
+- Paletas diferenciadas por nivel.
+- Profundidad visual.
+- Iluminación consistente.
+
+Evitar:
+
+- Perspectiva isométrica.
+- Horizontes visibles.
+- Cielos de perspectiva frontal.
+- Elementos excesivamente realistas.
+- Textos incorporados en los fondos.
+- Interfaces dibujadas dentro de los escenarios.
+- Enemigos incorporados permanentemente en las imágenes.
+
+Todos los enemigos deben seguir siendo entidades independientes.
+
+## 5. Resolución y dimensiones
+
+Mantener la resolución lógica de 240 × 320.
+
+Preparar fondos con un ancho gráfico de referencia de 480 píxeles.
+
+Utilizar segmentos verticales de 640, 1280 o 2560 píxeles, dependiendo del recurso.
+
+Las imágenes generadas podrán tener dimensiones diferentes y deberán adaptarse conservando sus proporciones.
+
+No deformar islas, edificios ni elementos ambientales.
+
+Preparar tiles de 32 × 32, 64 × 64 o 128 × 128 píxeles para elementos reutilizables.
+
+Desactivar el suavizado cuando corresponda.
+
+## 6. Motor modular de escenarios
+
+Crear un sistema reutilizable basado en definiciones de escenarios.
+
+Cada escenario deberá admitir:
+
+- Identificador.
+- Nombre.
+- Capítulo.
+- Paleta de colores.
+- Texturas.
+- Segmentos.
+- Velocidad de desplazamiento.
+- Capas de profundidad.
+- Decoraciones.
+- Máscaras de terreno.
+- Puntos de aparición.
+- Eventos ambientales.
+- Iluminación.
+- Animaciones.
+- Transiciones.
+- Configuración de rendimiento.
+- Semilla determinista.
+
+Agregar un escenario nuevo no deberá requerir modificar el motor principal.
+
+## 7. Sistema de desplazamiento
+
+Implementar desplazamiento vertical continuo.
+
+El escenario deberá moverse hacia abajo para simular el avance del avión hacia arriba.
+
+Evitar:
+
+- Saltos entre segmentos.
+- Líneas visibles de unión.
+- Repeticiones demasiado evidentes.
+- Espacios vacíos.
+- Cambios abruptos de iluminación.
+- Parpadeos.
+- Desalineaciones.
+
+Utilizar segmentos compatibles y zonas de transición.
+
+Mantener la velocidad original de progresión de cada nivel hasta validar cualquier cambio.
+
+## 8. Sistema de capas
+
+Separar las siguientes capas:
+
+1. Agua profunda.
+2. Texturas del fondo marino.
+3. Agua superficial.
+4. Arrecifes y bancos de arena.
+5. Islas y costas.
+6. Caminos y estructuras.
+7. Decoraciones terrestres.
+8. Enemigos terrestres y marítimos.
+9. Sombras.
+10. Aeronaves.
+11. Nubes y efectos ambientales.
+12. Explosiones y partículas.
+13. Proyectiles peligrosos.
+14. Interfaz.
+
+Adaptar el orden al motor existente.
+
+Los proyectiles peligrosos deben permanecer visibles incluso sobre nubes y reflejos.
+
+## 9. Nivel 1 — Mar abierto
+
+Diseñar un escenario oceánico de introducción.
+
+Elementos:
+
+- Agua azul profundo.
+- Variaciones suaves de color.
+- Olas pequeñas.
+- Espuma.
+- Reflejos solares.
+- Nubes dispersas.
+- Pequeñas formaciones rocosas.
+- Estelas de embarcaciones.
+
+Dividir visualmente el nivel en:
+
+- Inicio tranquilo.
+- Mar abierto.
+- Zona de navegación.
+- Sector de combate intenso.
+- Transición hacia el archipiélago.
+
+Mantener una excelente visibilidad de los proyectiles.
+
+No saturar el primer nivel con decoraciones.
+
+## 10. Nivel 2 — Archipiélago
+
+Diseñar un conjunto de islas tropicales.
+
+Elementos:
+
+- Islas de diferentes tamaños.
+- Playas de arena clara.
+- Palmeras.
+- Vegetación.
+- Rocas.
+- Pequeñas elevaciones.
+- Canales marítimos.
+- Muelles pequeños.
+- Posiciones antiaéreas.
+
+Las islas deben presentar formas naturales.
+
+Generar diferentes combinaciones mediante segmentos reutilizables.
+
+Preparar máscaras de tierra y agua.
+
+Las embarcaciones deberán navegar únicamente sobre agua.
+
+Los enemigos terrestres deberán aparecer únicamente sobre superficies compatibles.
+
+## 11. Nivel 3 — Arrecife
+
+Diseñar un escenario de aguas poco profundas.
+
+Elementos:
+
+- Agua turquesa.
+- Arrecifes.
+- Corales.
+- Bancos de arena.
+- Rocas sumergidas.
+- Restos de embarcaciones.
+- Variaciones de profundidad.
+- Espuma.
+- Reflejos superficiales.
+
+Simular profundidad mediante capas y variaciones de color.
+
+Los elementos sumergidos deberán tener menor contraste que los elementos de superficie.
+
+No confundir decoraciones submarinas con enemigos activos.
+
+## 12. Nivel 4 — Bahía de las gaviotas
+
+Diseñar una bahía costera con infraestructura portuaria.
+
+Elementos:
+
+- Muelles.
+- Grúas.
+- Depósitos.
+- Contenedores.
+- Faros.
+- Caminos.
+- Edificios costeros.
+- Rompeolas.
+- Plataformas.
+- Canales de navegación.
+- Gaviotas decorativas.
+
+Preparar posiciones compatibles para vehículos, embarcaciones y torretas.
+
+Las gaviotas serán exclusivamente decorativas.
+
+No tendrán hitboxes ni afectarán la simulación.
+
+## 13. Nivel 5 — La fortaleza del mar
+
+Diseñar una gran instalación marítima enemiga.
+
+Elementos:
+
+- Islas fortificadas.
+- Plataformas metálicas.
+- Búnkeres decorativos.
+- Muros defensivos.
+- Canales artificiales.
+- Puentes.
+- Pistas de aterrizaje.
+- Depósitos.
+- Estructuras industriales.
+- Iluminación de instalaciones.
+- Área final de enfrentamiento.
+
+Preparar una transición visual hacia el primer jefe.
+
+El escenario final deberá disponer de suficiente espacio visual para el combate.
+
+No rediseñar todavía el jefe.
+
+No incorporar el jefe dentro del fondo.
+
+Las estructuras decorativas y los enemigos destructibles deberán diferenciarse claramente.
+
+## 14. Sistema de agua animada
+
+Implementar diferentes estados de agua:
+
+- Mar profundo.
+- Agua costera.
+- Agua poco profunda.
+- Agua de puerto.
+- Agua con oleaje.
+- Agua alrededor de obstáculos.
+
+Agregar:
+
+- Animaciones cíclicas de olas.
+- Espuma.
+- Reflejos.
+- Ondas circulares.
+- Variaciones suaves de iluminación.
+- Movimiento superficial.
+
+Combinar sprites y efectos procedurales.
+
+Evitar animar individualmente todos los píxeles del escenario.
+
+El movimiento del agua no deberá modificar las trayectorias ni las colisiones.
+
+## 15. Profundidad y parallax
+
+Implementar desplazamientos visuales diferenciados para:
+
+- Fondo submarino.
+- Superficie del agua.
+- Nubes.
+- Sombras de nubes.
+- Partículas ambientales.
+
+Los elementos que representen terreno real deberán compartir coordenadas coherentes con las entidades terrestres y marítimas.
+
+No aplicar parallax a las máscaras de terreno.
+
+La profundidad será exclusivamente visual.
+
+## 16. Máscaras de terreno
+
+Integrar el sistema preparado durante la etapa 5.
+
+Cada segmento deberá identificar:
+
+- Agua navegable.
+- Tierra.
+- Costa.
+- Arrecife.
+- Caminos.
+- Puentes.
+- Muelles.
+- Plataformas.
+- Zonas restringidas.
+
+Utilizar una representación eficiente mediante tiles, polígonos o mapas de ocupación.
+
+No utilizar lecturas continuas de píxeles del Canvas para determinar el terreno.
+
+Validar los puntos de aparición de enemigos.
+
+No permitir barcos sobre tierra ni vehículos terrestres sobre agua.
+
+El jugador deberá conservar las reglas originales de sobrevuelo.
+
+## 17. Decoraciones ambientales
+
+Implementar elementos reutilizables:
+
+- Palmeras.
+- Rocas.
+- Vegetación.
+- Boyas.
+- Restos flotantes.
+- Faros.
+- Grúas.
+- Contenedores.
+- Edificios.
+- Muelles.
+- Puentes.
+- Gaviotas.
+- Nubes.
+
+Cada decoración deberá admitir:
+
+- Posición.
+- Sprite.
+- Escala.
+- Rotación.
+- Capa.
+- Animación opcional.
+- Semilla visual.
+- Sombra opcional.
+
+Las decoraciones no deberán convertirse automáticamente en obstáculos o enemigos.
+
+## 18. Iluminación y clima
+
+Preparar variaciones ambientales:
+
+- Luz solar.
+- Reflejos intensos.
+- Nubes suaves.
+- Sombras de nubes.
+- Neblina marítima ligera.
+- Cambios suaves de iluminación.
+
+No introducir todavía tormentas complejas ni efectos nocturnos.
+
+Estas funcionalidades serán desarrolladas en etapas posteriores.
+
+Respetar los perfiles gráficos de la etapa 7.
+
+## 19. Integración con enemigos
+
+Reutilizar los sistemas de las etapas 3, 4 y 5.
+
+Preparar puntos de aparición compatibles para:
+
+- Cazas.
+- Bombarderos.
+- Lanchas.
+- Corbetas.
+- Submarinos.
+- Destructores.
+- Torretas costeras.
+- Vehículos terrestres.
+
+Conservar las oleadas originales como referencia.
+
+No modificar arbitrariamente las estadísticas de los enemigos.
+
+La posición visual y la posición lógica de las entidades deberán mantenerse alineadas con el escenario.
+
+## 20. Integración con efectos visuales
+
+Reutilizar el motor de la etapa 7.
+
+Agregar:
+
+- Estelas de embarcaciones.
+- Espuma alrededor de barcos.
+- Salpicaduras.
+- Explosiones acuáticas.
+- Ondas de impacto.
+- Burbujas.
+- Humo.
+- Reflejos de explosiones.
+- Restos flotantes temporales.
+
+Los efectos deberán aparecer únicamente sobre superficies compatibles.
+
+## 21. Transiciones entre niveles
+
+Preparar transiciones coherentes:
+
+- Mar abierto hacia archipiélago.
+- Archipiélago hacia arrecife.
+- Arrecife hacia bahía.
+- Bahía hacia fortaleza.
+
+Mantener las reglas originales de finalización y comienzo de nivel.
+
+No consumir tiempo de efectos temporales durante pausas de transición.
+
+Evitar pantallas negras innecesarias y cambios gráficos abruptos.
+
+## 22. Procesamiento de imágenes
+
+Inspeccionar los recursos originales.
+
+Verificar:
+
+- Dimensiones.
+- Orientación.
+- Perspectiva.
+- Proporciones.
+- Calidad gráfica.
+- Continuidad.
+- Paleta.
+- Bordes.
+- Elementos incorporados.
+- Transparencia de decoraciones independientes.
+
+Los fondos completos podrán ser opacos.
+
+Los sprites de decoraciones deberán utilizar transparencia real.
+
+Recortar y normalizar los segmentos.
+
+No asumir que las imágenes generadas son perfectamente repetibles.
+
+Corregir las uniones entre segmentos mediante herramientas de desarrollo o transiciones procedurales.
+
+No utilizar fondos deformados.
+
+Documentar cualquier recurso pendiente.
+
+## 23. Rendimiento
+
+Implementar:
+
+- Caché de texturas.
+- Precarga de segmentos.
+- Renderizado por regiones visibles.
+- Reutilización de decoraciones.
+- Eliminación de elementos fuera de pantalla.
+- Object pooling cuando corresponda.
+- Presupuestos de partículas.
+- Perfiles gráficos.
+
+Evitar generar imágenes completas en cada fotograma.
+
+No mantener cargados todos los escenarios de la campaña simultáneamente si no es necesario.
+
+Mantener 60 FPS como objetivo.
+
+Medir tiempos de simulación, renderizado, memoria y carga de recursos.
+
+## 24. Determinismo
+
+Separar la aleatoriedad ambiental de la simulación.
+
+Los cambios gráficos no deberán modificar:
+
+- Aparición de enemigos.
+- Trayectorias.
+- Disparos.
+- Colisiones.
+- Premios.
+- Puntuación.
+- Resultado de la partida.
+
+Las máscaras de terreno y los puntos de aparición deberán ser reproducibles.
+
+## 25. Laboratorio de escenarios
+
+Crear una herramienta de desarrollo que permita:
+
+- Seleccionar nivel.
+- Visualizar segmentos.
+- Ajustar velocidad de desplazamiento.
+- Activar y desactivar capas.
+- Inspeccionar máscaras de terreno.
+- Visualizar puntos de aparición.
+- Probar transiciones.
+- Modificar iluminación.
+- Inspeccionar decoraciones.
+- Medir rendimiento.
+- Pausar y avanzar fotograma por fotograma.
+
+No incorporar esta herramienta a la interfaz normal de producción.
+
+## 26. Pruebas obligatorias
+
+Verificar:
+
+- Los cinco escenarios marítimos.
+- Continuidad del desplazamiento.
+- Uniones entre segmentos.
+- Animación del agua.
+- Capas de profundidad.
+- Máscaras de terreno.
+- Aparición de enemigos.
+- Navegación de embarcaciones.
+- Movimiento de vehículos terrestres.
+- Visibilidad de proyectiles.
+- Explosiones acuáticas.
+- Transiciones.
+- Pausa y reanudación.
+- Combate contra el primer jefe.
+- Rendimiento.
+- Determinismo.
+- Ausencia de fugas de memoria.
+
+Ejecutar las pruebas de regresión de los 20 niveles.
+
+Realizar pruebas visuales manuales de los cinco escenarios marítimos.
+
+Registrar los resultados reales.
+
+## 27. Criterios de aceptación
+
+La etapa estará terminada cuando:
+
+- Los cinco niveles marítimos tengan escenarios diferenciados.
+- Exista un motor modular de escenarios.
+- El desplazamiento vertical sea continuo.
+- No existan uniones gráficas evidentes.
+- El agua tenga animaciones.
+- Las máscaras de terreno funcionen.
+- Los enemigos aparezcan sobre superficies compatibles.
+- Los proyectiles permanezcan visibles.
+- El primer jefe continúe funcionando.
+- Los 20 niveles continúen siendo jugables.
+- No existan regresiones.
+- Se mantenga la integración con SOLH.
+- Los recursos pendientes estén documentados.
+
+## 28. Instrucción final
+
+Implementar exclusivamente la etapa 9.
+
+No comenzar todavía la etapa 10 correspondiente a escenarios selváticos.
+
+Actualizar PROGRESS.md.
+
+Documentar los archivos modificados, las decisiones técnicas, las pruebas ejecutadas y los resultados reales.
+
+Generar capturas individuales de los cinco niveles.
+
+Generar una demostración del desplazamiento vertical de cada escenario.
+
+Informar cualquier recurso gráfico que necesite regenerarse.
+
+Esperar autorización antes de continuar.
+
+No publicar el paquete en producción sin autorización.

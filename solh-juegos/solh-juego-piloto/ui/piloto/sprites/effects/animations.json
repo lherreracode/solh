@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "fuente": {
+    "expl": "originales/etapa7-explosiones.png",
+    "part": "originales/etapa7-particulas.png"
+  },
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa7.json",
+  "celda": 48,
+  "escalaDesdeFuente": 0.4384,
+  "ancla": [
+    24,
+    24
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "chica": {
+      "archivo": "explosions/small.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "mediana": {
+      "archivo": "explosions/medium.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 6,
+      "pasosPorCuadro": 6,
+      "ciclo": false
+    },
+    "grande": {
+      "archivo": "explosions/large.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 11,
+      "pasosPorCuadro": 6,
+      "ciclo": false
+    },
+    "bombardero": {
+      "archivo": "explosions/bomber.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 8,
+      "ciclo": false
+    },
+    "especialAzul": {
+      "archivo": "explosions/special.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 6,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "especialVioleta": {
+      "archivo": "explosions/special.png",
+      "celda": 64,
+      "fila": 1,
+      "cuadros": 6,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "plasmaAzul": {
+      "archivo": "explosions/special.png",
+      "celda": 64,
+      "fila": 2,
+      "cuadros": 7,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "plasmaVioleta": {
+      "archivo": "explosions/special.png",
+      "celda": 64,
+      "fila": 3,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "impactoChico": {
+      "archivo": "impacts/small.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 2,
+      "ciclo": false
+    },
+    "impactoChicoB": {
+      "archivo": "impacts/small.png",
+      "celda": 48,
+      "fila": 1,
+      "cuadros": 8,
+      "pasosPorCuadro": 2,
+      "ciclo": false
+    },
+    "impactoMetal": {
+      "archivo": "impacts/metal.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 2,
+      "ciclo": false
+    },
+    "impactoEnergia": {
+      "archivo": "impacts/energy.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 2,
+      "ciclo": false
+    },
+    "impactoSuelo": {
+      "archivo": "impacts/energy.png",
+      "celda": 48,
+      "fila": 1,
+      "cuadros": 8,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "humoBlanco": {
+      "archivo": "smoke/white.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 6,
+      "ciclo": false
+    },
+    "humoGris": {
+      "archivo": "smoke/gray.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 7,
+      "ciclo": false
+    },
+    "humoNegro": {
+      "archivo": "smoke/black.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 5,
+      "pasosPorCuadro": 8,
+      "ciclo": false
+    },
+    "llama": {
+      "archivo": "fire/flame.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "chorro": {
+      "archivo": "fire/flame.png",
+      "celda": 64,
+      "fila": 1,
+      "cuadros": 5,
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "chorroAzul": {
+      "archivo": "fire/flame.png",
+      "celda": 64,
+      "fila": 2,
+      "cuadros": 5,
+      "pasosPorCuadro": 3,
+      "ciclo": true
+    },
+    "chispas": {
+      "archivo": "fire/sparks.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "restos": {
+      "archivo": "particles/debris.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "restosB": {
+      "archivo": "particles/debris.png",
+      "celda": 48,
+      "fila": 1,
+      "cuadros": 8,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "tierra": {
+      "archivo": "particles/dust.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "piedras": {
+      "archivo": "particles/dust.png",
+      "celda": 48,
+      "fila": 1,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "burbujas": {
+      "archivo": "particles/bubbles.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "ondaNaranja": {
+      "archivo": "energy/shockwave.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 6,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "ondaAzul": {
+      "archivo": "energy/shockwave.png",
+      "celda": 64,
+      "fila": 1,
+      "cuadros": 5,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "ondaNaranjaB": {
+      "archivo": "energy/shockwave.png",
+      "celda": 64,
+      "fila": 2,
+      "cuadros": 4,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "estrellas": {
+      "archivo": "energy/flash.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 9,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "brillos": {
+      "archivo": "energy/flash.png",
+      "celda": 48,
+      "fila": 1,
+      "cuadros": 9,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "destellos": {
+      "archivo": "energy/flash.png",
+      "celda": 48,
+      "fila": 2,
+      "cuadros": 6,
+      "pasosPorCuadro": 3,
+      "ciclo": false
+    },
+    "escudo": {
+      "archivo": "energy/invulnerability.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 7,
+      "pasosPorCuadro": 4,
+      "ciclo": true
+    },
+    "explosionJefe": {
+      "archivo": "explosions/boss.png",
+      "celda": 96,
+      "fila": 0,
+      "cuadros": 12,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "explosionSubmarina": {
+      "archivo": "explosions/underwater.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 5,
+      "ciclo": false
+    },
+    "nubeArena": {
+      "archivo": "particles/sand.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "salpicaduraAgua": {
+      "archivo": "particles/water.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 8,
+      "pasosPorCuadro": 4,
+      "ciclo": false
+    },
+    "descargaElectrica": {
+      "archivo": "energy/electric.png",
+      "celda": 48,
+      "fila": 0,
+      "cuadros": 6,
+      "pasosPorCuadro": 2,
+      "ciclo": false
+    }
+  },
+  "notas": "Etapa 7: dos láminas (explosiones y partículas) con halo de color semitransparente que se descarta (alfa < 140; anillos < 80). Una sola escala para todo (la explosión grande mide 64 px = 32 lógicos); el dibujo agranda o achica según la entidad. Alfa en 4 escalones (gradiente escalonado). Las hojas nuevas usan alfa limpio y conviven con las reservas procedurales. Ver README.md."
+}

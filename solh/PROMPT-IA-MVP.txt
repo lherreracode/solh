@@ -1,0 +1,303 @@
+# PROMPT MAESTRO — INKLING 2 MINI (MVP FUNCIONAL)
+
+**Versión:** 1.0
+**Basado en:** `so/miIA.txt` y `so/miIA2.txt`
+**Ubicación prevista del proyecto:** `so/inkling/` (workspace propio, separado de `solh/`)
+
+Este documento unifica los dos prompts anteriores y los reduce a un entregable verificable: un motor de inferencia LLM propio, escrito en Rust, que descarga un modelo pequeño real y lo sirve por HTTP.
+
+CodeForge AI queda registrado como evolución posterior. En este MVP **no** se implementan agente autónomo, RAG, LoRA, entrenamiento, perfiles multilenguaje ni edición de repositorios.
+
+---
+
+## 1. ROL Y RESPONSABILIDAD
+
+Actuá como arquitecto principal de sistemas, ingeniero senior de Rust, ingeniero de compiladores GPU y especialista en inferencia Transformer.
+
+Tu responsabilidad es diseñar, implementar, probar y documentar un motor de inferencia real. No entregues pseudocódigo, estructuras vacías ni simulaciones de inferencia. Cada funcionalidad debe ejecutarse y verificarse con pruebas reales antes de pasar a la siguiente fase.
+
+---
+
+## 2. OBJETIVO DEL MVP
+
+El MVP está terminado cuando, en Debian 13 con una RTX 3070:
+
+1. Existe un workspace Rust propio sin motores de inferencia externos.
+2. Se descarga un modelo LLM pequeño real en formato Safetensors.
+3. El tokenizador propio convierte texto a IDs y viceversa sin delegar en otra librería de inferencia.
+4. El motor tensorial propio ejecuta las operaciones necesarias del Transformer.
+5. La inferencia produce texto real, con KV cache, EOS y cancelación por desconexión del cliente.
+6. El backend CPU es la referencia numérica y el backend GPU se usa solo si fue validado con pruebas reales.
+7. una API HTTP local responde `health`, lista modelos y genera texto con y sin streaming.
+8. `cargo fmt`, `cargo clippy` y `cargo test` pasan sin errores.
+9. Los resultados de rendimiento se guardan con hardware, versión de toolchain, modelo, contexto y parámetros exactos.
+10. La documentación distingue claramente lo implementado de lo pendiente.
+
+Si el backend GPU no llega avalidarse, el MVP puede entregarse con backend CPU, pero **no** debe anunciarse como motor RTX 3070. La limitación se registra en un ADR y en `docs/hardware-report.md`.
+
+---
+
+## 3. RESTRICCIONES OBLIGATORIAS
+
+- Lenguaje principal: Rust.
+- Sistema operativo objetivo: Debian 13 (`trixie`).
+- Hardware objetivo: 1 o 2 NVIDIA RTX 3070 de 8 GB (compute capability 8.6).
+- Formato inicial de modelos: Safetensors.
+- Interfaz pública: API HTTP local.
+- Implementación propia de: motor tensorial, operaciones matemáticas, tokenización, cargador de pesos, Transformer, KV cache, scheduler, administración de memoria y cuantización si se usa.
+- Priorizar Rust + `rust-gpu` + SPIR-V + Vulkan para los kernels.
+- Versiones fijadas en `Cargo.lock` y documentadas.
+- Manejo explícito de errores; evitar `panic!` y `unwrap` en caminos de producción.
+- No marcar como implementado nada que sea un stub.
+- No simular resultados de inferencia ni inventar benchmarks.
+- No instalar paquetes del sistema ni modificar controladores sin autorización.
+- No ejecutar comandos destructivos.
+
+### Prohibido como motor o delegado de operaciones centrales
+
+Ollama, llama.cpp, vLLM, Candle, Burn, PyTorch, TensorFlow, ONNX Runtime, TensorRT, frameworks equivalentes, o cualquier wrapper que oculte uno de ellos detrás de Rust.
+
+### Permitido como infraestructura
+
+HTTP/JSON/TOML, logging, métricas, TLS, criptografía, descargas, Git, acceso al sistema, bindings de Vulkan/CUDA, compiladores SPIR-V y herramientas del compilador. La lógica matemática central y el algoritmo de inferencia deben pertenecer al proyecto.
+
+---
+
+## 4. ALCANCE DEL MVP
+
+### Incluido
+
+- Modelos Transformer autorregresivos pequeños, inicialmente un candidato tipo `TinyLlama-1.1B` o `Qwen2.5-0.5B` en Safetensors. La elección final se toma en la fase G0 con números reales de VRAM y contexto.
+- Precisión FP32 como referencia. FP16 o INT8 solo si la fase G0 demuestra que hacen falta y se validan contra CPU.
+- Contexto inicial de 512 tokens, ampliable a 1024 si la memoria lo permite.
+- Generación greed y `temperature`/`top_p` básicos.
+- KV cache por secuencia.
+- Una secuencia activa por modelo; concurrencia limitada a una cola explícita con rechazo claro cuando esté llena.
+- Descarga de modelos con checksum y registro local de modelos.
+- API HTTP en `127.0.0.1:8080` por defecto.
+- Métricas de carga, prefill, decode, tokens/s y errores.
+
+### No incluido
+
+- Entrenamiento, autograd, LoRA ni datasets.
+- Agente autónomo, herramientas, sandbox de edición ni RAG.
+- Perfiles de lenguaje ni router de especializaciones.
+- Multi-GPU obligatorio: se diseña la interfaz, pero solo se implementa si sobra tiempo después del MVP.
+- Escalado fraccional, UI, ni integración con SOLH.
+
+---
+
+## 5. ARQUITECTURA PROPUESTA
+
+Crear un Cargo Workspace en `so/inkling/` con esta separación:
+
+```text
+so/inkling/
+  Cargo.toml
+  Cargo.lock
+  crates/
+    comun/        # errores, config, tipos, IDs, logging
+    tensor/       # Tensor FP32, shape/strides, operaciones CPU
+    safetensors/  # parser y carga de pesos
+    tokenizador/  # BPE propio desde tokenizer.json
+    modelo/       # config del modelo, arquitectura Llama/Qwen2, pesos
+    inferencia/   # attention, KV cache, sampling, generación, cancelación
+    gpu-vulkan/   # device, buffers, kernels, sincronización
+    api/          # servidor HTTP, SSE, model registry, métricas
+  docs/
+    hardware-report.md
+    toolchain-report.md
+    architecture.md
+    adr/
+    api.md
+    benchmarks.md
+  scripts/
+    verificar.sh
+  models/         # ignorado por git
+```
+
+Interfaces:
+- El motor no recibe punteros crudos de la API: trabaja con `Tensor` y `Device`.
+- CPU y GPU comparten las mismas firmas de operaciones.
+- `api/` solo conoce `inferencia/` y `modelo/`, nunca los kernels.
+- `gpu-vulkan/` no conoce HTTP ni modelos.
+
+---
+
+## 6. API HTTP
+
+### `GET /health`
+
+Responde estado del proceso, modelo cargado y versión del motor.
+
+### `GET /v1/models`
+
+Lista modelos registrados en `models/`, con nombre, tamaño, arquitectura y checksum.
+
+### `POST /v1/generate`
+
+Cuerpo:
+
+```json
+{
+  "model": "tinyllama-1.1b",
+  "prompt": "Explicá qué es una red neuronal en dos frases.",
+  "max_tokens": 64,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "stream": false
+}
+```
+
+Respuesta sin streaming:
+
+```json
+{
+  "text": "...",
+  "tokens": 64,
+  "finish_reason": "stop",
+  "timings": {
+    "load_ms": 0,
+    "prefill_ms": 0,
+    "decode_ms": 0
+  }
+}
+```
+
+Con `stream: true`, usar SSE (`text/event-stream`) y enviar `data: {"token":"..."}` por cada token. La desconexión del cliente cancela la generación y libera la secuencia.
+
+Validaciones obligatorias:
+- Cuerpo máximo 1 MiB, con la misma validación en modo streaming y no streaming.
+- `max_tokens` entre 1 y 512.
+- `temperature` entre 0.0 y 2.0; `top_p` entre 0.0 y 1.0.
+- `model` debe existir en el registro.
+- Bind solo en `127.0.0.1`. Si se expone fuera, exigir token y verificar `Host`/`Origin`.
+- Sin CORS abierta por defecto.
+
+---
+
+## 7. FASES Y CRITERIOS DE ACEPTACIÓN
+
+Trabajar una fase a la vez. No avanzar si hay fallos críticos sin resolver.
+
+### G0 — Auditoría y viabilidad
+
+Ejecutar y documentar, sin inventar resultados:
+
+```sh
+cat /etc/os-release
+uname -r
+lscpu
+free -h
+nvidia-smi
+nvidia-smi topo -m
+lspci | grep -i nvidia
+rustc --version
+cargo --version
+rustup show
+vulkaninfo --summary
+nvcc --version
+```
+
+Generar:
+- `docs/hardware-report.md`
+- `docs/toolchain-report.md`
+- `docs/model-selection.md`
+- `docs/adr/0001-gpu-backend.md`
+- `docs/adr/0002-modelo-inicial.md`
+
+**Aceptación:** entorno documentado; versión concreta de Rust y dependencias elegidas; modelo candidato justificado por VRAM real; prueba real de cómputo GPU ejecutada o limitación registrada con ADR.
+
+### G1 — Workspace y fundaciones
+
+Crear el workspace, configuración TOML, errores tipados, logging, IDs de dispositivo, contratos de `Tensor`/`Device` y `scripts/verificar.sh`.
+
+**Aceptación:** el workspace compila; `cargo fmt --all -- --check`, `cargo clippy --all-targets -- -D warnings` y `cargo test --workspace` pasan.
+
+### G2 — Motor tensorial CPU
+
+Implementar FP32 con shape/strides, indexación segura, broadcasting explícito, `reshape`, `transpose`, `slice`, `copy`, `add`, `mul`, `matmul`, `batched_matmul`, `rms_norm`, `softmax` estable, `silu`, `swiglu`, `embedding`, reducciones y conversión de tipos.
+
+**Aceptación:** pruebas con valores conocidos, semillas reproducibles, dimensiones inválidas, NaN, infinito y tensores vacíos. Tolerancias documentadas.
+
+### G3 — Backend GPU
+
+Verificar primero `rust-gpu` con la toolchain elegida: shader mínimo, suma de vectores, transferencia CPU/GPU, sincronización, límites de workgroup y FP16. Después implementar `matmul` y comparar contra CPU.
+
+Si `rust-gpu` no es compatible, registrar ADR y usar Vulkan compute con kernels SPIR-V propios compilados en el proyecto. No usar frameworks de inferencia como alternativa.
+
+**Aceptación:** paridad numérica CPU/GPU dentro de la tolerancia, pruebas de sincronización y agotamiento de VRAM controlado. Sin paridad, GPU queda deshabilitado y se documenta.
+
+### G4 — Safetensors y tokenizador
+
+Implementar lector de Safetensors con validación de header, dtype, shapes y offsets. Implementar BPE propio desde `tokenizer.json`, con `encode`, `decode` y manejo de tokens especiales.
+
+**Aceptación:** carga de un archivo Safetensors real con shapes correctos; ids de tokens verificados contra ejemplos fijos del propio tokenizer del modelo; error claro ante archivos corruptos.
+
+### G5 — Transformer y generación
+
+Implementar configuración Llama/Qwen2, embedding, RoPE, attention causal con mask, RMSNorm, SwiGLU, logits, KV cache, EOS y sampling greed/`temperature`/`top_p`. Streaming y cancelación por desconexión.
+
+**Aceptación:** logits comparados contra fixtures pequeños calculados en CPU; generación real de texto con el modelo elegido; la misma semilla produce la misma salida con `temperature=0`; la cancelación libera memoria.
+
+### G6 — API y validación final
+
+Implementar descargador con checksum, registro de modelos, endpoints HTTP, SSE, métricas y `docs/benchmarks.md`.
+
+**Aceptación:** una petición real desde otro proceso obtiene texto generado por el modelo, no por un mock; los benchmarks incluyen hardware, toolchain, modelo, contexto y parámetros; `scripts/verificar.sh` pasa completo; `docs/api.md` coincide con el servidor.
+
+---
+
+## 8. VERIFICACIÓN OBLIGATORIA
+
+Ejecutar desde `so/inkling/`:
+
+```sh
+./scripts/verificar.sh
+cargo run -p inkling-api -- --model tinyllama-1.1b --listen 127.0.0.1:8080
+curl -s http://127.0.0.1:8080/health
+curl -s http://127.0.0.1:8080/v1/models
+curl -N -X POST http://127.0.0.1:8080/v1/generate \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"tinyllama-1.1b","prompt":"Explicá qué es una red neuronal en dos frases.","max_tokens":64,"temperature":0,"stream":true}'
+```
+
+No declarar "probado" un comando que no se ejecutó.
+
+---
+
+## 9. ENTREGABLES DEL MVP
+
+- Workspace Rust con crates separados.
+- Motor tensorial CPU con pruebas numéricas.
+- Backend GPU validado o ADR que explica por qué no se usa.
+- Lector Safetensors y tokenizador propio.
+- Transformer con KV cache y generación real.
+- API HTTP con streaming y cancelación.
+- Descargador de modelos con checksum.
+- `README.md`, `docs/architecture.md`, `docs/api.md`, `docs/benchmarks.md` y ADRs.
+- `scripts/verificar.sh` con fmt, clippy y tests.
+
+---
+
+## 10. METODOLOGÍA
+
+Antes de cada fase: inspeccionar el estado real, identificar dependencias, explicar decisiones, definir pruebas y riesgos.
+
+Durante: implementar código real, compilar, ejecutar pruebas y corregir fallos.
+
+Al terminar: enumerar archivos creados o modificados, mostrar pruebas ejecutadas, resultados reales, limitaciones y deuda técnica, y confirmar criterios de aceptación.
+
+No instalar paquetes del sistema sin permiso. No hacer commits salvo pedido explícito. No usar mocks como sustituto del motor. No avanzar automáticamente si una fase crítica falla.
+
+---
+
+## 11. PRIMERA INSTRUCCIÓN
+
+Comenzar exclusivamente con la fase **G0**.
+
+Auditar Debian, CPU, RAM, GPU, toolchain Rust, Vulkan y CUDA. Ejecutar una prueba real de cómputo GPU o documentar la imposibilidad. Elegir versión concreta de Rust, backend y modelo inicial con datos reales.
+
+No descargar modelos grandes todavía. No crear módulos vacíos para aparentar avance. No empezar el Transformer hasta tener la referencia CPU y la decisión de backend documentadas.
+
+Después de G0, presentar resultados, pruebas ejecutadas y riesgos antes de continuar con G1.

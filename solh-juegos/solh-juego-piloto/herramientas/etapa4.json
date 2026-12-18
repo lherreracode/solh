@@ -1,0 +1,589 @@
+{
+  "fuente": "originales/etapa4-bombarderos.png",
+  "alfaMinimo": 110,
+  "zonas": [
+    {
+      "nombre": "b1vuelo",
+      "x0": 0,
+      "y0": 0,
+      "x1": 385,
+      "y1": 240,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b1giro",
+      "x0": 385,
+      "y0": 0,
+      "x1": 922,
+      "y1": 240,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b1dano",
+      "x0": 922,
+      "y0": 0,
+      "x1": 1192,
+      "y1": 240,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b1expl",
+      "x0": 1192,
+      "y0": 0,
+      "x1": 1536,
+      "y1": 240,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b2vuelo",
+      "x0": 0,
+      "y0": 250,
+      "x1": 385,
+      "y1": 490,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b2giro",
+      "x0": 385,
+      "y0": 250,
+      "x1": 922,
+      "y1": 490,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b2dano",
+      "x0": 922,
+      "y0": 250,
+      "x1": 1192,
+      "y1": 490,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b2expl",
+      "x0": 1192,
+      "y0": 250,
+      "x1": 1536,
+      "y1": 490,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b3vuelo",
+      "x0": 0,
+      "y0": 500,
+      "x1": 385,
+      "y1": 735,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b3giro",
+      "x0": 385,
+      "y0": 500,
+      "x1": 922,
+      "y1": 735,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b3dano",
+      "x0": 922,
+      "y0": 500,
+      "x1": 1192,
+      "y1": 735,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b3expl",
+      "x0": 1192,
+      "y0": 500,
+      "x1": 1536,
+      "y1": 735,
+      "cuadros": 5
+    },
+    {
+      "nombre": "b4vuelo",
+      "x0": 0,
+      "y0": 745,
+      "x1": 385,
+      "y1": 1000,
+      "cuadros": 2,
+      "componentes": true
+    },
+    {
+      "nombre": "b4giro",
+      "x0": 385,
+      "y0": 745,
+      "x1": 922,
+      "y1": 1000,
+      "cuadros": 6,
+      "componentes": true,
+      "dividir": true,
+      "inclinacion": true
+    },
+    {
+      "nombre": "b4dano",
+      "x0": 922,
+      "y0": 745,
+      "x1": 1192,
+      "y1": 1000,
+      "cuadros": 3,
+      "componentes": true
+    },
+    {
+      "nombre": "b4expl",
+      "x0": 1192,
+      "y0": 745,
+      "x1": 1536,
+      "y1": 1000,
+      "cuadros": 5
+    }
+  ],
+  "nota": "Lámina de bombarderos (4 filas: clásico verde, pesado gris con calavera, naval azul, fantasma negro y rojo). Por fila: 2 cuadros de vuelo (el 2.º tiene el ala izquierda recortada: no se usa), 6 de giro (poco inclinados, de dos en dos superpuestos), 3 de daño y 5 de explosión. Nariz hacia arriba: se gira 180°. Faltan Fortaleza y Titán.",
+  "salidas": [
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/classic",
+      "referencia": {
+        "zona": "b1vuelo",
+        "cuadro": 0
+      },
+      "anchoAvion": 72,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "b1vuelo",
+              "cuadros": [
+                0
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "b1giro",
+              "cuadros": [
+                3
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "derecha",
+              "zona": "b1giro",
+              "cuadros": [
+                2
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "dano",
+              "zona": "b1dano",
+              "cuadros": [
+                0,
+                1,
+                2
+              ],
+              "igualarAncho": true,
+              "ajuste": 0.76
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "b1expl",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0
+          ],
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "derecha": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "dano": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "humo/fuego creciente: se elige según el % de vida (ver bombarderos.js estadoDano)"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 13,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "B-01 Clásico (verde)",
+        "El cuadro de vuelo 2 de la lámina tiene el ala izquierda recortada: solo se usa el 1.º, así que no hay hélice animada (viene dibujada, fija). Giro: 1 cuadro por lado (cuadros 2 y 3 de la zona de giro, nariz hacia abajo)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/heavy",
+      "referencia": {
+        "zona": "b2vuelo",
+        "cuadro": 0
+      },
+      "anchoAvion": 76,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "b2vuelo",
+              "cuadros": [
+                0
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "b2giro",
+              "cuadros": [
+                3
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "derecha",
+              "zona": "b2giro",
+              "cuadros": [
+                2
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "dano",
+              "zona": "b2dano",
+              "cuadros": [
+                0,
+                1,
+                2
+              ],
+              "igualarAncho": true,
+              "ajuste": 0.76
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "b2expl",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0
+          ],
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "derecha": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "dano": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "humo/fuego creciente: se elige según el % de vida (ver bombarderos.js estadoDano)"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 13,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "B-02 Pesado (gris)",
+        "El cuadro de vuelo 2 de la lámina tiene el ala izquierda recortada: solo se usa el 1.º, así que no hay hélice animada (viene dibujada, fija). Giro: 1 cuadro por lado (cuadros 2 y 3 de la zona de giro, nariz hacia abajo)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/naval",
+      "referencia": {
+        "zona": "b3vuelo",
+        "cuadro": 0
+      },
+      "anchoAvion": 68,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "b3vuelo",
+              "cuadros": [
+                0
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "b3giro",
+              "cuadros": [
+                3
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "derecha",
+              "zona": "b3giro",
+              "cuadros": [
+                2
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "dano",
+              "zona": "b3dano",
+              "cuadros": [
+                0,
+                1,
+                2
+              ],
+              "igualarAncho": true,
+              "ajuste": 0.76
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "b3expl",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0
+          ],
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "derecha": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "dano": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "humo/fuego creciente: se elige según el % de vida (ver bombarderos.js estadoDano)"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 13,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "B-03 Naval (azul)",
+        "El cuadro de vuelo 2 de la lámina tiene el ala izquierda recortada: solo se usa el 1.º, así que no hay hélice animada (viene dibujada, fija). Giro: 1 cuadro por lado (cuadros 2 y 3 de la zona de giro, nariz hacia abajo)."
+      ]
+    },
+    {
+      "carpeta": "ui/piloto/sprites/enemies/bombers/phantom",
+      "referencia": {
+        "zona": "b4vuelo",
+        "cuadro": 0
+      },
+      "anchoAvion": 80,
+      "rotar180": true,
+      "atlas": [
+        {
+          "archivo": "aircraft.png",
+          "celda": 128,
+          "filas": [
+            {
+              "nombre": "normal",
+              "zona": "b4vuelo",
+              "cuadros": [
+                0
+              ]
+            },
+            {
+              "nombre": "izquierda",
+              "zona": "b4giro",
+              "cuadros": [
+                3
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "derecha",
+              "zona": "b4giro",
+              "cuadros": [
+                2
+              ],
+              "igualarAlto": true
+            },
+            {
+              "nombre": "dano",
+              "zona": "b4dano",
+              "cuadros": [
+                0,
+                1,
+                2
+              ],
+              "igualarAncho": true,
+              "ajuste": 0.76
+            },
+            {
+              "nombre": "destruccion",
+              "zona": "b4expl",
+              "cuadros": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "animaciones": {
+        "normal": {
+          "usar": [
+            0
+          ],
+          "ciclo": true
+        },
+        "izquierda": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "derecha": {
+          "usar": [
+            0
+          ],
+          "ciclo": true,
+          "nota": "giro leve: un solo cuadro"
+        },
+        "dano": {
+          "usar": [
+            0,
+            1,
+            2
+          ],
+          "ciclo": false,
+          "nota": "humo/fuego creciente: se elige según el % de vida (ver bombarderos.js estadoDano)"
+        },
+        "destruccion": {
+          "usar": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pasosPorCuadro": 13,
+          "ciclo": false
+        }
+      },
+      "notas": [
+        "B-05 Fantasma (negro y rojo; el pedido decía negro y violeta)",
+        "El cuadro de vuelo 2 de la lámina tiene el ala izquierda recortada: solo se usa el 1.º, así que no hay hélice animada (viene dibujada, fija). Giro: 1 cuadro por lado (cuadros 2 y 3 de la zona de giro, nariz hacia abajo)."
+      ]
+    }
+  ]
+}

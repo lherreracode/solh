@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "nota": "Catálogo de la Tienda de SOLH: solo los programas que genera SOLH (paquetes «solh-…» del repositorio https://solh.miraquehay.com/). No se ofrecen programas de Debian. Para agregar uno, sumar una entrada en «apps»: id (minúsculas, números y guiones), nombre, descripcion, categoria (una de «categorias»), paquetes (nombres de paquetes «solh-…»: solo estos se pueden instalar o quitar), app (id de la aplicación del shell que se abre; los complementos de SOLH), icono (un icono del shell), color (opcional, #rrggbb), destacado (opcional), requiere (opcional; «nvidia»: solo se ofrece en equipos con placa de video NVIDIA, o si ya está instalado). Las herramientas para agentes (OpenSpec, REA, Gentle AI) no son paquetes: llevan «herramienta» (un id que conoce solhd en agentes.rs) en vez de «paquetes», se instalan en la carpeta personal como el usuario, sin sudo y no tienen «app»: se usan desde la Terminal o el panel de agentes del Editor.",
+  "categorias": [
+    {
+      "id": "internet",
+      "nombre": "Internet",
+      "icono": "browser"
+    },
+    {
+      "id": "oficina",
+      "nombre": "Oficina",
+      "icono": "documentos"
+    },
+    {
+      "id": "desarrollo",
+      "nombre": "Desarrollo",
+      "icono": "editor"
+    },
+    {
+      "id": "sistema",
+      "nombre": "Sistema",
+      "icono": "procesos"
+    },
+    {
+      "id": "juegos",
+      "nombre": "Juegos",
+      "icono": "juego"
+    }
+  ],
+  "apps": [
+    {
+      "id": "ia",
+      "nombre": "IA LH",
+      "descripcion": "Complemento en desarrollo para IA local. Incluye el diagnóstico inicial. El motor requiere una NVIDIA GeForce RTX 3070.",
+      "categoria": "desarrollo",
+      "paquetes": [
+        "solh-ia"
+      ],
+      "con_nvidia": [
+        "nvidia-vulkan-icd"
+      ],
+      "requiere": "nvidia",
+      "app": "ia",
+      "icono": "agentes",
+      "color": "#7c6cf0"
+    },
+    {
+      "id": "discos",
+      "nombre": "Discos",
+      "descripcion": "Formatea pendrives, tarjetas SD y discos USB (FAT32, exFAT, NTFS, ext4) con cifrado opcional. Solo funciona en SOLH.",
+      "categoria": "sistema",
+      "paquetes": [
+        "solh-discos"
+      ],
+      "app": "discos",
+      "icono": "disk",
+      "color": "#2f8f83",
+      "destacado": true
+    },
+    {
+      "id": "correo",
+      "nombre": "Correo",
+      "descripcion": "Cuentas IMAP/SMTP, bandeja que se lee sin conexión, cola de envío con reintentos, OAuth2, contactos y reglas. Solo funciona en SOLH.",
+      "categoria": "internet",
+      "paquetes": [
+        "solh-correo"
+      ],
+      "app": "correo",
+      "icono": "correo",
+      "color": "#d9a21e",
+      "destacado": true
+    },
+    {
+      "id": "bd",
+      "nombre": "Bases de datos",
+      "descripcion": "Explora y consulta PostgreSQL, MySQL/MariaDB y SQLite (solo lectura por omisión), con importar, exportar y diagrama de relaciones. Solo funciona en SOLH.",
+      "categoria": "desarrollo",
+      "paquetes": [
+        "solh-bd"
+      ],
+      "app": "bd",
+      "icono": "db",
+      "color": "#e08a1a",
+      "destacado": true
+    },
+    {
+      "id": "vpn",
+      "nombre": "VPN",
+      "descripcion": "Conecta a redes privadas con Cisco AnyConnect / Secure Client, GlobalProtect, Pulse, F5 y otras, con usuario y contraseña o con inicio de sesión en el navegador. Usa OpenConnect. Solo funciona en SOLH.",
+      "categoria": "internet",
+      "paquetes": [
+        "solh-vpn"
+      ],
+      "app": "vpn",
+      "icono": "candado",
+      "color": "#2c5fa8"
+    },
+    {
+      "id": "winbox",
+      "nombre": "Winboy",
+      "descripcion": "Administra routers MikroTik por la API RouterOS: menús, lectura y cambios, ping, traceroute y monitor. Solo funciona en SOLH.",
+      "categoria": "sistema",
+      "paquetes": [
+        "solh-winbox"
+      ],
+      "app": "winbox",
+      "icono": "router",
+      "color": "#425970"
+    },
+    {
+      "id": "documentos",
+      "nombre": "Documentos",
+      "descripcion": "Editor de documentos DOCX con motor propio que conserva lo que no entiende; exporta a PDF. Solo funciona en SOLH.",
+      "categoria": "oficina",
+      "paquetes": [
+        "solh-documentos"
+      ],
+      "app": "documentos",
+      "icono": "documentos",
+      "color": "#4f9cf5",
+      "destacado": true
+    },
+    {
+      "id": "hojas",
+      "nombre": "Hojas",
+      "descripcion": "Editor de hojas de cálculo XLSX con fórmulas, filtros, ordenado y gráficos; importa y exporta CSV y PDF. Solo funciona en SOLH.",
+      "categoria": "oficina",
+      "paquetes": [
+        "solh-hojas"
+      ],
+      "app": "hojas",
+      "icono": "hojas",
+      "color": "#34b36e",
+      "destacado": true
+    },
+    {
+      "id": "lh-corre",
+      "nombre": "LH Corre y Salta",
+      "descripcion": "Corredor infinito con la mascota de LH: saltá los obstáculos y superá tu récord. Solo funciona en SOLH.",
+      "categoria": "juegos",
+      "paquetes": [
+        "solh-juego-corre"
+      ],
+      "app": "runner",
+      "icono": "juego",
+      "color": "#37adac"
+    },
+    {
+      "id": "lh-mundo",
+      "nombre": "LH Mundo",
+      "descripcion": "Plataformas con la mascota de LH: recorré el mundo, juntá monedas y llegá a la meta. Solo funciona en SOLH.",
+      "categoria": "juegos",
+      "paquetes": [
+        "solh-juego-mundo"
+      ],
+      "app": "world",
+      "icono": "juego",
+      "color": "#e0a640"
+    },
+    {
+      "id": "lh-piloto",
+      "nombre": "LH Piloto",
+      "descripcion": "Aviones con la mascota de LH: 20 niveles de scroll vertical sobre mar, selva, desierto y tormenta, con jefes, potenciadores, escoltas y el rizo para esquivar. Solo funciona en SOLH.",
+      "categoria": "juegos",
+      "paquetes": [
+        "solh-juego-piloto"
+      ],
+      "app": "piloto",
+      "icono": "juego",
+      "color": "#f7c51e"
+    },
+    {
+      "id": "openspec",
+      "nombre": "OpenSpec",
+      "descripcion": "Desarrollo guiado por especificaciones para tus agentes de IA (comando openspec): propuestas, diseño y tareas antes de tocar código. Se instala con npm en tu carpeta personal.",
+      "categoria": "desarrollo",
+      "herramienta": "openspec",
+      "icono": "lista",
+      "color": "#3f7fd9"
+    },
+    {
+      "id": "rea",
+      "nombre": "REA",
+      "descripcion": "Ingeniería inversa desde la terminal o para tus agentes (comando rea): binarios, paquetes, páginas web y firmware. Se instala con npm en tu carpeta personal.",
+      "categoria": "desarrollo",
+      "herramienta": "rea",
+      "icono": "buscar",
+      "color": "#c2563a"
+    },
+    {
+      "id": "gentle-ai",
+      "nombre": "Gentle AI",
+      "descripcion": "Configura tus agentes de IA (Claude Code, Codex, OpenCode…) con memoria, habilidades y flujo de trabajo (comando gentle-ai). Descarga el binario oficial en ~/.local/bin.",
+      "categoria": "desarrollo",
+      "herramienta": "gentle-ai",
+      "icono": "agentes",
+      "color": "#8a5cd6"
+    }
+  ]
+}

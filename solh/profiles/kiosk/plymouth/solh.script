@@ -1,0 +1,32 @@
+# Arranque de SOLH: imagen a pantalla completa (recortada para cubrir) y una barra de progreso fina.
+Window.SetBackgroundTopColor(0.055, 0.208, 0.478);
+Window.SetBackgroundBottomColor(0.055, 0.208, 0.478);
+
+ancho = Window.GetWidth();
+alto = Window.GetHeight();
+
+fondo = Image("fondo.png");
+escala = Math.Max(ancho / fondo.GetWidth(), alto / fondo.GetHeight());
+fondo = fondo.Scale(fondo.GetWidth() * escala, fondo.GetHeight() * escala);
+fondo_sprite = Sprite(fondo);
+fondo_sprite.SetPosition((ancho - fondo.GetWidth()) / 2, (alto - fondo.GetHeight()) / 2, -100);
+
+pixel = Image("pixel.png");
+barra_ancho = Math.Int(ancho * 0.22);
+barra_alto = 3;
+barra_x = Math.Int((ancho - barra_ancho) / 2);
+barra_y = Math.Int(alto * 0.80);
+
+riel = Sprite(pixel.Scale(barra_ancho, barra_alto));
+riel.SetPosition(barra_x, barra_y, 10);
+riel.SetOpacity(0.2);
+
+barra = Sprite();
+barra.SetPosition(barra_x, barra_y, 11);
+
+fun progreso(duracion, avance) {
+  actual = Math.Int(barra_ancho * avance);
+  if (actual < 1) actual = 1;
+  barra.SetImage(pixel.Scale(actual, barra_alto));
+}
+Plymouth.SetBootProgressFunction(progreso);

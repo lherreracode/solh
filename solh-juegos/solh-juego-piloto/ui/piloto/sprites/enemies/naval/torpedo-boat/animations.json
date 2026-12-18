@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "fuente": "recursos/originales/maritimos/torpedera.png",
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            30,
+            8,
+            166,
+            332
+          ],
+          "dimension_casco_px": [
+            15,
+            38
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1364,
+            6,
+            1526,
+            332
+          ],
+          "dimension_casco_px": [
+            15,
+            37
+          ]
+        }
+      ]
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            196,
+            16,
+            348,
+            330
+          ],
+          "dimension_casco_px": [
+            16,
+            37
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            382,
+            16,
+            556,
+            330
+          ],
+          "dimension_casco_px": [
+            18,
+            34
+          ]
+        }
+      ]
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            968,
+            10,
+            1156,
+            334
+          ],
+          "dimension_casco_px": [
+            18,
+            36
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1168,
+            12,
+            1352,
+            332
+          ],
+          "dimension_casco_px": [
+            17,
+            38
+          ]
+        }
+      ]
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            367,
+            351,
+            485,
+            645
+          ],
+          "dimension_casco_px": [
+            15,
+            38
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            863,
+            349,
+            981,
+            643
+          ],
+          "dimension_casco_px": [
+            15,
+            38
+          ]
+        }
+      ]
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            1196,
+            686,
+            1514,
+            1000
+          ],
+          "dimension_casco_px": [
+            35,
+            37
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,289 @@
+Verificar el certificado del otro equipo en las conexiones salientes (Lan Mouse v0.11.0).
+Adaptado a v0.11.0 del PR #533 de upstream (https://github.com/feschber/lan-mouse/pull/533, commit 598875cc9cb42b1b7d7be81d1eac41ca5bd624f9),
+sin los cambios de README.md y config.toml; solo cambia el bloque de los use de src/connect.rs. Quitarlo cuando salga una versión que lo incluya.
+
+diff --git a/src/connect.rs b/src/connect.rs
+index cc067f7..5823d12 100644
+--- a/src/connect.rs
++++ b/src/connect.rs
+@@ -1,14 +1,16 @@
+ use crate::client::ClientManager;
++use crate::crypto;
+ use lan_mouse_ipc::{ClientHandle, DEFAULT_PORT};
+ use lan_mouse_proto::{MAX_EVENT_SIZE, ProtoEvent};
+ use local_channel::mpsc::{Receiver, Sender, channel};
++use rustls::pki_types::CertificateDer;
+ use std::{
+     cell::RefCell,
+     collections::{HashMap, HashSet},
+     io,
+     net::SocketAddr,
+     rc::Rc,
+-    sync::Arc,
++    sync::{Arc, OnceLock, RwLock},
+     time::Duration,
+ };
+ use thiserror::Error;
+@@ -38,13 +40,37 @@ pub(crate) enum LanMouseConnectionError {
+     TargetEmulationDisabled,
+     #[error("Connection timed out")]
+     Timeout,
++    #[error("peer certificate `{0}` is not authorized")]
++    Unauthorized(String),
+ }
+ 
+ const DEFAULT_CONNECTION_TIMEOUT: Duration = Duration::from_secs(5);
+ 
++/// Accept the peer only if its certificate fingerprint has been authorized,
++/// recording the fingerprint of a rejected certificate in `rejected`.
++fn verify_peer(
++    certs: &[Vec<u8>],
++    authorized_keys: &RwLock<HashMap<String, String>>,
++    rejected: &OnceLock<String>,
++) -> Result<(), webrtc_dtls::Error> {
++    let cert = certs.first().ok_or(webrtc_dtls::Error::ErrNoCertificates)?;
++    let fingerprint = crypto::generate_fingerprint(cert);
++    if authorized_keys
++        .read()
++        .expect("lock")
++        .contains_key(&fingerprint)
++    {
++        Ok(())
++    } else {
++        let _ = rejected.set(fingerprint);
++        Err(webrtc_dtls::Error::ErrVerifyDataMismatch)
++    }
++}
++
+ async fn connect(
+     addr: SocketAddr,
+     cert: Certificate,
++    authorized_keys: Arc<RwLock<HashMap<String, String>>>,
+ ) -> Result<(Arc<dyn Conn + Sync + Send>, SocketAddr), (SocketAddr, LanMouseConnectionError)> {
+     log::info!("connecting to {addr} ...");
+     let conn = Arc::new(
+@@ -53,10 +79,20 @@ async fn connect(
+             .map_err(|e| (addr, e.into()))?,
+     );
+     conn.connect(addr).await.map_err(|e| (addr, e.into()))?;
++    // certificates are self-signed, so instead of verifying a chain we only
++    // talk to peers whose fingerprint the user has authorized
++    let rejected = Arc::new(OnceLock::new());
++    let verify_peer_certificate = {
++        let rejected = rejected.clone();
++        Arc::new(move |certs: &[Vec<u8>], _: &[CertificateDer<'static>]| {
++            verify_peer(certs, &authorized_keys, &rejected)
++        })
++    };
+     let config = Config {
+         certificates: vec![cert],
+         server_name: "ignored".to_owned(),
+         insecure_skip_verify: true,
++        verify_peer_certificate: Some(verify_peer_certificate),
+         extended_master_secret: ExtendedMasterSecretType::Require,
+         ..Default::default()
+     };
+@@ -65,7 +101,10 @@ async fn connect(
+         _ = timeout => Err((addr, LanMouseConnectionError::Timeout)),
+         result = DTLSConn::new(conn, config, true, None) => match result {
+             Ok(dtls_conn) => Ok((Arc::new(dtls_conn), addr)),
+-            Err(e) => Err((addr, e.into())),
++            Err(e) => match rejected.get() {
++                Some(fp) => Err((addr, LanMouseConnectionError::Unauthorized(fp.clone()))),
++                None => Err((addr, e.into())),
++            },
+         }
+     }
+ }
+@@ -73,10 +112,12 @@ async fn connect(
+ async fn connect_any(
+     addrs: &[SocketAddr],
+     cert: Certificate,
++    authorized_keys: Arc<RwLock<HashMap<String, String>>>,
++    rejected_tx: Sender<String>,
+ ) -> Result<(Arc<dyn Conn + Send + Sync>, SocketAddr), LanMouseConnectionError> {
+     let mut joinset = JoinSet::new();
+     for &addr in addrs {
+-        joinset.spawn_local(connect(addr, cert.clone()));
++        joinset.spawn_local(connect(addr, cert.clone(), authorized_keys.clone()));
+     }
+     loop {
+         match joinset.join_next().await {
+@@ -84,7 +125,10 @@ async fn connect_any(
+             Some(r) => match r.expect("join error") {
+                 Ok(conn) => return Ok(conn),
+                 Err((a, e)) => {
+-                    log::warn!("failed to connect to {a}: `{e}`")
++                    log::warn!("failed to connect to {a}: `{e}`");
++                    if let LanMouseConnectionError::Unauthorized(fingerprint) = e {
++                        rejected_tx.send(fingerprint).expect("channel closed");
++                    }
+                 }
+             },
+         };
+@@ -94,19 +138,28 @@ async fn connect_any(
+ pub(crate) struct LanMouseConnection {
+     cert: Certificate,
+     client_manager: ClientManager,
++    authorized_keys: Arc<RwLock<HashMap<String, String>>>,
+     conns: Rc<Mutex<HashMap<SocketAddr, Arc<dyn Conn + Send + Sync>>>>,
+     connecting: Rc<Mutex<HashSet<ClientHandle>>>,
+     recv_rx: Receiver<(ClientHandle, ProtoEvent)>,
+     recv_tx: Sender<(ClientHandle, ProtoEvent)>,
++    rejected_tx: Sender<String>,
+     ping_response: Rc<RefCell<HashSet<SocketAddr>>>,
+ }
+ 
+ impl LanMouseConnection {
+-    pub(crate) fn new(cert: Certificate, client_manager: ClientManager) -> Self {
++    pub(crate) fn new(
++        cert: Certificate,
++        client_manager: ClientManager,
++        authorized_keys: Arc<RwLock<HashMap<String, String>>>,
++        rejected_tx: Sender<String>,
++    ) -> Self {
+         let (recv_tx, recv_rx) = channel();
+         Self {
+             cert,
+             client_manager,
++            authorized_keys,
++            rejected_tx,
+             conns: Default::default(),
+             connecting: Default::default(),
+             recv_rx,
+@@ -155,10 +208,12 @@ impl LanMouseConnection {
+             spawn_local(connect_to_handle(
+                 self.client_manager.clone(),
+                 self.cert.clone(),
++                self.authorized_keys.clone(),
+                 handle,
+                 self.conns.clone(),
+                 self.connecting.clone(),
+                 self.recv_tx.clone(),
++                self.rejected_tx.clone(),
+                 self.ping_response.clone(),
+             ));
+         }
+@@ -166,13 +221,16 @@ impl LanMouseConnection {
+     }
+ }
+ 
++#[allow(clippy::too_many_arguments)]
+ async fn connect_to_handle(
+     client_manager: ClientManager,
+     cert: Certificate,
++    authorized_keys: Arc<RwLock<HashMap<String, String>>>,
+     handle: ClientHandle,
+     conns: Rc<Mutex<HashMap<SocketAddr, Arc<dyn Conn + Send + Sync>>>>,
+     connecting: Rc<Mutex<HashSet<ClientHandle>>>,
+     tx: Sender<(ClientHandle, ProtoEvent)>,
++    rejected_tx: Sender<String>,
+     ping_response: Rc<RefCell<HashSet<SocketAddr>>>,
+ ) -> Result<(), LanMouseConnectionError> {
+     log::info!("client {handle} connecting ...");
+@@ -184,7 +242,7 @@ async fn connect_to_handle(
+             .map(|a| SocketAddr::new(a, port))
+             .collect::<Vec<_>>();
+         log::info!("client ({handle}) connecting ... (ips: {addrs:?})");
+-        let res = connect_any(&addrs, cert).await;
++        let res = connect_any(&addrs, cert, authorized_keys, rejected_tx).await;
+         let (conn, addr) = match res {
+             Ok(c) => c,
+             Err(e) => {
+@@ -283,3 +341,41 @@ async fn disconnect(
+     let active: Vec<SocketAddr> = conns.lock().await.keys().copied().collect();
+     log::info!("active connections: {active:?}");
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn peer_cert() -> Vec<u8> {
++        let cert =
++            Certificate::generate_self_signed(vec!["ignored".to_owned()]).expect("certificate");
++        cert.certificate[0].to_vec()
++    }
++
++    #[test]
++    fn verify_peer_accepts_authorized_fingerprint() {
++        let cert = peer_cert();
++        let fingerprint = crypto::generate_fingerprint(&cert);
++        let authorized = RwLock::new(HashMap::from([(fingerprint, "peer".to_owned())]));
++        let rejected = OnceLock::new();
++        assert!(verify_peer(&[cert], &authorized, &rejected).is_ok());
++        assert!(rejected.get().is_none());
++    }
++
++    #[test]
++    fn verify_peer_rejects_unknown_fingerprint() {
++        let cert = peer_cert();
++        let fingerprint = crypto::generate_fingerprint(&cert);
++        let authorized = RwLock::new(HashMap::new());
++        let rejected = OnceLock::new();
++        assert!(verify_peer(&[cert], &authorized, &rejected).is_err());
++        assert_eq!(rejected.get(), Some(&fingerprint));
++    }
++
++    #[test]
++    fn verify_peer_rejects_missing_certificate() {
++        let authorized = RwLock::new(HashMap::new());
++        let rejected = OnceLock::new();
++        assert!(verify_peer(&[], &authorized, &rejected).is_err());
++    }
++}
+diff --git a/src/service.rs b/src/service.rs
+index d0772f6..c45e143 100644
+--- a/src/service.rs
++++ b/src/service.rs
+@@ -14,6 +14,7 @@ use lan_mouse_ipc::{
+     AsyncFrontendListener, ClientHandle, FrontendEvent, FrontendRequest, IpcError,
+     IpcListenerCreationError, Position, Status,
+ };
++use local_channel::mpsc::{Receiver, channel};
+ use log;
+ use std::{
+     collections::{HashMap, HashSet, VecDeque},
+@@ -70,6 +71,8 @@ pub struct Service {
+     /// map from capture handle to connection info
+     incoming_conn_info: HashMap<ClientHandle, Incoming>,
+     next_trigger_handle: u64,
++    /// fingerprints of peers we refused to connect to
++    rejected_peers: Receiver<String>,
+ }
+ 
+ #[derive(Debug)]
+@@ -97,7 +100,13 @@ impl Service {
+         // listener + connection
+         let listener =
+             LanMouseListener::new(config.port(), cert.clone(), authorized_keys.clone()).await?;
+-        let conn = LanMouseConnection::new(cert.clone(), client_manager.clone());
++        let (rejected_tx, rejected_peers) = channel();
++        let conn = LanMouseConnection::new(
++            cert.clone(),
++            client_manager.clone(),
++            authorized_keys.clone(),
++            rejected_tx,
++        );
+ 
+         // input capture + emulation
+         let capture_backend = config.capture_backend().map(|b| b.into());
+@@ -126,6 +135,7 @@ impl Service {
+             incoming_conn_info: Default::default(),
+             incoming_conns: Default::default(),
+             next_trigger_handle: 0,
++            rejected_peers,
+         };
+         Ok(service)
+     }
+@@ -150,6 +160,10 @@ impl Service {
+                 event = self.emulation.event() => self.handle_emulation_event(event),
+                 event = self.capture.event() => self.handle_capture_event(event),
+                 event = self.resolver.event() => self.handle_resolver_event(event),
++                fingerprint = self.rejected_peers.recv() => {
++                    let fingerprint = fingerprint.expect("channel closed");
++                    self.notify_frontend(FrontendEvent::ConnectionAttempt { fingerprint });
++                }
+                 _ = self.config.changed() => self.handle_config_change(),
+                 r = signal::ctrl_c() => break r.expect("failed to wait for CTRL+C"),
+             }

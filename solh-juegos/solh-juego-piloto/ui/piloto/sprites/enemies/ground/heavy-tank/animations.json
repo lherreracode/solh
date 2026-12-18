@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "fuente": "originales/etapa5-vehiculos.png",
+  "generadoPor": "herramientas/recortar.js con herramientas/etapa5.json",
+  "celda": 64,
+  "escalaDesdeFuente": 0.3158,
+  "ancla": [
+    32,
+    32
+  ],
+  "escalaDibujo": 1,
+  "animaciones": {
+    "normal": {
+      "archivo": "body.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 6,
+      "ciclo": true,
+      "nota": "orugas/marcha: 2 cuadros"
+    },
+    "giro": {
+      "archivo": "body.png",
+      "celda": 64,
+      "fila": 1,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "ciclo": false,
+      "nota": "no se usa: el rumbo se dibuja rotando el cuerpo"
+    },
+    "disparo": {
+      "archivo": "body.png",
+      "celda": 64,
+      "fila": 2,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "ciclo": false
+    },
+    "dano": {
+      "archivo": "body.png",
+      "celda": 64,
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "ciclo": false
+    },
+    "destruccion": {
+      "archivo": "destruction.png",
+      "celda": 64,
+      "fila": 0,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false
+    }
+  },
+  "notas": [
+    "G-03 Tanque pesado (gris)",
+    "Torreta pegada al cuerpo en la lámina: no rota por separado (no se dibuja otra encima)."
+  ]
+}

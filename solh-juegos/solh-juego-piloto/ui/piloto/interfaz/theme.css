@@ -1,0 +1,76 @@
+/* Etapa 16 — sistema de diseño de LH Piloto. Todo queda bajo .lh-interfaz para no afectar al shell de SOLH. */
+.lh-interfaz {
+  /* Paleta del pedido. El rojo se reserva a alertas, peligro y errores. */
+  --lh-fondo: #080D16;
+  --lh-panel: #14243A;
+  --lh-acero: #35465A;
+  --lh-dorado: #E9B83E;
+  --lh-energia: #39BDF8;
+  --lh-alerta: #E44848;
+  --lh-texto: #F4F7FB;
+  --lh-texto-suave: #C8D5E3;
+  --lh-texto-atenuado: #A9BACB;
+
+  /* Tipografía del sistema: sin fuentes remotas, funciona offline. */
+  --lh-fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lh-fuente-datos: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --lh-tamano: 14px;
+  --lh-tamano-pequeno: 12px;
+  --lh-titulo: clamp(22px, 4vw, 34px);
+  --lh-interlineado: 1.45;
+
+  /* Espaciado, bordes y radios. */
+  --lh-paso: 4px;
+  --lh-espacio-1: calc(var(--lh-paso) * 2);
+  --lh-espacio-2: calc(var(--lh-paso) * 3);
+  --lh-espacio-3: calc(var(--lh-paso) * 4);
+  --lh-espacio-4: calc(var(--lh-paso) * 6);
+  --lh-borde: 1px solid var(--lh-acero);
+  --lh-radio: 8px;
+  --lh-radio-pequeno: 4px;
+  --lh-sombra: 0 8px 24px rgba(0, 0, 0, .45);
+  --lh-sombra-suave: 0 2px 8px rgba(0, 0, 0, .35);
+
+  /* Animaciones: discretas, sin destellos repetidos. */
+  --lh-duracion: 180ms;
+  --lh-duracion-larga: 320ms;
+  --lh-curva: cubic-bezier(.2, .7, .3, 1);
+
+  /* Profundidad: bases y menús por encima del combate. */
+  --lh-z-base: 1;
+  --lh-z-hud: 20;
+  --lh-z-menu: 40;
+  --lh-z-dialogo: 60;
+  --lh-z-aviso: 80;
+
+  /* Estados interactivos compartidos. */
+  --lh-foco: 0 0 0 3px var(--lh-energia);
+  --lh-hover: rgba(233, 184, 62, .12);
+  --lh-activo: rgba(233, 184, 62, .2);
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  color: var(--lh-texto);
+  background: var(--lh-fondo);
+  font: var(--lh-tamano) / var(--lh-interlineado) var(--lh-fuente);
+  overflow: hidden;
+  isolation: isolate;
+}
+.lh-interfaz *, .lh-interfaz *::before, .lh-interfaz *::after { box-sizing: border-box; }
+.lh-interfaz h1, .lh-interfaz h2, .lh-interfaz h3, .lh-interfaz p { margin: 0; }
+.lh-interfaz h1 { font-size: var(--lh-titulo); letter-spacing: .04em; color: var(--lh-dorado); }
+.lh-interfaz h2 { font-size: 20px; color: var(--lh-texto); }
+.lh-interfaz h3 { font-size: 15px; color: var(--lh-dorado); }
+.lh-interfaz small { font-size: var(--lh-tamano-pequeno); color: var(--lh-texto-atenuado); }
+.lh-interfaz :focus-visible { outline: 3px solid var(--lh-energia); outline-offset: 2px; }
+.lh-interfaz [data-foco="false"]:focus-visible { outline: none; }
+/* Los títulos reciben el foco por programa al cambiar de pantalla (para el lector): no son controles y no llevan anillo. */
+.lh-interfaz h1[tabindex="-1"]:focus-visible { outline: none; }
+.lh-interfaz ::-webkit-scrollbar { width: 8px; height: 8px; }
+.lh-interfaz ::-webkit-scrollbar-thumb { background: var(--lh-acero); border-radius: 8px; }
+/* Alto contraste opcional: más separación entre texto y fondo sin cambiar la paleta base. */
+.lh-interfaz.lh-alto-contraste { --lh-texto-suave: #FFFFFF; --lh-texto-atenuado: #E4EDF6; --lh-acero: #6B8299; --lh-fondo: #05080E; }
+.lh-interfaz[data-destellos="true"] .lh-jefe { animation: none !important; }

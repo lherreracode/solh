@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-12-01T12:57:35Z",
+  "version": "1.4.11",
+  "commit": "921d02f5dece",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.local/share/solh-ia/modelos/Qwen--Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/",
+    "descarga": {
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "archivos": [
+        {
+          "ruta": "LICENSE",
+          "tamano": 11343,
+          "git": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+        },
+        {
+          "ruta": "config.json",
+          "tamano": 726,
+          "git": "f5c3703b78ae2a478ae15b247e9f855e0ce2107b"
+        },
+        {
+          "ruta": "generation_config.json",
+          "tamano": 239,
+          "git": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+        },
+        {
+          "ruta": "model.safetensors",
+          "tamano": 1503300328,
+          "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+          "git": "a0458bbfda764d86cf930900d5f0f933933da9a3"
+        },
+        {
+          "ruta": "tokenizer.json",
+          "tamano": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "git": "cd71f61a15a522601badb3dc960d800d9cb3766c"
+        },
+        {
+          "ruta": "tokenizer_config.json",
+          "tamano": 9732,
+          "git": "417d038a63fa3de29cfde265caedae14d1a58d92"
+        }
+      ],
+      "descargado": 1796127161
+    },
+    "capas": 28,
+    "hidden": 1024,
+    "vocab": 151936,
+    "bytes_pesos": 1503264768,
+    "carga_ms": 1009.38
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      180.14,
+      187.81,
+      187.83
+    ],
+    "mediana_ms": 187.81,
+    "tokens_s": 2726.14
+  },
+  "decode": {
+    "mediana_ms": 8.01,
+    "p10_ms": 7.95,
+    "p90_ms": 8.87,
+    "tokens_s": 124.83,
+    "grabar_mediana_ms": 2.55,
+    "bytes_por_token": 1503264768,
+    "gb_s_efectivos": 187.65
+  },
+  "perfil": null
+}

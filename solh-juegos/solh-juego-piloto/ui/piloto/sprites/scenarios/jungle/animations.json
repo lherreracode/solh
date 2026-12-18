@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "generadoPor": "herramientas/etapa10.js",
+  "celda": 64,
+  "animaciones": {
+    "river": {
+      "ciclo": 180,
+      "desplazamiento": [
+        0.42,
+        0.18
+      ]
+    },
+    "waterfalls": {
+      "ciclo": 48,
+      "desplazamiento": [
+        0,
+        0.9
+      ]
+    },
+    "vegetation": {
+      "ciclo": 132,
+      "vaiven": true
+    },
+    "mangrove": {
+      "ciclo": 132,
+      "vaiven": true
+    },
+    "mist": {
+      "ciclo": 240,
+      "parallax": 0.62
+    },
+    "light": {
+      "ciclo": 96,
+      "intermitente": true
+    }
+  },
+  "transiciones": {
+    "5": {
+      "siguiente": 6,
+      "estilo": "costa-verde",
+      "duracion": 90
+    },
+    "6": {
+      "siguiente": 7,
+      "estilo": "costa-verde",
+      "duracion": 90
+    },
+    "7": {
+      "siguiente": 8,
+      "estilo": "selva-espesa",
+      "duracion": 90
+    },
+    "8": {
+      "siguiente": 9,
+      "estilo": "rio-ancho",
+      "duracion": 90
+    },
+    "9": {
+      "siguiente": 10,
+      "estilo": "manglar",
+      "duracion": 90
+    },
+    "10": {
+      "siguiente": null,
+      "estilo": "jefe",
+      "duracion": 90
+    }
+  }
+}

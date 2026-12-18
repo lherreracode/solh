@@ -1,0 +1,22 @@
+[package]
+name = "solh-editor"
+version = "1.1.0"
+edition = "2021"
+description = "Editor de SOLH: Git, servidores de lenguaje, mapa de código y vigilancia de carpetas (servicio local que usa el shell a través de solhd)"
+
+# Servicio aparte (no va dentro de solhd): lo arranca solhd cuando se pide algo de /api/git, /api/lsp o del mapa y la vigilancia del Editor.
+[dependencies]
+solh-complemento = { path = "../../solh-complemento" }
+serde_json = "1"
+libc = "0.2"
+solh-comun = { path = "../comun" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"

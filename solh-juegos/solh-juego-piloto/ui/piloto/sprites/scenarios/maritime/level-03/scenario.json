@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "id": "arrecife",
+  "nombre": "Arrecife",
+  "capitulo": 1,
+  "nivel": 3,
+  "semilla": 903,
+  "paleta": {
+    "profundo": "#0a587e",
+    "medio": "#1ba5b5",
+    "superficial": "#79e0d4",
+    "espuma": "#f0fffb",
+    "arena": "#efdca5",
+    "vegetacion": "#3d9c8d",
+    "sombra": "#07303a",
+    "luz": "#fff6cf"
+  },
+  "texturas": {
+    "fondo": "background.png",
+    "agua": "shared/water.png",
+    "olas": "shared/waves.png",
+    "espuma": "shared/foam.png",
+    "nubes": "shared/clouds.png"
+  },
+  "segmentos": [
+    640
+  ],
+  "velocidad": 1,
+  "capas": [
+    "aguaProfunda",
+    "fondoMarino",
+    "aguaSuperficial",
+    "arrecifes",
+    "costas",
+    "estructuras",
+    "decoraciones",
+    "enemigos",
+    "sombras",
+    "aeronaves",
+    "nubes",
+    "particulas",
+    "proyectiles",
+    "interfaz"
+  ],
+  "zonas": [
+    {
+      "desde": 0,
+      "hasta": 700,
+      "nombre": "Aguas turquesas",
+      "clases": [
+        "agua",
+        "costa"
+      ]
+    },
+    {
+      "hasta": 1600,
+      "nombre": "Bancos de arena",
+      "desde": 700,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 2500,
+      "nombre": "Arrecife coralino",
+      "desde": 1600,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 3300,
+      "nombre": "Restos sumergidos",
+      "desde": 2500,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    },
+    {
+      "hasta": 4200,
+      "nombre": "Transición hacia la bahía",
+      "desde": 3300,
+      "clases": [
+        "agua",
+        "costa",
+        "tierra",
+        "arrecife"
+      ]
+    }
+  ],
+  "decoraciones": [
+    "coral",
+    "roca",
+    "arena",
+    "resto",
+    "boya",
+    "nube"
+  ],
+  "mascaras": {
+    "agua": [
+      0,
+      1
+    ],
+    "costa": [
+      2
+    ],
+    "tierra": [
+      3,
+      4
+    ],
+    "arrecife": [
+      1,
+      2
+    ]
+  },
+  "puntos": {
+    "embarcaciones": [
+      0,
+      1
+    ],
+    "vehiculos": [
+      3,
+      4
+    ],
+    "torretas": [
+      2,
+      3,
+      4
+    ]
+  },
+  "eventos": [
+    "olas",
+    "espuma",
+    "reflejos",
+    "nubes"
+  ],
+  "iluminacion": {
+    "sombra": 0.22,
+    "reflejo": 0.14,
+    "niebla": 0.05
+  },
+  "animaciones": {
+    "ola": 96,
+    "reflejo": 180,
+    "espuma": 72,
+    "nube": 240
+  },
+  "transiciones": {
+    "siguiente": 4,
+    "estilo": "bahia",
+    "duracion": 90
+  },
+  "rendimiento": {
+    "maxDecoraciones": 36,
+    "maxOndas": 28,
+    "superficies": 2,
+    "precarga": [
+      640
+    ]
+  }
+}

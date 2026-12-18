@@ -1,0 +1,412 @@
+diff --git a/input-capture/src/layer_shell.rs b/input-capture/src/layer_shell.rs
+index 698c584..2e37bed 100644
+--- a/input-capture/src/layer_shell.rs
++++ b/input-capture/src/layer_shell.rs
+@@ -149,6 +149,8 @@ struct Window {
+     surface: WlSurface,
+     layer_surface: ZwlrLayerSurfaceV1,
+     pos: Position,
++    /// length of the window along its edge (logical pixels)
++    extent: i32,
+ }
+ 
+ impl Window {
+@@ -205,6 +207,10 @@ impl Window {
+         surface.commit();
+         Window {
+             pos,
++            extent: match pos {
++                Position::Left | Position::Right => size.1,
++                Position::Top | Position::Bottom => size.0,
++            },
+             buffer,
+             surface,
+             layer_surface,
+@@ -735,8 +741,8 @@ impl Dispatch<WlPointer, ()> for State {
+             wl_pointer::Event::Enter {
+                 serial,
+                 surface,
+-                surface_x: _,
+-                surface_y: _,
++                surface_x,
++                surface_y,
+             } => {
+                 // get client corresponding to the focused surface
+                 {
+@@ -747,12 +753,25 @@ impl Dispatch<WlPointer, ()> for State {
+                         return;
+                     }
+                 }
+-                let pos = app
++                let (pos, entry) = app
+                     .active_windows
+                     .iter()
+                     .find(|w| w.surface == surface)
+-                    .map(|w| w.pos)
++                    .map(|w| {
++                        let along = match w.pos {
++                            Position::Left | Position::Right => surface_y,
++                            Position::Top | Position::Bottom => surface_x,
++                        };
++                        let fraction = if w.extent > 0 {
++                            (along / w.extent as f64).clamp(0.0, 1.0)
++                        } else {
++                            0.5
++                        };
++                        (w.pos, (fraction * u16::MAX as f64).round() as u16)
++                    })
+                     .unwrap();
++                app.pending_events
++                    .push_back((pos, CaptureEvent::Entry(entry)));
+                 app.pending_events.push_back((pos, CaptureEvent::Begin));
+             }
+             wl_pointer::Event::Leave { .. } => {
+diff --git a/input-capture/src/lib.rs b/input-capture/src/lib.rs
+index 6a850b3..91606da 100644
+--- a/input-capture/src/lib.rs
++++ b/input-capture/src/lib.rs
+@@ -39,6 +39,8 @@ pub type CaptureHandle = u64;
+ pub enum CaptureEvent {
+     /// capture on this capture handle is now active
+     Begin,
++    /// where along the captured edge the pointer entered (0 = start, `u16::MAX` = end); sent right before `Begin`
++    Entry(u16),
+     /// input event coming from capture handle
+     Input(Event),
+ }
+@@ -47,6 +49,7 @@ impl Display for CaptureEvent {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         match self {
+             CaptureEvent::Begin => write!(f, "begin capture"),
++            CaptureEvent::Entry(a) => write!(f, "entry at {a}"),
+             CaptureEvent::Input(e) => write!(f, "{e}"),
+         }
+     }
+diff --git a/input-emulation/src/lib.rs b/input-emulation/src/lib.rs
+index f77c607..407f6ec 100644
+--- a/input-emulation/src/lib.rs
++++ b/input-emulation/src/lib.rs
+@@ -153,6 +153,11 @@ impl InputEmulation {
+         }
+     }
+ 
++    /// move the pointer to an absolute position (0..=`u16::MAX` on each axis), where the backend can
++    pub async fn warp(&mut self, handle: EmulationHandle, x: u16, y: u16) {
++        self.emulation.warp(handle, x, y).await
++    }
++
+     pub async fn create(&mut self, handle: EmulationHandle) -> bool {
+         if self.handles.insert(handle) {
+             self.pressed_keys.insert(handle, HashSet::new());
+@@ -234,6 +239,8 @@ trait Emulation: Send {
+         event: Event,
+         handle: EmulationHandle,
+     ) -> Result<(), EmulationError>;
++    /// absolute pointer position (0..=`u16::MAX` on each axis); backends without support ignore it
++    async fn warp(&mut self, _handle: EmulationHandle, _x: u16, _y: u16) {}
+     async fn create(&mut self, handle: EmulationHandle);
+     async fn destroy(&mut self, handle: EmulationHandle);
+     async fn terminate(&mut self);
+diff --git a/input-emulation/src/wlroots.rs b/input-emulation/src/wlroots.rs
+index f79f8d9..04d9b43 100644
+--- a/input-emulation/src/wlroots.rs
++++ b/input-emulation/src/wlroots.rs
+@@ -123,6 +123,13 @@ impl State {
+ 
+ #[async_trait]
+ impl Emulation for WlrootsEmulation {
++    async fn warp(&mut self, handle: EmulationHandle, x: u16, y: u16) {
++        if let Some(virtual_input) = self.state.input_for_client.get(&handle) {
++            virtual_input.warp(x, y);
++            let _ = self.queue.flush();
++        }
++    }
++
+     async fn consume(
+         &mut self,
+         event: Event,
+@@ -183,6 +190,21 @@ struct VirtualInput {
+ }
+ 
+ impl VirtualInput {
++    fn warp(&self, x: u16, y: u16) {
++        let now: u32 = SystemTime::now()
++            .duration_since(UNIX_EPOCH)
++            .unwrap_or_default()
++            .as_millis() as u32;
++        self.pointer.motion_absolute(
++            now,
++            x as u32,
++            y as u32,
++            u16::MAX as u32,
++            u16::MAX as u32,
++        );
++        self.pointer.frame();
++    }
++
+     fn consume_event(&self, event: Event) -> Result<(), ()> {
+         let now: u32 = SystemTime::now()
+             .duration_since(UNIX_EPOCH)
+diff --git a/lan-mouse-proto/src/lib.rs b/lan-mouse-proto/src/lib.rs
+index 41f2efb..5b87c23 100644
+--- a/lan-mouse-proto/src/lib.rs
++++ b/lan-mouse-proto/src/lib.rs
+@@ -50,7 +50,8 @@ impl Display for Position {
+ pub enum ProtoEvent {
+     /// notify a client that the cursor entered its region at the given position
+     /// [`ProtoEvent::Ack`] with the same serial is used for synchronization between devices
+-    Enter(Position),
++    /// `u16`: where along the entered edge the pointer comes in (0 = start of the edge, `u16::MAX` = end)
++    Enter(Position, u16),
+     /// notify a client that the cursor left its region
+     /// [`ProtoEvent::Ack`] with the same serial is used for synchronization between devices
+     Leave(u32),
+@@ -68,7 +69,7 @@ pub enum ProtoEvent {
+ impl Display for ProtoEvent {
+     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+         match self {
+-            ProtoEvent::Enter(s) => write!(f, "Enter({s})"),
++            ProtoEvent::Enter(s, a) => write!(f, "Enter({s}, {a})"),
+             ProtoEvent::Leave(s) => write!(f, "Leave({s})"),
+             ProtoEvent::Ack(s) => write!(f, "Ack({s})"),
+             ProtoEvent::Input(e) => write!(f, "{e}"),
+@@ -117,7 +118,7 @@ impl ProtoEvent {
+             },
+             ProtoEvent::Ping => EventType::Ping,
+             ProtoEvent::Pong(_) => EventType::Pong,
+-            ProtoEvent::Enter(_) => EventType::Enter,
++            ProtoEvent::Enter(..) => EventType::Enter,
+             ProtoEvent::Leave(_) => EventType::Leave,
+             ProtoEvent::Ack(_) => EventType::Ack,
+         }
+@@ -171,7 +172,10 @@ impl TryFrom<[u8; MAX_EVENT_SIZE]> for ProtoEvent {
+             ))),
+             EventType::Ping => Ok(Self::Ping),
+             EventType::Pong => Ok(Self::Pong(decode_u8(&mut buf)? != 0)),
+-            EventType::Enter => Ok(Self::Enter(decode_u8(&mut buf)?.try_into()?)),
++            EventType::Enter => {
++                let pos = decode_u8(&mut buf)?.try_into()?;
++                Ok(Self::Enter(pos, decode_u16(&mut buf)?))
++            }
+             EventType::Leave => Ok(Self::Leave(decode_u32(&mut buf)?)),
+             EventType::Ack => Ok(Self::Ack(decode_u32(&mut buf)?)),
+         }
+@@ -235,7 +239,10 @@ impl From<ProtoEvent> for ([u8; MAX_EVENT_SIZE], usize) {
+                 },
+                 ProtoEvent::Ping => {}
+                 ProtoEvent::Pong(alive) => encode_u8(buf, len, alive as u8),
+-                ProtoEvent::Enter(pos) => encode_u8(buf, len, pos as u8),
++                ProtoEvent::Enter(pos, along) => {
++                    encode_u8(buf, len, pos as u8);
++                    encode_u16(buf, len, along);
++                }
+                 ProtoEvent::Leave(serial) => encode_u32(buf, len, serial),
+                 ProtoEvent::Ack(serial) => encode_u32(buf, len, serial),
+             }
+@@ -257,6 +264,7 @@ macro_rules! decode_impl {
+ }
+ 
+ decode_impl!(u8);
++decode_impl!(u16);
+ decode_impl!(u32);
+ decode_impl!(i32);
+ decode_impl!(f64);
+@@ -277,6 +285,7 @@ macro_rules! encode_impl {
+ }
+ 
+ encode_impl!(u8);
++encode_impl!(u16);
+ encode_impl!(u32);
+ encode_impl!(i32);
+ encode_impl!(f64);
+diff --git a/src/capture.rs b/src/capture.rs
+index 8f739bd..8bf1f50 100644
+--- a/src/capture.rs
++++ b/src/capture.rs
+@@ -82,6 +82,7 @@ impl Capture {
+             request_rx,
+             release_bind: Rc::new(RefCell::new(release_bind)),
+             state: Default::default(),
++            entry_along: 0,
+         };
+         let task = spawn_local(capture_task.run());
+         Self {
+@@ -166,6 +167,8 @@ struct CaptureTask {
+     release_bind: Rc<RefCell<Vec<scancode::Linux>>>,
+     request_rx: Receiver<CaptureRequest>,
+     state: State,
++    /// where along the edge the pointer entered, sent with `Enter`
++    entry_along: u16,
+ }
+ 
+ impl CaptureTask {
+@@ -322,6 +325,11 @@ impl CaptureTask {
+         let (handle, event) = event;
+         log::trace!("({handle}): {event:?}");
+ 
++        if let CaptureEvent::Entry(along) = event {
++            self.entry_along = along;
++            return Ok(());
++        }
++
+         if capture.keys_pressed(&self.release_bind.borrow()) {
+             log::info!("releasing capture: release-bind pressed");
+             return self.release_capture(capture).await;
+@@ -357,10 +365,11 @@ impl CaptureTask {
+         let opposite_pos = to_proto_pos(self.get_pos(handle).opposite());
+ 
+         let event = match event {
+-            CaptureEvent::Begin => ProtoEvent::Enter(opposite_pos),
++            CaptureEvent::Begin => ProtoEvent::Enter(opposite_pos, self.entry_along),
++            CaptureEvent::Entry(_) => return Ok(()),
+             CaptureEvent::Input(e) => match self.state {
+                 // connection not acknowledged, repeat `Enter` event
+-                State::WaitingForAck => ProtoEvent::Enter(opposite_pos),
++                State::WaitingForAck => ProtoEvent::Enter(opposite_pos, self.entry_along),
+                 State::Sending => ProtoEvent::Input(e),
+             },
+         };
+diff --git a/src/emulation.rs b/src/emulation.rs
+index 853267c..f4cba62 100644
+--- a/src/emulation.rs
++++ b/src/emulation.rs
+@@ -129,6 +129,8 @@ impl ListenTask {
+         let mut interval = tokio::time::interval(Duration::from_secs(5));
+         let mut last_response = HashMap::new();
+         let mut rejected_connections = HashMap::new();
++        // last `Enter` per peer: the sender repeats it until acknowledged, the pointer is only placed on the first one
++        let mut entered: HashMap<SocketAddr, Instant> = HashMap::new();
+         loop {
+             select! {
+                 e = self.listener.next() => {match e {
+@@ -136,15 +138,21 @@ impl ListenTask {
+                         log::trace!("{event} <-<-<-<-<- {addr}");
+                         last_response.insert(addr, Instant::now());
+                         match event {
+-                            ProtoEvent::Enter(pos) => {
++                            ProtoEvent::Enter(pos, along) => {
+                                 if let Some(fingerprint) = self.listener.get_certificate_fingerprint(addr).await {
+                                     log::info!("releasing capture: {addr} entered this device");
+                                     self.event_tx.send(EmulationEvent::ReleaseNotify).expect("channel closed");
+                                     self.listener.reply(addr, ProtoEvent::Ack(0)).await;
+                                     self.event_tx.send(EmulationEvent::Entered{addr, pos: to_ipc_pos(pos), fingerprint}).expect("channel closed");
++                                    let previous = entered.insert(addr, Instant::now());
++                                    if previous.is_none_or(|t| t.elapsed() > Duration::from_secs(2)) {
++                                        let (x, y) = entry_point(pos, along);
++                                        self.emulation_proxy.warp(x, y, addr);
++                                    }
+                                 }
+                             }
+                             ProtoEvent::Leave(_) => {
++                                entered.remove(&addr);
+                                 self.emulation_proxy.remove(addr);
+                                 self.listener.reply(addr, ProtoEvent::Ack(0)).await;
+                             }
+@@ -211,6 +219,8 @@ pub(crate) struct EmulationProxy {
+ enum ProxyRequest {
+     Input(Event, SocketAddr),
+     Remove(SocketAddr),
++    /// move the pointer to an absolute position (0..=`u16::MAX` on each axis)
++    Warp(u16, u16, SocketAddr),
+     Terminate,
+     Reenable,
+ }
+@@ -259,6 +269,14 @@ impl EmulationProxy {
+         }
+     }
+ 
++    fn warp(&self, x: u16, y: u16, addr: SocketAddr) {
++        if self.emulation_active.get() {
++            self.request_tx
++                .send(ProxyRequest::Warp(x, y, addr))
++                .expect("channel closed");
++        }
++    }
++
+     fn remove(&self, addr: SocketAddr) {
+         self.request_tx
+             .send(ProxyRequest::Remove(addr))
+@@ -305,6 +323,7 @@ impl EmulationTask {
+                     ProxyRequest::Terminate => return,
+                     ProxyRequest::Input(..) => { /* emulation inactive => ignore */ }
+                     ProxyRequest::Remove(..) => { /* emulation inactive => ignore */ }
++                    ProxyRequest::Warp(..) => { /* emulation inactive => ignore */ }
+                 }
+             }
+         }
+@@ -350,6 +369,24 @@ impl EmulationTask {
+         Ok(())
+     }
+ 
++    /// the emulation handle of `addr`, created on first use
++    async fn handle_for(
++        &mut self,
++        emulation: &mut InputEmulation,
++        addr: SocketAddr,
++    ) -> EmulationHandle {
++        match self.handles.get(&addr) {
++            Some(&handle) => handle,
++            None => {
++                let handle = self.next_id;
++                self.next_id += 1;
++                emulation.create(handle).await;
++                self.handles.insert(addr, handle);
++                handle
++            }
++        }
++    }
++
+     async fn do_emulation_session(
+         &mut self,
+         emulation: &mut InputEmulation,
+@@ -358,18 +395,13 @@ impl EmulationTask {
+             tokio::select! {
+                 e = self.request_rx.recv() => match e.expect("channel closed") {
+                     ProxyRequest::Input(event, addr) => {
+-                        let handle = match self.handles.get(&addr) {
+-                            Some(&handle) => handle,
+-                            None => {
+-                                let handle = self.next_id;
+-                                self.next_id += 1;
+-                                emulation.create(handle).await;
+-                                self.handles.insert(addr, handle);
+-                                handle
+-                            }
+-                        };
++                        let handle = self.handle_for(emulation, addr).await;
+                         emulation.consume(event, handle).await?;
+                     },
++                    ProxyRequest::Warp(x, y, addr) => {
++                        let handle = self.handle_for(emulation, addr).await;
++                        emulation.warp(handle, x, y).await;
++                    },
+                     ProxyRequest::Remove(addr) => {
+                         if let Some(handle) = self.handles.remove(&addr) {
+                             emulation.destroy(handle).await;
+@@ -383,6 +415,18 @@ impl EmulationTask {
+     }
+ }
+ 
++/// Where a pointer entering through the edge `pos` is placed: on that edge, a little inside it (so the
++/// edge capture does not hand control straight back), at `along` (0..=`u16::MAX`) of the edge's length.
++fn entry_point(pos: Position, along: u16) -> (u16, u16) {
++    const INSET: u16 = 700;
++    match pos {
++        Position::Left => (INSET, along),
++        Position::Right => (u16::MAX - INSET, along),
++        Position::Top => (along, INSET),
++        Position::Bottom => (along, u16::MAX - INSET),
++    }
++}
++
+ fn to_ipc_pos(pos: Position) -> lan_mouse_ipc::Position {
+     match pos {
+         Position::Left => lan_mouse_ipc::Position::Left,
+@@ -398,6 +442,7 @@ async fn wait_for_termination(rx: &mut Receiver<ProxyRequest>) {
+             ProxyRequest::Terminate => return,
+             ProxyRequest::Input(_, _) => continue,
+             ProxyRequest::Remove(_) => continue,
++            ProxyRequest::Warp(..) => continue,
+             ProxyRequest::Reenable => continue,
+         }
+     }

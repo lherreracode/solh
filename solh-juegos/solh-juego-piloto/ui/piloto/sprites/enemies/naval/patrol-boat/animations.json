@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "fuente": "recursos/originales/maritimos/patrullera.png",
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            56,
+            10,
+            192,
+            346
+          ],
+          "dimension_casco_px": [
+            11,
+            33
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            706,
+            14,
+            834,
+            340
+          ],
+          "dimension_casco_px": [
+            11,
+            32
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1344,
+            10,
+            1470,
+            338
+          ],
+          "dimension_casco_px": [
+            11,
+            33
+          ]
+        }
+      ]
+    },
+    "izquierda": {
+      "fila": 1,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            244,
+            16,
+            434,
+            334
+          ],
+          "dimension_casco_px": [
+            16,
+            30
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            442,
+            18,
+            660,
+            312
+          ],
+          "dimension_casco_px": [
+            20,
+            27
+          ]
+        }
+      ]
+    },
+    "derecha": {
+      "fila": 2,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            882,
+            26,
+            1096,
+            312
+          ],
+          "dimension_casco_px": [
+            20,
+            27
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1100,
+            18,
+            1278,
+            332
+          ],
+          "dimension_casco_px": [
+            16,
+            31
+          ]
+        }
+      ]
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            259,
+            378,
+            361,
+            691
+          ],
+          "dimension_casco_px": [
+            11,
+            33
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            487,
+            382,
+            589,
+            695
+          ],
+          "dimension_casco_px": [
+            11,
+            33
+          ]
+        }
+      ]
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            1286,
+            360,
+            1512,
+            708
+          ],
+          "dimension_casco_px": [
+            24,
+            32
+          ]
+        }
+      ]
+    }
+  }
+}

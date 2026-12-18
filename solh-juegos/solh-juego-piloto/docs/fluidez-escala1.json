@@ -1,0 +1,61 @@
+{
+  "escala": 1,
+  "navegador": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "escenas": [
+    {
+      "nombre": "nivel 1 en combate",
+      "cuadros": 400,
+      "trabajo": {
+        "prom": "0.50",
+        "p95": "1.00",
+        "p99": "1.40",
+        "max": "18.00"
+      },
+      "intervalo": {
+        "prom": "16.75",
+        "p99": "16.80"
+      },
+      "perdidos": 2,
+      "cambioNivel": null,
+      "picos": [
+        "0:18ms/jugando/s751/p0"
+      ]
+    },
+    {
+      "nombre": "fin del nivel 1 → nivel 2",
+      "cuadros": 900,
+      "trabajo": {
+        "prom": "0.91",
+        "p95": "1.50",
+        "p99": "2.10",
+        "max": "19.50"
+      },
+      "intervalo": {
+        "prom": "16.67",
+        "p99": "16.80"
+      },
+      "perdidos": 0,
+      "cambioNivel": "6.20",
+      "picos": [
+        "220:20ms/completo/s3500/p0"
+      ]
+    },
+    {
+      "nombre": "nivel 18 tormenta",
+      "cuadros": 400,
+      "trabajo": {
+        "prom": "0.78",
+        "p95": "1.30",
+        "p99": "1.40",
+        "max": "7.30"
+      },
+      "intervalo": {
+        "prom": "16.67",
+        "p99": "16.80"
+      },
+      "perdidos": 0,
+      "cambioNivel": null,
+      "picos": []
+    }
+  ]
+}

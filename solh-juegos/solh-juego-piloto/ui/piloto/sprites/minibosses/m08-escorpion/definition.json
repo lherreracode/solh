@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "m08-escorpion",
+  "nombre": "Escorpión",
+  "nivel": 9,
+  "capitulo": "selva",
+  "tipo": "anfibia",
+  "etapa13": true,
+  "tamano": {
+    "w": 60,
+    "h": 32
+  },
+  "aviso": 26,
+  "movimiento": "linea",
+  "anclas": {
+    "nariz": [
+      0,
+      15
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "cuerpo",
+      "nombre": "Cuerpo principal",
+      "dx": 0,
+      "dy": 0,
+      "w": 18,
+      "h": 18,
+      "hp": 28,
+      "puntos": 1800,
+      "sprite": "body",
+      "ancla": [
+        9,
+        9
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 18,
+        "h": 18
+      }
+    },
+    {
+      "id": "moduloIzq",
+      "nombre": "Módulo lateral izquierdo",
+      "dx": -20,
+      "dy": 2,
+      "w": 12,
+      "h": 12,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "components",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -20,
+        "dy": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "moduloDer",
+      "nombre": "Módulo lateral derecho",
+      "dx": 20,
+      "dy": 2,
+      "w": 12,
+      "h": 12,
+      "hp": 20,
+      "puntos": 1300,
+      "sprite": "components",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 20,
+        "dy": 2,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "torretaCentral",
+      "nombre": "Torreta central",
+      "dx": 0,
+      "dy": 8,
+      "w": 12,
+      "h": 10,
+      "hp": 22,
+      "puntos": 1400,
+      "sprite": "turrets",
+      "ancla": [
+        6,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "fragmentada",
+      "hitbox": {
+        "dx": 0,
+        "dy": 8,
+        "w": 12,
+        "h": 10
+      }
+    },
+    {
+      "id": "motores",
+      "nombre": "Motores",
+      "dx": 0,
+      "dy": -10,
+      "w": 14,
+      "h": 8,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        7,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "ninguno",
+      "hitbox": {
+        "dx": 0,
+        "dy": -10,
+        "w": 14,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 58,
+      "movimiento": "linea",
+      "patrones": [
+        "minas",
+        "alternado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 42,
+      "movimiento": "seno",
+      "patrones": [
+        "fragmentada",
+        "minas",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 8500,
+    "premio": "P",
+    "componentes": 1300
+  },
+  "efectos": [
+    "humo",
+    "fragmentos"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 9; se mueve sobre superficies compatibles",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

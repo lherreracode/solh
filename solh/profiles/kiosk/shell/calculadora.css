@@ -1,0 +1,187 @@
+#app-calculadora .ventana-contenido {
+  overflow: auto;
+  padding: 12px;
+}
+
+.calculadora-contenedor {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  width: min(100%, 830px);
+  container-type: inline-size;
+  gap: 14px;
+}
+
+.calculadora {
+  min-width: 0;
+  flex: 1;
+  background: #f1f7fc;
+  border-radius: 16px;
+  padding: clamp(8px, 2%, 18px);
+}
+
+.calculadora input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: white;
+  color: #16263a;
+  font: inherit;
+  font-size: clamp(20px, 4vw, 32px);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.calculadora-aviso {
+  min-height: 1.65em;
+  padding: 4px 0;
+  color: #912e28;
+  overflow-wrap: anywhere;
+}
+
+.calculadora-teclas {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calculadora-teclas .btn {
+  min-height: 38px;
+  padding: 4px;
+  font-size: clamp(12px, 2cqi, 16px);
+  border: 0;
+  font-weight: 600;
+}
+
+.calculadora-teclas .calculadora-igual {
+  background: #174f82;
+  color: white;
+}
+
+.calculadora-teclas .calculadora-igual:hover {
+  background: #24696e;
+}
+
+/* Historial a la derecha del teclado: cada fila reutiliza su resultado con un clic. */
+.calc-historial {
+  width: 220px;
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 1px solid var(--borde);
+  padding-left: 12px;
+}
+
+.calc-historial-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calc-historial-titulo h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.calc-historial-limpiar {
+  padding: 2px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--suave);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.calc-historial-limpiar:hover {
+  color: var(--texto);
+}
+
+.calc-historial-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.calc-historial-fila {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--panel-bg);
+  color: var(--texto);
+  text-align: right;
+  font: inherit;
+  cursor: pointer;
+}
+
+.calc-historial-fila:hover {
+  border-color: #20757b;
+}
+
+.calc-historial-exp {
+  font-size: 12px;
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+
+.calc-historial-res {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.calc-historial-vacio {
+  margin: 0;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+@container (max-width: 670px) {
+  .calculadora { flex: 1 1 100%; }
+  .calc-historial {
+    width: 100%;
+    flex: 1 1 auto;
+    border-left: 0;
+    border-top: 1px solid var(--borde);
+    padding: 10px 0 0;
+  }
+  .calc-historial-lista { max-height: 180px; }
+}
+
+.calc-anterior { min-height: 1.5em; color: #52677c; text-align: right; overflow-wrap: anywhere; }
+.calculadora-teclas .calc-numero { background: white; color: #173f65; }
+.calculadora-teclas .calc-funcion { background: #dcecfb; color: #19476e; }
+.calculadora-teclas .btn:hover { filter: brightness(.95); }
+.calculadora-teclas .btn[aria-pressed="true"] { background: #adcfee; box-shadow: inset 0 0 0 2px #3674ac; }
+
+/* Estilo oscuro, como el resto de SOLH: panel, pantalla y teclas con la paleta del shell. */
+.calculadora { background: color-mix(in srgb, var(--panel-bg) 88%, transparent); border: 1px solid var(--borde); box-shadow: 0 8px 24px #0004; }
+.calculadora input { background: var(--bg); color: var(--texto); border-color: var(--borde); box-shadow: inset 0 2px 6px #0005; }
+.calculadora input:focus { outline: none; border-color: var(--acento); box-shadow: inset 0 2px 6px #0005, 0 0 0 2px color-mix(in srgb, var(--acento) 35%, transparent); }
+.calculadora input::placeholder { color: var(--suave); opacity: 1; }
+.calc-anterior { color: var(--suave); }
+.calculadora-aviso { color: var(--peligro); }
+.calculadora-teclas .btn { border-radius: 9px; box-shadow: 0 1px 0 #0004, inset 0 1px 0 #ffffff12; transition: background var(--t) ease, filter var(--t) ease; }
+.calculadora-teclas .calc-numero { background: var(--hover); color: var(--texto); }
+.calculadora-teclas .calc-funcion { background: var(--barra); color: var(--acento); }
+.calculadora-teclas .btn:hover { filter: brightness(1.18); }
+.calculadora-teclas .btn:active { filter: brightness(.9); }
+.calculadora-teclas .btn[aria-pressed="true"] { background: color-mix(in srgb, var(--acento) 30%, var(--barra)); color: #fff; box-shadow: inset 0 0 0 2px var(--acento); }
+.calculadora-teclas .calculadora-igual { background: var(--acento); color: var(--acento-texto); }
+.calculadora-teclas .calculadora-igual:hover { background: var(--acento); filter: brightness(1.1); }
+.calculadora-teclas .calc-borrar { background: #d93636; color: #fff; }
+.calculadora-teclas .calc-borrar:hover { background: #d93636; filter: brightness(1.12); }
+.calculadora-teclas .calculadora-igual { background: #1f9d55; color: #fff; }
+.calculadora-teclas .calculadora-igual:hover { background: #1f9d55; filter: brightness(1.12); }

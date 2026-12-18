@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "fuente": "recursos/originales/maritimos/submarino.png",
+  "celda": 128,
+  "ancla": [
+    64,
+    64
+  ],
+  "animaciones": {
+    "normal": {
+      "fila": 0,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": true,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            34,
+            12,
+            150,
+            204
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            186,
+            12,
+            310,
+            206
+          ],
+          "dimension_casco_px": [
+            32,
+            61
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            338,
+            10,
+            456,
+            210
+          ],
+          "dimension_casco_px": [
+            33,
+            59
+          ]
+        }
+      ]
+    },
+    "emergiendo": {
+      "fila": 1,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            42,
+            421,
+            138,
+            600
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            200,
+            425,
+            296,
+            604
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            350,
+            425,
+            446,
+            604
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        }
+      ]
+    },
+    "sumergiendose": {
+      "fila": 2,
+      "cuadros": 3,
+      "usar": [
+        0,
+        1,
+        2
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            42,
+            225,
+            138,
+            404
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            200,
+            225,
+            296,
+            404
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            350,
+            225,
+            446,
+            404
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        }
+      ]
+    },
+    "dano": {
+      "fila": 3,
+      "cuadros": 2,
+      "usar": [
+        0,
+        1
+      ],
+      "pasosPorCuadro": 7,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            340,
+            633,
+            436,
+            812
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        },
+        {
+          "recorte_xyxy": [
+            1110,
+            633,
+            1206,
+            812
+          ],
+          "dimension_casco_px": [
+            32,
+            60
+          ]
+        }
+      ]
+    },
+    "destruccion": {
+      "fila": 4,
+      "cuadros": 1,
+      "usar": [
+        0
+      ],
+      "pasosPorCuadro": 10,
+      "ciclo": false,
+      "origen": [
+        {
+          "recorte_xyxy": [
+            500,
+            824,
+            718,
+            1022
+          ],
+          "dimension_casco_px": [
+            60,
+            49
+          ]
+        }
+      ]
+    }
+  }
+}

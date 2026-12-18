@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-11-30T18:09:51Z",
+  "version": "1.4.4",
+  "commit": "2cb2cac52643",
+  "cambios_sin_commit": true,
+  "optimizado": true,
+  "gpu": {
+    "nombre": "NVIDIA GeForce RTX 3070",
+    "controlador": "NVIDIA 550.163.01",
+    "pci": "0000:01:00.0",
+    "api": "1.3.277"
+  },
+  "modelo": {
+    "carpeta": "/home/solh/.cache/solh-ia/modelos/Qwen2.5-Coder-0.5B-Instruct/ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+    "descarga": null,
+    "capas": 24,
+    "hidden": 896,
+    "vocab": 151936,
+    "bytes_pesos": 988065536,
+    "carga_ms": 687.97
+  },
+  "parametros": {
+    "prefill": 512,
+    "decode": 128,
+    "repeticiones": 3
+  },
+  "prefill": {
+    "ms": [
+      519.55,
+      513.01,
+      500.29
+    ],
+    "mediana_ms": 513.01,
+    "tokens_s": 998.02
+  },
+  "decode": {
+    "mediana_ms": 24.09,
+    "p10_ms": 23.53,
+    "p90_ms": 30.96,
+    "tokens_s": 41.51,
+    "bytes_por_token": 988065536,
+    "gb_s_efectivos": 41.01
+  },
+  "perfil": {
+    "prefill": {
+      "reloj_ms": 509.98,
+      "gpu_ms": 464.32,
+      "despachos": 436.0,
+      "sin_medir": 0,
+      "kernels": [
+        {
+          "kernel": "matmul",
+          "ms": 414.16,
+          "despachos": 168.0
+        },
+        {
+          "kernel": "atencion",
+          "ms": 45.0,
+          "despachos": 24.0
+        },
+        {
+          "kernel": "elemental",
+          "ms": 3.28,
+          "despachos": 145.0
+        },
+        {
+          "kernel": "filas",
+          "ms": 0.71,
+          "despachos": 49.0
+        },
+        {
+          "kernel": "gemv",
+          "ms": 0.66,
+          "despachos": 1.0
+        },
+        {
+          "kernel": "rope",
+          "ms": 0.5,
+          "despachos": 48.0
+        },
+        {
+          "kernel": "embedding",
+          "ms": 0.02,
+          "despachos": 1.0
+        }
+      ]
+    },
+    "decode_por_token": {
+      "reloj_ms": 28.92,
+      "gpu_ms": 11.54,
+      "despachos": 435.0,
+      "sin_medir": 0,
+      "kernels": [
+        {
+          "kernel": "atencion",
+          "ms": 5.44,
+          "despachos": 24.0
+        },
+        {
+          "kernel": "gemv",
+          "ms": 4.67,
+          "despachos": 169.0
+        },
+        {
+          "kernel": "elemental",
+          "ms": 0.74,
+          "despachos": 144.0
+        },
+        {
+          "kernel": "filas",
+          "ms": 0.43,
+          "despachos": 49.0
+        },
+        {
+          "kernel": "rope",
+          "ms": 0.25,
+          "despachos": 48.0
+        },
+        {
+          "kernel": "embedding",
+          "ms": 0.01,
+          "despachos": 1.0
+        }
+      ]
+    }
+  }
+}

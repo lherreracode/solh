@@ -1,0 +1,11 @@
+[package]
+name = "ia-audio"
+version = "1.4.24"
+edition = "2021"
+description = "Audio en CPU para IA LH: WAV, remuestreo, FFT, STFT/iSTFT y espectrograma mel de Whisper"
+
+[dependencies]
+thiserror = "2"
+
+[lints]
+workspace = true

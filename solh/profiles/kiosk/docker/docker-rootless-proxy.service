@@ -1,0 +1,9 @@
+# Pasa cada conexión de $XDG_RUNTIME_DIR/docker.sock al socket del motor. Copia bytes sin interpretarlos: también sirve para `docker exec -it`,
+# `attach` y los registros en vivo, que son conexiones HTTP secuestradas.
+[Unit]
+Description=Proxy del socket de Docker sin root de SOLH
+Requires=docker-rootless.service
+After=docker-rootless.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd %t/docker-rootless/motor.sock

@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "id": "m12-avispa",
+  "nombre": "Avispa",
+  "nivel": 14,
+  "capitulo": "desierto",
+  "tipo": "experimental",
+  "etapa13": true,
+  "tamano": {
+    "w": 50,
+    "h": 26
+  },
+  "aviso": 18,
+  "movimiento": "rapido",
+  "anclas": {
+    "nariz": [
+      0,
+      12
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje",
+      "dx": 0,
+      "dy": 0,
+      "w": 12,
+      "h": 14,
+      "hp": 26,
+      "puntos": 1700,
+      "sprite": "body",
+      "ancla": [
+        6,
+        7
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 12,
+        "h": 14
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -17,
+      "dy": 2,
+      "w": 10,
+      "h": 9,
+      "hp": 16,
+      "puntos": 1100,
+      "sprite": "components",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -17,
+        "dy": 2,
+        "w": 10,
+        "h": 9
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 17,
+      "dy": 2,
+      "w": 10,
+      "h": 9,
+      "hp": 16,
+      "puntos": 1100,
+      "sprite": "components",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 17,
+        "dy": 2,
+        "w": 10,
+        "h": 9
+      }
+    },
+    {
+      "id": "energia",
+      "nombre": "Armamento energético",
+      "dx": 0,
+      "dy": -8,
+      "w": 10,
+      "h": 8,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        4
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "energia",
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 10,
+        "h": 8
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 42,
+      "movimiento": "rapido",
+      "patrones": [
+        "rafaga",
+        "apuntado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 30,
+      "movimiento": "rapido",
+      "patrones": [
+        "alternado",
+        "energia",
+        "rafaga"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 9500,
+    "premio": "P",
+    "componentes": 1100
+  },
+  "efectos": [
+    "estelas",
+    "chispas"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 14; los ataques se dibujan por encima de la tormenta",
+  "finalizacion": "núcleo a 0",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "m16-nemesis",
+  "nombre": "Némesis",
+  "nivel": 19,
+  "capitulo": "noche",
+  "tipo": "fortaleza",
+  "etapa13": true,
+  "tamano": {
+    "w": 76,
+    "h": 40
+  },
+  "aviso": 32,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      18
+    ],
+    "nucleo": [
+      0,
+      0
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "fuselaje",
+      "nombre": "Fuselaje principal",
+      "dx": 0,
+      "dy": 0,
+      "w": 22,
+      "h": 24,
+      "hp": 40,
+      "puntos": 2400,
+      "sprite": "body",
+      "ancla": [
+        11,
+        12
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 0,
+        "w": 22,
+        "h": 24
+      }
+    },
+    {
+      "id": "alaIzq",
+      "nombre": "Ala izquierda",
+      "dx": -26,
+      "dy": 2,
+      "w": 16,
+      "h": 12,
+      "hp": 26,
+      "puntos": 1800,
+      "sprite": "components",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": -26,
+        "dy": 2,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "alaDer",
+      "nombre": "Ala derecha",
+      "dx": 26,
+      "dy": 2,
+      "w": 16,
+      "h": 12,
+      "hp": 26,
+      "puntos": 1800,
+      "sprite": "components",
+      "ancla": [
+        8,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "lateral",
+      "hitbox": {
+        "dx": 26,
+        "dy": 2,
+        "w": 16,
+        "h": 12
+      }
+    },
+    {
+      "id": "motor1",
+      "nombre": "Motor 1",
+      "dx": -22,
+      "dy": 12,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": -22,
+        "dy": 12,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor2",
+      "nombre": "Motor 2",
+      "dx": -13,
+      "dy": 12,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": -13,
+        "dy": 12,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor3",
+      "nombre": "Motor 3",
+      "dx": 13,
+      "dy": 12,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": 13,
+        "dy": 12,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "motor4",
+      "nombre": "Motor 4",
+      "dx": 22,
+      "dy": 12,
+      "w": 9,
+      "h": 9,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": 22,
+        "dy": 12,
+        "w": 9,
+        "h": 9
+      }
+    },
+    {
+      "id": "torretas",
+      "nombre": "Torretas",
+      "dx": 0,
+      "dy": -12,
+      "w": 16,
+      "h": 10,
+      "hp": 30,
+      "puntos": 2000,
+      "sprite": "turrets",
+      "ancla": [
+        8,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "coordinado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -12,
+        "w": 16,
+        "h": 10
+      }
+    },
+    {
+      "id": "nucleo",
+      "nombre": "Núcleo central",
+      "dx": 0,
+      "dy": 6,
+      "w": 12,
+      "h": 12,
+      "hp": 34,
+      "puntos": 2200,
+      "sprite": "components",
+      "ancla": [
+        6,
+        6
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "laser",
+      "hitbox": {
+        "dx": 0,
+        "dy": 6,
+        "w": 12,
+        "h": 12
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.7,
+      "cadencia": 60,
+      "movimiento": "seno",
+      "patrones": [
+        "doble",
+        "apuntado"
+      ]
+    },
+    {
+      "hasta": 0.35,
+      "cadencia": 44,
+      "movimiento": "seno",
+      "patrones": [
+        "abanico",
+        "circular",
+        "coordinado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 32,
+      "movimiento": "rapido",
+      "patrones": [
+        "laser",
+        "circular",
+        "abanico",
+        "rafaga"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 15000,
+    "premio": "V",
+    "componentes": 1800,
+    "rendimiento": true
+  },
+  "efectos": [
+    "luz",
+    "humo",
+    "ondaExpansiva"
+  ],
+  "sonidos": [
+    "presentacion",
+    "laser",
+    "avisoPesado",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 19",
+  "finalizacion": "núcleo a 0; es el encuentro más exigente sin superar al jefe final",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

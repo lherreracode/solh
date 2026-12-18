@@ -1,0 +1,4 @@
+# La versión de tokenizers que viaja en el .deb, con el SHA-256 que publica PyPI para cada arquitectura (https://pypi.org/pypi/tokenizers/VERSIÓN/json).
+tokenizers==0.23.3 \
+    --hash=sha256:376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87 \
+    --hash=sha256:ec82e80e65a862275b97c3d90b7a523df8d9519ee48aeb4e9625b2cc909274e0

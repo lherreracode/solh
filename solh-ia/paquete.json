@@ -1,0 +1,20 @@
+{
+  "paquete": "solh-ia",
+  "version": "1.4.26",
+  "arquitectura": "amd64",
+  "seccion": "utils",
+  "prioridad": "optional",
+  "mantenedor": "SOLH <soporte@miraquehay.com>",
+  "descripcion": "IA LH para SOLH: motor local en desarrollo",
+  "detalle": "Complemento en desarrollo para IA local. Incluye el diagnóstico de la GeForce RTX 3070 requerida por el motor y la prueba de cómputo Vulkan. Trae además las herramientas de referencia del motor: tokenizers de Hugging Face (en /usr/lib/solh-ia/python) y solh-ia-referencia-tokenizador. No incluye ningún modelo: cada uno elige cuál bajar.",
+  "depende": ["libvulkan1", "mesa-vulkan-drivers", "ca-certificates", "libssl3t64", "python3", "python3-jinja2"],
+  "solo_en_solh": true,
+  "cargo": { "binario": "solh-ia", "destino": "usr/bin/solh-ia" },
+  "archivos": [
+    { "origen": "ui", "destino": "usr/share/solh/shell/apps/ia" },
+    { "origen": "manifiesto.json", "destino": "usr/share/solh/apps/ia.json" },
+    { "origen": "python", "destino": "usr/lib/solh-ia/python" },
+    { "origen": "herramientas/solh-ia-referencia-tokenizador", "destino": "usr/bin/solh-ia-referencia-tokenizador", "modo": "0755" },
+    { "origen": "pruebas/fixtures/tokenizador-corpus.json", "destino": "usr/share/solh-ia/tokenizador-corpus.json" }
+  ]
+}

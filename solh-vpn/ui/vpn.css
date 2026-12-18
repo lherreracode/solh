@@ -1,0 +1,31 @@
+.vp { max-width: 720px; margin: 0 auto; padding: 18px; display: grid; gap: 14px; align-content: start; overflow: auto; height: 100%; box-sizing: border-box; }
+.vp-cab { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--borde); border-radius: 12px; background: var(--panel-bg); }
+.vp-cab-texto { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.vp-cab-texto strong { font-size: 16px; }
+.vp-cab-texto small { color: var(--suave); overflow-wrap: anywhere; }
+.vp-escudo { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.06); color: var(--suave); }
+.vp-escudo .ico { width: 22px; height: 22px; }
+.vp-escudo.ok { background: rgba(60,200,120,.16); color: #4ddc8b; }
+.vp-escudo.mal { background: rgba(240,90,90,.16); color: #f07070; }
+.vp-escudo.espera { background: rgba(240,180,60,.16); color: #f0b43c; }
+.vp-barra { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vp-barra h3 { margin: 0; font-size: 15px; }
+.vp-lista { display: grid; gap: 8px; }
+.vp-tarjeta { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel-bg); }
+.vp-tarjeta.activa { border-color: #4ddc8b; }
+.vp-tarjeta-texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.vp-tarjeta-texto small { color: var(--suave); overflow-wrap: anywhere; }
+.vp-acciones { display: flex; gap: 8px; flex: none; }
+.vp-vacio, .vp-simulado { color: var(--suave); margin: 0; }
+.vp-form { display: grid; gap: 10px; }
+.vp-campo { display: grid; gap: 4px; font-size: 13px; }
+.vp-check { display: flex; align-items: flex-start; gap: 10px; }
+.vp-check small { display: block; color: var(--suave); }
+.vp-registro summary { cursor: pointer; color: var(--suave); }
+.vp-registro pre { max-height: 220px; overflow: auto; margin: 8px 0 0; padding: 10px; border-radius: 8px; background: rgba(0,0,0,.25); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vp-ruta { display: flex; gap: 8px; }
+.vp-ruta .aj-campo { flex: 1; min-width: 0; }
+.vp-avanzado { display: grid; gap: 10px; }
+.vp-avanzado > summary { cursor: pointer; color: var(--suave); margin-bottom: 8px; }
+.vp-avanzado small { color: var(--suave); }
+.vp-contexto { max-height: 120px; overflow: auto; margin: 0 0 10px; padding: 8px; border-radius: 8px; background: rgba(0,0,0,.25); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }

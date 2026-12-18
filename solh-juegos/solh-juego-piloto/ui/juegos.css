@@ -1,0 +1,5 @@
+.juego-piloto { width: 100%; height: 100%; min-height: 0; box-sizing: border-box; padding: 12px; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 8px; }
+/* Pantalla de 240×320 escalada con píxeles nítidos, como un arcade. */
+.juego-piloto canvas { width: 100%; height: 100%; object-fit: contain; background: #0b1220; border-radius: 8px; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+.juego-piloto canvas:focus-visible { box-shadow: 0 0 0 2px #f7c51e; }
+.juego-piloto footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

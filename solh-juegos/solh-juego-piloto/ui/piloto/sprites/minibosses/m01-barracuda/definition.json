@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "id": "m01-barracuda",
+  "nombre": "Barracuda",
+  "nivel": 1,
+  "capitulo": "mar",
+  "tipo": "lancha",
+  "etapa13": true,
+  "tamano": {
+    "w": 56,
+    "h": 30
+  },
+  "aviso": 22,
+  "movimiento": "seno",
+  "anclas": {
+    "nariz": [
+      0,
+      14
+    ],
+    "cola": [
+      0,
+      -12
+    ]
+  },
+  "estados": [
+    "esperando",
+    "entrada",
+    "presentacion",
+    "combate",
+    "transicionFase",
+    "danoCritico",
+    "derrota",
+    "destruccion",
+    "recompensa",
+    "eliminacion"
+  ],
+  "animaciones": {
+    "esperando": {
+      "archivo": "esperando.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "entrada": {
+      "archivo": "entrada.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "presentacion": {
+      "archivo": "presentacion.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "combate": {
+      "archivo": "combate.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "transicionFase": {
+      "archivo": "transicionFase.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "danoCritico": {
+      "archivo": "danoCritico.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "derrota": {
+      "archivo": "derrota.png",
+      "fila": 0,
+      "cuadros": 2,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "destruccion": {
+      "archivo": "destruccion.png",
+      "fila": 0,
+      "cuadros": 3,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "recompensa": {
+      "archivo": "recompensa.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    },
+    "eliminacion": {
+      "archivo": "eliminacion.png",
+      "fila": 0,
+      "cuadros": 1,
+      "pasosPorCuadro": 8,
+      "ciclo": true
+    }
+  },
+  "componentes": [
+    {
+      "id": "torretaFrontal",
+      "nombre": "Torreta frontal",
+      "dx": 0,
+      "dy": 6,
+      "w": 10,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1500,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "frontal",
+      "hitbox": {
+        "dx": 0,
+        "dy": 6,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "id": "torretaPosterior",
+      "nombre": "Torreta posterior",
+      "dx": 0,
+      "dy": -8,
+      "w": 10,
+      "h": 10,
+      "hp": 20,
+      "puntos": 1500,
+      "sprite": "turrets",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "apuntado",
+      "hitbox": {
+        "dx": 0,
+        "dy": -8,
+        "w": 10,
+        "h": 10
+      }
+    },
+    {
+      "id": "motorIzq",
+      "nombre": "Motor izquierdo",
+      "dx": -22,
+      "dy": 2,
+      "w": 9,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": -22,
+        "dy": 2,
+        "w": 9,
+        "h": 10
+      }
+    },
+    {
+      "id": "motorDer",
+      "nombre": "Motor derecho",
+      "dx": 22,
+      "dy": 2,
+      "w": 9,
+      "h": 10,
+      "hp": 18,
+      "puntos": 1200,
+      "sprite": "engines",
+      "ancla": [
+        5,
+        5
+      ],
+      "rot": 0,
+      "estado": "intacto",
+      "armamento": "alternado",
+      "hitbox": {
+        "dx": 22,
+        "dy": 2,
+        "w": 9,
+        "h": 10
+      }
+    }
+  ],
+  "fases": [
+    {
+      "hasta": 0.5,
+      "cadencia": 54,
+      "movimiento": "seno",
+      "patrones": [
+        "frontal",
+        "alternado"
+      ]
+    },
+    {
+      "hasta": 0,
+      "cadencia": 38,
+      "movimiento": "rapido",
+      "patrones": [
+        "doble",
+        "rafaga",
+        "abanico"
+      ]
+    }
+  ],
+  "recompensas": {
+    "puntos": 7000,
+    "premio": "P",
+    "componentes": 1500,
+    "rendimiento": true
+  },
+  "efectos": [
+    "humo",
+    "chispas",
+    "ondaExpansiva"
+  ],
+  "sonidos": [
+    "presentacion",
+    "disparo",
+    "destruccion"
+  ],
+  "aparicion": "al terminar el scroll del nivel 1",
+  "finalizacion": "núcleo a 0 y componentes destruidos o dados por perdidos",
+  "fuente": "originals/referencias/minijefe-XX.png (recortes de referencia: fondo y efectos incorporados; no son sprites definitivos)"
+}

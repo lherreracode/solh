@@ -1,0 +1,14 @@
+#!/bin/sh
+# Al quitar solh-base se devuelve update-grub al de Debian (ver el postinst).
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    # Docker sin root (ver el postinst): sin el paquete no quedan sus unidades, así que se quita el enlace de habilitación.
+    if command -v systemctl >/dev/null 2>&1; then systemctl --global disable docker-rootless.socket >/dev/null 2>&1 || true; fi
+    if [ -L /usr/sbin/update-grub ] && [ "$(readlink /usr/sbin/update-grub)" = /usr/local/sbin/solh-admin ]; then
+        rm -f /usr/sbin/update-grub
+    fi
+    if command -v dpkg-divert >/dev/null 2>&1; then
+        dpkg-divert --package solh-base --divert /usr/sbin/update-grub.debian --rename --remove /usr/sbin/update-grub >/dev/null || true
+    fi
+fi
+exit 0
