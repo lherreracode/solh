@@ -1,6 +1,6 @@
 {
   "paquete": "solh-winbox",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "arquitectura": "amd64",
   "seccion": "net",
   "prioridad": "optional",

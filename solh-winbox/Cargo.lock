@@ -494,7 +494,7 @@ dependencies = [
 
 [[package]]
 name = "solh-winbox"
-version = "1.4.6"
+version = "1.4.7"
 dependencies = [
  "base64",
  "md5",

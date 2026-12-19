@@ -1,6 +1,6 @@
 {
   "paquete": "solh-discos",
-  "version": "1.4.13",
+  "version": "1.4.14",
   "arquitectura": "amd64",
   "seccion": "utils",
   "prioridad": "optional",

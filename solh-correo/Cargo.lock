@@ -698,7 +698,7 @@ dependencies = [
 
 [[package]]
 name = "solh-correo"
-version = "1.4.10"
+version = "1.4.11"
 dependencies = [
  "base64",
  "chacha20poly1305",
