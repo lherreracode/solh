@@ -1,10 +1,43 @@
-# SOLH
+<div align="center">
+  <img src="solh/logo.png" alt="Logo de SOLH" width="190">
+  <h1>SOLH</h1>
+  <p><strong>Un entorno de desarrollo completo que corre como un sistema operativo propio.</strong></p>
+  <p>
+    <a href="https://www.debian.org/releases/trixie/"><img src="https://img.shields.io/badge/Debian-13%20Trixie-A81D33?logo=debian&logoColor=white" alt="Debian 13 Trixie"></a>
+    <img src="https://img.shields.io/badge/Rust-servicios-orange?logo=rust&logoColor=white" alt="Servicios en Rust">
+    <img src="https://img.shields.io/badge/Wayland-escritorio-4A86CF?logo=wayland&logoColor=white" alt="Escritorio Wayland">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-GPL--3.0-blue?logo=gnu&logoColor=white" alt="Licencia GPL 3.0"></a>
+    <a href="https://solh.miraquehay.com/"><img src="https://img.shields.io/badge/web-solh.miraquehay.com-74e2f4?logo=googlechrome&logoColor=white" alt="Sitio web de SOLH"></a>
+  </p>
+  <a href="https://solh.miraquehay.com/"><img src="capturas/escritorio.jpg" alt="El escritorio de SOLH, con barra superior, monitor del sistema y dock" width="860"></a>
+</div>
 
-**SOLH es un entorno de desarrollo completo, con herramientas hechas a medida, que corre como un sistema operativo propio.**
-
-Es un Linux basado en **Debian 13 (trixie)** que arranca directo a un escritorio propio: una sola ventana con **CEF** (el Chromium embebido) sobre **Wayland** con `labwc`, que muestra un shell web servido por `solhd`, un servicio local escrito en **Rust**. Se ejecuta en **QEMU** (Linux, Windows y macOS) o desde un **pendrive o SSD externo UEFI** en una PC real, con archivos y ajustes persistentes.
+SOLH es un Linux basado en **Debian 13 (trixie)** que arranca directo a un escritorio propio: una sola ventana con **CEF** (el Chromium embebido) sobre **Wayland** con `labwc`. El shell web lo sirve `solhd`, un servicio local escrito en **Rust**. Se ejecuta en **QEMU** (Linux, Windows y macOS) o desde un **pendrive o SSD externo UEFI** en una PC real, con archivos y ajustes persistentes.
 
 > **Criterio del proyecto:** instalar solo lo mínimo necesario y priorizar un sistema rápido, fluido y agradable. Cada dependencia, servicio y efecto visual tiene que justificar su utilidad y su consumo.
+
+## Un vistazo
+
+<table>
+  <tr>
+    <td width="50%"><img src="capturas/dock.jpg" alt="El dock de SOLH con las aplicaciones"><br><sub><b>El dock.</b> Acceso rápido a Archivos, Navegador, Terminal, Editor, Docker y más.</sub></td>
+    <td width="50%"><img src="capturas/lanzador.jpg" alt="El lanzador de aplicaciones de SOLH"><br><sub><b>El lanzador.</b> Todas las aplicaciones, a un clic.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="capturas/archivos.jpg" alt="La ventana Archivos de SOLH"><br><sub><b>Archivos.</b> Carpetas, unidades y conexiones FTP/SFTP en una sola ventana.</sub></td>
+    <td width="50%"><img src="capturas/escritorio-lago.jpg" alt="El escritorio de SOLH con el monitor del sistema"><br><sub><b>A simple vista.</b> Red, procesador, memoria y almacenamiento siempre visibles.</sub></td>
+  </tr>
+</table>
+
+## Contenidos
+
+- [Un vistazo](#un-vistazo)
+- [Para qué sirve](#para-qué-sirve)
+- [Cómo está armado](#cómo-está-armado)
+- [Contenido del repositorio](#contenido-del-repositorio)
+- [Qué incluye el repositorio](#qué-incluye-y-qué-no-este-repositorio)
+- [Desarrollo asistido por IA](#desarrollo-asistido-por-ia)
+- [Estado y licencia](#estado)
 
 ## Para qué sirve
 
@@ -27,6 +60,16 @@ SOLH junta en un solo escritorio las herramientas del día a día de quien desar
 La lista completa está en [`solh/PROGRAMAS.md`](solh/PROGRAMAS.md).
 
 ## Cómo está armado
+
+```mermaid
+flowchart TB
+    A["<b>Escritorio y aplicaciones</b><br/>Shell web: HTML · CSS · JavaScript"]
+    B["<b>CEF + servicios en Rust</b><br/>solh-visor · solhd · solh-sesion"]
+    C["<b>Debian 13 + Wayland</b><br/>Linux y compositor labwc"]
+    P["<b>Complementos</b> (paquetes .deb de la Tienda)<br/>Correo · Bases de datos · Discos · Documentos · Hojas · VPN · Winbox"]
+    A --> B --> C
+    P -. "socket local, a través de solhd" .-> B
+```
 
 - **Escritorio:** `solh-visor` (CEF Views sobre Wayland, sin GTK) muestra el shell web, escrito en HTML, CSS y JavaScript planos, sin paso de compilación de frontend.
 - **Servicio local:** `solhd` escucha solo en `127.0.0.1`, exige un token de sesión, valida `Host` y `Origin`, y es la única puerta de entrada de los complementos.
