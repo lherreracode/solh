@@ -65,13 +65,6 @@ fn por_omision() -> Value {
     })
 }
 
-impl Cfg {
-    #[cfg(test)]
-    pub fn por_omision() -> Cfg {
-        tipado(&por_omision()).expect("los valores por omisión son válidos")
-    }
-}
-
 fn texto(v: &Value, k: &str) -> R<String> {
     v[k].as_str()
         .map(String::from)

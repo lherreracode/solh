@@ -42,8 +42,6 @@ mod docx;
 use docx::*;
 mod sesion_ayudante;
 pub use sesion_ayudante::ayudante;
-#[cfg(test)]
-use sesion_ayudante::*;
 mod sesiones;
 pub(crate) use sesiones::ocupado;
 use sesiones::*;

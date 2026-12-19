@@ -73,9 +73,7 @@ struct CeldaX {
     rango: Range<usize>,
     estilo: Option<String>,
 }
-#[cfg_attr(not(test), allow(dead_code))] // lo lee el escritor de referencia de las pruebas
 struct FilaX {
-    num: u32,
     rango: Range<usize>,
     celdas: Vec<CeldaX>,
     abre: String,
@@ -134,7 +132,6 @@ fn leer_fila(fila: &roxmltree::Node, texto: &str, delta: isize, num: u32) -> R<F
         });
     }
     Ok(FilaX {
-        num,
         rango: abs(rng),
         celdas,
         abre,

@@ -33,15 +33,12 @@ struct Compartido {
 struct Relevo {
     comun: Arc<Compartido>,
     aceptador: Option<JoinHandle<()>>,
-    #[cfg_attr(not(test), allow(dead_code))]
-    local: SocketAddr,
 }
 
 impl Relevo {
     fn abrir(escucha: SocketAddr, destino: SocketAddr) -> std::io::Result<Relevo> {
         let oyente = TcpListener::bind(escucha)?;
         oyente.set_nonblocking(true)?;
-        let local = oyente.local_addr()?;
         let comun = Arc::new(Compartido::default());
         let c = comun.clone();
         let aceptador = std::thread::Builder::new().spawn(move || {
@@ -71,7 +68,6 @@ impl Relevo {
         Ok(Relevo {
             comun,
             aceptador: Some(aceptador),
-            local,
         })
     }
 }

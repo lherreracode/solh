@@ -19,18 +19,10 @@ mod flujo;
 mod imagen;
 mod instancias;
 mod plataformas;
-#[cfg(test)]
-pub(crate) use args::audio_preferido;
 pub(crate) use args::{aceleracion, comando, resolver_audio};
 pub(crate) use desarrollo::{args_desarrollo, args_home_anfitrion, publicar_runtime};
-#[cfg(test)]
-use flujo::principal;
 pub(crate) use flujo::principal_con_paquete;
-#[cfg(test)]
-pub(crate) use flujo::usar_gl;
 pub(crate) use imagen::verificar;
-#[cfg(test)]
-pub(crate) use instancias::reservar_instancia;
 pub(crate) use instancias::{
     es_instancia, gestionar_instancias, id_instancia, limpiar_para_arranque, raiz_proyecto,
     Candado, Temporal,

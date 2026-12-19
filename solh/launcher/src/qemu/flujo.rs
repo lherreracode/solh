@@ -9,11 +9,6 @@ pub fn usar_gl(graphics: bool, gpu: &str, so: &str) -> bool {
     graphics && (gpu == "3d" || (gpu == "auto" && so == "Linux"))
 }
 
-#[cfg(test)]
-pub fn principal(args: &[String], s: &mut dyn Sistema) -> R<i32> {
-    principal_con_paquete(args, s, None)
-}
-
 pub fn principal_con_paquete(
     args: &[String],
     s: &mut dyn Sistema,

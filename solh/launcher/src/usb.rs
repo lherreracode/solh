@@ -722,7 +722,7 @@ pub fn principal(args: &[String]) -> R<i32> {
                 let raiz = particion(&ruta_dev, 2);
                 eprintln!("Cifrando la raíz (tarda según el tamaño y la velocidad del medio; no lo retires)…");
                 desmontar_particiones(&ruta_dev)?;
-                let clave = crate::luks::cifrar_en_sitio(&raiz, &c, crate::luks::Kdf::Normal)?;
+                let clave = crate::luks::cifrar_en_sitio(&raiz, &c)?;
                 if !crate::luks::mostrar_y_confirmar(&clave) {
                     return Err("El medio quedó cifrado pero la clave de recuperación no se confirmó. Genera otra con `solh usb luks nueva-recuperacion`.".into());
                 }

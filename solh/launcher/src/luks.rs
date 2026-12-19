@@ -18,14 +18,6 @@ pub const RANURA_RECUPERACION: u32 = 1;
 /// Sin I, O, 0 ni 1: no se confunden al copiarla a mano.
 const ALFABETO: &[u8; 32] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-/// Parámetros de derivación de la clave. En uso real, los de `cryptsetup` por defecto (argon2id); las pruebas usan unos rápidos.
-#[derive(Clone, Copy)]
-#[cfg_attr(not(test), allow(dead_code))] // `Rapido` solo lo usan las pruebas
-pub enum Kdf {
-    Normal,
-    Rapido,
-}
-
 /// Clave de recuperación nueva: 160 bits al azar en 8 grupos de 4 (`ABCD-EFGH-…`).
 pub fn generar_clave_recuperacion() -> R<String> {
     let mut b = [0u8; 20];
@@ -222,44 +214,14 @@ pub fn clave_abre(disp: &Path, clave: &str) -> R<bool> {
     }
 }
 
-/// Crea el contenedor con las dos claves: contraseña de uso en la ranura 0 y la de recuperación en la 1. Devuelve la clave de
-/// recuperación (con guiones) para mostrarla UNA vez. Destruye el contenido de `disp`.
-#[cfg_attr(not(test), allow(dead_code))] // por ahora solo las pruebas crean contenedores nuevos; el medio real se cifra con `cifrar_en_sitio`
-pub fn crear(disp: &Path, contrasena: &str, kdf: Kdf) -> R<String> {
-    if contrasena.chars().count() < 8 {
-        return Err("La contraseña debe tener al menos 8 caracteres.".into());
-    }
-    let d = dispositivo(disp)?;
-    let rapido = ["--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000"];
-    let mut a = vec![
-        "luksFormat",
-        "--type",
-        "luks2",
-        "--batch-mode",
-        "--key-slot",
-        "0",
-        "--key-file=-",
-    ];
-    if matches!(kdf, Kdf::Rapido) {
-        a.extend(rapido);
-    }
-    a.push(d);
-    ok(
-        cs(&a, Some(contrasena.as_bytes()))?,
-        "No se pudo crear el contenedor LUKS",
-    )?;
-    anadir_recuperacion(disp, contrasena, kdf)
-}
-
 /// Con el contenedor ya creado y su contraseña en la ranura 0: genera la clave de recuperación en la ranura 1 y comprueba las dos.
-fn anadir_recuperacion(disp: &Path, contrasena: &str, kdf: Kdf) -> R<String> {
+fn anadir_recuperacion(disp: &Path, contrasena: &str) -> R<String> {
     let clave = generar_clave_recuperacion()?;
     agregar_clave(
         disp,
         contrasena,
         &normalizar_clave(&clave),
         RANURA_RECUPERACION,
-        kdf,
     )?;
     if !clave_abre(disp, contrasena)? || !clave_abre(disp, &normalizar_clave(&clave))? {
         return Err(
@@ -293,7 +255,7 @@ fn tamano(p: &Path) -> R<u64> {
 /// LUKS2 y agrega la clave de recuperación. Devuelve esa clave para mostrarla UNA vez. Es la forma de cifrar una imagen ya grabada: cada medio
 /// recibe su propia contraseña y la imagen no lleva ninguna clave dentro. Después hay que ampliar el ext4 con el contenedor abierto
 /// (`ampliar_sistema_cifrado`, necesita ser administrador).
-pub fn cifrar_en_sitio(part: &Path, contrasena: &str, kdf: Kdf) -> R<String> {
+pub fn cifrar_en_sitio(part: &Path, contrasena: &str) -> R<String> {
     if contrasena.chars().count() < 8 {
         return Err("La contraseña debe tener al menos 8 caracteres.".into());
     }
@@ -332,15 +294,12 @@ pub fn cifrar_en_sitio(part: &Path, contrasena: &str, kdf: Kdf) -> R<String> {
         "0",
         "--key-file=-",
     ];
-    if matches!(kdf, Kdf::Rapido) {
-        a.extend(["--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000"]);
-    }
     a.push(p);
     ok(
         cs(&a, Some(contrasena.as_bytes()))?,
         "No se pudo cifrar la partición",
     )?;
-    anadir_recuperacion(part, contrasena, kdf)
+    anadir_recuperacion(part, contrasena)
 }
 
 /// Con el medio ya cifrado: abre el contenedor, lo revisa y estira el ext4 hasta ocupar todo el espacio. Necesita ser administrador
@@ -378,7 +337,7 @@ pub fn ampliar_sistema_cifrado(part: &Path, contrasena: &str) -> R<()> {
 }
 
 /// Añade `nueva` en la ranura indicada, autenticando con `existente`.
-fn agregar_clave(disp: &Path, existente: &str, nueva: &str, ranura: u32, kdf: Kdf) -> R<()> {
+fn agregar_clave(disp: &Path, existente: &str, nueva: &str, ranura: u32) -> R<()> {
     let t = Temporal::nuevo(nueva)?;
     let n = ranura.to_string();
     let mut a = vec![
@@ -388,9 +347,6 @@ fn agregar_clave(disp: &Path, existente: &str, nueva: &str, ranura: u32, kdf: Kd
         &n,
         "--key-file=-",
     ];
-    if matches!(kdf, Kdf::Rapido) {
-        a.extend(["--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000"]);
-    }
     a.push(dispositivo(disp)?);
     a.push(t.ruta());
     ok(
@@ -420,7 +376,7 @@ fn quitar_ranura(disp: &Path, autentica: &str, ranura: u32) -> R<()> {
 
 /// «Olvidé mi contraseña»: con la clave de recuperación se fija una contraseña nueva en la ranura 0 y la anterior deja de abrir.
 /// Si algo falla a mitad, la clave de recuperación sigue abriendo.
-pub fn restablecer_contrasena(disp: &Path, recuperacion: &str, nueva: &str, kdf: Kdf) -> R<()> {
+pub fn restablecer_contrasena(disp: &Path, recuperacion: &str, nueva: &str) -> R<()> {
     if nueva.chars().count() < 8 {
         return Err("La contraseña nueva debe tener al menos 8 caracteres.".into());
     }
@@ -445,7 +401,7 @@ pub fn restablecer_contrasena(disp: &Path, recuperacion: &str, nueva: &str, kdf:
         return Err("La clave dada no es la de recuperación (ranura 1). No se cambia nada.".into());
     }
     quitar_ranura(disp, &rec, RANURA_USO)?;
-    agregar_clave(disp, &rec, nueva, RANURA_USO, kdf)?;
+    agregar_clave(disp, &rec, nueva, RANURA_USO)?;
     if !clave_abre(disp, nueva)? {
         return Err("La contraseña nueva no abre el medio: usa la clave de recuperación.".into());
     }
@@ -453,7 +409,7 @@ pub fn restablecer_contrasena(disp: &Path, recuperacion: &str, nueva: &str, kdf:
 }
 
 /// Con la contraseña de uso: reemplaza la clave de recuperación (por si se perdió o se filtró) y devuelve la nueva.
-pub fn nueva_recuperacion(disp: &Path, contrasena: &str, kdf: Kdf) -> R<String> {
+pub fn nueva_recuperacion(disp: &Path, contrasena: &str) -> R<String> {
     if cs(
         &[
             "open",
@@ -478,7 +434,6 @@ pub fn nueva_recuperacion(disp: &Path, contrasena: &str, kdf: Kdf) -> R<String> 
         contrasena,
         &normalizar_clave(&clave),
         RANURA_RECUPERACION,
-        kdf,
     )?;
     if !clave_abre(disp, &normalizar_clave(&clave))? {
         return Err("La clave nueva no abre el medio. Repite la operación.".into());
@@ -655,7 +610,7 @@ pub fn principal(args: &[String]) -> R<i32> {
                 "Cifrando {} (tarda según el tamaño; no lo interrumpas)…",
                 d.display()
             );
-            let clave = cifrar_en_sitio(&d, &c, Kdf::Normal)?;
+            let clave = cifrar_en_sitio(&d, &c)?;
             if !mostrar_y_confirmar(&clave) {
                 return Ok(1);
             }
@@ -674,14 +629,14 @@ pub fn principal(args: &[String]) -> R<i32> {
             if n1 != leer_secreto("Repite la contraseña nueva: ") {
                 return Err("Las contraseñas no coinciden. No se cambió nada.".into());
             }
-            restablecer_contrasena(&d, &rec, &n1, Kdf::Normal)?;
+            restablecer_contrasena(&d, &rec, &n1)?;
             eprintln!("Listo: la contraseña nueva abre el medio y la anterior dejó de abrirlo. La clave de recuperación sigue vigente.");
             Ok(0)
         }
         "nueva-recuperacion" => {
             let d = disp(1)?;
             let c = leer_secreto("Contraseña de uso: ");
-            let clave = nueva_recuperacion(&d, &c, Kdf::Normal)?;
+            let clave = nueva_recuperacion(&d, &c)?;
             if !mostrar_y_confirmar(&clave) {
                 return Ok(1);
             }

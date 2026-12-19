@@ -36,16 +36,10 @@ pub(crate) use papelera::{
     bloqueo_papelera, borrar, carpeta_destino, crear, destino_modificable, gestionar_papelera,
     invalido, io, nombre, origen_lectura, preparar_papelera, renombrar, renombrar_sin_pisar,
 };
-#[cfg(test)]
-pub(crate) use trabajo::operar;
 pub(crate) use trabajo::{estado, iniciar, rutas, texto, Temporal, Trabajo};
-#[cfg(test)]
-pub(crate) use transferencias::copiar;
 pub(crate) use transferencias::{
     alternativo, combinar, conflictos, mover_a, publicar, tamano_de, transferir,
 };
 pub(crate) use unidades::es_bus_usb;
-#[cfg(test)]
-pub(crate) use unidades::montaje_permitido;
 pub(crate) use unidades::unidades;
 pub(crate) use vista::{abrir_externo, comprimidos, datos, explorar, propiedades};

@@ -584,23 +584,3 @@ pub fn guardar_carpeta_local(cuenta: &str, nombre: &str) -> Result<(), String> {
     ).map_err(|e| e.to_string())?;
     Ok(())
 }
-
-/// Ejecuta `f` con una base y una configuración aisladas. El estado se inyecta por hilo: las
-/// pruebas no cambian el entorno del proceso ni necesitan serializarse.
-#[cfg(test)]
-pub(crate) fn con_base_temporal<T>(f: impl FnOnce() -> T) -> T {
-    use std::sync::atomic::{AtomicU64, Ordering};
-    static SIGUIENTE: AtomicU64 = AtomicU64::new(0);
-    let id = SIGUIENTE.fetch_add(1, Ordering::Relaxed);
-    let dir = std::env::temp_dir().join(format!("solh-correo-prueba-{}-{id}", std::process::id()));
-    let _ = fs::remove_dir_all(&dir);
-    let resultado = crate::entorno::con_vars(
-        [
-            ("XDG_DATA_HOME", dir.clone()),
-            ("XDG_CONFIG_HOME", dir.clone()),
-        ],
-        f,
-    );
-    let _ = fs::remove_dir_all(&dir);
-    resultado
-}

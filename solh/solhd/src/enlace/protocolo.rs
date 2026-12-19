@@ -15,8 +15,6 @@ use serde_json::{json, Value};
 use std::net::Ipv4Addr;
 
 pub const PUERTO: u16 = 4243;
-#[cfg(test)]
-const PREFIJO: &str = "SOLH-";
 const VERSION: u64 = 4;
 const DOMINIO: &str = "solh-enlace-4";
 /// Sin números al azar no hay secreto, desafío ni número de uso único: mejor cortar que seguir con ceros.
@@ -33,27 +31,6 @@ impl Token {
         let mut secreto = [0u8; 16];
         getrandom::fill(&mut secreto).expect(AZAR);
         Token { ip, secreto }
-    }
-
-    /// El token escrito (`SOLH-<IP>-<secreto>`). Ya no se muestra ni se pega: la persona usa el código de 5 cifras. Queda para las pruebas del formato.
-    #[cfg(test)]
-    pub fn texto(&self) -> String {
-        format!("{PREFIJO}{}-{}", self.ip, hex(&self.secreto))
-    }
-
-    /// Acepta el token tal como se copia: con espacios alrededor y el secreto en mayúsculas o minúsculas. Solo para las pruebas del formato.
-    #[cfg(test)]
-    pub fn leer(texto: &str) -> Option<Token> {
-        let (ip, secreto) = texto.trim().strip_prefix(PREFIJO)?.split_once('-')?;
-        if !ip.bytes().all(|b| b.is_ascii_digit() || b == b'.') {
-            return None;
-        }
-        let ip = ip.parse::<Ipv4Addr>().ok().filter(Ipv4Addr::is_private)?;
-        let bytes = desde_hex(secreto)?;
-        Some(Token {
-            ip,
-            secreto: bytes.try_into().ok()?,
-        })
     }
 
     fn clave(&self) -> hmac::Key {

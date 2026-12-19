@@ -288,23 +288,6 @@ impl XSimulado {
     }
 }
 
-impl XSimulado {
-    /// Agrega una ventana de ejemplo.
-    #[cfg(test)]
-    pub(crate) fn con_ventana(self, id: u32, clase: &str, titulo: &str) -> XSimulado {
-        crate::bloquear(&self.ventanas).push(Ventana {
-            id,
-            clase: Some((clase.into(), clase.into())),
-            titulo: Some(titulo.into()),
-        });
-        self
-    }
-    #[cfg(test)]
-    pub(crate) fn pedidos(&self) -> Vec<Pedido> {
-        crate::bloquear(&self.pedidos).clone()
-    }
-}
-
 impl ServidorX for XSimulado {
     fn ventanas(&self) -> Result<(Vec<Ventana>, Option<u32>), FalloAdaptador> {
         Ok((
