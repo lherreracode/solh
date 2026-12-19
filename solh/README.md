@@ -573,11 +573,13 @@ Para cambios de desarrollo en el escritorio y `solhd`, el modo `--dev` con `--de
 
 ## Desarrollo y validación
 
-El repositorio público conserva solo una **base mínima de pruebas** de lo crítico (el resto de las pruebas se retiró):
+El repositorio incluye las pruebas de `solhd`, `solh-correo`, `solh-bd`, `solh-oficina` (salvo `documento` y `escribir_hoja`), `solh-base`, `solh-complemento` y las de JavaScript del shell y de los juegos. Las de los demás proyectos Rust no están.
 
 ```bash
+cargo test --release --manifest-path solhd/Cargo.toml                    # y lo mismo con ../solh-correo, ../solh-bd, ../solh-oficina
 cargo test --manifest-path ../solh-base/Cargo.toml --features secretos   # cifrado de secretos: cifrar/descifrar, clave maestra, archivos privados
 cargo test --manifest-path ../solh-complemento/Cargo.toml                # peticiones y respuestas de los complementos
+node --test scripts/probar-shell/*.test.mjs                              # shell (HTML/JS), sin CEF ni labwc
 ```
 
 Para comprobar que lo demás compila sin construir una imagen:

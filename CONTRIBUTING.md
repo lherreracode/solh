@@ -14,7 +14,7 @@ Gracias por el interés. SOLH es un proyecto personal en desarrollo: los cambios
 - Sin `unwrap`/`expect` en el camino de producción de Rust.
 - El shell sigue siendo HTML, CSS y JavaScript planos, sin paso de compilación.
 - Documentación, textos de interfaz y mensajes de commit en español.
-- Si tocas el cifrado de secretos (`solh-base`) o la API de complementos (`solh-complemento`), corre sus pruebas: `cargo test --features secretos` en `solh-base/` y `cargo test` en `solh-complemento/`.
+- Si tocas `solhd`, `solh-correo`, `solh-bd`, `solh-oficina`, el cifrado de secretos (`solh-base`) o la API de complementos (`solh-complemento`), corre sus pruebas con `cargo test` (en `solh-base/` con `--features secretos`). Para el shell: `node --test scripts/probar-shell/*.test.mjs` dentro de `solh/`.
 - Nunca incluyas secretos, claves ni datos personales. El repositorio se escanea con `gitleaks`.
 
 ## Licencia
