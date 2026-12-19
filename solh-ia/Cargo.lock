@@ -881,7 +881,7 @@ dependencies = [
 
 [[package]]
 name = "solh-ia"
-version = "1.4.26"
+version = "1.4.27"
 dependencies = [
  "ash",
  "ia-comun",

@@ -6,7 +6,7 @@
     "#f7a93a",
     "#cf7a12"
   ],
-  "version": "1.4.14",
+  "version": "1.4.15",
   "modulo": "apps/bd/bd.js",
   "css": [
     "apps/bd/bd.css"

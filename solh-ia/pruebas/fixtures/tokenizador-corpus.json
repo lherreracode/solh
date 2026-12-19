@@ -1,0 +1,89 @@
+{
+  "descripcion": "Entradas de la referencia del tokenizador (M4). Los ids esperados los agrega tokenizador.json, generado fuera del proyecto con tokenizers de Hugging Face (docs/modelos.md).",
+  "textos": [
+    "",
+    "Hola, ¿cómo estás? Bien, gracias.",
+    "El niño comió ñoquis y pidió más: «¡qué rico!».",
+    "Programación en Rust: fn main() { println!(\"¡Hola, mundo!\"); }",
+    "Hello world",
+    "it's, IT'S, we'll've, they'RE, I'd, you'M, 'sa, 'ſ, don't",
+    "12345678901234567890 3.14159 1,000,000 0x1F ½ ² ٣٤٥ 一二三",
+    "a  b   c    d",
+    "fin con espacios   ",
+    "  \n  x",
+    "líneas\n\n\nseparadas\r\nCRLF\r\n\r\nmás",
+    "a \r\n \r\n  b",
+    "\ttabulado\t\tdoble",
+    "(hola) ...hola !!\n\nx [corchetes] {llaves} <menor> «comillas»",
+    "é café ñ composición NFC",
+    "日本語のテキスト、中文文本,한국어 텍스트",
+    "हिन्दी पाठ और देवनागरी",
+    "العربية والعبرية עברית",
+    "Emojis: 😀 👍🏽 👩‍💻 🇦🇷 ❤️ 🧑‍🤝‍🧑",
+    "espacios raros: nbsp,　ideográfico, fino,​ancho cero,\u0085nel, línea",
+    "def suma(a, b):\n    \"\"\"Devuelve a + b.\"\"\"\n    return a + b\n\n\nif __name__ == \"__main__\":\n    print(suma(2, 3))\n",
+    "fn fusionar(ids: &[u32]) -> Vec<u32> {\n\tlet mut v = Vec::new();\n\tfor &id in ids {\n\t\tv.push(id << 2);\n\t}\n\tv\n}\n",
+    "{\"nombre\": \"SOLH\", \"version\": [1, 4, 3], \"ok\": true, \"nada\": null}",
+    "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/resolve/main/config.json?x=1&y=2#frag",
+    "<|im_start|>user\nhola<|im_end|>\n<|im_start|>assistant\n",
+    "<tool_call>\n{\"name\": \"x\"}\n</tool_call> y <|endoftext|> pegado<|im_end|>a",
+    "<|im_ incompleto <|im_end| casi <|fim_prefix|>codigo<|fim_suffix|>",
+    "==================================================================",
+    "                                                                    x",
+    "MAYÚSCULAS Y minúsculas MeZcLaDaS ÀÉÎÕÜ",
+    "Ω≈ç√∫˜µ≤≥÷ ∀∂∈ℝ∧∪≡∞ ↑↗↨↻⇣ ┤╪╫╬╳",
+    "ﬁ ﬀ ℌ ① ㍿ Å Ω",
+    "SELECT nombre, COUNT(*) FROM usuarios WHERE edad >= 18 GROUP BY nombre;"
+  ],
+  "chats": [
+    {
+      "mensajes": [{"role": "user", "content": "Hola"}],
+      "tools": [],
+      "add_generation_prompt": true
+    },
+    {
+      "mensajes": [
+        {"role": "system", "content": "Sos un asistente que responde en español rioplatense."},
+        {"role": "user", "content": "Escribí una función en Python que sume dos números."},
+        {"role": "assistant", "content": "```python\ndef suma(a, b):\n    return a + b\n```"},
+        {"role": "user", "content": "¿Y en Rust?"}
+      ],
+      "tools": [],
+      "add_generation_prompt": true
+    },
+    {
+      "mensajes": [
+        {"role": "user", "content": "Primero"},
+        {"role": "assistant", "content": "Segundo"},
+        {"role": "system", "content": "Cambio de instrucciones a mitad de la conversación."}
+      ],
+      "tools": [],
+      "add_generation_prompt": false
+    },
+    {
+      "mensajes": [
+        {"role": "user", "content": "¿Qué hora es en Buenos Aires?"},
+        {"role": "assistant", "content": "", "tool_calls": [{"name": "hora", "arguments": {"zona": "America/Argentina/Buenos_Aires", "formato": 24}}]},
+        {"role": "tool", "content": "{\"hora\": \"14:05\"}"},
+        {"role": "tool", "content": "segunda respuesta"},
+        {"role": "assistant", "content": "Son las 14:05."}
+      ],
+      "tools": [
+        {"type": "function", "function": {"name": "hora", "description": "Devuelve la hora local de una zona.", "parameters": {"type": "object", "properties": {"zona": {"type": "string"}, "formato": {"type": "integer", "enum": [12, 24]}}, "required": ["zona"]}}}
+      ],
+      "add_generation_prompt": true
+    },
+    {
+      "mensajes": [
+        {"role": "system", "content": "Usá herramientas si hace falta."},
+        {"role": "user", "content": "Leé el archivo"},
+        {"role": "assistant", "content": "Voy a leerlo.", "tool_calls": [{"name": "leer", "arguments": {"ruta": "/tmp/ñandú.txt"}}, {"name": "listar", "arguments": {}}]}
+      ],
+      "tools": [
+        {"type": "function", "function": {"name": "leer", "parameters": {"type": "object", "properties": {"ruta": {"type": "string"}}}}},
+        {"type": "function", "function": {"name": "listar", "parameters": {"type": "object", "properties": {}}}}
+      ],
+      "add_generation_prompt": false
+    }
+  ]
+}

@@ -581,7 +581,7 @@ dependencies = [
 
 [[package]]
 name = "solh-oficina"
-version = "1.4.17"
+version = "1.4.18"
 dependencies = [
  "calamine",
  "cfb",

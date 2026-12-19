@@ -1,6 +1,6 @@
 {
   "paquete": "solh-ia",
-  "version": "1.4.26",
+  "version": "1.4.27",
   "arquitectura": "amd64",
   "seccion": "utils",
   "prioridad": "optional",

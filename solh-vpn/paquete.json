@@ -1,6 +1,6 @@
 {
   "paquete": "solh-vpn",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "arquitectura": "amd64",
   "seccion": "net",
   "prioridad": "optional",

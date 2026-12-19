@@ -1,6 +1,6 @@
 {
   "paquete": "solh-correo",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "arquitectura": "amd64",
   "seccion": "mail",
   "prioridad": "optional",
