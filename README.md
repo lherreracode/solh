@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="capturas/logo.jpg" alt="Logo de SOLH" width="190">
+  <img src="capturas/logo.jpg" alt="Logo de SOLH" width="480">
   <h1>SOLH</h1>
   <p><strong>Un entorno de desarrollo completo que corre como un sistema operativo propio.</strong></p>
   <p>
