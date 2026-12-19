@@ -160,4 +160,3 @@ fn sin_imagenes(html: &str) -> String {
     salida.push_str(resto);
     salida
 }
-

@@ -48,4 +48,3 @@ impl Error {
         matches!(self, Error::DispositivoPerdido)
     }
 }
-

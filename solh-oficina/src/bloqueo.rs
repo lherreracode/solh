@@ -107,4 +107,3 @@ impl Bloqueo {
         format!("«{nombre}» parece estar abierto en {}{quien}. Si guardas encima podrías pisar sus cambios; guarda una copia o cierra el otro programa.", self.programa)
     }
 }
-

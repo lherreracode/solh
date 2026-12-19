@@ -16,4 +16,3 @@ pub use generar::{generar, muestrear, Fin, Generado, Muestreo, Pedido, Sesion};
 pub use requisitos::Requisitos;
 pub use tarea::{Tarea, Variante};
 pub use voz::{ConfigKokoro, ConfigWhisper};
-

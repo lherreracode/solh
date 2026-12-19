@@ -372,4 +372,3 @@ pub fn recolectar(carpeta: &Path, base: Option<&str>) -> Result<Cambios, String>
     }
     Ok(c)
 }
-

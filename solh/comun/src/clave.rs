@@ -15,4 +15,3 @@ pub fn valida(s: &str) -> bool {
 pub fn motivo() -> String {
     format!("La contraseña debe tener entre {MINIMO} y {MAXIMO} caracteres, sin saltos de línea ni caracteres de control.")
 }
-

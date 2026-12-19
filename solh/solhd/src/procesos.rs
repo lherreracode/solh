@@ -418,5 +418,3 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
         _ => None,
     }
 }
-
-

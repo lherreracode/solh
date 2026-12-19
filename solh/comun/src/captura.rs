@@ -33,4 +33,3 @@ impl Imagen {
         Ok(salida)
     }
 }
-

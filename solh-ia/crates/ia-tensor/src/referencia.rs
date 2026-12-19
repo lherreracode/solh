@@ -216,4 +216,3 @@ pub fn tablas_rope_frecuencias(max_pos: usize, inv: &[f32]) -> (Vec<f32>, Vec<f3
     }
     (cos, sen)
 }
-

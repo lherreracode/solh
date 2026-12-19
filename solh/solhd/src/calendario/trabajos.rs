@@ -132,4 +132,3 @@ pub(super) fn mover(v: &Value) -> Resultado {
     }
     leer_trabajo(&c, id)
 }
-

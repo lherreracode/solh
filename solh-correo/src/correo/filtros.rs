@@ -404,4 +404,3 @@ pub fn aplicar_a_cache(cuenta: Option<&str>) -> usize {
     }
     aplicadas
 }
-

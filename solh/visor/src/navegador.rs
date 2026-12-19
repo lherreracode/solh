@@ -961,4 +961,3 @@ pub(crate) fn mensaje(texto: &str) {
         Orden::PermisoSitio { pestana, permitir } => permiso_sitio(&pestana, permitir),
     }
 }
-

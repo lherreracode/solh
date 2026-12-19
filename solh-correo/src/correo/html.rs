@@ -326,4 +326,3 @@ h1,h2,h3{{line-height:1.2}}hr{{border:0;border-top:1px solid #d6dbe6}}\
 </style></head><body>{cuerpo}</body></html>"
     )
 }
-

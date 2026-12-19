@@ -269,4 +269,3 @@ fn escribir(padre: &Path, destino: &Path, texto: &str) -> std::io::Result<()> {
     }
     r
 }
-

@@ -121,4 +121,3 @@ pub fn nombre(direccion: &str, fecha_hora: &str) -> String {
         format!("captura-{host}-{fecha_hora}.png")
     }
 }
-

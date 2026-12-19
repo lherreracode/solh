@@ -77,4 +77,3 @@ pub fn pedir(url: Option<&str>) -> io::Result<()> {
     conexion.set_write_timeout(Some(Duration::from_secs(2)))?;
     conexion.write_all(mensaje.as_bytes())
 }
-

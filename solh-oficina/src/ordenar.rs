@@ -77,4 +77,3 @@ pub fn texto_de_filtro(v: &Valor) -> String {
         Valor::Error(e) => e.clone(),
     }
 }
-

@@ -61,4 +61,3 @@ pub fn clave(s: &str) -> Result<(), String> {
     }
     Ok(())
 }
-

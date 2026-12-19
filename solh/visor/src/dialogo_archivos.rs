@@ -237,4 +237,3 @@ pub(crate) fn rutas_validas(datos: &Value, modo: Modo) -> Option<Vec<String>> {
     };
     (!rutas.is_empty() && rutas.len() <= maximo && rutas.iter().all(|r| valida(r))).then_some(rutas)
 }
-

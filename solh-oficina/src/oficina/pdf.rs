@@ -414,4 +414,3 @@ pub fn hoja(p: &Peticion) -> Resultado {
         &json!({ "op": "filas", "h": h, "desde": d, "hasta": f }),
     )
 }
-

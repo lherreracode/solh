@@ -76,4 +76,3 @@ pub(crate) fn destino_escritura(ruta: &str) -> Result<(PathBuf, String), Error> 
     }
     Ok((padre, nombre.into()))
 }
-

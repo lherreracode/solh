@@ -151,4 +151,3 @@ fn operaciones(a: &[&str], b: &[&str]) -> Vec<Op> {
     ops.reverse();
     ops
 }
-

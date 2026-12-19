@@ -316,4 +316,3 @@ pub fn listar(ruta: &str) -> Result<Value, Error> {
         json!({"ruta": dir.display().to_string(), "padre": padre, "entradas": entradas, "truncado": truncado, "libre": libre, "total": total}),
     )
 }
-

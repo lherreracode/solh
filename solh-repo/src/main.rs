@@ -83,4 +83,3 @@ fn carpeta_temporal(nombre: &str) -> std::path::PathBuf {
     let n = SIGUIENTE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     std::env::temp_dir().join(format!("solh-repo-{nombre}-{}-{n}", std::process::id()))
 }
-

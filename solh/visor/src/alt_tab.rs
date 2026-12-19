@@ -52,4 +52,3 @@ pub fn visores(proc_: &Path, uid: u32, display: &str, propio: u32) -> Vec<u32> {
     pids.sort_unstable();
     pids
 }
-

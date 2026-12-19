@@ -266,4 +266,3 @@ pub(crate) fn js_indicador(x: f64, y: f64, n: u64) -> String {
 }})();"
     )
 }
-

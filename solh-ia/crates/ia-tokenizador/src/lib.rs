@@ -473,4 +473,3 @@ fn byte_de_respaldo(token: &str) -> Option<u8> {
         .then(|| u8::from_str_radix(hex, 16).ok())
         .flatten()
 }
-

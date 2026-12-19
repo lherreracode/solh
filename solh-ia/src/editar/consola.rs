@@ -123,4 +123,3 @@ pub fn ejecutar(o: &Opciones) -> Result<String, String> {
     }
     Ok(s)
 }
-

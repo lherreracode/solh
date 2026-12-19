@@ -518,4 +518,3 @@ fn leer_tool_call(salida: &str) -> (String, Vec<Llamada>, Vec<String>) {
     texto.push_str(resto);
     (texto.trim().to_owned(), llamadas, errores)
 }
-

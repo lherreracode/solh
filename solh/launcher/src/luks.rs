@@ -717,4 +717,3 @@ pub fn principal(args: &[String]) -> R<i32> {
         _ => Err(uso.into()),
     }
 }
-

@@ -604,5 +604,3 @@ pub(crate) fn con_base_temporal<T>(f: impl FnOnce() -> T) -> T {
     let _ = fs::remove_dir_all(&dir);
     resultado
 }
-
-

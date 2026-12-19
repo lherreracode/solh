@@ -128,4 +128,3 @@ pub fn log_mel_whisper(
         .map(|&v| ((v.max(maximo - 8.0) + 4.0) / 4.0) as f32)
         .collect())
 }
-

@@ -147,4 +147,3 @@ pub fn ejecutar(docs: &Path) -> Result<String, String> {
     }
     Ok(s)
 }
-

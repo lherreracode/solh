@@ -267,5 +267,3 @@ pub(crate) fn interpretar(texto: &str) -> Option<Orden> {
         },
     })
 }
-
-

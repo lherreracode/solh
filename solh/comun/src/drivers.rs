@@ -288,4 +288,3 @@ pub fn importante(clase: u32) -> bool {
     matches!(clase >> 16, 0x01..=0x04 | 0x0d)
         || matches!(clase >> 8, 0x0c00 | 0x0c03 | 0x0c0a | 0x0805)
 }
-

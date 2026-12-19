@@ -211,4 +211,3 @@ fn desconectar() -> ! {
     }
     std::process::exit(0)
 }
-

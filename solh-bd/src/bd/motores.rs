@@ -665,4 +665,3 @@ pub fn probar(cuerpo: &[u8], est: &Estado) -> Resultado {
         )),
     }
 }
-

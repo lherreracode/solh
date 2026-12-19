@@ -48,4 +48,3 @@ impl Historial {
         std::fs::rename(&temporal, &self.archivo)
     }
 }
-

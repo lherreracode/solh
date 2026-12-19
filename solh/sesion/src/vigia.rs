@@ -173,4 +173,3 @@ fn vigilar_inactividad(lanzador: &Arc<Lanzador>) -> i32 {
         }
     }
 }
-

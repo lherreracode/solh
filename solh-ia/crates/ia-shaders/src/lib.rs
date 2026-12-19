@@ -137,4 +137,3 @@ pub const TODOS: &[Shader] = &[
     ATENCION_TILES,
     ATENCION_JUNTAR,
 ];
-

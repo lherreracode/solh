@@ -175,4 +175,3 @@ impl<R: Read + Seek> Pth<R> {
         self.zip.leer_tramo(&entrada, desde, largo)
     }
 }
-

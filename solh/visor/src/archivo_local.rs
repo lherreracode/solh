@@ -71,4 +71,3 @@ pub fn ejecutar(args: &[OsString]) -> i32 {
     let _ = std::fs::remove_dir_all(&datos);
     r
 }
-

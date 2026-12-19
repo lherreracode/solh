@@ -191,4 +191,3 @@ pub fn resumen(texto: &str) -> String {
         Err(_) => "(dirección no válida)".to_string(),
     }
 }
-

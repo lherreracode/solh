@@ -648,4 +648,3 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
     let ruta = p.ruta.strip_prefix("/api/terminal/")?;
     Some(crate::respuesta_valor(manejar(p, ruta)))
 }
-

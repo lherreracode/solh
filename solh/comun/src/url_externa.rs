@@ -20,4 +20,3 @@ pub fn es_valida(url: &str) -> bool {
         && !autoridad.contains('@')
         && url.bytes().all(|b| b.is_ascii_graphic())
 }
-

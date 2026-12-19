@@ -206,4 +206,3 @@ pub fn detener() -> Resultado {
         .unwrap_or_default();
     Ok(json!({"ruta": ruta.display().to_string(), "carpeta": carpeta, "nombre": nombre}))
 }
-

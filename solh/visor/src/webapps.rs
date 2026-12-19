@@ -878,4 +878,3 @@ pub fn mensaje(texto: &str) {
 fn escala_de(k: &str) -> f64 {
     ZOOM.with(|z| z.borrow().get(k).copied()).unwrap_or(1.0)
 }
-

@@ -388,4 +388,3 @@ impl Libro {
         Ok(Libro { hojas, truncado })
     }
 }
-

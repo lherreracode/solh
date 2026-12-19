@@ -723,5 +723,3 @@ pub fn bloquear() -> Option<i32> {
     drop(cerrojo);
     r
 }
-
-

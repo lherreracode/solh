@@ -154,4 +154,3 @@ button:focus-visible {{ outline: 2px solid var(--acento); outline-offset: 2px; }
         svg = icono(ico),
     )
 }
-

@@ -472,4 +472,3 @@ pub fn desconectar(simulado: bool) -> Resultado {
     }
     Ok(json!({"ok": true}))
 }
-

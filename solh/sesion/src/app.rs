@@ -172,4 +172,3 @@ pub fn ejecutar() -> i32 {
     // `wsession` termina con esta aplicación y `labwc -S` se cierra solo.
     codigo_final
 }
-

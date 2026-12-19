@@ -337,4 +337,3 @@ pub fn ancho_columna(p: &mut Paquete, hoja: usize, col: u32, ancho: Option<f64>)
     roxmltree::Document::parse(&nuevo).map_err(|e| format!("El resultado no es válido: {e}"))?;
     p.poner(&ruta, juntar_datos(&nuevo, &datos).into_bytes())
 }
-

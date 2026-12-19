@@ -18,4 +18,3 @@ pub fn hann_simetrica(n: usize) -> Vec<f64> {
         .map(|i| 0.5 - 0.5 * (2.0 * PI * i as f64 / (n - 1) as f64).cos())
         .collect()
 }
-

@@ -41,4 +41,3 @@ pub fn tras_descargar(repo: &str, carpeta: &Path, avisar: &mut dyn FnMut()) -> R
     );
     Ok(())
 }
-

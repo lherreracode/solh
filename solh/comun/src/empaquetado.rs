@@ -154,4 +154,3 @@ pub fn empaquetar(shell: &Path) -> Result<String, String> {
         .map_err(|e| format!("No se pudo escribir {}: {e}", indice.display()))?;
     Ok(format!("{} CSS empaquetados en {PAQUETE}.", css.len()))
 }
-

@@ -684,4 +684,3 @@ pub(crate) fn ocupado() -> bool {
         .unwrap_or_else(|e| e.into_inner())
         .is_empty()
 }
-

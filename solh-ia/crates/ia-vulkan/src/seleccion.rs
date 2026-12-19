@@ -134,4 +134,3 @@ fn sin_rtx(candidatos: &[Candidato]) -> String {
     let vistos: Vec<String> = candidatos.iter().map(Candidato::describir).collect();
     format!("No hay una RTX 3070 en Vulkan (se ven: {}). Si la placa está instalada, revisá el controlador NVIDIA en Ajustes → Drivers.", vistos.join(", "))
 }
-

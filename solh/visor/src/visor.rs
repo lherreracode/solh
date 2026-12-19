@@ -745,4 +745,3 @@ pub fn ejecutar() -> i32 {
     }
     estado.salida.get()
 }
-

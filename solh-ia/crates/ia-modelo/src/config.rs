@@ -493,4 +493,3 @@ fn escalado(v: Option<&Value>) -> Result<Option<EscaladoRope>, Error> {
         ))),
     }
 }
-

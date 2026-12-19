@@ -168,4 +168,3 @@ pub fn con_casa_sin_config<T>(casa: &std::path::Path, f: impl FnOnce() -> T) -> 
     estado.vars.remove("XDG_CONFIG_HOME");
     estado.con(f)
 }
-

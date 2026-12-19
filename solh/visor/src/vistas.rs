@@ -743,4 +743,3 @@ pub fn datos_dir() -> PathBuf {
     base.unwrap_or_else(|| PathBuf::from("/tmp"))
         .join("solh/visor")
 }
-

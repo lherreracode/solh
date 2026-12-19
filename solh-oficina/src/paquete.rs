@@ -209,5 +209,3 @@ pub fn xml_seguro(datos: &[u8]) -> R<&str> {
     }
     Ok(t.strip_prefix('\u{feff}').unwrap_or(t))
 }
-
-

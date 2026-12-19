@@ -500,4 +500,3 @@ pub(crate) fn rutas(p: &Peticion, simular: bool) -> Option<Respuesta> {
     };
     Some(crate::respuesta_valor(manejar(p, sub, simular)))
 }
-

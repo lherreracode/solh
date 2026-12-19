@@ -86,4 +86,3 @@ fn detectar(pci: &Path) -> io::Result<Vec<String>> {
     gpus.sort_unstable();
     Ok(gpus)
 }
-

@@ -140,7 +140,6 @@ pub mod comprimidos {
     pub fn alcanza(vigente: Option<libc::rlim_t>) -> bool {
         vigente.is_some_and(|v| v <= MEMORIA_MAX)
     }
-
 }
 
 fn main() {

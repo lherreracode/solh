@@ -176,4 +176,3 @@ fn nuevo_id(existentes: &[Perfil]) -> String {
     }
     format!("c{n}")
 }
-

@@ -10,7 +10,6 @@ pub mod motor;
 pub mod prng;
 pub mod referencia;
 
-
 pub use dtype::DType;
 pub use error::{Error, Resultado};
 pub use forma::Forma;

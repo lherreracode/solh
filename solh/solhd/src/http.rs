@@ -337,4 +337,3 @@ pub fn tipo_de(ruta: &str) -> &'static str {
         _ => "application/octet-stream",
     }
 }
-

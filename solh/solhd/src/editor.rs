@@ -610,4 +610,3 @@ pub fn ver(ruta: &str, rango: Option<&str>) -> Result<Respuesta, Error> {
         }
     }
 }
-

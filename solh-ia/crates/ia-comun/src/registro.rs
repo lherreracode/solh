@@ -54,4 +54,3 @@ impl Log for Escritor {
 
     fn flush(&self) {}
 }
-

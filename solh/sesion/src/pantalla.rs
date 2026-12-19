@@ -360,4 +360,3 @@ pub fn ejecutar() -> i32 {
         revisar(&mut conocido);
     }
 }
-

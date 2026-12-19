@@ -227,4 +227,3 @@ pub fn cuantizar_modelo(
     );
     Ok(destino)
 }
-

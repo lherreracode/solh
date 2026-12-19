@@ -554,4 +554,3 @@ pub(crate) fn ruta_imagen(base: &Path, env: Option<String>, nombre: &str) -> Pat
         .cloned()
         .unwrap_or_else(|| candidatas[0].clone())
 }
-

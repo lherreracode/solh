@@ -335,4 +335,3 @@ mod api;
 
 pub(crate) use api::rutas;
 pub(crate) use rendimiento::libre_y_total;
-

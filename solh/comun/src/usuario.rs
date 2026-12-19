@@ -32,4 +32,3 @@ pub fn ocupado(raiz: &Path, nombre: &str) -> bool {
         })
     })
 }
-

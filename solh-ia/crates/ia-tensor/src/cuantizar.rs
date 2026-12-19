@@ -179,4 +179,3 @@ impl Q4 {
             .collect())
     }
 }
-

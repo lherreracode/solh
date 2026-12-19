@@ -34,4 +34,3 @@ pub(crate) fn rutas(
         _ => None,
     }
 }
-

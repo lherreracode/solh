@@ -393,4 +393,3 @@ pub fn sha256(mensaje: &[u8]) -> [u8; 32] {
     }
     salida
 }
-

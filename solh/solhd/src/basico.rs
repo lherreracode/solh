@@ -32,4 +32,3 @@ pub(crate) fn rutas(p: &Peticion, arranque_listo: Option<&std::path::Path>) -> O
         _ => None,
     }
 }
-

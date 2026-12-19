@@ -557,4 +557,3 @@ impl Ordenes for Simuladas {
         true
     }
 }
-

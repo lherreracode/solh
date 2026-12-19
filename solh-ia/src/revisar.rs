@@ -493,4 +493,3 @@ pub(crate) fn modelo_legible(carpeta: &std::path::Path) -> String {
         _ => carpeta.display().to_string(),
     }
 }
-

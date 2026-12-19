@@ -99,4 +99,3 @@ pub fn abrir(texto: &[u8], clave: &str) -> Result<Vec<u8>, String> {
         )
         .map_err(|_| "Contraseña incorrecta o archivo alterado.".to_string())
 }
-

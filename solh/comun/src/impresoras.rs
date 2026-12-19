@@ -219,4 +219,3 @@ pub fn leer_lpstat(p: &str, d: &str, v: &str, o: &str) -> Vec<Cola> {
     }
     colas
 }
-

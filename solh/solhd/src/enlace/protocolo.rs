@@ -510,4 +510,3 @@ fn desde_hex(t: &str) -> Option<Vec<u8>> {
         .map(|i| u8::from_str_radix(&t[i..i + 2], 16).ok())
         .collect()
 }
-

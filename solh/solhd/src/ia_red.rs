@@ -140,4 +140,3 @@ fn destino(servidor: &str, chat: bool) -> Result<Url, Fallo> {
     });
     Ok(url)
 }
-

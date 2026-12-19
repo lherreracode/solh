@@ -461,4 +461,3 @@ pub(crate) fn ocupado() -> bool {
         .as_ref()
         .is_some_and(|m| m.values().any(|t| !bloquear(t).fin))
 }
-

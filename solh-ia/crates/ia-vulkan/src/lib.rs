@@ -9,7 +9,6 @@ pub mod perfil;
 pub mod seleccion;
 pub mod subasignador;
 
-
 pub use contexto::{BufferId, Contexto, Info, Kernel, Lote, Opciones, Ticket, MARGEN_VRAM};
 pub use error::{Error, Resultado};
 pub use memoria::{EstadoHeap, Uso};

@@ -307,4 +307,3 @@ pub fn accion(accion: &str, nombre: &str, sis: &Sistema) -> Resultado {
     }
     Ok(json!({"ok": true, "simulado": sis.simulado()}))
 }
-

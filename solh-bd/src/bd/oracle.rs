@@ -88,4 +88,3 @@ pub(super) fn motor_oracle(p: &Pedido, activa: &Activa) -> Vec<Value> {
         Err(m) => fallo(&m, String::new()),
     }
 }
-

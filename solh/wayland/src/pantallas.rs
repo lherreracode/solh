@@ -491,4 +491,3 @@ pub fn fijar(c: &Conn, salida: &str, modo: u32, rotacion: Option<&str>) -> R<()>
     )
     .map_err(e)
 }
-

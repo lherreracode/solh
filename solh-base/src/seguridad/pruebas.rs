@@ -33,7 +33,10 @@ fn cifrar_y_descifrar_devuelve_el_texto_original() {
     let k = [7u8; 32];
     let cifrado = cifrar(&k, b"correo", "contraseña-ñ", &M).unwrap();
     assert_ne!(cifrado, "contraseña-ñ");
-    assert_eq!(descifrar(&k, b"correo", &cifrado, &M).unwrap(), "contraseña-ñ");
+    assert_eq!(
+        descifrar(&k, b"correo", &cifrado, &M).unwrap(),
+        "contraseña-ñ"
+    );
 }
 
 #[test]
@@ -55,22 +58,33 @@ fn dos_cifrados_del_mismo_texto_no_coinciden() {
 #[test]
 fn una_clave_ajena_no_descifra() {
     let cifrado = cifrar(&[3u8; 32], b"a", "secreto", &M).unwrap();
-    assert_eq!(descifrar(&[4u8; 32], b"a", &cifrado, &M), Err(M.descifrar.to_string()));
+    assert_eq!(
+        descifrar(&[4u8; 32], b"a", &cifrado, &M),
+        Err(M.descifrar.to_string())
+    );
 }
 
 #[test]
 fn otro_dominio_no_puede_reutilizar_el_texto_cifrado() {
     let k = [5u8; 32];
     let cifrado = cifrar(&k, b"correo", "secreto", &M).unwrap();
-    assert_eq!(descifrar(&k, b"bd", &cifrado, &M), Err(M.descifrar.to_string()));
+    assert_eq!(
+        descifrar(&k, b"bd", &cifrado, &M),
+        Err(M.descifrar.to_string())
+    );
 }
 
 #[test]
 fn un_texto_alterado_o_corto_se_rechaza() {
     let k = [6u8; 32];
-    assert_eq!(descifrar(&k, b"a", "no es base64 !!", &M), Err(M.danado.to_string()));
+    assert_eq!(
+        descifrar(&k, b"a", "no es base64 !!", &M),
+        Err(M.danado.to_string())
+    );
     assert_eq!(descifrar(&k, b"a", "AAAA", &M), Err(M.danado.to_string()));
-    let mut bytes = STANDARD.decode(cifrar(&k, b"a", "secreto", &M).unwrap()).unwrap();
+    let mut bytes = STANDARD
+        .decode(cifrar(&k, b"a", "secreto", &M).unwrap())
+        .unwrap();
     *bytes.last_mut().unwrap() ^= 1;
     assert_eq!(
         descifrar(&k, b"a", &STANDARD.encode(bytes), &M),
@@ -84,7 +98,10 @@ fn la_clave_maestra_se_crea_privada_y_no_se_reemplaza() {
     let ruta = d.0.join("claves").join("maestra");
     let k1 = clave_maestra(&ruta, "dañada").unwrap();
     assert_eq!(fs::metadata(&ruta).unwrap().mode() & 0o777, 0o600);
-    assert_eq!(fs::metadata(ruta.parent().unwrap()).unwrap().mode() & 0o777, 0o700);
+    assert_eq!(
+        fs::metadata(ruta.parent().unwrap()).unwrap().mode() & 0o777,
+        0o700
+    );
     assert_eq!(clave_maestra(&ruta, "dañada").unwrap(), k1);
 }
 

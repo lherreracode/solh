@@ -251,4 +251,3 @@ fn transformar_potencia2(x: &mut [Complejo], giros: &[Complejo], inversion: &[us
         largo *= 2;
     }
 }
-

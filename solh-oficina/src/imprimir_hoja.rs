@@ -558,4 +558,3 @@ thead{{display:table-header-group}}tr{{break-inside:avoid}}section.p{{break-befo
         script = if hay_graficos { script_graficos() } else { String::new() }
     ))
 }
-

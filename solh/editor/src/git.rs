@@ -630,4 +630,3 @@ pub fn sincronizar(raiz: &str, subir: bool) -> Resultado {
     let t = git(&top, &args, RED).map_err(traducir)?;
     Ok(json!({"ok": true, "detalle": t.lines().last().unwrap_or("")}))
 }
-

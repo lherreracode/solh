@@ -208,4 +208,3 @@ pub const SUGERIDOS: &[Sugerido] = &[
         config: include_str!("../catalogo/Kokoro-82M.json"),
     },
 ];
-

@@ -396,4 +396,3 @@ impl ServidorX for XSimulado {
         true
     }
 }
-

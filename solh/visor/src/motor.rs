@@ -461,4 +461,3 @@ pub fn activar_ortografia(ctx: &RequestContext) {
         Some(&mut error),
     );
 }
-

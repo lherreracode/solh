@@ -56,4 +56,3 @@ fn leer_pedido(conexion: impl std::io::Read) -> Option<Option<String>> {
         .ok()?;
     solh_comun::navegador::leer(std::str::from_utf8(&texto).ok()?)
 }
-

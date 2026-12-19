@@ -364,4 +364,3 @@ pub(crate) fn fecha_utc() -> String {
         resto % 60
     )
 }
-

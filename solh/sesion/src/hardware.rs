@@ -340,4 +340,3 @@ pub fn simular(raiz: &Path) -> R<String> {
     }
     Ok(s)
 }
-

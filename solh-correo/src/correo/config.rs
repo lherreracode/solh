@@ -361,4 +361,3 @@ pub fn id_nuevo() -> String {
         b.iter().map(|x| format!("{:02x}", x)).collect::<String>()
     )
 }
-

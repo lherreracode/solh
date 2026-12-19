@@ -891,4 +891,3 @@ pub fn quitar(p: &mut Paquete, h: usize, n: usize) -> R<()> {
     }
     Err("No existe ese gráfico.".into())
 }
-

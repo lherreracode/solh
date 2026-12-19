@@ -186,4 +186,3 @@ pub(super) fn mostrar(pestana: &str, lista: &Sugerencias) {
         }
     });
 }
-

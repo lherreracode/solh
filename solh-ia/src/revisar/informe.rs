@@ -289,4 +289,3 @@ pub fn markdown(e: &Encabezado, resultados: &[(Pedazo, Leido)], omitidos: &[Omit
     }
     s
 }
-

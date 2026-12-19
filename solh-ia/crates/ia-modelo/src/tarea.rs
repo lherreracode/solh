@@ -77,4 +77,3 @@ impl Variante {
         Arquitectura::reconocer(v).map(Self::Texto)
     }
 }
-

@@ -217,4 +217,3 @@ pub fn minimizar(c: &Conn, id: u32) -> R<()> {
     c.flush()?;
     c.ronda().map_err(e)
 }
-

@@ -426,4 +426,3 @@ fn notificar_dbus(titulo: &str, cuerpo: &str, urgencia: u8) -> R<()> {
         Ok(())
     })
 }
-

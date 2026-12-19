@@ -426,4 +426,3 @@ fn tarjeta_de(salida: &str, sis: &Sistema) -> Option<String> {
         (None, c) => c,
     }
 }
-

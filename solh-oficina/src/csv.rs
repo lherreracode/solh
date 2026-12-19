@@ -254,4 +254,3 @@ pub fn celdas(filas: &[Vec<String>], f0: u32, c0: u32) -> R<Vec<(u32, u32, Strin
     }
     Ok(salida)
 }
-

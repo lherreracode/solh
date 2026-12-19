@@ -385,4 +385,3 @@ pub(super) fn exportar(cuerpo: &[u8], est: &Estado) -> Resultado {
     })?;
     Ok(json!({ "cantidad": lista.len(), "ruta": destino }))
 }
-

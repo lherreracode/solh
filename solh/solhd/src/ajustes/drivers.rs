@@ -100,4 +100,3 @@ pub fn instalar(id: &str, sis: &Sistema) -> Resultado {
     });
     Ok(json!({ "trabajo": trabajo }))
 }
-

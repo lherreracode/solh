@@ -129,4 +129,3 @@ pub fn remuestrear(x: &[f32], de: u32, a: u32) -> Resultado<Vec<f32>> {
     }
     Ok(salida)
 }
-

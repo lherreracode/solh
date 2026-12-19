@@ -23,4 +23,3 @@ pub fn permisos(
         && pagina.origin() == pide.origin())
     .then_some(8)
 }
-

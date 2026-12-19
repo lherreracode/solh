@@ -163,4 +163,3 @@ pub fn codigo(estado: std::process::ExitStatus) -> i32 {
         .code()
         .unwrap_or_else(|| 128 + estado.signal().unwrap_or(0))
 }
-

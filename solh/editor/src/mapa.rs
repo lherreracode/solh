@@ -633,4 +633,3 @@ pub fn mapa(raiz: &str) -> Resultado {
         json!({ "raiz": r.display().to_string(), "nodos": nodos, "aristas": aristas.into_iter().map(|(a, b)| [a, b]).collect::<Vec<_>>(), "truncado": truncado }),
     )
 }
-

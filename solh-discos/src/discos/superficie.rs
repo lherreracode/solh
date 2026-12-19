@@ -624,4 +624,3 @@ pub fn smart_de_ejemplo(ejemplo: &Mutex<Ejemplo>) -> Value {
     let pendientes = bloquear(ejemplo).ilegibles.len() as i64;
     con_smart(false, 309.15, 4321, Some(2), Some(pendientes), Some(0))
 }
-

@@ -39,4 +39,3 @@ pub fn pila(familia: &str) -> String {
         format!("\"{f}\",\"{sustituto}\",{generico}")
     }
 }
-

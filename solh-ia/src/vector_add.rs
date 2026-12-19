@@ -119,4 +119,3 @@ pub fn ejecutar(indice: Option<usize>) -> Result<Value, String> {
         "tiempos_ms": { "copia_entrada": copia_entrada, "computo": computo, "lectura": lectura }
     }))
 }
-

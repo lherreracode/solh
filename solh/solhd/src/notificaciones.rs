@@ -473,4 +473,3 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
             .trim_start_matches('/'),
     )))
 }
-

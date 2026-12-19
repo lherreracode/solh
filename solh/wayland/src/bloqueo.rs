@@ -327,4 +327,3 @@ impl Bloqueo {
         c.ronda()
     }
 }
-

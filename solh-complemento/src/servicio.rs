@@ -283,5 +283,3 @@ pub fn principal(
         }
     }
 }
-
-

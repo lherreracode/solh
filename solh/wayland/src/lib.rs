@@ -513,4 +513,3 @@ pub fn faltantes(globales: &[Global]) -> Vec<&'static str> {
         .map(|(i, _)| *i)
         .collect()
 }
-

@@ -225,4 +225,3 @@ pub fn cargar(ruta: Option<&Path>) -> R<Cfg> {
     }
     tipado(&cfg)
 }
-

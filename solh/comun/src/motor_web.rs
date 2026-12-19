@@ -18,4 +18,3 @@ pub fn cef_instalado(lib: &Path) -> bool {
 pub fn cef_en_el_sistema() -> bool {
     cef_instalado(Path::new("/usr/lib"))
 }
-

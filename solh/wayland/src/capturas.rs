@@ -599,4 +599,3 @@ pub fn alrededor_del_puntero(c: &Conn, lado: u32) -> R<Imagen> {
     let (x, y, ancho, alto) = cuadro_centrado(px, py, lado, pw, ph);
     capturar(c, x, y, ancho, alto)
 }
-

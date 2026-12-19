@@ -1077,4 +1077,3 @@ impl Documento {
         self.paquete.a_bytes()
     }
 }
-

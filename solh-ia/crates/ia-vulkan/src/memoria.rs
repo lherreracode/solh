@@ -324,4 +324,3 @@ impl Asignador {
         self.reservado.iter_mut().for_each(|r| *r = 0);
     }
 }
-

@@ -163,4 +163,3 @@ pub fn decodificar(bytes: &[u8], n: usize, dtype: DType) -> Resultado<Vec<f32>> 
     }
     Ok(v)
 }
-

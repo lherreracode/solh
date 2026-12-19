@@ -398,4 +398,3 @@ pub fn metaspace(tramo: &str, prefijo: Prefijo, al_principio: bool) -> String {
     }
     s
 }
-

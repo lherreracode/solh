@@ -220,4 +220,3 @@ pub fn normalizar(a: (i32, i32), b: (i32, i32)) -> (i32, i32, u32, u32) {
         (a.1 - b.1).unsigned_abs(),
     )
 }
-

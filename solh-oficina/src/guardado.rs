@@ -116,4 +116,3 @@ pub fn version(ruta: &Path) -> R<String> {
         m.len()
     ))
 }
-

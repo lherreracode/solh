@@ -502,4 +502,3 @@ pub fn guardar_cambios(p: &mut Paquete, original: &Libro, nuevo: &Libro) -> R<()
     }
     Ok(())
 }
-

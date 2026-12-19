@@ -154,4 +154,3 @@ pub fn es_virtual(sysfs: &Path) -> bool {
         VIRTUALES.contains(&leer(&sysfs.join("class/drm").join(t).join("device/vendor")).as_str())
     })
 }
-

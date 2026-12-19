@@ -177,4 +177,3 @@ pub fn descendientes(tabla: &[Stat], raices: &[u32]) -> Vec<u32> {
     }
     salida
 }
-

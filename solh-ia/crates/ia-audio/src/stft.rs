@@ -159,4 +159,3 @@ impl Stft {
         Ok(salida)
     }
 }
-

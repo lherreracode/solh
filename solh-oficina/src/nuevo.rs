@@ -320,4 +320,3 @@ pub(crate) fn armar_docx(cuerpo: &str) -> R<Vec<u8>> {
         ("word/styles.xml", ESTILOS_DOC.replace("\"NS\"", &format!("\"{NS_W}\""))),
     ]).a_bytes()
 }
-

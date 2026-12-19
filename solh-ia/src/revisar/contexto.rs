@@ -264,4 +264,3 @@ fn normalizar(ruta: &str) -> String {
     }
     partes.join("/")
 }
-

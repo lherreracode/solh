@@ -270,4 +270,3 @@ pub(crate) fn rutas(p: &Peticion, sis: &Sistema, equipo: &Equipo) -> Option<Resp
         _ => Respuesta::error(404, "No encontrado"),
     })
 }
-

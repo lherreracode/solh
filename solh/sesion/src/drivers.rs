@@ -589,4 +589,3 @@ fn instalar_id_con(s: &mut dyn Sistema, args: &[String]) -> i32 {
         }
     }
 }
-

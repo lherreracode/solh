@@ -383,4 +383,3 @@ pub(super) fn conectar_ftp(
     c.login(usuario, clave)?;
     Ok(Box::new(Ftp(c)))
 }
-

@@ -401,4 +401,3 @@ fn leer_acotado(ruta: &Path, max: u64) -> Option<Vec<u8>> {
         .ok()?;
     (datos.len() as u64 <= max).then_some(datos)
 }
-

@@ -72,4 +72,3 @@ fn driver_con_gpu(vendor: &str, driver: &str) -> bool {
 fn gpu_probada(placas: &[(String, String)]) -> bool {
     !placas.iter().any(|(_, d)| d == "nouveau") && placas.iter().any(|(v, d)| driver_con_gpu(v, d))
 }
-

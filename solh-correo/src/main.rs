@@ -59,7 +59,6 @@ pub mod rutas {
     }
 }
 
-
 pub mod archivos_ops {
     use serde_json::{json, Value};
     use solh_complemento::error::{Error, Resultado};

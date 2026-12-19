@@ -74,4 +74,3 @@ pub fn abrir(p: &Peticion, sis: &Sistema) -> Resultado {
         .map_err(lanzado)?;
     Ok(json!({"estado": "abierta", "simulado": sis.simulado()}))
 }
-

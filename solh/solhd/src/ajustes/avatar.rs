@@ -93,4 +93,3 @@ pub fn quitar(sis: &Sistema) -> Resultado {
     }
     Ok(json!({"ok": true, "simulado": sis.simulado()}))
 }
-

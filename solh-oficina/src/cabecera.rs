@@ -377,4 +377,3 @@ pub fn escribir(d: &mut Documento, pie: bool, texto: Option<String>, pagina: boo
     d.xml = nuevo.clone();
     d.paquete.poner("word/document.xml", nuevo.into_bytes())
 }
-

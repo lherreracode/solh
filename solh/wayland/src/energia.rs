@@ -209,4 +209,3 @@ pub fn plazo_de_minutos(contenido: Option<&str>) -> Option<Duration> {
         .unwrap_or(10);
     (m > 0).then(|| Duration::from_secs(m as u64 * 60))
 }
-

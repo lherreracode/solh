@@ -21,4 +21,3 @@ pub fn falta_espacio(libre: u64, necesario: u64) -> Option<u64> {
     let precisado = necesario.saturating_add(MARGEN.max(necesario / 100));
     (libre < precisado).then(|| precisado - libre)
 }
-

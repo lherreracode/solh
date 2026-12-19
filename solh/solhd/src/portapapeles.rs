@@ -299,4 +299,3 @@ pub(crate) fn rutas(p: &Peticion, s: &Seleccion) -> Option<crate::http::Respuest
         s,
     )))
 }
-

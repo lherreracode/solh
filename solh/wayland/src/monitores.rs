@@ -187,4 +187,3 @@ pub fn escritorio(monitores: &[Monitor]) -> (u32, u32) {
         .unwrap_or(0);
     (ancho, alto)
 }
-

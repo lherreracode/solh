@@ -262,4 +262,3 @@ pub(crate) fn armar(entradas: &[(&str, &[u8])]) -> Vec<u8> {
     salida.extend_from_slice(&0u16.to_le_bytes());
     salida
 }
-

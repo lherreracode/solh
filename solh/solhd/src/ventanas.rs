@@ -88,4 +88,3 @@ fn activar(id: u32, x: &X) -> Resultado {
     x.activar(id).map_err(|m| Error::Http(500, m.to_string()))?;
     Ok(json!({"estado": "activada", "simulado": x.simulado()}))
 }
-

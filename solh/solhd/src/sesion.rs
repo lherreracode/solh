@@ -256,4 +256,3 @@ pub fn fijar_perfil(perfil: &str, e: &Energia) -> Resultado {
     e.fijar(perfil).map_err(audio_error)?;
     Ok(json!({"perfil":perfil,"simulado":e.simulado()}))
 }
-

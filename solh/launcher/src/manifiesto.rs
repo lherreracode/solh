@@ -48,4 +48,3 @@ pub fn escribir(salida: &Path, arq: &str, perfil: &str) -> R<()> {
     let texto = format!("{{\n  \"schema\": 1,\n  \"name\": \"SOLH\",\n  \"release\": \"trixie\",\n  \"arch\": {},\n  \"profile\": {},\n  \"dev_runtime\": 1,\n  \"files\": {{\n{}\n  }},\n  \"id\": {}\n}}\n", cadena(arq), cadena(perfil), files, cadena(&id));
     std::fs::write(salida.join("manifest.json"), texto).map_err(|e| e.to_string())
 }
-

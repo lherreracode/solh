@@ -180,4 +180,3 @@ pub fn partir(
     }
     (pedazos, omitidos)
 }
-

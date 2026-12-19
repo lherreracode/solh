@@ -908,4 +908,3 @@ fn tarea(e: &Ejemplo, salida: &str, modelo: &str) -> Result<Tarea, String> {
     formato::ejemplos(&t).map_err(|m| format!("formato del agente: {m}"))?;
     Ok(t)
 }
-

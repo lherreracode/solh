@@ -169,4 +169,3 @@ fn atomo(entrada: &mut &str, grados: bool) -> Result<f64, &'static str> {
     *entrada = &numero[fin..];
     finito(valor)
 }
-

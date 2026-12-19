@@ -469,4 +469,3 @@ pub fn ocupado() -> bool {
         .get()
         .is_some_and(|e| bloquear(&e.credentials).is_some())
 }
-

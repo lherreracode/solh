@@ -406,4 +406,3 @@ fn recortar(texto: &str) -> String {
         .take(300)
         .collect()
 }
-

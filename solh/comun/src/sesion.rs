@@ -19,4 +19,3 @@ pub fn contenido(variables: &[(&str, &str)]) -> String {
 pub fn escribir(dir: &Path, variables: &[(&str, &str)]) -> std::io::Result<()> {
     std::fs::write(dir.join(ARCHIVO), contenido(variables))
 }
-

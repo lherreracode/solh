@@ -192,6 +192,5 @@ pub fn descifrar(
         .and_then(|b| String::from_utf8(b).map_err(|_| mensajes.texto.to_string()))
 }
 
-
 #[cfg(test)]
 mod pruebas;

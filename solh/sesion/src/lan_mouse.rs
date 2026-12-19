@@ -203,4 +203,3 @@ pub fn ejecutar() -> i32 {
     parar(&mut hijo);
     0
 }
-

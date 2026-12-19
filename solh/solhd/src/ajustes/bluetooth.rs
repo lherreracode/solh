@@ -300,4 +300,3 @@ pub fn emparejar(direccion: &str, sis: &Sistema) -> Resultado {
     });
     Ok(json!({"trabajo": trabajo, "simulado": simulado}))
 }
-

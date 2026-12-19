@@ -678,4 +678,3 @@ impl Wifi for WifiSimulado {
         true
     }
 }
-

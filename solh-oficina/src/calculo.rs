@@ -390,6 +390,3 @@ impl Calculadora {
         Ok(cambiadas)
     }
 }
-
-
-

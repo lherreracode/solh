@@ -444,5 +444,3 @@ pub fn ejecutar(o: &Opciones) -> Result<(Value, PathBuf), String> {
         .map_err(|e| format!("No se pudo escribir {}: {e}", archivo.display()))?;
     Ok((resultado, archivo))
 }
-
-

@@ -55,4 +55,3 @@ pub(crate) fn cuerpo(cuerpo: &[u8]) -> Resultado<Value> {
     }
     serde_json::from_slice(cuerpo).map_err(|_| Error::Http(400, "Petición no válida.".to_string()))
 }
-

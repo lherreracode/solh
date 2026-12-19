@@ -387,4 +387,3 @@ pub fn asegurar(p: &mut Paquete, tipo: TipoLista) -> R<u32> {
     }
     Ok(num)
 }
-

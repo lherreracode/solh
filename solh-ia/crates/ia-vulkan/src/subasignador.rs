@@ -95,4 +95,3 @@ impl SubAsignador {
         true
     }
 }
-

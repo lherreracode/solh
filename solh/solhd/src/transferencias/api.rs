@@ -275,4 +275,3 @@ pub(super) fn operar_api(accion: &str, cuerpo: &[u8], sis: &Sistema) -> crate::e
     }
     Ok(r)
 }
-

@@ -193,4 +193,3 @@ pub fn desde_remitente(de: &str, cuenta: &str) -> Result<Value, String> {
     }
     guardar(&json!({ "nombre": nombre, "email": email, "cuenta": cuenta }))
 }
-

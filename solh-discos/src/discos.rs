@@ -563,4 +563,3 @@ fn trabajo(p: &Peticion, est: &Estado) -> Resultado {
     let resultado = bloquear(e).json(id);
     Ok(resultado)
 }
-

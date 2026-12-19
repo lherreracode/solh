@@ -325,4 +325,3 @@ pub(crate) fn ocupado() -> bool {
     });
     !mapa.is_empty()
 }
-

@@ -199,4 +199,3 @@ pub fn autenticar(servidor: &str, intento: u64) -> Result<Resultado, String> {
             .unwrap_or_else(|| "El servidor no aceptó el inicio de sesión.".into())),
     }
 }
-

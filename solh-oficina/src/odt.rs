@@ -329,4 +329,3 @@ impl Odt {
         paquete.a_bytes()
     }
 }
-

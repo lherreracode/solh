@@ -32,4 +32,3 @@ pub enum Error {
     #[error("Descarga cancelada")]
     Cancelado,
 }
-

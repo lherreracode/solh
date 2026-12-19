@@ -401,4 +401,3 @@ fn usuario(c: &config::Cuenta) -> &str {
         &c.usuario
     }
 }
-

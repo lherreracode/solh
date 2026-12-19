@@ -128,4 +128,3 @@ pub fn guardar(carpeta: &Path, r: &Registro) -> Result<String, String> {
     escribir().map_err(|e| format!("No se pudo guardar el registro del pedido: {e}"))?;
     Ok(id)
 }
-

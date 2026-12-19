@@ -501,4 +501,3 @@ fn evaluar(reglas: &[Regla], origen: &dyn Origen, hoja: usize, dims: (u32, u32))
         .collect();
     json!({ "estilos": tabla, "filas": filas })
 }
-

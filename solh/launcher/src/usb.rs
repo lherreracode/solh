@@ -802,4 +802,3 @@ pub fn principal(args: &[String]) -> R<i32> {
         _ => Err("Uso: solh usb listar [IMAGEN] | solh usb grabar IMAGEN /dev/sdX | solh usb ampliar IMAGEN /dev/sdX | solh usb respaldar /dev/sdX ARCHIVO.img | solh usb luks …".into()),
     }
 }
-

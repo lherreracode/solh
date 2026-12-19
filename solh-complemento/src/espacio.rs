@@ -20,4 +20,3 @@ pub fn comprobar_espacio(ruta: &Path, necesario: u64) -> Resultado<()> {
     }
     Ok(())
 }
-

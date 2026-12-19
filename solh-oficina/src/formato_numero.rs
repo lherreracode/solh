@@ -255,4 +255,3 @@ pub fn leer(p: &Paquete, hoja: usize) -> R<Vec<(String, String)>> {
     reglas.sort_by_key(|x| std::cmp::Reverse(x.0));
     Ok(reglas.into_iter().map(|(_, r, f)| (r, f)).collect())
 }
-

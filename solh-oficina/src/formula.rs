@@ -1179,4 +1179,3 @@ fn glob(patron: &str, texto: &str) -> bool {
     }
     rec(&p, &t)
 }
-

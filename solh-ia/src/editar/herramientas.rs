@@ -345,4 +345,3 @@ fn recortar(s: &str, max: usize) -> String {
         None => s.to_owned(),
     }
 }
-

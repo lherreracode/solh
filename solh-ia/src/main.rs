@@ -596,5 +596,3 @@ fn diagnostico_aislado() -> Result<serde_json::Value, String> {
         .cloned()
         .ok_or_else(|| "Falta el resultado de Vulkan.".into())
 }
-
-

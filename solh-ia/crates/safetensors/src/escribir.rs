@@ -122,4 +122,3 @@ impl Escritor {
         fs::rename(&self.parcial, &self.destino).map_err(escritura(&self.destino))
     }
 }
-
