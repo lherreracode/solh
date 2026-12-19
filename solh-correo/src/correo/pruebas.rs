@@ -889,13 +889,23 @@ user_pref("mail.smtpserver.smtp1.try_ssl", 2);
         ],
         || {
             let pr = reales();
-            let p = peticion_prueba("POST", json!({"ruta": perfil.path()}), &[]);
+            // Con una cuenta POP3 primero pregunta, sin importar nada.
+            let sin_elegir = peticion_prueba("POST", json!({"ruta": perfil.path()}), &[]);
+            let pregunta = manejar(&sin_elegir, "config/thunderbird", &pr).unwrap();
+            assert_eq!(pregunta["pregunta"], "pop3");
+            assert_eq!(pregunta["cuentas"], json!(["pop@ejemplo.com"]));
+            assert!(config::cuentas().is_empty());
+            let p = peticion_prueba(
+                "POST",
+                json!({"ruta": perfil.path(), "pop3": "omitir"}),
+                &[],
+            );
             let resultado = manejar(&p, "config/thunderbird", &pr).unwrap();
             assert_eq!(resultado["cuentas"], 1);
             assert_eq!(resultado["oauth"], 1);
             assert_eq!(
                 resultado["omitidas"],
-                json!([{"email": "pop@ejemplo.com", "motivo": "POP3"}])
+                json!([{"email": "pop@ejemplo.com", "motivo": "POP3: se deja en Thunderbird"}])
             );
             let cuentas = config::cuentas();
             assert_eq!(cuentas[0].imap.puerto, 993);

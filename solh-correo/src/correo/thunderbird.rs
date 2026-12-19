@@ -39,6 +39,22 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
 
     let _importacion = bloquear(&piezas.estado.importacion);
     let mut existentes = config::cuentas();
+    // SOLH Correo no habla POP3: antes de pasar esas cuentas a IMAP se le pregunta a la persona, porque
+    // IMAP deja los mensajes en el servidor y POP3 de Thunderbird quizá los borra al bajarlos.
+    let a_imap = match texto(&peticion, "pop3") {
+        "imap" => Some(true),
+        "omitir" => Some(false),
+        _ => None,
+    };
+    let pop3: Vec<&str> = cuentas
+        .iter()
+        .filter(|c| c["pop3"] == true)
+        .map(|c| texto(c, "email"))
+        .filter(|e| !existentes.iter().any(|x| x.email.eq_ignore_ascii_case(e)))
+        .collect();
+    if a_imap.is_none() && !pop3.is_empty() {
+        return Ok(json!({"pregunta": "pop3", "cuentas": pop3}));
+    }
     let mut nuevas = Vec::new();
     let mut oauth = 0;
     let mut secretos = 0;
@@ -52,6 +68,10 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
             omitidas.push(json!({"email": email, "motivo": "ya existe en SOLH Correo"}));
             continue;
         }
+        if datos["pop3"] == true && a_imap != Some(true) {
+            omitidas.push(json!({"email": email, "motivo": "POP3: se deja en Thunderbird"}));
+            continue;
+        }
         let smtp = texto(datos, "usuario_smtp");
         if !smtp.is_empty() && !smtp.eq_ignore_ascii_case(texto(datos, "usuario")) {
             omitidas
@@ -62,12 +82,20 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
         if datos["oauth_pendiente"] == true {
             datos["auth"] = json!("oauth2");
             // Las direcciones de Microsoft son públicas; falta solo el identificador de aplicación propio.
-            if texto(&datos["imap"], "host").eq_ignore_ascii_case("outlook.office365.com") {
+            let host = texto(&datos["imap"], "host").to_ascii_lowercase();
+            if host == "outlook.office365.com" {
                 datos["oauth"] = json!({
                     "nombre": "Microsoft",
                     "autorizar": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
                     "token": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
                     "alcances": "offline_access https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send",
+                });
+            } else if host == "imap.gmail.com" {
+                datos["oauth"] = json!({
+                    "nombre": "Google",
+                    "autorizar": "https://accounts.google.com/o/oauth2/v2/auth",
+                    "token": "https://oauth2.googleapis.com/token",
+                    "alcances": "https://mail.google.com/",
                 });
             }
         }

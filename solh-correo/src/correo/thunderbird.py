@@ -128,7 +128,7 @@ def claves(leer):
                     continue
                 try:
                     origen = urllib.parse.urlsplit(ficha["hostname"])
-                    if origen.scheme not in ("imap", "smtp") or not origen.hostname:
+                    if origen.scheme not in ("imap", "smtp", "mailbox") or not origen.hostname:
                         continue
                     usuario = descifrar(ficha["encryptedUsername"])
                     clave = descifrar(ficha["encryptedPassword"])
@@ -201,20 +201,30 @@ def configuracion(leer):
         for identidad in identidades.split(","):
             pref = f"mail.identity.{identidad}."
             email = prefs.get(pref + "useremail", "") if identidad else ""
-            if tipo != "imap" or not email:
-                omitidas.append({"email": email, "motivo": tipo.upper() if tipo != "imap" else "sin dirección"})
+            if tipo not in ("imap", "pop3") or not email:
+                omitidas.append({"email": email, "motivo": tipo.upper() if tipo not in ("imap", "pop3") else "sin dirección"})
                 continue
             smtp = prefs.get(pref + "smtpServer") or prefs.get("mail.smtp.defaultserver", "")
             salida = f"mail.smtpserver.{smtp}."
             cifrado_imap = prefs.get(entrada + "socketType", 0)
             cifrado_smtp = prefs.get(salida + "try_ssl", 0)
             html = prefs.get(pref + "htmlSigText", "")
+            imap = servidor(entrada, cifrado_imap, 993 if cifrado_imap == 3 else 143)
+            host_pop = ""
+            if tipo == "pop3":
+                # POP3 no existe en SOLH Correo: se pasa a IMAP en el mismo servidor (pop.X → imap.X). Los
+                # mensajes que Thunderbird ya bajó quedan en su carpeta local; los del servidor se sincronizan.
+                host_pop = imap["host"]
+                imap = {"host": re.sub(r"^pop3?\.", "imap.", host_pop, flags=re.I),
+                        "puerto": 993 if cifrado_imap == 3 else 143, "tls": tls.get(cifrado_imap, "desconocido")}
             cuentas.append({
+                "pop3": tipo == "pop3",
+                "pop3_host": host_pop,
                 "email": email,
                 "nombre": prefs.get(pref + "fullName") or prefs.get(entrada + "name", ""),
                 "usuario": prefs.get(entrada + "userName") or email,
                 "usuario_smtp": prefs.get(salida + "username") or "",
-                "imap": servidor(entrada, cifrado_imap, 993 if cifrado_imap == 3 else 143),
+                "imap": imap,
                 "smtp": servidor(salida, cifrado_smtp, 465 if cifrado_smtp == 3 else 587),
                 "oauth_pendiente": 10 in (prefs.get(entrada + "authMethod"), prefs.get(salida + "authMethod")),
                 "firmas": [{"id": "thunderbird", "nombre": "Thunderbird",
@@ -230,12 +240,18 @@ def configuracion(leer):
             encontradas = set()
             for protocolo in ("imap", "smtp"):
                 servidor = cuenta[protocolo]
-                for puerto in {None, servidor["puerto"]}:
-                    clave = credenciales.get((protocolo, servidor["host"].lower(), puerto, usuario))
-                    if clave:
-                        encontradas.add(clave)
+                anfitriones = [(protocolo, servidor["host"])]
+                if protocolo == "imap" and cuenta["pop3_host"]:
+                    anfitriones.append(("mailbox", cuenta["pop3_host"]))
+                for esquema, host in anfitriones:
+                    for puerto in {None, servidor["puerto"]}:
+                        clave = credenciales.get((esquema, host.lower(), puerto, usuario))
+                        if clave:
+                            encontradas.add(clave)
             if len(encontradas) == 1:
                 cuenta["clave"] = encontradas.pop()
+    for cuenta in cuentas:
+        cuenta.pop("pop3_host")
     return {"cuentas": cuentas, "omitidas": omitidas, "contactos": contactos(prefs, leer)}
 
 

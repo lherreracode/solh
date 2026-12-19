@@ -22,7 +22,7 @@ Los datos quedan donde siempre: cuentas cifradas en `~/.config/solh/correo/` y m
 
 ## Copias de configuración
 
-En **Importar configuración**, puedes restaurar un JSON de SOLH Correo o importar de Thunderbird: **Elegir carpeta…** abre el selector para señalar la carpeta `.thunderbird` o el perfil que contiene `prefs.js` (una carpeta oculta se ve con «Mostrar ocultos»); también se puede escribir la ruta de un ZIP. La marca de cada cuenta omitida aparece al terminar. Se migran las cuentas IMAP compatibles, las firmas definidas en las preferencias, la libreta y las contraseñas IMAP recuperables. Las cuentas POP3, las reglas, los perfiles de OAuth, las firmas de archivo y el correo local quedan en Thunderbird.
+En **Importar configuración**, puedes restaurar un JSON de SOLH Correo o importar de Thunderbird: **Elegir carpeta…** abre el selector para señalar la carpeta `.thunderbird` o el perfil que contiene `prefs.js` (una carpeta oculta se ve con «Mostrar ocultos»); también se puede escribir la ruta de un ZIP. La marca de cada cuenta omitida aparece al terminar. Se migran las cuentas IMAP compatibles, las firmas definidas en las preferencias, la libreta y las contraseñas IMAP recuperables. Las cuentas POP3 se pueden pasar a IMAP (SOLH Correo lo pregunta; el servidor debe tener IMAP activo) o dejar en Thunderbird. Las reglas, los perfiles de OAuth, las firmas de archivo y el correo local quedan en Thunderbird.
 
 **Exportar configuración** guarda un JSON de SOLH Correo con cuentas, firmas, contactos, reglas y credenciales. El archivo es privado y las credenciales se guardan sin cifrar para que se puedan restaurar en otro equipo.
 

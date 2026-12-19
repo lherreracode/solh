@@ -189,7 +189,17 @@ export function crearBandejas(ctx) {
     });
     if (accion !== 'importar' || !ruta.value.trim()) return;
     try {
-      const r = await api('/api/correo/config/thunderbird', { metodo: 'POST', json: { ruta: ruta.value.trim() } });
+      const pedir = pop3 => api('/api/correo/config/thunderbird', { metodo: 'POST', json: { ruta: ruta.value.trim(), pop3 } });
+      let r = await pedir('');
+      if (r.pregunta === 'pop3') {
+        const eleccion = await ctx.confirmar('Cuentas POP3',
+          `Estas cuentas usan POP3, que SOLH Correo no admite:\n${r.cuentas.map(c => `• ${c}`).join('\n')}\n\n` +
+          'Si las pasas a IMAP, los mensajes se quedan en el servidor y se leen aquí y en otros equipos; el correo que Thunderbird ya bajó sigue solo en Thunderbird, y el servidor tiene que tener IMAP activo. Si las dejas en POP3, no se importan y siguen en Thunderbird.',
+          [{ texto: 'Cancelar', valor: null }, { texto: 'Dejarlas en POP3', valor: 'omitir' },
+            { texto: 'Pasarlas a IMAP', valor: 'imap', principal: true }]);
+        if (!eleccion) return;
+        r = await pedir(eleccion);
+      }
       const omitidas = r.omitidas.map(c => `• ${c.email || 'Cuenta sin dirección'} (${c.motivo})`).join('\n');
       const claves = r.secretos ? ` Se guardaron ${r.secretos} contraseña(s) cifradas.` : '';
       const oauth = r.oauth ? ` ${r.oauth} cuenta(s) necesitan configurar y autorizar OAuth 2.` : '';
