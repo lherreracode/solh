@@ -2,6 +2,44 @@
 
 Este directorio es el repositorio único de SOLH (un solo git en la raíz) y a la vez su espacio de trabajo. Tiene el núcleo (`solh/`), los complementos que se instalan desde la Tienda (`solh-*`) y los scripts que publican todo en el repositorio apt. Entra al subdirectorio correcto antes de trabajar.
 
+## Principios de ingeniería (obligatorios en todo cambio)
+
+Todo código, dependencia o decisión de diseño en SOLH tiene que cumplir esto. Si un cambio no lo cumple, se corrige antes de entregarlo.
+
+### 1. Cada cosa tiene que estar justificada
+
+- **Nada se agrega «por si acaso».** Una función, dependencia, servicio, proceso en segundo plano, efecto visual o paquete de la imagen solo entra si se puede decir en una frase para qué sirve y qué cuesta (memoria, CPU, arranque, tamaño, superficie de ataque, mantenimiento).
+- **Dependencias:** antes de sumar una (crate, paquete de npm, paquete de Debian), comprobá que la biblioteca estándar o el código que ya existe no lo resuelven. Si entra, justificá por qué y qué reemplaza. Al tocar código existente, quitá lo que quede sin uso.
+- **El motivo queda por escrito** donde corresponda: en el mensaje del commit, en un comentario si no es evidente, o en `openspec/` si es una decisión de diseño. «Porque sí» no es un motivo.
+- **No hagas más de lo pedido:** sin refactors, abstracciones ni «mejoras» que nadie necesite en este cambio.
+
+### 2. Optimización de recursos
+
+- SOLH prioriza un sistema **rápido, fluido y liviano**: arranque corto, poca memoria, poco disco, poca CPU en reposo. Es un criterio de diseño, no un extra.
+- **Medí antes de optimizar** y **compará después**: no se optimiza por intuición ni se justifica una complejidad nueva sin un número. Anotá el resultado de la medición (en el commit o en `solh/openspec/`) para que se pueda comparar después.
+- Preferí lo que no consume en reposo: nada de sondeos (`polling`) si hay eventos, ni hilos o procesos que sigan vivos sin hacer nada, ni cargas anticipadas que el usuario quizá no use. Lo opcional se carga bajo demanda.
+- Cuidá las asignaciones y las copias en los caminos calientes, liberá recursos (archivos, sockets, hilos) y acotá todo lo que pueda crecer (cachés, colas, registros).
+- El shell sigue siendo HTML, CSS y JavaScript planos, sin paso de compilación de frontend. Una imagen o un recurso nuevo se achica y se carga de forma diferida si no es visible de entrada.
+
+### 3. SOLID
+
+Aplicalo con criterio, en Rust (traits) y en JavaScript (módulos), sin inventar capas que no hacen falta:
+
+- **S, responsabilidad única:** un módulo, tipo o función hace una cosa y tiene una sola razón para cambiar. Si un archivo mezcla temas, dividilo.
+- **O, abierto/cerrado:** extendé agregando (un complemento, una implementación de un trait, un manifiesto) en lugar de modificar lo que ya funciona.
+- **L, sustitución de Liskov:** cualquier implementación de un trait tiene que poder reemplazar a otra sin que quien la usa lo note. La real y la simulada (`--simular`) cumplen el mismo contrato.
+- **I, segregación de interfaces:** traits y APIs chicos y específicos. Nadie debería depender de métodos que no usa.
+- **D, inversión de dependencias:** el código de alto nivel depende de abstracciones (`ServidorX`, `crate::ordenes`, la capa de simulación), no de `Command::new` ni de detalles del sistema directamente. Eso es lo que permite probarlo sin tocar la máquina.
+
+### 4. Buenas prácticas
+
+- **Simple primero (KISS) y sin repetir (DRY):** la solución más simple que cumple el requisito. Si algo se repite tres veces, extraelo; si se usa una sola vez, no lo abstraigas.
+- **Seguridad por defecto:** menor privilegio, validar toda entrada, no confiar en datos externos y no ampliar la superficie de ataque (ver las garantías de `solhd` más abajo). Nunca secretos en el código.
+- **Errores:** nada de `unwrap`/`expect` ni pánicos en el camino de producción. Los errores se devuelven con un mensaje útil en español. Un fallo no debe tumbar la sesión.
+- **Pruebas y verificación:** un cambio de comportamiento se prueba o se verifica de forma reproducible. Si no se pudo comprobar, se dice así en la entrega y no se afirma que funciona.
+- **Claridad:** nombres que dicen lo que hacen, funciones cortas, comentarios que explican el *porqué* y no el *qué*. Documentación, textos de interfaz y commits en español.
+- **Cambios pequeños y reversibles:** un commit por idea, sin mezclar formato, refactor y funcionalidad.
+
 ## Mapa
 
 | Ruta | Qué es |
