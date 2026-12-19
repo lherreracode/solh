@@ -137,3 +137,6 @@ pub fn respuesta_valor(r: Resultado) -> Respuesta {
         Err(Error::Http(codigo, mensaje)) => Respuesta::error(codigo, &mensaje),
     }
 }
+
+#[cfg(test)]
+mod pruebas;
