@@ -1,5 +1,6 @@
 [package]
 name = "solh-comun"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Lo que comparten los programas de SOLH (solhd, solh-sesion, solh-visor) y las herramientas de construcción: el validador de direcciones externas y el empaquetador del shell."

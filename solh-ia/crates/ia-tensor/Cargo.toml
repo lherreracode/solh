@@ -1,5 +1,6 @@
 [package]
 name = "ia-tensor"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Tensores y operaciones del motor de IA LH sobre la RTX 3070 (Vulkan)"

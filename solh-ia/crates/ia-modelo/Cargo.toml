@@ -1,5 +1,6 @@
 [package]
 name = "ia-modelo"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Modelos de IA LH: carga de pesos a la GPU (M3), Qwen2 (M5) y KV cache (M6)"

@@ -1,5 +1,6 @@
 [package]
 name = "ia-descargas"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Descarga verificada de modelos desde Hugging Face y registro local de IA LH (I1)"

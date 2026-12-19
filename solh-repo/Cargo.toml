@@ -1,5 +1,6 @@
 [package]
 name = "solh-repo"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Arma los paquetes .deb de SOLH y mantiene su repositorio apt firmado (https://solh.miraquehay.com/)"

@@ -1,8 +1,0 @@
-# Falsos positivos revisados a mano el 05/12/2026: datos de prueba y un nombre de tecla, no secretos.
-# Una huella por línea (commit:archivo:regla:línea).
-a5ceec09fa50d012476d5254dd88035d37f05e2d:solhd/src/enlace/pruebas.rs:generic-api-key:119
-c6d1f32b98912ad37b7da4fb91ff6a3d2dd9e217:scripts/probar-shell/pasos/apps.mjs:generic-api-key:48
-d2f9cf27f20455b0a4859ada259bd5c5ea2c0791:solhd/src/enlace/pruebas.rs:generic-api-key:76
-d2f9cf27f20455b0a4859ada259bd5c5ea2c0791:solhd/src/enlace/pruebas.rs:generic-api-key:96
-d2f9cf27f20455b0a4859ada259bd5c5ea2c0791:solhd/src/enlace/pruebas.rs:private-key:14
-e340d8c6480972a3c23e405f8eae82c5f63cb02a:solhd/src/captura.rs:generic-api-key:359

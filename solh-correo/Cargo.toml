@@ -1,5 +1,6 @@
 [package]
 name = "solh-correo"
+license = "GPL-3.0-only"
 version = "1.4.8"
 edition = "2021"
 description = "Correo de SOLH: cuentas IMAP/SMTP, bandeja sin conexión, envío con cola y OAuth2 (servicio local que usa el shell a través de solhd)"

@@ -1,0 +1,25 @@
+# Cómo contribuir
+
+Gracias por el interés. SOLH es un proyecto personal en desarrollo: los cambios son bienvenidos, pero se revisan con calma.
+
+## Antes de empezar
+
+1. Abre un *issue* contando qué quieres cambiar, sobre todo si es grande.
+2. Lee los **principios de ingeniería** de [`AGENTS.md`](AGENTS.md): cada cosa justificada, uso mínimo de recursos, SOLID y buenas prácticas. Un cambio que no los cumple se rechaza o se pide corregir.
+
+## Reglas básicas
+
+- Cambios pequeños, un tema por *pull request*.
+- Sin dependencias nuevas salvo que estén justificadas (qué resuelven y qué cuestan).
+- Sin `unwrap`/`expect` en el camino de producción de Rust.
+- El shell sigue siendo HTML, CSS y JavaScript planos, sin paso de compilación.
+- Documentación, textos de interfaz y mensajes de commit en español.
+- Nunca incluyas secretos, claves ni datos personales. El repositorio se escanea con `gitleaks`.
+
+## Licencia
+
+Al contribuir aceptas que tu aporte se publique bajo la **GPL v3** del proyecto (ver [`LICENSE`](LICENSE)).
+
+## Nota sobre la construcción
+
+Los scripts `*.sh` que arman las imágenes no forman parte del repositorio público (ver el README), por lo que aquí se aceptan cambios de código, shell web y documentación.

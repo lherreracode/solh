@@ -40,6 +40,10 @@ Aplicalo con criterio, en Rust (traits) y en JavaScript (módulos), sin inventar
 - **Claridad:** nombres que dicen lo que hacen, funciones cortas, comentarios que explican el *porqué* y no el *qué*. Documentación, textos de interfaz y commits en español.
 - **Cambios pequeños y reversibles:** un commit por idea, sin mezclar formato, refactor y funcionalidad.
 
+## Qué está en el repositorio público y qué no
+
+El repositorio público (`github.com/lherreracode/solh`) **no incluye**, por decisión del proyecto: los `*.sh`, `docs/`, `openspec/` (la del espacio de trabajo), `.githooks/`, `solh-web/`, `dist/`, `cache/`, `imagenes/`, `configuraciones/`, `hlpiloto/`, `solh-prueba/`, `solh-repo/gnupg/` ni `publicar.conf`. Esas carpetas y archivos existen en la máquina de trabajo y siguen descritos abajo, pero **no se commitean**: no los saques del `.gitignore`. `solh-oficina/solh-documentos/` y `solh-oficina/solh-hojas/` son repositorios independientes y tampoco se versionan aquí. Los tests se eliminaron del repositorio (copia en `so-tests-respaldo.tar.gz`, fuera de él). Para los commits se usa el correo `noreply` de GitHub, nunca uno personal, y antes de publicar se escanea con `gitleaks`.
+
 ## Mapa
 
 | Ruta | Qué es |

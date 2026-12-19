@@ -1,5 +1,6 @@
 [package]
 name = "solh-discos"
+license = "GPL-3.0-only"
 version = "1.4.12"
 edition = "2021"
 description = "Discos de SOLH: formatear pendrives y discos USB (servicio local que usa el shell a través de solhd)"

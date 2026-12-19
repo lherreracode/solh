@@ -1,5 +1,6 @@
 [package]
 name = "solh-oficina"
+license = "GPL-3.0-only"
 version = "1.4.17"
 edition = "2021"
 description = "Documentos y Hojas de SOLH: motor de ofimática (DOCX y XLSX sin pérdidas) y su servicio local, que usa el shell a través de solhd"

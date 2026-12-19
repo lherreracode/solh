@@ -1,5 +1,6 @@
 [package]
 name = "solhd"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Servicio local de SOLH: sirve el shell y expone datos del sistema y archivos por HTTP en loopback."

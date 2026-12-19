@@ -1,5 +1,6 @@
 [package]
 name = "ia-pth"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Lector seguro de pesos de PyTorch (.pth y .pt) para IA LH: ZIP sin comprimir y pickle restringido, sin ejecutar código"

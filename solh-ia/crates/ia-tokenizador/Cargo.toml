@@ -1,5 +1,6 @@
 [package]
 name = "ia-tokenizador"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Tokenizador BPE byte-level de IA LH (Qwen2) y plantilla de chat (M4)"

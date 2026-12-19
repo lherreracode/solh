@@ -8,6 +8,7 @@ undocumented_unsafe_blocks = "warn"
 
 [package]
 name = "solh-ia"
+license = "GPL-3.0-only"
 version = "1.4.26"
 edition = "2021"
 description = "Complemento de IA local para SOLH"

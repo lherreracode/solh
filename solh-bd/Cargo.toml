@@ -1,5 +1,6 @@
 [package]
 name = "solh-bd"
+license = "GPL-3.0-only"
 version = "1.4.14"
 edition = "2021"
 description = "Bases de datos de SOLH: cliente de PostgreSQL, MySQL/MariaDB y SQLite (servicio local que usa el shell a través de solhd)"

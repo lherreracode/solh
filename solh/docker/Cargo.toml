@@ -1,5 +1,6 @@
 [package]
 name = "solh-docker"
+license = "GPL-3.0-only"
 version = "1.1.0"
 edition = "2021"
 description = "Docker de SOLH: contenedores, imágenes, volúmenes, redes y Compose (servicio local que usa el shell a través de solhd)"

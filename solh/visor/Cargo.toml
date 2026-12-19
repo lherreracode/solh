@@ -1,5 +1,6 @@
 [package]
 name = "solh-visor"
+license = "GPL-3.0-only"
 version = "0.2.0"
 edition = "2021"
 description = "Visor del escritorio de SOLH sobre CEF (Chromium embebido): muestra el shell que sirve solhd y dibuja encima las aplicaciones web y las pestañas del Navegador SOLH."

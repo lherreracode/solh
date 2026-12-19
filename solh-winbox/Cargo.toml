@@ -1,5 +1,6 @@
 [package]
 name = "solh-winbox"
+license = "GPL-3.0-only"
 version = "1.4.5"
 edition = "2021"
 description = "Winbox LH de SOLH: administración de routers MikroTik por la API RouterOS (servicio local que usa el shell a través de solhd)"

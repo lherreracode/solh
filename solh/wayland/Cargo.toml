@@ -1,5 +1,6 @@
 [package]
 name = "solh-wayland"
+license = "GPL-3.0-only"
 version = "0.1.0"
 edition = "2021"
 description = "Acceso directo a Wayland para SOLH (pantallas, ventanas, capturas, energía, bloqueo), sobre protocolos Wayland y sin programas externos."
