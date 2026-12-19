@@ -460,6 +460,3 @@ impl ConfigKokoro {
         self.plbert.max_position_embeddings
     }
 }
-
-/// Los `config.json` reales de Hugging Face, para las pruebas de este crate.
-
