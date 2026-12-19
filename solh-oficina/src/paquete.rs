@@ -55,7 +55,7 @@ impl Paquete {
             if e.is_dir() {
                 continue;
             }
-            let nombre = e.name().to_string();
+            let nombre = e.name().map_err(|e| e.to_string())?.into_owned();
             if !nombre_valido(&nombre) {
                 return Err(format!("Nombre de parte no válido: {nombre:?}"));
             }

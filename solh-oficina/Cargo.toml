@@ -16,7 +16,7 @@ path = "src/main.rs"
 
 [dependencies]
 solh-complemento = { path = "../solh-complemento" }
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 roxmltree = "0.21.2"
 serde_json = { version = "1", features = ["preserve_order"] }
 libc = "0.2"

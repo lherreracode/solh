@@ -189,7 +189,7 @@ fn extraer_zip(archivo: &Path, salida: &Path, avance: &mut Avance) -> R<()> {
                 return Err("No se permiten enlaces ni archivos especiales.".into());
             }
         }
-        let destino = destino_seguro(salida, e.name())?;
+        let destino = destino_seguro(salida, &e.name().map_err(|e| e.to_string())?)?;
         if e.is_dir() {
             fs::create_dir_all(&destino).map_err(io_err)?;
         } else {
@@ -433,7 +433,8 @@ pub fn oficina(ruta: &Path) -> R<serde_json::Value> {
         _ => {
             let mut v: Vec<(u64, String)> = paquete
                 .file_names()
-                .filter_map(|n| numero_de(n).map(|k| (k, n.to_string())))
+                .filter_map(|n| n.ok())
+                .filter_map(|n| numero_de(&n).map(|k| (k, n.to_string())))
                 .collect();
             v.sort();
             v.into_iter().map(|(_, n)| n).collect()

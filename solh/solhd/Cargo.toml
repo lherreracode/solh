@@ -17,7 +17,7 @@ getrandom = "0.4"
 # Ya estaba en Cargo.lock (por russh): HMAC y SHA-256 de Equipos enlazados.
 ring = "0.17.14"
 base64 = "0.23"
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 tar = { version = "0.4.46", default-features = false }
 flate2 = "1.1.11"
 roxmltree = "0.21.2"
@@ -25,9 +25,9 @@ bzip2-rs = "0.1.2"
 lzma-rust2 = "0.25.0"
 zbus = "6.3.0"
 suppaftp = { version = "13.0.0", features = ["native-tls"] }
-russh-sftp = "3.0.1"
+russh-sftp = "4.0.0"
 tokio = { version = "1.54.1", features = ["rt", "io-util", "time", "net"] }
-russh = { version = "0.65.2", default-features = false, features = ["ring", "flate2", "rsa"] }
+russh = { version = "0.66.2", default-features = false, features = ["ring", "flate2", "rsa"] }
 solh-comun = { version = "0.1.0", path = "../comun" }
 solh-base = { path = "../../solh-base", features = ["secretos"] }
 solh-wayland = { version = "0.1.0", path = "../wayland" }
