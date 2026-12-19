@@ -22,4 +22,4 @@ Al contribuir aceptas que tu aporte se publique bajo la **GPL v3** del proyecto 
 
 ## Nota sobre la construcción
 
-Los scripts `*.sh` que arman las imágenes no forman parte del repositorio público (ver el README), por lo que aquí se aceptan cambios de código, shell web y documentación.
+Los scripts para construir y arrancar SOLH están en el repositorio. Los de publicación al servidor y de verificación interna no (ver el README). Si tu cambio toca un script, indica cómo lo probaste.

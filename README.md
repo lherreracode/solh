@@ -94,7 +94,7 @@ flowchart TB
 
 Este repositorio contiene **el código fuente y los recursos del proyecto**. No incluye:
 
-- **Los scripts de construcción (`*.sh`):** `construirqemu.sh`, `solh.sh`, `construirusb.sh`, `publicar.sh` y similares no están publicados. El README de `solh/` los menciona porque es la documentación del proyecto completo, pero no están en este repositorio.
+- **Los scripts de publicación y de mantenimiento** (`publicar.sh`, `subir.sh`, `endurecer-equipo.sh`, los de verificación y los de documentación de terceros). Sí están los necesarios para construir y arrancar SOLH: `solh/solh.sh`, `solh/construirqemu.sh`, `solh/construirusb.sh`, `solh/scripts/`, los `construir-deb.sh` de cada proyecto y `compilar-cef-codecs.sh`.
 - **Imágenes de disco, cachés y paquetes `.deb`** ya construidos.
 - **El CEF con códecs H.264/AAC** (más de 300 MB). Si falta, el empaquetado baja el CEF oficial, que no reproduce esos códecs.
 - **Claves y credenciales** de firma o publicación.
