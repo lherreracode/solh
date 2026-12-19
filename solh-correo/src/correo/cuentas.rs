@@ -147,15 +147,14 @@ pub(super) fn leer_cuenta(v: &Value) -> Result<(config::Cuenta, String), Error> 
     if auth == "oauth2" {
         let proveedor = proveedor_de(&c);
         let url = |s: &str| s.starts_with("https://") && !s.contains(char::is_whitespace);
-        let pendiente = [&proveedor.autorizar, &proveedor.token, &proveedor.cliente]
-            .iter()
-            .all(|campo| campo.is_empty());
-        if !pendiente
-            && (!url(&proveedor.autorizar)
-                || !url(&proveedor.token)
-                || proveedor.cliente.is_empty())
-        {
-            return Err(Error::Http(400, "Una cuenta OAuth necesita las direcciones HTTPS del proveedor y el identificador de aplicación.".into()));
+        // El identificador de aplicación puede faltar (cuenta importada): se pide al reautorizar.
+        let invalida = (!proveedor.autorizar.is_empty() && !url(&proveedor.autorizar))
+            || (!proveedor.token.is_empty() && !url(&proveedor.token));
+        if invalida {
+            return Err(Error::Http(
+                400,
+                "Las direcciones OAuth del proveedor deben ser HTTPS.".into(),
+            ));
         }
     }
     if c.imap.puerto == c.smtp.puerto && c.imap.host == c.smtp.host {
@@ -311,6 +310,9 @@ pub(super) fn oauth_iniciar(p: &Peticion, piezas: &Piezas) -> Resultado {
     // Se permite actualizar el proveedor al iniciar para no obligar a guardar la cuenta antes.
     if !v["oauth"].is_null() {
         c.oauth = oauth_de(&v);
+    }
+    if c.oauth.cliente.is_empty() {
+        return Err(Error::Http(400, "Falta el identificador de aplicación del proveedor. Regístralo en «Configurar cuenta» (OAuth 2) y vuelve a reautorizar.".into()));
     }
     let mut datos = if c.oauth_datos.is_empty() {
         json!({})

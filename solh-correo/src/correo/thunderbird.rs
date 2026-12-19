@@ -61,6 +61,15 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
         let mut datos = datos.clone();
         if datos["oauth_pendiente"] == true {
             datos["auth"] = json!("oauth2");
+            // Las direcciones de Microsoft son públicas; falta solo el identificador de aplicación propio.
+            if texto(&datos["imap"], "host").eq_ignore_ascii_case("outlook.office365.com") {
+                datos["oauth"] = json!({
+                    "nombre": "Microsoft",
+                    "autorizar": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+                    "token": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+                    "alcances": "offline_access https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send",
+                });
+            }
         }
         let (mut cuenta, clave) = match leer_cuenta(&datos) {
             Ok(cuenta) => cuenta,
