@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto · Corrección marítima 02</title></head>
+<body><main id="evidencia"></main>
+<script>
+  const avisar = mensaje => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + mensaje }) });
+  addEventListener('error', e => avisar(e.message));
+  addEventListener('unhandledrejection', e => avisar(e.reason?.stack ?? e.reason));
+</script>
+<script type="module" src="/pruebas/maritimos02.js"></script>
+</body></html>

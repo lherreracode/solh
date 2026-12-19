@@ -42,6 +42,8 @@ mod docx;
 use docx::*;
 mod sesion_ayudante;
 pub use sesion_ayudante::ayudante;
+#[cfg(test)]
+use sesion_ayudante::*;
 mod sesiones;
 pub(crate) use sesiones::ocupado;
 use sesiones::*;
@@ -595,3 +597,9 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
         _ => None,
     }
 }
+
+#[cfg(test)]
+mod pruebas;
+
+#[cfg(test)]
+mod pruebas_importar;

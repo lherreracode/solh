@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto — minijefes de la etapa 13 (navegador)</title></head>
+<body><p>Probando la carga, el dibujo y las fases de los dieciséis minijefes…</p>
+<script>
+  const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + m }) });
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+</script>
+<script type="module" src="/pruebas/minijefes13.js"></script>
+</body></html>

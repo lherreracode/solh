@@ -649,3 +649,12 @@ pub(crate) fn rutas(p: &Peticion, sis: &Sistema) -> Option<crate::http::Respuest
     let ruta = p.ruta.strip_prefix("/api/agentes/")?;
     Some(crate::respuesta_valor(manejar(p, ruta, sis)))
 }
+
+#[cfg(test)]
+mod pruebas;
+
+#[cfg(test)]
+mod pruebas_instalador;
+
+#[cfg(test)]
+mod pruebas_resolver;

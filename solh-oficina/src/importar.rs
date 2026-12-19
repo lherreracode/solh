@@ -462,3 +462,6 @@ fn parrafos_de(texto: &str) -> Vec<String> {
 
 #[doc(hidden)]
 pub mod muestras;
+
+#[cfg(test)]
+mod pruebas;

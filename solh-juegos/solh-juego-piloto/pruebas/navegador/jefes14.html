@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto — jefes de la etapa 14 (navegador)</title></head>
+<body><p>Probando la carga, el dibujo, las fases, los estados, las transformaciones y los escudos de los cuatro jefes…</p>
+<script>
+  const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + m }) });
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+</script>
+<script type="module" src="/pruebas/jefes14.js"></script>
+</body></html>

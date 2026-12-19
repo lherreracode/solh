@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto — interfaz de la etapa 16 (navegador)</title>
+<style>html,body{margin:0;background:#05080e;color:#fff;font-family:system-ui}#lienzo-prueba{width:480px;height:640px;margin:0 auto}</style></head>
+<body><div id="lienzo-prueba"></div>
+<p id="estado">Preparando la interfaz…</p>
+<script>
+  const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + m }) });
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+</script>
+<script type="module" src="/pruebas/interfaz16.js"></script>
+</body></html>

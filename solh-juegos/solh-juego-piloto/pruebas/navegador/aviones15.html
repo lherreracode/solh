@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto — aeronaves de la etapa 15 (navegador)</title></head>
+<body><p>Probando las seis aeronaves, sus animaciones, habilidades y capturas…</p>
+<script>
+  const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + m }) });
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+</script>
+<script type="module" src="/pruebas/aviones15.js"></script>
+</body></html>

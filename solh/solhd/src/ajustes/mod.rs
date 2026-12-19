@@ -214,13 +214,24 @@ mod impresoras;
 mod pantalla_red;
 mod ssh;
 mod teclado;
+#[cfg(test)]
+pub(crate) use bloqueo_clave::clave_cambiada;
 pub(crate) use bloqueo_clave::{
     bloquear, bloqueo_estado, cambiar_clave, clave_valida, fijar_bloqueo,
 };
+#[cfg(test)]
+pub(crate) use hora::validar_fecha_hora;
 pub(crate) use hora::{cambiar_hora, hora, lista_zonas, zonas};
+#[cfg(test)]
+pub(crate) use pantalla_red::{agrupar_modos, brillo, hex_a_ip, ipv4_de};
 pub(crate) use pantalla_red::{
     comprobar_internet, fecha_iso_local, fijar_brillo, fijar_pantalla, fijar_principal, monitores,
     pantalla, red, usuario_actual,
 };
 pub(crate) use ssh::{cambiar_ssh, ssh_estado};
 pub(crate) use teclado::{guardar_teclado, teclado, validar_teclado};
+#[cfg(test)]
+pub(crate) use teclado::{parsear_base_lst, parsear_teclado_guardado};
+
+#[cfg(test)]
+mod pruebas;

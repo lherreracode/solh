@@ -219,6 +219,18 @@ pub struct ServidoresDeEjemplo {
     ejemplo: Arc<Mutex<Ejemplo>>,
 }
 
+impl ServidoresDeEjemplo {
+    /// Destinatarios de lo que se mandó por el SMTP de ejemplo (para las pruebas).
+    #[cfg(test)]
+    pub fn enviados(&self) -> Vec<Vec<String>> {
+        bloquear(&self.ejemplo)
+            .enviados
+            .iter()
+            .map(|(d, _)| d.clone())
+            .collect()
+    }
+}
+
 /// Una conexión al buzón de ejemplo: lleva su carpeta seleccionada, como una sesión IMAP.
 struct BuzonDeEjemplo {
     ejemplo: Arc<Mutex<Ejemplo>>,

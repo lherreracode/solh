@@ -571,3 +571,6 @@ pub(crate) fn rutas(
 ) -> Option<Respuesta> {
     atender(p, puerto, entorno, &directorio(), &dir_sockets(), shell)
 }
+
+#[cfg(test)]
+mod pruebas;

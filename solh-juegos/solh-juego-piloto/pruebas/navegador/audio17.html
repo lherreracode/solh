@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>LH Piloto — audio etapa 17 (navegador)</title></head>
+<body><p>Probando el motor de audio, la decodificación de WAV y el coste de mezcla…</p>
+<script>
+  const errores = [];
+  const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ informe: 'ERROR: ' + m }) });
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+  const errorOriginal = console.error;
+  console.error = (...a) => { errores.push(a.map(String).join(' ')); errorOriginal(...a); };
+  window.__erroresAudio17 = errores;
+</script>
+<script type="module" src="/pruebas/audio17.js"></script>
+</body></html>

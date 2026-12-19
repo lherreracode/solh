@@ -850,3 +850,6 @@ pub(crate) fn rutas(
     let ruta = p.ruta.strip_prefix("/api/tienda/")?;
     Some(crate::respuesta_valor(manejar(p, ruta, sis, equipo)))
 }
+
+#[cfg(test)]
+mod pruebas;

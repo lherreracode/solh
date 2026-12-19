@@ -772,3 +772,6 @@ fn mouse(cuerpo: &[u8], sis: &Sistema) -> Resultado {
     }
     Ok(json!({"ok": true, "equipo": json_equipo(&equipo), "simulado": sis.simulado()}))
 }
+
+#[cfg(test)]
+mod pruebas;

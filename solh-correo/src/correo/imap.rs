@@ -782,3 +782,6 @@ pub fn utf7_codificar(valor: &str) -> String {
     volcar(&mut pendiente, &mut salida);
     salida
 }
+
+#[cfg(test)]
+mod pruebas;

@@ -1179,3 +1179,6 @@ fn glob(patron: &str, texto: &str) -> bool {
     }
     rec(&p, &t)
 }
+
+#[cfg(test)]
+mod pruebas;

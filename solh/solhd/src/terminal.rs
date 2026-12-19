@@ -69,6 +69,16 @@ thread_local! {
     static AVISO_DEMORA: std::cell::RefCell<Option<std::sync::mpsc::Sender<()>>> = const { std::cell::RefCell::new(None) };
 }
 
+#[cfg(test)]
+pub(crate) fn con_sesiones_aisladas<T>(f: impl FnOnce() -> T) -> T {
+    PRUEBA_SESIONES.with(|s| {
+        let anterior = s.borrow_mut().replace(Arc::new(Mutex::new(None)));
+        let resultado = f();
+        *s.borrow_mut() = anterior;
+        resultado
+    })
+}
+
 fn tamano(fd: i32, filas: u16, cols: u16) {
     let ws = libc::winsize {
         ws_row: filas.max(1),
@@ -638,3 +648,6 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
     let ruta = p.ruta.strip_prefix("/api/terminal/")?;
     Some(crate::respuesta_valor(manejar(p, ruta)))
 }
+
+#[cfg(test)]
+mod pruebas;

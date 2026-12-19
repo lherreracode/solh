@@ -253,3 +253,6 @@ pub(crate) use ejecucion::{
 pub(crate) use exportacion::{exportar, importar};
 pub(crate) use motores::{motor_mysql, motor_pg, motor_sqlite, probar};
 pub(crate) use sql::{dividir, primera_palabra, solo_lectura};
+
+#[cfg(test)]
+mod pruebas;

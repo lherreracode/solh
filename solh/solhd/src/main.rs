@@ -609,3 +609,6 @@ fn main() {
     iniciar_servicios(&config, simular);
     servir(escucha, config);
 }
+
+#[cfg(test)]
+mod pruebas;

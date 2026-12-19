@@ -180,7 +180,10 @@ fn leer_dbp(datos: &[u8]) -> Result<Importacion, Error> {
         return Err(error("El archivo .dbp supera los 12 MiB."));
     }
     let mut zip = ZipArchive::new(Cursor::new(datos)).map_err(fallo_archivo)?;
-    let nombres: HashSet<String> = zip.file_names().filter_map(|n| n.ok().map(|n| n.into_owned())).collect();
+    let nombres: HashSet<String> = zip
+        .file_names()
+        .filter_map(|n| n.ok().map(|n| n.into_owned()))
+        .collect();
     let configs = nombres.iter().filter(|n| {
         let partes: Vec<_> = n.split('/').collect();
         matches!(partes.as_slice(), ["projects", proyecto, ".dbeaver", CONFIG] if !matches!(*proyecto, "" | "." | ".."))

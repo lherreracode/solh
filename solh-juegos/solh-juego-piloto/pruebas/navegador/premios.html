@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>LH Piloto — laboratorio de premios (desarrollo)</title>
+<style>
+body { margin: 0; display: flex; gap: 12px; background: #15171d; color: #dde3ee; font: 13px sans-serif; }
+canvas { image-rendering: pixelated; background: #000; }
+aside { width: 340px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+label { display: flex; justify-content: space-between; gap: 6px; align-items: center; } input[type=number] { width: 70px; }
+.fila { display: flex; flex-wrap: wrap; gap: 4px; } button { font-size: 12px; }
+pre { margin: 0; white-space: pre-wrap; font-size: 12px; }
+</style>
+<body><script>
+const avisar = m => fetch('/fin', { method: 'POST', body: JSON.stringify({ capturas: {}, informe: 'ERROR: ' + m }) });
+if (location.search.includes('auto')) {
+  addEventListener('error', e => avisar(e.message + ' @' + e.filename + ':' + e.lineno));
+  addEventListener('unhandledrejection', e => avisar((e.reason && (e.reason.stack || e.reason.message)) || e.reason));
+}
+</script><script type="module" src="/pruebas/premios.js"></script>

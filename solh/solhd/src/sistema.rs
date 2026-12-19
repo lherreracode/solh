@@ -736,3 +736,6 @@ pub fn instantanea() -> Arc<Value> {
     *cache = Some((Instant::now(), Arc::clone(&instantanea)));
     instantanea
 }
+
+#[cfg(test)]
+mod pruebas;
