@@ -52,8 +52,13 @@ export function crearVistaWeb({ E, activar, pintarTabs, decir, signal, tabs, bar
   }, h('span', { class: 'ed-web-glifo', 'aria-hidden': 'true' }, ico(icono), ico('descargas')));
   const bajarVideo = botonBajar('video', 'video', 'Descargar vídeo');
   const bajarAudio = botonBajar('audio', 'musica', 'Descargar MP3');
+  // Volver a la página anterior de la solapa activa (el visor ignora la orden si no hay historial).
+  const atrasWeb = h('button', {
+    type: 'button', class: 'ed-web-bajar', 'aria-label': 'Volver a la página anterior', title: 'Volver a la página anterior',
+    onclick: () => { const tab = E.activa; if (tab?.tipo === 'web') enviar('solh', { app: 'editor-web', instancia: tab.id, orden: 'atras' }); },
+  }, ico('atras'));
   const grupoYoutube = h('div', { class: 'ed-web-youtube', role: 'group', 'aria-label': 'Controles de YouTube', hidden: true },
-    bajarVideo, bajarAudio);
+    atrasWeb, bajarVideo, bajarAudio);
   dispositivosWeb.prepend(grupoYoutube);
 
   /** La dirección que de verdad muestra la vista (la avisa el visor); mientras no llegue, o si no es web (una página de error), la pedida. */
