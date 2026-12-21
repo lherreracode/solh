@@ -115,9 +115,24 @@
 .nv-vacio-texto { margin: 6px 0; color: var(--suave); }
 
 .nv-lista-favoritos { max-width: calc(100vw - 16px); }
+.nv-carpeta-fav { margin: 2px 0; }
+.nv-carpeta-fav > summary { display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 4px; cursor: pointer; list-style: none; font-weight: 600; }
+.nv-carpeta-fav > summary::-webkit-details-marker { display: none; }
+.nv-carpeta-fav > summary small { margin-left: auto; opacity: .7; }
+.nv-carpeta-fav > .nv-fila-favorito, .nv-carpeta-fav > .nv-vacio-texto { padding-left: 14px; }
+.nv-carpeta-editor { display: flex; align-items: center; gap: 4px; padding: 0 0 4px; }
+.nv-carpeta-editor[hidden] { display: none; }
+.nv-carpeta-campo { flex: 1; min-width: 0; }
 .nv-fila-favorito { display: flex; align-items: center; gap: 4px; padding: 4px 0; }
 .nv-abrir-favorito { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; }
 .nv-favorito-titulo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Arrastrar y soltar: la línea marca la posición y el recuadro, la carpeta que recibe. */
+.nv-lista-favoritos .nv-arrastrando { opacity: .45; }
+.nv-lista-favoritos .nv-insertar-antes { box-shadow: 0 -2px 0 var(--acento); }
+.nv-lista-favoritos .nv-insertar-despues { box-shadow: 0 2px 0 var(--acento); }
+.nv-lista-favoritos .nv-soltar-dentro { outline: 2px solid var(--acento); outline-offset: -2px; border-radius: 6px; }
+.nv-soltar-fuera { display: none; margin: 6px 0 0; padding: 8px; border: 1px dashed var(--borde); border-radius: 8px; color: var(--suave); text-align: center; }
+.nv-lista-favoritos.nv-sacando .nv-soltar-fuera { display: block; }
 
 /* El favicon mantiene su espacio aunque el sitio no publique uno. */
 .nv-favicon { flex: none; display: inline-flex; width: 16px; height: 16px; object-fit: contain; align-items: center; justify-content: center; }

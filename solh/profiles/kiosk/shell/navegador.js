@@ -10,6 +10,7 @@ import { crearSimulador } from './dispositivos/simulador.js';
 import { crearBarraDispositivo } from './navegador-dispositivo.js';
 import { favoritosDe, iconoValido, urlFavorita } from './navegador-favoritos.js';
 import * as puente from './puente.js';
+import { conectarArrastreFavoritos } from './navegador-favoritos-arrastre.js';
 import { conectarOrdenPestanas } from './navegador-orden.js';
 import { medidasSugerencias } from './navegador-sugerencias.js';
 
@@ -242,20 +243,55 @@ export function montar(contenedor, opciones = {}, senal) {
     avisarFavoritos();
     if (panelFavoritos.matches(':popover-open')) pintarFavoritos();
   }
+  const carpetasAbiertas = new Set();
+  // Aplica un cambio a los favoritos, avisa a las demás ventanas y vuelve a pintar la lista.
+  function cambiarFavoritos(ok) {
+    if (!ok) error('No se pudieron actualizar los favoritos.');
+    avisarFavoritos();
+    pintarFavoritos();
+  }
+  conectarArrastreFavoritos(panelFavoritos, { favoritos, alSoltar: cambiarFavoritos });
   function pintarFavoritos() {
     listaFavoritos = favoritos.listar(); // otra ventana del Navegador pudo cambiarlos
-    panelFavoritos.replaceChildren(h('header', { class: 'nv-descargas-cab' }, h('strong', { texto: 'Favoritos' })),
-      ...(listaFavoritos.length ? listaFavoritos.map(({ url, titulo, icono }) => h('div', { class: 'nv-fila-favorito' },
-        h('button', { type: 'button', class: 'boton-chico nv-abrir-favorito', title: url, onclick: () => {
-          panelFavoritos.hidePopover();
-          ir(url);
-        } }, iconoSitio(icono), h('span', { class: 'nv-favorito-titulo', texto: titulo })),
-        boton('cerrar', `Quitar ${titulo} de favoritos`, () => {
-          if (!favoritos.quitar(url)) { error('No se pudieron actualizar los favoritos.'); return; }
-          avisarFavoritos();
-          pintarFavoritos();
-          (panelFavoritos.querySelector('.nv-abrir-favorito') ?? panelFavoritos).focus();
-        }, 'nv-quitar-favorito'))) : [h('p', { class: 'nv-vacio-texto', texto: 'Todavía no hay favoritos.' })]));
+    const enfocarPrimero = () => (panelFavoritos.querySelector('.nv-abrir-favorito') ?? panelFavoritos).focus();
+    const fila = ({ url, titulo, icono, carpeta }) => h('div', { class: 'nv-fila-favorito', draggable: 'true', 'data-url': url, 'data-carpeta': carpeta ?? '' },
+      h('button', { type: 'button', class: 'boton-chico nv-abrir-favorito', title: url, onclick: () => {
+        panelFavoritos.hidePopover();
+        ir(url);
+      } }, iconoSitio(icono), h('span', { class: 'nv-favorito-titulo', texto: titulo })),
+      boton('cerrar', `Quitar ${titulo} de favoritos`, () => {
+        cambiarFavoritos(favoritos.quitar(url));
+        enfocarPrimero();
+      }, 'nv-quitar-favorito'));
+    // Las carpetas empiezan cerradas; los favoritos sin carpeta quedan debajo.
+    const carpeta = nombre => {
+      const dentro = listaFavoritos.filter(f => f.carpeta === nombre);
+      const nodo = h('details', { class: 'nv-carpeta-fav', 'data-carpeta': nombre },
+        h('summary', { draggable: 'true' }, ico('carpeta'), h('span', { class: 'nv-favorito-titulo', texto: nombre }), h('small', { texto: String(dentro.length) }),
+          boton('cerrar', `Borrar la carpeta ${nombre} (sus favoritos quedan sueltos)`, e => {
+            e.preventDefault(); // dentro de <summary>: que no abra ni cierre la carpeta
+            carpetasAbiertas.delete(nombre);
+            cambiarFavoritos(favoritos.quitarCarpeta(nombre));
+            enfocarPrimero();
+          }, 'nv-quitar-carpeta')),
+        ...(dentro.length ? dentro.map(fila) : [h('p', { class: 'nv-vacio-texto', texto: 'Arrastrá favoritos acá.' })]));
+      nodo.open = carpetasAbiertas.has(nombre);
+      nodo.addEventListener('toggle', () => { if (nodo.open) carpetasAbiertas.add(nombre); else carpetasAbiertas.delete(nombre); });
+      return nodo;
+    };
+    const contenido = [...favoritos.carpetas().map(carpeta), ...listaFavoritos.filter(f => !f.carpeta).map(fila)];
+    const campo = h('input', { class: 'campo nv-carpeta-campo', type: 'text', maxlength: '40', 'aria-label': 'Nombre de la carpeta nueva', placeholder: 'Nombre de la carpeta', autocomplete: 'off' });
+    const editor = h('div', { class: 'nv-carpeta-editor', hidden: true }, campo, boton('ok-marca', 'Crear la carpeta', () => crear(), 'nv-carpeta-aceptar'));
+    function crear() {
+      if (!campo.value.trim()) { campo.focus(); return; }
+      cambiarFavoritos(favoritos.crearCarpeta(campo.value));
+      panelFavoritos.querySelector('.nv-crear-carpeta').focus();
+    }
+    campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); crear(); } });
+    const bCarpeta = boton('carpeta', 'Crear carpeta', () => { editor.hidden = !editor.hidden; if (!editor.hidden) campo.focus(); }, 'nv-crear-carpeta');
+    panelFavoritos.replaceChildren(h('header', { class: 'nv-descargas-cab' }, h('strong', { texto: 'Favoritos' }), bCarpeta), editor,
+      ...(contenido.length ? contenido : [h('p', { class: 'nv-vacio-texto', texto: 'Todavía no hay favoritos.' })]),
+      h('p', { class: 'nv-soltar-fuera', texto: 'Soltá acá para sacarlo de la carpeta' }));
   }
   function alternarFavoritos() {
     if (panelFavoritos.matches(':popover-open')) { panelFavoritos.hidePopover(); return; }

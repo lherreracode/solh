@@ -55,3 +55,49 @@ test('al visitar el sitio se completa o renueva el favicon', () => {
   assert.equal(favoritos.listar()[0].icono, OTRO);
   assert.equal(favoritos.ponerIcono('https://a.test/login', ''), false);
 });
+
+test('las carpetas se crean vacías, conservan su orden y al borrarlas no se pierden favoritos', () => {
+  const almacenamiento = memoria();
+  const favoritos = favoritosDe(almacenamiento);
+  favoritos.agregar('https://a.test/', 'A', ICONO);
+  favoritos.agregar('https://b.test/', 'B');
+  favoritos.agregar('https://c.test/', 'C');
+  assert.equal(favoritos.crearCarpeta('  Trabajo  '), true);
+  assert.equal(favoritos.crearCarpeta('Correos'), true);
+  assert.equal(favoritos.crearCarpeta('   '), false);
+  assert.deepEqual(favoritos.carpetas(), ['Trabajo', 'Correos']);
+  assert.equal(favoritos.moverCarpeta('Correos', 'Trabajo'), true);
+  assert.equal(favoritos.mover('https://a.test/', 'Correos'), true);
+  assert.equal(favoritos.mover('https://b.test/', 'Correos'), true);
+  // Persisten, conservan el favicon y no se pierden al renovar el icono.
+  const otra = favoritosDe(almacenamiento);
+  assert.deepEqual(otra.carpetas(), ['Correos', 'Trabajo']);
+  assert.deepEqual(otra.listar().find(f => f.url === 'https://a.test/'), { url: 'https://a.test/', titulo: 'A', icono: ICONO, carpeta: 'Correos' });
+  otra.ponerIcono('https://b.test/', ICONO);
+  assert.equal(otra.listar().find(f => f.url === 'https://b.test/').carpeta, 'Correos');
+  assert.equal(otra.quitarCarpeta('Correos'), true);
+  assert.deepEqual(otra.carpetas(), ['Trabajo']);
+  assert.equal(otra.listar().length, 3);
+  assert.ok(otra.listar().every(f => f.carpeta === undefined));
+});
+
+test('arrastrar cambia la posición de un favorito', () => {
+  const favoritos = favoritosDe(memoria());
+  for (const letra of ['c', 'b', 'a']) favoritos.agregar(`https://${letra}.test/`, letra);
+  const orden = () => favoritos.listar().map(f => f.titulo).join('');
+  assert.equal(favoritos.mover('https://a.test/', '', 'https://c.test/', true), true);
+  assert.equal(orden(), 'bca');
+  assert.equal(favoritos.mover('https://a.test/', '', 'https://b.test/'), true);
+  assert.equal(orden(), 'abc');
+  favoritos.mover('https://a.test/', 'X');
+  favoritos.mover('https://a.test/', '');
+  assert.deepEqual(favoritos.carpetas(), ['X']);
+  assert.equal(favoritos.mover('https://no-existe.test/', 'X'), false);
+});
+
+test('el nombre de carpeta se recorta', () => {
+  const otra = favoritosDe(memoria());
+  otra.agregar('https://c.test/', 'C');
+  assert.equal(otra.mover('https://c.test/', 'x'.repeat(80)), true);
+  assert.equal(otra.listar().find(f => f.url === 'https://c.test/').carpeta.length, 40);
+});
