@@ -535,6 +535,10 @@ fn atender(
     {
         return Some(Respuesta::error(403, "Origen no permitido"));
     }
+    // Apagar un servicio que no está en marcha no tiene que arrancarlo.
+    if p.ruta.ends_with("/apagar") && UnixStream::connect(socket_de(sockets, &c.id)).is_err() {
+        return Some(Respuesta::json(200, "{}".to_string()));
+    }
     Some(match reenviar(&c, p, sockets, entorno) {
         Ok(r) => r,
         Err(e) => crate::respuesta_valor(Err(e)),

@@ -16,7 +16,7 @@ Depende de `libssl3t64`, `zlib1g`, `libzstd1`, `ca-certificates`, `xdg-utils` (p
 
 ## Cómo funciona
 
-`solhd` valida el token y el origen y le pasa las peticiones de `/api/correo/*` al servicio por un socket privado. El manifiesto declara `"al_iniciar": true`: `solhd` lo arranca unos segundos después de empezar, para que la **cola de salida** se siga reintentando cada minuto aunque nadie tenga Correo abierto. El servicio **no se apaga mientras haya una sincronización en curso o envíos esperando** y, si no, después de una hora sin uso.
+`solhd` valida el token y el origen y le pasa las peticiones de `/api/correo/*` al servicio por un socket privado. El servicio corre solo mientras Correo se usa: al cerrar su última ventana se apaga (`POST /api/correo/apagar`), así que no queda nada en segundo plano ni se revisa el correo con la ventana cerrada. **No se apaga mientras haya una sincronización en curso o envíos esperando** y, sin uso, lo hace después de una hora.
 
 Los datos quedan donde siempre: cuentas cifradas en `~/.config/solh/correo/` y mensajes en SQLite en `~/.local/share/solh/correo/`. Instalar o quitar el paquete no los toca.
 

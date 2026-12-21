@@ -232,6 +232,20 @@ function abrir(id) {
 
 const cerrandoVentanas = new Map();
 
+// Al cerrar la última ventana de un complemento no queda nada en segundo plano: se cortan sus conexiones abiertas y se apaga su servicio.
+// Hojas y Documentos comparten el motor de oficina. Un trabajo en curso (formatear un disco, enviar un correo) termina antes de apagarse.
+const SERVICIO_COMPARTIDO = { hojas: 'oficina', documentos: 'oficina' };
+const DESCONEXION = { vpn: '/api/vpn/desconectar', winbox: '/api/winbox/disconnect' };
+async function apagarServicio(app) {
+  if (!app.complemento) return;
+  const servicio = SERVICIO_COMPARTIDO[app.id] ?? app.id;
+  if ([...ventanas.values()].some(v => (SERVICIO_COMPARTIDO[v.app.id] ?? v.app.id) === servicio)) return;
+  // Sin sesión abierta la desconexión responde error: se apaga igual.
+  if (DESCONEXION[app.id]) await api(DESCONEXION[app.id], { metodo: 'POST' }).catch(() => {});
+  // Un complemento sin servicio responde 404: no hay nada que apagar.
+  await api(`/api/${servicio}/apagar`, { metodo: 'POST' }).catch(() => {});
+}
+
 // Contrato de cierre de las aplicaciones: `montar(contenedor, opciones, senal)` recibe una AbortSignal que se dispara al cerrar la ventana.
 // Lo que la app ate a ella (addEventListener(…, { signal }), bucles que miran `senal.aborted`, fetch con `signal`) se libera solo.
 // Además, si la app devuelve `cerrar()`, se llama: ahí suelta lo que la señal no alcanza (procesos del servidor, observadores, temporizadores).
@@ -248,6 +262,7 @@ function cerrarVentana(id) {
   const cerrar = () => v.api?.cerrar ? v.api.cerrar() : v.api?.ocultar?.();
   const fin = (v.api ? Promise.resolve().then(cerrar) : v.lista.then(cerrar))
     .catch(error => console.error('No se pudo cerrar la aplicación:', id, error))
+    .then(() => apagarServicio(v.app))
     .finally(() => cerrandoVentanas.delete(id));
   cerrandoVentanas.set(id, fin);
 }

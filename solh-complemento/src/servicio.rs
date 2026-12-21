@@ -14,7 +14,7 @@ use std::io::{BufRead, BufReader, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -150,7 +150,25 @@ impl Drop for Turno {
     }
 }
 
-fn conexion(mut flujo: UnixStream, ctx: &Contexto, atender: &Atender, ultima: &AtomicU64) {
+/// `POST /api/<id>/apagar`: el shell cerró la última ventana del complemento. Lo atiende esta biblioteca, igual para todos.
+pub(crate) fn es_apagar(linea: &str) -> bool {
+    serde_json::from_str::<Value>(linea).is_ok_and(|v| {
+        v["metodo"] == "POST"
+            && v["ruta"]
+                .as_str()
+                .and_then(|r| r.strip_prefix("/api/")?.strip_suffix("/apagar"))
+                .is_some_and(|id| !id.is_empty() && !id.contains('/'))
+    })
+}
+
+fn conexion(
+    mut flujo: UnixStream,
+    ctx: &Contexto,
+    atender: &Atender,
+    ultima: &AtomicU64,
+    cerrado: &AtomicBool,
+    vigia: &std::thread::Thread,
+) {
     // Cada hilo lleva su propia copia del entorno (la misma que en solhd): así el código de los complementos usa `entorno::casa()` y se puede probar aislado.
     entorno::Estado::del_entorno().instalar();
     ultima.store(ahora_s(), Ordering::SeqCst);
@@ -161,9 +179,19 @@ fn conexion(mut flujo: UnixStream, ctx: &Contexto, atender: &Atender, ultima: &A
     if leido.is_err() || linea.is_empty() {
         return;
     }
-    let respuesta = atender_linea(&linea, ctx, atender);
+    let apagar = es_apagar(&linea);
+    // Cualquier otro pedido significa que la ventana se volvió a abrir.
+    cerrado.store(apagar, Ordering::SeqCst);
+    let respuesta = if apagar {
+        json!({ "estado": 200, "cuerpo": "{}" })
+    } else {
+        atender_linea(&linea, ctx, atender)
+    };
     let _ = writeln!(flujo, "{respuesta}");
     ultima.store(ahora_s(), Ordering::SeqCst);
+    if apagar {
+        vigia.unpark();
+    }
 }
 
 /// Cuánto puede dormir el vigía antes de volver a mirar: hasta que venza la inactividad. Ya vencida (hay trabajo en curso), mira cada 30 s como mucho.
@@ -179,7 +207,8 @@ fn puede_apagarse(sin_uso: u64, inactividad: u64, en_curso: usize, ocupado: &Ocu
     sin_uso >= inactividad && en_curso == 0 && !ocupado()
 }
 
-/// Atiende el socket hasta que no haya uso ni trabajo en curso durante `inactividad`; entonces borra el socket y termina el proceso.
+/// Atiende el socket hasta que no haya uso ni trabajo en curso durante `inactividad` (o se cierre su ventana y no quede trabajo);
+/// entonces borra el socket y termina el proceso.
 pub fn servir(
     socket: &Path,
     inactividad: Duration,
@@ -202,17 +231,21 @@ pub fn servir(
         .ok();
     let ultima = Arc::new(AtomicU64::new(ahora_s()));
     let turnos = Arc::new(Turnos::default());
-    {
+    let cerrado = Arc::new(AtomicBool::new(false));
+    let vigia = {
         let (ultima, ruta, turnos) = (ultima.clone(), socket.to_path_buf(), turnos.clone());
+        let cerrado = cerrado.clone();
         std::thread::spawn(move || loop {
             let sin_uso = || ahora_s().saturating_sub(ultima.load(Ordering::SeqCst));
-            std::thread::sleep(pausa(sin_uso(), inactividad.as_secs()));
-            if puede_apagarse(
-                sin_uso(),
-                inactividad.as_secs(),
-                turnos.en_curso(),
-                &*ocupado,
-            ) {
+            let limite = || {
+                if cerrado.load(Ordering::SeqCst) {
+                    0
+                } else {
+                    inactividad.as_secs()
+                }
+            };
+            std::thread::park_timeout(pausa(sin_uso(), limite()));
+            if puede_apagarse(sin_uso(), limite(), turnos.en_curso(), &*ocupado) {
                 // Solo se borra el socket si sigue siendo el nuestro (mismo inodo): nunca el de otra instancia que lo haya creado después.
                 if std::fs::metadata(&ruta)
                     .map(|m| std::os::unix::fs::MetadataExt::ino(&m))
@@ -223,14 +256,17 @@ pub fn servir(
                 }
                 std::process::exit(0);
             }
-        });
-    }
+        })
+        .thread()
+        .clone()
+    };
     for flujo in escucha.incoming().flatten() {
         let (ultima, atender, ctx) = (ultima.clone(), atender.clone(), ctx.clone());
         let turno = turnos.tomar(MAX_EN_CURSO, ultima.clone());
+        let (cerrado, vigia) = (cerrado.clone(), vigia.clone());
         std::thread::spawn(move || {
             let _turno = turno;
-            conexion(flujo, &ctx, &*atender, &ultima)
+            conexion(flujo, &ctx, &*atender, &ultima, &cerrado, &vigia)
         });
     }
     Ok(())

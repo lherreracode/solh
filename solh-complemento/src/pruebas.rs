@@ -50,3 +50,18 @@ fn respuesta_binaria_no_lleva_cuerpo_de_texto() {
     assert!(r.cuerpo.is_empty());
     assert_eq!(r.binario, Some(("application/pdf", vec![1, 2, 3])));
 }
+
+#[test]
+fn solo_el_post_de_apagar_apaga_el_servicio() {
+    assert!(crate::servicio::es_apagar(
+        r#"{"metodo":"POST","ruta":"/api/bd/apagar"}"#
+    ));
+    for no in [
+        r#"{"metodo":"GET","ruta":"/api/bd/apagar"}"#,
+        r#"{"metodo":"POST","ruta":"/api/bd/x/apagar"}"#,
+        r#"{"metodo":"POST","ruta":"/api/apagar"}"#,
+        "roto",
+    ] {
+        assert!(!crate::servicio::es_apagar(no), "{no}");
+    }
+}
