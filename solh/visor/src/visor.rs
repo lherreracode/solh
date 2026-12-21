@@ -188,6 +188,7 @@ pub fn empieza(f: &Frame) {
     crate::dialogo_archivos::cancelar_todos();
     crate::imprimir::cancelar_todos();
     crate::dialogo_salir::cancelar_todos();
+    crate::dialogo_clave::cancelar_todos();
     if !crate::gpu::usar_gpu() && es_del_shell(f) {
         f.execute_java_script(Some(&cs(SCRIPT_SIN_GPU)), None, 0);
     }
@@ -275,6 +276,7 @@ pub fn puente(canal: &str, datos: &str) {
         "archivos" => crate::dialogo_archivos::mensaje(datos),
         "imprimir" => crate::imprimir::mensaje(datos),
         "salir" => crate::dialogo_salir::mensaje(datos),
+        "clave" => crate::dialogo_clave::mensaje(datos),
         "tema" => match datos {
             "oscuro" => vistas::tema(true),
             "claro" => vistas::tema(false),

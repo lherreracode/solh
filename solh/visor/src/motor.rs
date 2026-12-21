@@ -135,6 +135,8 @@ pub fn opciones_chromium() -> Vec<(&'static str, Option<String>)> {
                     .into(),
             ),
         ),
+        // Sin esto Chromium intenta su propia ventana de usuario y contraseña, que aquí no existe, y cancela sin preguntar al visor (`dialogo_clave.rs`).
+        ("disable-chrome-login-prompt", None),
         ("disable-background-networking", None),
         ("disable-breakpad", None),
         ("disable-domain-reliability", None),

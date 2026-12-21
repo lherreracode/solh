@@ -28,7 +28,7 @@ test('enviar manda el mensaje como JSON por el canal pedido', () => {
 
 test('un canal que el visor no atiende no se usa, aunque exista en window.webkit', () => {
   window.webkit.messageHandlers.otro = { postMessage: () => assert.fail('no debía mandarse') };
-  assert.deepEqual(CANALES, ['solh', 'navegador', 'archivos', 'imprimir', 'salir']);
+  assert.deepEqual(CANALES, ['solh', 'navegador', 'archivos', 'imprimir', 'salir', 'clave']);
   assert.equal(disponible('otro'), false);
   assert.equal(enviar('otro', {}), false);
 });

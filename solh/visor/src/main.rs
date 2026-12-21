@@ -8,6 +8,7 @@ mod archivo_local;
 mod captura;
 #[cfg(feature = "gui")]
 mod dialogo_archivos;
+mod dialogo_clave;
 #[cfg(feature = "gui")]
 mod dialogo_salir;
 mod gpu;

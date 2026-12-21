@@ -337,6 +337,7 @@ fn hay_dialogos_pendientes() -> bool {
     crate::dialogo_archivos::hay_pendientes()
         || crate::imprimir::hay_pendiente()
         || crate::dialogo_salir::hay_pendiente()
+        || crate::dialogo_clave::hay_pendiente()
 }
 
 pub fn ocultar(s: &Superpuesta) {

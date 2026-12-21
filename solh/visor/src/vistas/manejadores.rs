@@ -48,6 +48,35 @@ wrap_request_handler! {
     }
 
     impl RequestHandler {
+        // Sitios y proxies que piden usuario y contraseña: solo en pestañas del Navegador y vistas web; lo demás se cancela, como antes.
+        // CEF llama aquí desde su hilo de red: la pregunta al usuario se pasa al de interfaz.
+        fn auth_credentials(
+            &self,
+            _browser: Option<&mut Browser>,
+            origin_url: Option<&CefString>,
+            is_proxy: ::std::os::raw::c_int,
+            host: Option<&CefString>,
+            port: ::std::os::raw::c_int,
+            realm: Option<&CefString>,
+            _scheme: Option<&CefString>,
+            callback: Option<&mut AuthCallback>,
+        ) -> ::std::os::raw::c_int {
+            if !matches!(self.rol, Rol::Pestana(_) | Rol::App(_)) {
+                return 0;
+            }
+            let Some(cb) = callback else { return 0 };
+            let texto = |t: Option<&CefString>| t.map(|t| t.to_string()).unwrap_or_default();
+            let desafio = crate::dialogo_clave::Desafio {
+                sitio: format!("{}:{port}", texto(host)),
+                zona: texto(realm).chars().take(120).collect(),
+                proxy: is_proxy != 0,
+                insegura: texto(origin_url).starts_with("http://"),
+            };
+            let cb = cb.clone();
+            en_ui(move || crate::dialogo_clave::pedir(desafio, cb));
+            1
+        }
+
         // Solo la Vista web del editor y solo hacia la propia máquina: el resto de las vistas conserva su caché.
         fn resource_request_handler(
             &self,

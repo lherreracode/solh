@@ -15,6 +15,7 @@ import { crearDialogos } from './dialogos.js';
 import { iniciarDialogoArchivos } from './dialogo-archivos.js';
 import { iniciarDialogoImprimir } from './dialogo-imprimir.js';
 import { iniciarDialogoSalir } from './dialogo-salir.js';
+import { iniciarDialogoClave } from './dialogo-clave.js';
 import { montarIconos } from './iconos.js';
 import { iniciarPedidos } from './pedidos.js';
 import { iniciarMonitores, areaPrincipal, areaDe, monitorDe, monitores, alCambiar } from './monitores.js';
@@ -258,6 +259,7 @@ const dialogosShell = crearDialogos(document.body, () => dockApps.boton(ventanas
 iniciarDialogoArchivos({ modal: dialogosShell.modal });
 iniciarDialogoImprimir({ modal: dialogosShell.modal });
 iniciarDialogoSalir({ modal: dialogosShell.modal });
+iniciarDialogoClave({ modal: dialogosShell.modal });
 const fallando = new Set();
 async function avisarFallo(app, error, reintentar) {
   console.error('No se pudo abrir la aplicación:', app.id, error);

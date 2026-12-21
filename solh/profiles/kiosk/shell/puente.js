@@ -1,14 +1,14 @@
 // Puente entre el shell y el visor (solh-visor): el único archivo del shell que sabe qué motor web lo dibuja.
 //
 // Hacia el visor: `enviar(canal, mensaje)` manda el mensaje como JSON por uno de los canales que atiende el visor (`solh` para las vistas de aplicaciones,
-// `navegador` para el Navegador SOLH, `archivos` para el selector de archivos, `imprimir` para el diálogo de impresión). Desde el visor: llegan eventos `solh:<nombre>` en `window` o `document` (ver `evento` en visor/src); `escuchar` los
+// `navegador` para el Navegador SOLH, `archivos` para el selector de archivos, `imprimir` para el diálogo de impresión, `salir` y `clave` para sus avisos). Desde el visor: llegan eventos `solh:<nombre>` en `window` o `document` (ver `evento` en visor/src); `escuchar` los
 // recibe con su `detail`. Con WebKitGTK el visor registra `window.webkit.messageHandlers.<canal>`; con CEF pone en `window` la función
 // `__solhVisor(canal, datos)`, solo en el marco principal del shell (ver visor/src/motor.rs). Si están las dos, manda WebKit.
 //
 // Fuera del visor de SOLH (modo de desarrollo en otro navegador, pruebas) no hay puente: `disponible` da `false` y `enviar` no hace nada.
 
 /** Canales que atiende el visor. */
-export const CANALES = Object.freeze(['solh', 'navegador', 'archivos', 'imprimir', 'salir']);
+export const CANALES = Object.freeze(['solh', 'navegador', 'archivos', 'imprimir', 'salir', 'clave']);
 
 function manejador(canal) {
   if (!CANALES.includes(canal)) return undefined;
