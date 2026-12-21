@@ -25,7 +25,7 @@ dpkg-deb -c ../dist/pool/main/s/solh-cef/solh-cef_*.deb
 Para no bajar los 325 MB de nuevo en la máquina de desarrollo, se puede usar el archivo que bajó `cef-rs`:
 
 ```
-SOLH_CEF_ARCHIVO=~/.local/share/cef/158.0.6/cef_binary_158.0.6+g23f1736+chromium-158.0.8127.89_linux64_minimal.tar.bz2 ./construir-deb.sh
+SOLH_CEF_ARCHIVO=~/.local/share/cef/158.0.7/cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64_minimal.tar.bz2 ./construir-deb.sh
 ```
 
 Necesita `curl`, `sha256sum`, `tar`, `bzip2` y `strip` (binutils), además de lo que pide todo `construir-deb.sh`.
@@ -46,7 +46,7 @@ Requisitos (de la guía oficial de CEF, <https://chromiumembedded.github.io/cef/
 ../compilar-cef-codecs.sh verificar       # ¿el libcef.so trae los códecs?
 ```
 
-- Fija **CEF 158.0.6 sobre Chromium 158.0.8127.89**, la versión que pide el crate `cef = "=158.0.0"` del visor. Si el crate cambia, cambian `CEF_COMMIT` y `CHROMIUM_TAG` del script.
+- Fija **CEF 158.0.7 sobre Chromium 158.0.8127.108**, la versión que pide el crate `cef = "=158.1.1"` del visor. Si el crate cambia, cambian `CEF_COMMIT` y `CHROMIUM_TAG` del script.
 - `GN_DEFINES` es el de la guía oficial para Linux (`is_official_build=true use_sysroot=true symbol_level=1 is_cfi=false`) más `proprietary_codecs=true ffmpeg_branding=Chrome`. Esas dos opciones salen de las discusiones de CEF y Chromium (<https://github.com/chromiumembedded/cef/issues/3559>), **no** de la guía oficial. Si el enlace se queda sin RAM: `SOLH_CEF_GN_EXTRA="use_thin_lto=false" ../compilar-cef-codecs.sh compilar`.
 - El script baja `automate-git.py` de la rama 8127 y comprueba su SHA-256 antes de ejecutarlo; si CEF lo cambia, se detiene. `dependencias` baja `install-build-deps.py` de la misma etiqueta de Chromium. Si se corta, volver a correr `compilar` retoma el trabajo.
 - `verificar` es una **heurística**: la compilación sin códecs lleva el aviso «Proprietary codecs not enabled in this Chromium build» y la que los trae no. Comprobada con el libcef oficial (da «sin códecs»); el caso «con códecs» solo se confirma reproduciendo un video H.264 en la Vista web.
@@ -66,7 +66,7 @@ Queda lo que solo hace una persona: instalar el `.deb` local y **reproducir un v
 
 ## Actualizar CEF
 
-La versión de CEF tiene que ser la que usa el crate `cef` del visor. Por ejemplo, `cef = "=158.0.0"` corresponde a CEF 158.0.6: es lo que va después del `+` en la versión de `cef-dll-sys` (`158.0.0+158.0.6`), y es lo que baja en `~/.local/share/cef/`.
+La versión de CEF tiene que ser la que usa el crate `cef` del visor. Por ejemplo, `cef = "=158.1.1"` corresponde a CEF 158.0.7: es lo que va después del `+` en la versión de `cef-dll-sys` (`158.1.1+158.0.7`), y es lo que baja en `~/.local/share/cef/`.
 
 1. Buscar la versión nueva en `https://cef-builds.spotifycdn.com/index.json`: plataforma `linux64`, el archivo de tipo `minimal`, con `name` y `sha1`.
 2. El sitio solo publica SHA-1: bajar el archivo, comprobar que `sha1sum` coincide con ese valor y recién entonces copiar el nombre a `cef_archivo` y la salida de `sha256sum` a `cef_sha256` en `paquete.json`. Cambiar la versión de CEF en `descripcion` y `detalle`.

@@ -5,7 +5,7 @@
 # - Descarga el archivo de CEF de cef-builds.spotifycdn.com y el diccionario de español de Chromium, y verifica el SHA-256 de los dos contra paquete.json.
 #   Si no coinciden, no sigue.
 # - Las descargas quedan en descargas/ (no se versiona) y se reusan si el SHA-256 da. SOLH_CEF_ARCHIVO=ruta usa un archivo de CEF ya bajado
-#   (p. ej. el de ~/.local/share/cef/158.0.6/, que baja cef-rs en la máquina de desarrollo); igual se verifica.
+#   (p. ej. el de ~/.local/share/cef/158.0.7/, que baja cef-rs en la máquina de desarrollo); igual se verifica.
 # - SOLH_CEF_PROPIO=ruta usa una distribución minimal compilada por nosotros con H.264 y AAC (compilar-cef-codecs.sh deja el .tar.bz2 y su .sha256 en
 #   cef-propio/). No hay un SHA-256 fijo en paquete.json porque cada compilación da un archivo distinto: se verifica contra el .sha256 de al lado (que
 #   solo detecta una copia dañada) y contra la prueba de códecs de compilar-cef-codecs.sh. No se puede combinar con SOLH_CEF_ARCHIVO.
@@ -37,11 +37,15 @@ bajar() {
 
 mkdir -p "$DESCARGAS"
 [[ -z ${SOLH_CEF_ARCHIVO:-} || -z ${SOLH_CEF_PROPIO:-} ]] || { echo "SOLH_CEF_ARCHIVO y SOLH_CEF_PROPIO no se pueden usar juntos." >&2; exit 1; }
-# Sin ninguna de las dos variables, manda la distribución propia más reciente de cef-propio/ (la deja `../compilar-cef-codecs.sh integrar`): así
+# Sin ninguna de las dos variables, manda la distribución propia de cef-propio/ de la versión de paquete.json (la deja `../compilar-cef-codecs.sh integrar`): así
 # ./publicar.sh cef empaqueta la que trae códecs sin variables de entorno. Para volver a la oficial: SOLH_CEF_ARCHIVO=<archivo oficial>.
 if [[ -z ${SOLH_CEF_ARCHIVO:-} && -z ${SOLH_CEF_PROPIO:-} ]]; then
-  PROPIO=$(ls -t "$AQUI"/cef-propio/*_linux64_minimal.tar.bz2 2>/dev/null | head -n 1 || true)
-  [[ -z $PROPIO ]] || { SOLH_CEF_PROPIO=$PROPIO; echo "Usando el CEF propio: ${PROPIO#"$AQUI"/}"; }
+  if [[ -f $AQUI/cef-propio/$ARCHIVO ]]; then
+    SOLH_CEF_PROPIO=$AQUI/cef-propio/$ARCHIVO; echo "Usando el CEF propio: cef-propio/$ARCHIVO"
+  elif compgen -G "$AQUI/cef-propio/*_linux64_minimal.tar.bz2" >/dev/null; then
+    # Hay compilaciones propias, pero de otra versión: empaquetarlas no coincidiría con el visor, y la oficial no trae códecs.
+    echo "cef-propio/ no tiene $ARCHIVO: compílalo (../compilar-cef-codecs.sh) o usa SOLH_CEF_ARCHIVO con la distribución oficial, sin códecs." >&2; exit 1
+  fi
 fi
 if [[ -n ${SOLH_CEF_ARCHIVO:-} ]]; then
   [[ $(sha256_de "$SOLH_CEF_ARCHIVO") == "$SHA256" ]] || { echo "SOLH_CEF_ARCHIVO no tiene el SHA-256 de paquete.json." >&2; exit 1; }

@@ -12,7 +12,7 @@ gui = ["dep:cef"]
 
 [dependencies]
 # Versión exacta: cada versión del crate trae su CEF, y tiene que ser la misma que instala solh-cef (/usr/lib/solh-cef).
-cef = { version = "=158.0.0", default-features = false, optional = true }
+cef = { version = "=158.1.1", default-features = false, optional = true }
 libc = "0.2"
 url = "2"
 serde_json = "1"

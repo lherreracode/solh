@@ -24,15 +24,15 @@
 #
 # Reanudar: si se corta (terminal cerrada, reinicio), se vuelve a correr `compilar`: Chromium y CEF no se descargan de nuevo y ninja continúa.
 #
-# Versión fijada: la misma que usa el crate `cef = "=158.0.0"` del visor (CEF 158.0.6 sobre Chromium 158.0.8127.89). Si cambia el crate, cambia esto.
+# Versión fijada: la misma que usa el crate `cef = "=158.1.1"` del visor (CEF 158.0.7 sobre Chromium 158.0.8127.108). Si cambia el crate, cambia esto.
 # Variables: SOLH_CEF_COMPILACION (carpeta de trabajo, por omisión ~/cef-compilacion) y SOLH_CEF_GN_EXTRA (más opciones de GN, p. ej. si el
 # enlace se queda sin RAM: SOLH_CEF_GN_EXTRA="use_thin_lto=false").
 set -Eeuo pipefail
 AQUI=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 RAMA=8127
-CEF_COMMIT=23f1736
-CHROMIUM_TAG=158.0.8127.89
+CEF_COMMIT=8900448
+CHROMIUM_TAG=158.0.8127.108
 # automate-git.py es lo que baja y compila todo: se fija por SHA-256 en vez de ejecutar lo que haya en la rama. Si CEF lo cambia, el hash no
 # coincide y hay que revisar el cambio antes de actualizar este valor.
 AUTOMATE_URL="https://raw.githubusercontent.com/chromiumembedded/cef/$RAMA/tools/automate/automate-git.py"
@@ -213,7 +213,7 @@ compilar() {
     aviso "No hay libcef.so en out/Release_GN_x64: se fuerza la compilación."
     forzar+=(--force-build)
   fi
-  # --checkout y --chromium-checkout fijan CEF 158.0.6 y Chromium 158.0.8127.89 (la versión que espera el crate cef del visor).
+  # --checkout y --chromium-checkout fijan CEF 158.0.7 y Chromium 158.0.8127.108 (la versión que espera el crate cef del visor).
   # cefsimple en vez de cefclient: con use_sysroot=true cefclient no compila (guía oficial). Solo Release x64 y solo la distribución minimal.
   # --with-pgo-profiles: is_official_build=true activa PGO y GN exige el .profdata; sin esta opción el .gclient queda con
   # checkout_pgo_profiles=False y `gn gen` falla («requested profile ... doesn't exist»).
