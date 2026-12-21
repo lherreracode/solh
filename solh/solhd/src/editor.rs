@@ -58,10 +58,13 @@ pub(crate) fn rutas(p: &Peticion) -> Option<Respuesta> {
             p.param("q").unwrap_or(""),
             p.param("mayusculas") == Some("1"),
         )),
-        // /api/editor/mapa y /api/editor/vigilar son del complemento Editor: no se responden aquí para que lleguen a él (o den 404 si no está instalado).
+        // /api/editor/mapa, vigilar y apagar son del complemento Editor: no se responden aquí para que lleguen a él (o den 404 si no está instalado).
         (_, r)
             if r.starts_with("/api/editor/")
-                && !matches!(r, "/api/editor/mapa" | "/api/editor/vigilar") =>
+                && !matches!(
+                    r,
+                    "/api/editor/mapa" | "/api/editor/vigilar" | "/api/editor/apagar"
+                ) =>
         {
             Respuesta::error(405, "Método no permitido")
         }
@@ -608,5 +611,28 @@ pub fn ver(ruta: &str, rango: Option<&str>) -> Result<Respuesta, Error> {
             r.extra.push(("Accept-Ranges", "bytes".into()));
             Ok(r)
         }
+    }
+}
+
+#[cfg(test)]
+mod pruebas_de_rutas {
+    use super::*;
+
+    #[test]
+    fn apagar_pasa_a_complementos() {
+        let pedir = |ruta: &str| {
+            rutas(&Peticion {
+                metodo: "POST".into(),
+                ruta: ruta.into(),
+                consulta: Vec::new(),
+                cabeceras: Vec::new(),
+                cuerpo: Vec::new(),
+            })
+        };
+        assert!(
+            pedir("/api/editor/apagar").is_none(),
+            "no le llega al complemento Editor"
+        );
+        assert!(pedir("/api/editor/otra-cosa").is_some());
     }
 }
