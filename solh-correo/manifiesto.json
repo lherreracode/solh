@@ -3,7 +3,7 @@
   "nombre": "Correo",
   "icono": "correo",
   "color": ["#f2c14e", "#c08a12"],
-  "version": "1.4.11",
+  "version": "1.4.14",
   "modulo": "apps/correo/correo.js",
   "css": ["apps/correo/correo.css"],
   "servicio": { "ejecutable": "/usr/bin/solh-correo", "al_iniciar": true }
