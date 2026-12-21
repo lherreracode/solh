@@ -768,3 +768,108 @@ fn los_tamanos_recorren_todo_aunque_se_pase_el_tope_de_elementos() {
     assert_eq!(r["parcial"], false);
     assert_eq!(r["filas"].as_array().unwrap().len(), 600);
 }
+
+#[test]
+fn restaurar_desde_la_papelera_cuando_el_lugar_original_esta_libre() {
+    let area = Temporal::nuevo(&std::env::temp_dir()).unwrap();
+    crate::entorno::con_casa(&area.0, || {
+        let original = area.0.join("nota.txt");
+        fs::write(&original, "contenido").unwrap();
+        editor::papelera(original.to_str().unwrap()).unwrap();
+        let papelera = archivos::base_papelera(&area.0).join("files/nota.txt");
+        let r = operar(
+            &json!({"accion":"restaurar", "rutas":[papelera], "conservar":true}),
+            &tarea(),
+            &reales(),
+        )
+        .unwrap();
+        assert_eq!(r["hechos"], 1, "{r}");
+        assert_eq!(fs::read_to_string(&original).unwrap(), "contenido");
+        assert!(!papelera.exists());
+    });
+}
+
+#[test]
+fn descomprimir_aqui_conserva_lo_que_ya_existe() {
+    let area = Temporal::nuevo(&std::env::temp_dir()).unwrap();
+    let salida = area.0.join("salida");
+    let carpeta = area.0.join("carpeta");
+    fs::create_dir_all(salida.join("sub")).unwrap();
+    fs::create_dir_all(salida.join("mezcla")).unwrap();
+    fs::create_dir_all(carpeta.join("sub")).unwrap();
+    fs::write(carpeta.join("a.txt"), "mio").unwrap();
+    fs::write(carpeta.join("sub/b.txt"), "mio").unwrap();
+    fs::write(carpeta.join("mezcla"), "mio").unwrap();
+    fs::write(salida.join("a.txt"), "del zip").unwrap();
+    fs::write(salida.join("sub/b.txt"), "del zip").unwrap();
+    fs::write(salida.join("sub/c.txt"), "del zip").unwrap();
+    fs::write(salida.join("mezcla/d.txt"), "del zip").unwrap();
+
+    vista::volcar(&salida, &carpeta, &tarea(), 0).unwrap();
+
+    let leer = |r: &str| fs::read_to_string(carpeta.join(r)).unwrap();
+    for propio in ["a.txt", "sub/b.txt", "mezcla"] {
+        assert_eq!(leer(propio), "mio", "{propio}");
+    }
+    for nuevo in [
+        "a (2).txt",
+        "sub/b (2).txt",
+        "sub/c.txt",
+        "mezcla (2)/d.txt",
+    ] {
+        assert_eq!(leer(nuevo), "del zip", "{nuevo}");
+    }
+}
+
+#[test]
+fn omitir_deja_lo_repetido_sin_dar_error() {
+    let area = Temporal::nuevo(&std::env::temp_dir()).unwrap();
+    crate::entorno::con_casa(&area.0, || {
+        let origen = area.0.join("origen");
+        let destino = area.0.join("destino");
+        fs::create_dir_all(&origen).unwrap();
+        fs::create_dir_all(&destino).unwrap();
+        fs::write(origen.join("repetido.txt"), "nuevo").unwrap();
+        fs::write(origen.join("otro.txt"), "nuevo").unwrap();
+        fs::write(destino.join("repetido.txt"), "mio").unwrap();
+        for accion in ["copiar", "mover"] {
+            let _ = fs::remove_file(destino.join("otro.txt"));
+            let r = operar(
+                &json!({"accion":accion, "rutas":[origen.join("repetido.txt"), origen.join("otro.txt")],
+                        "destino":destino, "conservar":false, "reemplazar":false}),
+                &tarea(),
+                &reales(),
+            )
+            .unwrap();
+            assert_eq!(r["errores"], json!([]), "{accion}");
+            assert_eq!(r["hechos"], 1, "{accion}");
+            assert_eq!(
+                fs::read_to_string(destino.join("repetido.txt")).unwrap(),
+                "mio"
+            );
+            assert_eq!(
+                fs::read_to_string(origen.join("repetido.txt")).unwrap(),
+                "nuevo"
+            );
+        }
+    });
+}
+
+#[test]
+fn combinar_reemplaza_archivos_y_conserva_lo_demas() {
+    let area = Temporal::nuevo(&std::env::temp_dir()).unwrap();
+    let (origen, destino) = (area.0.join("origen"), area.0.join("destino"));
+    fs::create_dir_all(origen.join("sub")).unwrap();
+    fs::create_dir_all(destino.join("sub")).unwrap();
+    fs::write(origen.join("sub/a"), "nuevo").unwrap();
+    fs::write(destino.join("sub/a"), "viejo").unwrap();
+    fs::write(destino.join("sub/b"), "queda").unwrap();
+    combinar(&origen, &destino, &tarea(), 0).unwrap();
+    assert_eq!(fs::read_to_string(destino.join("sub/a")).unwrap(), "nuevo");
+    assert_eq!(fs::read_to_string(destino.join("sub/b")).unwrap(), "queda");
+    // Un archivo no reemplaza a una carpeta.
+    let archivo = area.0.join("archivo");
+    fs::write(&archivo, "x").unwrap();
+    assert!(combinar(&archivo, &destino, &tarea(), 0).is_err());
+    assert!(archivo.exists() && destino.join("sub/b").exists());
+}

@@ -123,7 +123,16 @@ pub(crate) fn mover_a(
             .ok_or_else(|| invalido("Origen no válido."))?,
     )?;
     let original = retenido.0.join(nombre(origen)?);
-    renombrar_sin_pisar(origen, &original).map_err(io)?;
+    let nota = movimientos::registro().and_then(|r| movimientos::anotar(&r, &original, origen));
+    let olvidar = || {
+        if let Some(n) = &nota {
+            let _ = fs::remove_file(n);
+        }
+    };
+    if let Err(e) = renombrar_sin_pisar(origen, &original) {
+        olvidar();
+        return Err(io(e));
+    }
     let resultado = (|| {
         let tmp = Temporal::nuevo(padre_destino)?;
         let copia = tmp.0.join("copia");
@@ -142,8 +151,11 @@ pub(crate) fn mover_a(
                 ),
             ));
         }
+        olvidar();
         return Err(Error::Http(codigo, mensaje));
     }
+    // Ya publicada la copia: se olvida antes de borrar el original, para no devolver uno a medio borrar.
+    olvidar();
     Ok(())
 }
 
@@ -219,7 +231,7 @@ pub(crate) fn transferir(datos: &Value, t: &Trabajo) -> Resultado<Value> {
     let mover = texto(datos, "accion") == "mover";
     let conservar = datos["conservar"].as_bool().unwrap_or(false);
     let carpeta = carpeta_destino(texto(datos, "destino"))?;
-    let fuentes = rutas(datos)?
+    let mut fuentes = rutas(datos)?
         .into_iter()
         .map(if mover {
             destino_modificable
@@ -228,6 +240,15 @@ pub(crate) fn transferir(datos: &Value, t: &Trabajo) -> Resultado<Value> {
         })
         .collect::<Resultado<Vec<_>>>()?;
     let reemplazar = datos["reemplazar"].as_bool() == Some(true);
+    // «Omitir»: el shell dice que no a conservar y a reemplazar. Lo repetido no se copia, no ocupa espacio y no es un error.
+    if datos["conservar"].as_bool() == Some(false) && datos["reemplazar"].as_bool() == Some(false) {
+        fuentes.retain(|origen| {
+            nombre(origen).ok().is_none_or(|n| {
+                let destino = carpeta.join(n);
+                *origen == destino || fs::symlink_metadata(destino).is_err()
+            })
+        });
+    }
     let bytes = tamano_de(&fuentes, &carpeta, t, mover)?;
     let mut necesario = bytes;
     if reemplazar {

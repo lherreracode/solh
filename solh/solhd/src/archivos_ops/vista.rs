@@ -184,7 +184,7 @@ pub(crate) fn comprimidos(datos: &Value, t: &Trabajo) -> Resultado<Value> {
     t.paso()?;
     if aqui {
         // Fusiona el árbol extraído con la carpeta actual: lo que ya existe se conserva con otro nombre.
-        combinar(&salida, &carpeta, t, 0)?;
+        volcar(&salida, &carpeta, t, 0)?;
     } else {
         publicar(
             &salida,
@@ -356,4 +356,25 @@ pub fn abrir_externo(ruta: &str, sis: &crate::ordenes::Sistema) -> Resultado<Val
         Ok(false) => Err(invalido("No hay un programa asociado a este archivo.")),
         Ok(true) | Err(_) => Ok(json!({"ok": true, "simulado": sis.simulado()})),
     }
+}
+
+/// Vuelca lo extraído en la carpeta sin reemplazar nada: las carpetas de verdad se fusionan y cualquier otro choque (dos archivos,
+/// archivo con carpeta, un enlace) deja lo que estaba y publica lo nuevo como «nombre (2)».
+pub(crate) fn volcar(salida: &Path, carpeta: &Path, t: &Trabajo, nivel: usize) -> Resultado<()> {
+    if nivel > 128 {
+        return Err(invalido("La carpeta tiene demasiados niveles."));
+    }
+    for e in fs::read_dir(salida).map_err(io)? {
+        t.paso()?;
+        let e = e.map_err(io)?;
+        let destino = carpeta.join(e.file_name());
+        let ambas_carpetas = e.file_type().map_err(io)?.is_dir()
+            && fs::symlink_metadata(&destino).is_ok_and(|m| m.is_dir());
+        if ambas_carpetas {
+            volcar(&e.path(), &destino, t, nivel + 1)?;
+        } else {
+            publicar(&e.path(), &destino, true)?;
+        }
+    }
+    fs::remove_dir(salida).map_err(io)
 }

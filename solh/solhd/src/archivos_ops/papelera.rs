@@ -177,9 +177,13 @@ pub(crate) fn gestionar_papelera(datos: &Value, t: &Trabajo) -> Resultado<Value>
                     .ok_or_else(|| invalido("Falta la ruta original."))?;
                 let destino =
                     destino_modificable(&http::decodificar(&original.replace('+', "%2B")))?;
-                let bytes = tamano_de(std::slice::from_ref(&ruta), &destino, t, true)?;
+                // El original todavía no existe: el disco y el espacio libre se miran en su carpeta.
+                let padre = destino
+                    .parent()
+                    .ok_or_else(|| invalido("Destino no válido."))?;
+                let bytes = tamano_de(std::slice::from_ref(&ruta), padre, t, true)?;
                 if bytes > 0 {
-                    crate::sistema::comprobar_espacio(&destino, bytes)?;
+                    crate::sistema::comprobar_espacio(padre, bytes)?;
                 }
                 mover_a(&ruta, &destino, t, |origen| {
                     publicar(origen, &destino, datos["conservar"].as_bool() == Some(true))

@@ -552,3 +552,29 @@ pub fn ayudante(args: &[String]) -> i32 {
         }
     }
 }
+
+#[cfg(test)]
+mod pruebas_de_destino {
+    use super::*;
+
+    #[test]
+    fn un_comprimido_no_escribe_fuera_de_su_carpeta() {
+        let salida = Path::new("/tmp/salida");
+        for mala in [
+            "../fuera",
+            "a/../../fuera",
+            "/etc/passwd",
+            "a\\b",
+            "",
+            ".",
+            "./",
+        ] {
+            assert!(destino_seguro(salida, mala).is_err(), "{mala:?}");
+        }
+        assert!(destino_seguro(salida, &"a/".repeat(129)).is_err());
+        assert_eq!(
+            destino_seguro(salida, "./a//b.txt").unwrap(),
+            salida.join("a/b.txt")
+        );
+    }
+}

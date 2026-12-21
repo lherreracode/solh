@@ -25,6 +25,7 @@ const LIMITE: u64 = 100_000;
 // División P1-4: cada bloque conserva su API pública.
 mod conversion;
 mod descarga;
+mod movimientos;
 mod papelera;
 mod trabajo;
 mod transferencias;
@@ -32,6 +33,7 @@ mod unidades;
 mod vista;
 pub(crate) use conversion::{convertir_mp3, extraer_mp3, publicar_con_nombre_libre};
 pub(crate) use descarga::descargar_youtube;
+pub(crate) use movimientos::{recuperar, registro};
 pub(crate) use papelera::{
     bloqueo_papelera, borrar, carpeta_destino, crear, destino_modificable, gestionar_papelera,
     invalido, io, nombre, origen_lectura, preparar_papelera, renombrar, renombrar_sin_pisar,

@@ -513,6 +513,9 @@ fn iniciar_servicios(config: &Config, simular: bool) {
     );
     if !simular {
         complementos::iniciar_servicios();
+        if let Some(registro) = archivos_ops::registro() {
+            archivos_ops::recuperar(&registro);
+        }
     } // en `--simular` los servicios arrancan solo cuando se los pide
 }
 
