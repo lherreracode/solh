@@ -17,6 +17,8 @@ function cargarXterm() {
   })();
   return xtermListo;
 }
+// Identifica esta carga del shell: las terminales que abrió otra carga quedaron sin quien las muestre y se recuperan.
+const PAGINA = crypto.randomUUID();
 const conGpu = () => document.documentElement.dataset.gpu !== '0';
 // ¿WebGL2 da un contexto sano? Con NVIDIA propietario y el renderer DMABuf de WebKitGTK 2.54 el contexto nace perdido (CONTEXT_LOST_WEBGL) y el complemento falla a
 // medio crear, dejando lienzos vacíos sobre la terminal: se comprueba antes y, si no sirve, ni se carga.
@@ -204,9 +206,12 @@ export async function montar(contenedor, { inicial = true, alVaciar } = {}) {
   async function abrir(op = '') {
     if (desmontada) return;
     if (typeof op === 'string') op = { contenedor: op };
-    const contenedorDocker = op.contenedor ?? '';
-    const p = { titulo: op.titulo ?? (contenedorDocker ? `docker · ${contenedorDocker.slice(0, 12)}` : `Terminal ${++T.n}`), fin: false, id: null, filas: 0, cols: 0,
-      visible: true, pendiente: [], tamPendiente: 0, desde: 0, listoEn: 0 };
+    const vieja = op.recuperada;
+    const contenedorDocker = vieja ? (vieja.contenedor ? vieja.id : '') : op.contenedor ?? '';
+    const p = { titulo: vieja?.titulo || op.titulo || (contenedorDocker ? `docker · ${contenedorDocker.slice(0, 12)}` : `Terminal ${++T.n}`), fin: false, id: null, filas: 0, cols: 0,
+      visible: true, pendiente: [], tamPendiente: 0, desde: 0, listoEn: 0,
+      // Mientras se redibuja lo ya escrito no se contestan sus preguntas ni se repiten sus pedidos de abrir carpetas.
+      reponiendo: vieja?.escrito > 0 };
     p.interior = h('div', { class: 'tm-int' });
     const etiquetaCerrar = `Cerrar ${p.titulo}`;
     const cerrarPanel = h('button', { type: 'button', class: 'ed-tab-x tm-cerrar-panel',
@@ -219,12 +224,14 @@ export async function montar(contenedor, { inicial = true, alVaciar } = {}) {
       p.term.parser.registerOscHandler(778, dato => {
         const ruta = proyectoDesdeOsc(dato);
         if (!ruta) return false;
+        if (p.reponiendo) return true;
         document.dispatchEvent(new CustomEvent('solh:abrir-editor', { detail: { ruta, proyecto: true } }));
         return true;
       });
       p.term.parser.registerOscHandler(779, dato => {
         const ruta = carpetaDesdeOsc(dato);
         if (!ruta) return false;
+        if (p.reponiendo) return true;
         document.dispatchEvent(new CustomEvent('solh:ubicar-archivos', { detail: ruta }));
         return true;
       });
@@ -255,18 +262,21 @@ export async function montar(contenedor, { inicial = true, alVaciar } = {}) {
     try { p.fit.fit(); } catch { /* aún sin tamaño */ }
     p.filas = p.term.rows; p.cols = p.term.cols;
     const herramienta = op.usarHerramienta ? { usar_herramienta: op.usarHerramienta, dir: op.dir ?? '' } : {};
-    p.apertura = api('/api/terminal/abrir', { metodo: 'POST', params: { filas: String(p.filas), cols: String(p.cols), ...herramienta, ...(contenedorDocker ? { contenedor: contenedorDocker } : {}), ...(op.agente ? { agente: op.agente, dir: op.dir ?? '', ...(op.instalar ? { instalar: '1' } : {}) } : op.dir ? { dir: op.dir } : {}) } });
+    // Con las filas en cero, `ajustar` le avisa el tamaño de ahora a una terminal recuperada.
+    if (vieja) p.filas = 0;
+    p.apertura = vieja ? Promise.resolve(vieja) : api('/api/terminal/abrir', { metodo: 'POST', params: { pagina: PAGINA, titulo: p.titulo, filas: String(p.filas), cols: String(p.cols), ...herramienta, ...(contenedorDocker ? { contenedor: contenedorDocker } : {}), ...(op.agente ? { agente: op.agente, dir: op.dir ?? '', ...(op.instalar ? { instalar: '1' } : {}) } : op.dir ? { dir: op.dir } : {}) } });
     try { p.id = (await p.apertura).id; }
     catch (e) { if (p.cerrada) return p; p.term.write(`\x1b[31m${e.message}\x1b[0m\r\n`); p.fin = true; pintarTabs(); return p; }
     if (p.cerrada) return p;
     // Teclas: se envían juntas por orden para no mezclar el tecleo rápido.
     let cola = Promise.resolve();
-    p.term.onData(d => { cola = cola.then(() => !p.cerrada && api('/api/terminal/escribir', { metodo: 'POST', params: { id: p.id }, texto: d })).catch(() => {}); });
+    p.term.onData(d => { if (p.reponiendo) return; cola = cola.then(() => !p.cerrada && api('/api/terminal/escribir', { metodo: 'POST', params: { id: p.id }, texto: d })).catch(() => {}); });
     p.vive = () => !p.cerrada && raiz.isConnected;
     p.recibir = r => {
       if (p.cerrada) return;
       if (r.no_existe) { cerrar(p); return; }
-      if (r.datos) entregar(p, bin(r.datos));
+      if (p.reponiendo) p.term.write(bin(r.datos), () => { p.reponiendo = false; });
+      else if (r.datos) entregar(p, bin(r.datos));
       p.desde = r.total;
       if (r.fin) { volcar(p); cerrar(p); return; }
       // En segundo plano se pide menos seguido: la salida se junta en solhd mientras tanto.
@@ -349,7 +359,16 @@ export async function montar(contenedor, { inicial = true, alVaciar } = {}) {
     else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'w' && T.activa) { e.preventDefault(); cerrar(T.activa); }
     else if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') { e.preventDefault(); disponer(T.disposicion === 1 ? 2 : T.disposicion === 2 ? 4 : 1); }
   });
-  if (inicial) await abrir();
+  /** Vuelve a mostrar las terminales que quedaron en marcha; si no hay ninguna, abre una. */
+  async function recuperarOAbrir() {
+    const viejas = await api('/api/terminal/recuperar', { metodo: 'POST', params: { pagina: PAGINA } }).then(r => r.terminales, () => []);
+    for (const v of viejas) {
+      T.n = Math.max(T.n, Number(/^Terminal (\d+)$/.exec(v.titulo)?.[1] ?? 0));
+      await abrir({ recuperada: v });
+    }
+    if (!viejas.length) await abrir();
+  }
+  if (inicial) await recuperarOAbrir();
   return {
     dimensionar(nodo) {
       const { width, height } = nodo.getBoundingClientRect();

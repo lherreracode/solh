@@ -499,3 +499,34 @@ fn una_shell_responde_y_se_cierra() {
         assert!(abrir(&pet("POST", &[("contenedor", "a;b")], b"")).is_err());
     });
 }
+
+#[test]
+fn una_pagina_nueva_recupera_las_terminales_que_quedaron_sin_duenio() {
+    con_sesiones_aisladas(|| {
+        let abierta = manejar(
+            &pet(
+                "POST",
+                &[("pagina", "antes"), ("titulo", "Terminal 1")],
+                b"",
+            ),
+            "abrir",
+        )
+        .unwrap();
+        let id = abierta["id"].as_str().unwrap();
+        let recuperar = |pagina: &str| {
+            let r = manejar(&pet("POST", &[("pagina", pagina)], b""), "recuperar").unwrap();
+            r["terminales"].as_array().unwrap().clone()
+        };
+        assert!(
+            recuperar("antes").is_empty(),
+            "todavía tiene quien la muestre"
+        );
+        let lista = recuperar("despues");
+        assert_eq!(lista.len(), 1);
+        assert_eq!(lista[0]["id"], id);
+        assert_eq!(lista[0]["titulo"], "Terminal 1");
+        assert_eq!(lista[0]["contenedor"], false);
+        assert!(recuperar("despues").is_empty(), "ya la tomó");
+        manejar(&pet("POST", &[("id", id)], b""), "cerrar").unwrap();
+    });
+}

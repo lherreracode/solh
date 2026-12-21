@@ -39,6 +39,9 @@ struct Sesion {
     aviso: Condvar,
     maestro: Mutex<File>,
     pid: i32,
+    contenedor: bool,
+    /// La página del shell que la muestra y el título de su pestaña. Una página nueva (tras recargar o caerse el visor) las recupera.
+    duenio: Mutex<(String, String)>,
 }
 /// `None` en el mapa es una reserva de slot mientras se crea el PTY fuera del lock.
 type Registro = Mutex<Option<HashMap<String, Option<Arc<Sesion>>>>>;
@@ -299,6 +302,8 @@ fn lanzar(orden: &[String], dir: &str, filas: u16, cols: u16) -> Result<Arc<Sesi
         aviso: Condvar::new(),
         maestro: Mutex::new(maestro),
         pid: hijo.id() as i32,
+        contenedor: orden[0] == "docker",
+        duenio: Mutex::default(),
     });
     let s2 = Arc::clone(&ses);
     std::thread::spawn(move || {
@@ -350,6 +355,8 @@ fn abrir(p: &Peticion) -> Resultado {
     }
     match lanzar(&orden, &dir, filas, cols) {
         Ok(ses) => {
+            let parametro = |n: &str| p.param(n).unwrap_or("").to_string();
+            *bloquear(&ses.duenio) = (parametro("pagina"), parametro("titulo"));
             {
                 let mut registro = bloquear(&registro_arc);
                 if let Some(m) = registro.as_mut() {
@@ -632,6 +639,40 @@ fn cerrar(p: &Peticion) -> Resultado {
     Ok(json!({ "ok": true }))
 }
 
+/// Las terminales en marcha que abrió otra página y que, por lo tanto, nadie muestra: pasan a ser de la que pregunta. Así un agente con
+/// horas de trabajo sigue al alcance aunque el shell se recargue.
+fn recuperar(p: &Peticion) -> Resultado {
+    let pagina = p
+        .param("pagina")
+        .filter(|x| !x.is_empty())
+        .ok_or(Error::Http(400, "Falta la página.".into()))?;
+    let registro = sesiones();
+    let registro = bloquear(&registro);
+    let mut huerfanas = Vec::new();
+    for (id, s) in registro.iter().flatten() {
+        let Some(s) = s else { continue };
+        let escrito = {
+            let e = bloquear(&s.estado);
+            if e.fin.is_some() {
+                continue;
+            }
+            e.base + e.datos.len()
+        };
+        let mut duenio = bloquear(&s.duenio);
+        if duenio.0.is_empty() || duenio.0 == pagina {
+            continue;
+        }
+        duenio.0 = pagina.to_string();
+        huerfanas.push((
+            id[1..].parse::<u64>().unwrap_or(0),
+            json!({ "id": id, "titulo": duenio.1, "contenedor": s.contenedor, "escrito": escrito }),
+        ));
+    }
+    huerfanas.sort_by_key(|x| x.0);
+    let lista: Vec<_> = huerfanas.into_iter().map(|x| x.1).collect();
+    Ok(json!({ "terminales": lista }))
+}
+
 pub fn manejar(p: &Peticion, sub: &str) -> Resultado {
     match (p.metodo.as_str(), sub) {
         ("POST", "abrir") => abrir(p),
@@ -640,6 +681,7 @@ pub fn manejar(p: &Peticion, sub: &str) -> Resultado {
         ("POST", "escribir") => escribir(p),
         ("POST", "tamano") => cambiar_tamano(p),
         ("POST", "cerrar") => cerrar(p),
+        ("POST", "recuperar") => recuperar(p),
         _ => Err(Error::Http(404, "Ruta de terminal desconocida.".into())),
     }
 }
