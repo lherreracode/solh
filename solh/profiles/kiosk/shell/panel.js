@@ -3,6 +3,7 @@ import { api } from './api.js';
 import { $, h, ico, bytes, tasa, tasaRed, hace, horaHs } from './dom.js';
 import * as clima from './clima.js';
 import { crearAgendaPanel } from './agenda-panel.js';
+import { abrirUnidad } from './panel-unidades.js';
 
 const INTERVALO = 2000;
 const INTERVALO_BATERIA = 6000; // a batería el panel consulta menos veces: cada despertar de la CPU cuesta energía
@@ -78,11 +79,14 @@ function crearMetrica(d) {
   const relleno = h('i');
   const barra = h('span', { class: 'metrica-barra', 'aria-hidden': 'true', hidden: true }, relleno);
   const detalle = h('span', { class: 'metrica-detalle' });
+  // Las unidades abren Archivos; las demás filas, el detalle del sistema.
+  const esUnidad = d.id.startsWith('disco');
   const boton = h('button', { type: 'button', class: 'metrica', 'data-id': d.id, hidden: true,
-    'aria-haspopup': 'dialog', 'aria-controls': 'detalle', 'aria-expanded': 'false',
-    onclick: () => alternarDetalle('sistema', boton) },
+    ...(!esUnidad && { 'aria-haspopup': 'dialog', 'aria-controls': 'detalle', 'aria-expanded': 'false' }),
+    onclick: () => (esUnidad ? abrirUnidad(nodo) : alternarDetalle('sistema', boton)) },
     icono, etiqueta, valor, barra, detalle);
-  return { boton, d, etiqueta, valor, barra, relleno, detalle };
+  const nodo = { boton, d, etiqueta, valor, barra, relleno, detalle };
+  return nodo;
 }
 
 function construirMetricas() {
