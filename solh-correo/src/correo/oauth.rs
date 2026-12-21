@@ -40,10 +40,11 @@ struct Pendiente {
 #[derive(Default)]
 pub struct Autorizaciones(Mutex<HashMap<String, Pendiente>>);
 
-fn aleatorio(n: usize) -> Vec<u8> {
+fn aleatorio(n: usize) -> Result<Vec<u8>, String> {
     let mut b = vec![0u8; n];
-    let _ = getrandom::fill(&mut b);
-    b
+    getrandom::fill(&mut b)
+        .map_err(|_| "No se pudo obtener aleatoriedad segura para OAuth.".to_string())?;
+    Ok(b)
 }
 
 /// Prepara la URL de autorización. La URI de retorno es la del propio servicio en loopback: el proveedor
@@ -71,9 +72,9 @@ pub fn iniciar(
     if url_token.scheme() != "https" {
         return Err("El intercambio del token debe ir por HTTPS.".into());
     }
-    let verificado = URL_SAFE_NO_PAD.encode(aleatorio(32));
+    let verificado = URL_SAFE_NO_PAD.encode(aleatorio(32)?);
     let reto = URL_SAFE_NO_PAD.encode(sha256(verificado.as_bytes()));
-    let estado = URL_SAFE_NO_PAD.encode(aleatorio(18));
+    let estado = URL_SAFE_NO_PAD.encode(aleatorio(18)?);
     let retorno = format!("http://{}/api/correo/oauth/callback", host);
     let mut url = url_autorizar;
     {

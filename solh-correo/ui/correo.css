@@ -107,6 +107,7 @@
 .co-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 12px; }
 .co-campo-caja { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .co-campo-caja > span { color: var(--suave); font-size: 11px; }
+.co-config-ayuda { color: var(--suave); font-size: 11px; line-height: 1.4; }
 .co-campo-caja.ancho { grid-column: 1 / -1; }
 .co-campo { width: 100%; max-width: none; height: 30px; padding: 0 9px; border: 1px solid var(--borde); border-radius: 7px; background: var(--bg); color: var(--texto); outline: none; user-select: text; }
 .co-campo:focus { border-color: var(--acento); }

@@ -7,7 +7,7 @@ import { SERVIDORES, TLS } from './formato.js';
 export function crearConfiguracion(ctx) {
   // ------------------------------------------------------------------ Configuración de cuenta
 
-  function pintarConfig(cuenta) {
+  function pintarConfig(cuenta, enfocarOAuth = false) {
     ctx.ui = null;
     const c = cuenta || {
       nombre: '', email: '', usuario: '', firma: '', tiene_clave: false,
@@ -49,6 +49,8 @@ export function crearConfiguracion(ctx) {
     const oauthAutorizar = campo('Dirección de autorización (HTTPS)', o.autorizar || '', 'text', { placeholder: 'https://accounts.google.com/o/oauth2/v2/auth' });
     const oauthToken = campo('Dirección del token (HTTPS)', o.token || '', 'text', { placeholder: 'https://oauth2.googleapis.com/token' });
     const oauthCliente = campo('Identificador de aplicación', o.cliente || '', 'text', { placeholder: 'xxxx.apps.googleusercontent.com' });
+    oauthCliente.caja.append(h('small', { class: 'co-config-ayuda', texto:
+      'Se obtiene al registrar una aplicación OAuth en el proveedor. El identificador de Thunderbird no sirve para SOLH.' }));
     const oauthAlcances = campo('Permisos (alcances)', o.alcances || '', 'text', { placeholder: 'openid email profile https://mail.google.com/' });
     const oauthSecreto = campo('Secreto de aplicación (si lo pide el proveedor)', '', 'password', { autocomplete: 'off' });
 
@@ -184,7 +186,7 @@ export function crearConfiguracion(ctx) {
         ctx.C.estado?.configurada && h('button', { type: 'button', class: 'co-btn', texto: 'Exportar configuración', onclick: () => ctx.exportarConfiguracion() }),
         estado));
     ctx.raiz.replaceChildren(panel);
-    (cuenta ? nombre.entrada : email.entrada).focus();
+    (enfocarOAuth ? oauthCliente.entrada : cuenta ? nombre.entrada : email.entrada).focus();
   }
 
   return { pintarConfig };

@@ -191,21 +191,25 @@ export function crearBandejas(ctx) {
     try {
       const pedir = pop3 => api('/api/correo/config/thunderbird', { metodo: 'POST', json: { ruta: ruta.value.trim(), pop3 } });
       let r = await pedir('');
-      if (r.pregunta === 'pop3') {
+      const pop3 = r.pregunta === 'pop3' ? r.cuentas : [];
+      if (pop3.length) {
         const eleccion = await ctx.confirmar('Cuentas POP3',
-          `Estas cuentas usan POP3, que SOLH Correo no admite:\n${r.cuentas.map(c => `• ${c}`).join('\n')}\n\n` +
-          'Si las pasas a IMAP, los mensajes se quedan en el servidor y se leen aquí y en otros equipos; el correo que Thunderbird ya bajó sigue solo en Thunderbird, y el servidor tiene que tener IMAP activo. Si las dejas en POP3, no se importan y siguen en Thunderbird.',
-          [{ texto: 'Cancelar', valor: null }, { texto: 'Dejarlas en POP3', valor: 'omitir' },
-            { texto: 'Pasarlas a IMAP', valor: 'imap', principal: true }]);
+          `Estas cuentas usan POP3, que SOLH Correo no admite:\n${pop3.map(c => `• ${c}`).join('\n')}\n\n` +
+          '¿Querés agregarlas como cuentas IMAP? El servidor debe tener IMAP activo. Los mensajes que Thunderbird ya descargó quedan solo en Thunderbird.',
+          [{ texto: 'Cancelar importación', valor: null }, { texto: 'Dejarlas en Thunderbird', valor: 'omitir' },
+            { texto: 'Agregar como IMAP', valor: 'imap', principal: true }]);
         if (!eleccion) return;
         r = await pedir(eleccion);
       }
       const omitidas = r.omitidas.map(c => `• ${c.email || 'Cuenta sin dirección'} (${c.motivo})`).join('\n');
       const claves = r.secretos ? ` Se guardaron ${r.secretos} contraseña(s) cifradas.` : '';
-      const oauth = r.oauth ? ` ${r.oauth} cuenta(s) necesitan configurar y autorizar OAuth 2.` : '';
+      const oauth = r.oauth ? ` ${r.oauth} cuenta(s) necesitan configurar OAuth 2. El identificador de aplicación de Thunderbird no se puede reutilizar; hay que registrar una aplicación con el proveedor.` : '';
       await ctx.aviso('Configuración de Thunderbird importada',
         `Se añadieron ${r.cuentas} cuenta(s) y ${r.contactos} contacto(s).${claves}${oauth}${omitidas ? '\n\nCuentas omitidas:\n' + omitidas : ''}`);
       await ctx.iniciar();
+      const pendiente = (r.oauth_pendientes || []).map(email =>
+        (ctx.C.estado?.cuentas || []).find(c => c.email.toLowerCase() === email.toLowerCase())).find(Boolean);
+      if (pendiente) ctx.pintarConfig(pendiente, true);
     } catch (error) { await ctx.aviso('No se pudo importar Thunderbird', error.message); }
   }
 

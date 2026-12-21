@@ -57,6 +57,7 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
     }
     let mut nuevas = Vec::new();
     let mut oauth = 0;
+    let mut oauth_pendientes = Vec::new();
     let mut secretos = 0;
     for datos in cuentas {
         let email = texto(datos, "email");
@@ -111,7 +112,10 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
             cuenta.secreto = config::cifrar(&clave).map_err(interno)?;
             secretos += 1;
         }
-        oauth += usize::from(cuenta.auth == "oauth2");
+        if cuenta.auth == "oauth2" {
+            oauth += 1;
+            oauth_pendientes.push(cuenta.email.clone());
+        }
         nuevas.push(cuenta);
     }
 
@@ -128,6 +132,6 @@ pub(super) fn importar_thunderbird(p: &Peticion, piezas: &Piezas) -> Resultado {
         }
     }
     Ok(
-        json!({"ok": true, "cuentas": importadas, "contactos": guardados, "oauth": oauth, "secretos": secretos, "omitidas": omitidas}),
+        json!({"ok": true, "cuentas": importadas, "contactos": guardados, "oauth": oauth, "oauth_pendientes": oauth_pendientes, "secretos": secretos, "omitidas": omitidas}),
     )
 }

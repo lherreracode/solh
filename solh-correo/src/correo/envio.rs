@@ -9,7 +9,14 @@ pub(super) fn enviar(p: &Peticion, piezas: &Piezas) -> Resultado {
     let armado = armar(&c, &v)?;
     let id = id_nuevo('e');
     almacen::registrar_salida(&id, &c.id, &v, "enviando", "").map_err(interno)?;
-    entregar(&c, &clave_cuenta(&c, piezas)?, &id, &v, &armado, 0, piezas)
+    let clave = match clave_cuenta(&c, piezas) {
+        Ok(clave) => clave,
+        Err(e) => {
+            almacen::actualizar_salida(&id, "fallido", e.mensaje(), 0, 0).map_err(interno)?;
+            return Err(e);
+        }
+    };
+    entregar(&c, &clave, &id, &v, &armado, 0, piezas)
 }
 
 /// Mensaje ya armado y lista de destinatarios. Se reconstruye igual desde la petición nueva que desde

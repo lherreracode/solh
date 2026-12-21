@@ -85,6 +85,12 @@ export function crearLectura(ctx) {
 
   async function reautorizar(c) {
     if (!c) return;
+    if (c.auth === 'oauth2' && !c.oauth?.cliente) {
+      await ctx.aviso('Falta configurar OAuth 2',
+        `Para autorizar ${c.email}, hace falta el identificador de aplicación OAuth del proveedor. Se abrirá la configuración de la cuenta para completar ese dato y volver a autorizar.`);
+      ctx.pintarConfig(c, true);
+      return;
+    }
     const r = await ctx.confirmar('Reautorizar cuenta',
       `El acceso de «${c.email}» caducó o faltan permisos. Se abrirá el navegador para autorizarla de nuevo.`,
       [{ texto: 'Cancelar', valor: null }, { texto: 'Continuar', valor: 'si', principal: true }]);
