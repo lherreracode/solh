@@ -343,13 +343,32 @@ fn copiar_sistema(destino: &Path, desde: u8, hasta: u8) -> R<()> {
     }
     args.push("/".into());
     args.push(format!("{}/", destino.display()));
-    let mut hijo = Command::new("rsync")
-        .args(&args)
+    let mut orden = Command::new("rsync");
+    orden.args(&args);
+    correr_con_avance(orden, |p| {
+        emitir(
+            "copiando",
+            desde + ((hasta - desde) as u16 * p as u16 / 100) as u8,
+            &format!("Copiando el sistema… {p} %"),
+        );
+    })
+}
+
+/// Corre `rsync` y avisa cada porcentaje nuevo que escribe.
+fn correr_con_avance(mut orden: Command, mut avance: impl FnMut(u8)) -> R<()> {
+    let mut hijo = orden
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|x| format!("No se pudo ejecutar rsync: {x}"))?;
+    // Los avisos se leen a la par: si nadie vacía esa tubería, rsync se frena al llenarla y la copia no termina.
+    let mut errores = hijo.stderr.take().unwrap();
+    let avisos = std::thread::spawn(move || {
+        let mut todo = Vec::new();
+        let _ = errores.read_to_end(&mut todo);
+        todo
+    });
     // rsync separa el avance con retornos de carro, no con saltos de línea.
     let mut salida = hijo.stdout.take().unwrap();
     let (mut buf, mut linea, mut ultimo) = ([0u8; 4096], Vec::<u8>::new(), 0u8);
@@ -363,11 +382,7 @@ fn copiar_sistema(destino: &Path, desde: u8, hasta: u8) -> R<()> {
                 if let Some(p) = porcentaje_de_rsync(&String::from_utf8_lossy(&linea)) {
                     if p != ultimo {
                         ultimo = p;
-                        emitir(
-                            "copiando",
-                            desde + ((hasta - desde) as u16 * p as u16 / 100) as u8,
-                            &format!("Copiando el sistema… {p} %"),
-                        );
+                        avance(p);
                     }
                 }
                 linea.clear();
@@ -376,13 +391,14 @@ fn copiar_sistema(destino: &Path, desde: u8, hasta: u8) -> R<()> {
             }
         }
     }
-    let r = hijo.wait_with_output().map_err(e)?;
+    let estado = hijo.wait().map_err(e)?;
+    let avisos = avisos.join().unwrap_or_default();
     // 24 = algunos archivos desaparecieron mientras se copiaban (normal en un sistema en marcha).
-    match r.status.code() {
+    match estado.code() {
         Some(0) | Some(24) => Ok(()),
         _ => Err(format!(
             "rsync falló: {}",
-            String::from_utf8_lossy(&r.stderr).trim()
+            String::from_utf8_lossy(&avisos).trim()
         )),
     }
 }
@@ -568,6 +584,15 @@ fn registrar_en_firmware(s: &mut dyn Sistema, disco: &str) {
     let _ = s.termina_bien("efibootmgr", &["-t", "0"]);
 }
 
+/// Borra las carpetas de trabajo ya desmontadas. Solo `remove_dir`: si un `umount` falló, en la carpeta sigue el disco montado y un
+/// borrado recursivo se llevaría el sistema recién copiado.
+fn limpiar(trabajo: &Path) {
+    for carpeta in ["raiz", "esp", "esp-usb"] {
+        let _ = fs::remove_dir(trabajo.join(carpeta));
+    }
+    let _ = fs::remove_dir(trabajo);
+}
+
 fn instalar(s: &mut dyn Sistema, p: &Peticion) -> R<()> {
     let (lsb, vivo, disco) = validar_pedido(s, p)?;
 
@@ -625,7 +650,7 @@ fn instalar(s: &mut dyn Sistema, p: &Peticion) -> R<()> {
     emitir("terminando", 95, "Guardando todo en el disco…");
     let _ = s.orden("sync", &[]);
     drop(montajes);
-    let _ = fs::remove_dir_all(trabajo);
+    limpiar(trabajo);
     emitir("terminando", 100, "Listo.");
     Ok(())
 }
@@ -710,5 +735,49 @@ pub fn ejecutar_cli(args: &[String]) -> i32 {
             eprintln!("Uso: solh-admin instalar discos | ejecutar");
             2
         }
+    }
+}
+
+#[cfg(test)]
+mod pruebas_de_limpieza {
+    use super::*;
+
+    #[test]
+    fn limpiar_no_borra_lo_que_quedo_montado() {
+        let trabajo = std::env::temp_dir().join(format!("solh-limpiar-{}", std::process::id()));
+        // Como si `umount` de «raiz» hubiera fallado: en la carpeta sigue el sistema recién copiado.
+        let copiado = trabajo.join("raiz/etc/fstab");
+        fs::create_dir_all(copiado.parent().unwrap()).unwrap();
+        fs::create_dir_all(trabajo.join("esp")).unwrap();
+        fs::write(&copiado, "sistema nuevo").unwrap();
+        limpiar(&trabajo);
+        let quedo = copiado.exists();
+        let vacia_borrada = !trabajo.join("esp").exists();
+        let _ = fs::remove_dir_all(&trabajo);
+        assert!(quedo, "se borró el sistema copiado al disco");
+        assert!(vacia_borrada);
+    }
+}
+
+#[cfg(test)]
+mod pruebas_de_copia {
+    use super::*;
+
+    #[test]
+    fn muchos_avisos_por_stderr_no_traban_la_copia() {
+        let (avisar, fin) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let mut orden = Command::new("sh");
+            // 300 KiB de avisos (la tubería guarda 64) antes de escribir el avance.
+            orden.args(["-c", "head -c 300000 /dev/zero >&2; echo ' 50%'; exit 0"]);
+            let mut vistos = Vec::new();
+            let r = correr_con_avance(orden, |p| vistos.push(p));
+            let _ = avisar.send((r, vistos));
+        });
+        let (r, vistos) = fin
+            .recv_timeout(std::time::Duration::from_secs(10))
+            .expect("la copia se trabó");
+        assert!(r.is_ok(), "{r:?}");
+        assert_eq!(vistos, [50]);
     }
 }
