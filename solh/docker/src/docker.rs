@@ -2,10 +2,10 @@
 //! El motor es el de Docker sin root del usuario (ver `entorno::docker_host`): corre con sus permisos, no con los del equipo. El
 //! shell solo llega aquí con el token de sesión. Nada se ejecuta en el equipo salvo lo que el motor hace por orden del usuario.
 use crate::bloquear;
-use crate::entorno::dentro_de_casa;
 use crate::error::{Error, Resultado};
 use crate::http::Peticion;
 use serde_json::{json, Value};
+use solh_complemento::rutas::carpeta_de_trabajo;
 use std::collections::{HashMap, VecDeque};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;

@@ -216,7 +216,7 @@ pub(super) fn cli(args: Vec<String>, dir: Option<String>) -> Resultado {
 pub(super) fn carpeta_proyecto(ruta: &str) -> Result<std::path::PathBuf, Error> {
     let p = std::fs::canonicalize(ruta)
         .map_err(|_| Error::Http(404, "La carpeta no existe.".to_string()))?;
-    if !p.is_dir() || !dentro_de_casa(&p) {
+    if !p.is_dir() || !carpeta_de_trabajo(&p) {
         return Err(Error::Http(
             403,
             "Solo se admiten carpetas dentro de tu carpeta personal.".into(),

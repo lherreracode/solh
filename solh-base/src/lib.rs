@@ -6,6 +6,7 @@ pub mod entorno;
 pub mod espacio;
 pub mod ordenes;
 pub mod procesos;
+pub mod rutas;
 /// Secretos cifrados en disco: solo con la característica `secretos`, que es la única que trae cifrado (ChaCha20-Poly1305) y azar.
 #[cfg(feature = "secretos")]
 pub mod seguridad;

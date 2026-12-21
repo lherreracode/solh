@@ -17,45 +17,10 @@ pub mod sistema {
 pub mod rutas {
     use std::path::Path;
 
-    /// ¿Se puede escribir en esta carpeta? Dentro de la carpeta personal, siempre; fuera, solo en unidades montadas a nombre del usuario.
+    /// ¿Se puede escribir en esta carpeta? Se decide sobre el destino real: `~/../otro` o un enlace que sale de la carpeta personal no cuentan
+    /// por cómo están escritos.
     pub fn escribible(ruta: &Path) -> bool {
-        // Se decide sobre el destino real: `~/../otro` o un enlace que sale de la carpeta personal no cuentan por cómo están escritos.
-        let Ok(ruta) = std::fs::canonicalize(ruta) else {
-            return false;
-        };
-        if solh_complemento::entorno::casa()
-            .and_then(|c| std::fs::canonicalize(c).ok())
-            .is_some_and(|c| ruta.starts_with(c))
-        {
-            return true;
-        }
-        let Ok(usuario) = std::env::var("USER") else {
-            return false;
-        };
-        if usuario.is_empty()
-            || !usuario
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
-        {
-            return false;
-        }
-        std::fs::read_to_string("/proc/self/mountinfo")
-            .is_ok_and(|m| en_unidad(&ruta, &usuario, &m))
-    }
-
-    /// Montajes de unidades extraíbles del usuario (`/media/<usuario>/…`, `/run/media/<usuario>/…`, `/mnt/<usuario>/…`).
-    pub(crate) fn en_unidad(ruta: &Path, usuario: &str, montajes: &str) -> bool {
-        let raices = [
-            format!("/media/{usuario}"),
-            format!("/run/media/{usuario}"),
-            format!("/mnt/{usuario}"),
-        ];
-        montajes
-            .lines()
-            .filter_map(|l| l.split_whitespace().nth(4))
-            .any(|punto| {
-                raices.iter().any(|r| Path::new(punto).starts_with(r)) && ruta.starts_with(punto)
-            })
+        std::fs::canonicalize(ruta).is_ok_and(|r| solh_complemento::rutas::escribible(&r))
     }
 }
 

@@ -15,12 +15,6 @@ pub use solh_complemento::{bloquear, error, http, respuesta_valor};
 
 pub mod entorno {
     pub use solh_complemento::entorno::*;
-    use std::path::Path;
-
-    /// ¿Está esta ruta dentro de la carpeta personal?
-    pub fn dentro_de_casa(ruta: &Path) -> bool {
-        casa().is_some_and(|c| ruta.starts_with(&c))
-    }
 
     /// El motor al que hablar: `DOCKER_HOST` o, si no está, el de Docker sin root del usuario (`$XDG_RUNTIME_DIR/docker.sock`).
     pub fn docker_host() -> String {

@@ -6,7 +6,7 @@
 pub mod espacio;
 // Procesos, órdenes externas, entorno inyectable, `bloquear` y los secretos cifrados viven en `solh-base` (compartidos con solhd): se reexportan para
 // que los complementos sigan usando `solh_complemento::…`.
-pub use solh_base::{bloquear, entorno, ordenes, procesos, seguridad};
+pub use solh_base::{bloquear, entorno, ordenes, procesos, rutas, seguridad};
 pub mod servicio;
 
 pub mod error {

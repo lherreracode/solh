@@ -102,11 +102,6 @@ pub fn recorrer(raiz: &Path, mut visitar: impl FnMut(String) -> bool) -> bool {
     false
 }
 
-/// ¿Está esta ruta dentro de la carpeta personal?
-pub fn dentro_de_casa(ruta: &Path) -> bool {
-    crate::entorno::casa().is_some_and(|c| ruta.starts_with(&c))
-}
-
 #[cfg(test)]
 #[test]
 fn recorrido_ordena_por_nombre_nativo_y_abre_carpetas_no_utf8() {

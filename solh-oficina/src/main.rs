@@ -45,36 +45,7 @@ pub mod rutas {
         !n.is_empty() && n.len() <= 255 && n != "." && n != ".." && !n.contains(['/', '\0'])
     }
 
-    pub fn escribible(ruta: &Path) -> bool {
-        if solh_complemento::entorno::casa().is_some_and(|c| ruta.starts_with(&c)) {
-            return true;
-        }
-        let Ok(usuario) = std::env::var("USER") else {
-            return false;
-        };
-        if usuario.is_empty()
-            || !usuario
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
-        {
-            return false;
-        }
-        std::fs::read_to_string("/proc/self/mountinfo").is_ok_and(|m| en_unidad(ruta, &usuario, &m))
-    }
-
-    fn en_unidad(ruta: &Path, usuario: &str, montajes: &str) -> bool {
-        let raices = [
-            format!("/media/{usuario}"),
-            format!("/run/media/{usuario}"),
-            format!("/mnt/{usuario}"),
-        ];
-        montajes
-            .lines()
-            .filter_map(|l| l.split_whitespace().nth(4))
-            .any(|punto| {
-                raices.iter().any(|r| punto.starts_with(r.as_str())) && ruta.starts_with(punto)
-            })
-    }
+    pub use solh_complemento::rutas::escribible;
 
     /// Carpeta de destino y nombre de un archivo que se va a crear: la carpeta debe existir y ser escribible.
     pub fn destino_escritura(ruta: &str) -> Result<(PathBuf, String), Error> {

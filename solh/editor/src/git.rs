@@ -2,11 +2,11 @@
 //! ramas y push/pull. Se ejecuta el programa `git` sin shell, con argumentos validados y sin pedir nada por terminal.
 use crate::ajustes::{ejecutar, ejecutar_completo};
 use crate::archivos::normalizar;
-use crate::editor::dentro_de_casa;
 use crate::error::{Error, Resultado};
 use crate::http::{Peticion, Respuesta};
 use crate::respuesta_valor;
 use serde_json::{json, Value};
+use solh_complemento::rutas::carpeta_de_trabajo;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -267,13 +267,13 @@ fn raiz_repo(ruta: &str) -> Result<PathBuf, Error> {
     Ok(PathBuf::from(t.trim()))
 }
 
-/// Para las operaciones que escriben, el repositorio debe estar en la carpeta personal.
+/// Para las operaciones que escriben, el repositorio debe estar en la carpeta personal o en una unidad montada.
 fn repo_escribible(ruta: &str) -> Result<PathBuf, Error> {
     let r = raiz_repo(ruta)?;
-    if !dentro_de_casa(&std::fs::canonicalize(&r).unwrap_or(r.clone())) {
+    if !carpeta_de_trabajo(&std::fs::canonicalize(&r).unwrap_or(r.clone())) {
         return Err(Error::Http(
             403,
-            "Solo se pueden modificar repositorios dentro de tu carpeta personal.".into(),
+            "Solo se pueden modificar repositorios de tu carpeta personal o de tus unidades montadas.".into(),
         ));
     }
     Ok(r)
@@ -577,10 +577,11 @@ pub fn iniciar(raiz: &str) -> Resultado {
     if !real.is_dir() {
         return Err(Error::Http(400, "No es una carpeta.".into()));
     }
-    if !dentro_de_casa(&real) {
+    if !carpeta_de_trabajo(&real) {
         return Err(Error::Http(
             403,
-            "Solo se pueden crear repositorios dentro de tu carpeta personal.".into(),
+            "Solo se pueden crear repositorios en tu carpeta personal o en tus unidades montadas."
+                .into(),
         ));
     }
     if raiz_repo(&real.display().to_string()).is_ok() {

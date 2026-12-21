@@ -1,5 +1,5 @@
 //! Política compartida de escritura de Archivos, Editor y Oficina.
-use crate::editor::{dentro_de_casa, error_io, nombre_valido};
+use crate::editor::{error_io, nombre_valido};
 use crate::error::Error;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -7,54 +7,7 @@ use std::path::{Path, PathBuf};
 pub(crate) const SIN_PERMISO: &str =
     "Solo se puede modificar la carpeta personal y las unidades montadas por tu usuario.";
 
-/// La carpeta que Equipos enlazados comparte (`~/Compartido` es un enlace a ella). Está fuera de la carpeta personal: se la permite por su ruta
-/// exacta, y nada más de `/srv/solh-compartido` (ni la carpeta misma, que no se puede borrar ni renombrar desde Archivos: eso exige poder
-/// escribir en su padre).
-pub(crate) const CARPETA_COMPARTIDA: &str = "/srv/solh-compartido/Compartido";
-
-/// Recibe una ruta canónica. Los llamadores comprueban el padre antes de modificar una entrada.
-pub(crate) fn escribible(ruta: &Path) -> bool {
-    if dentro_de_casa(ruta) || ruta.starts_with(CARPETA_COMPARTIDA) {
-        return true;
-    }
-    let Ok(usuario) = std::env::var("USER") else {
-        return false;
-    };
-    if !nombre_valido(&usuario) {
-        return false;
-    }
-    fs::read_to_string("/proc/self/mountinfo")
-        .is_ok_and(|montajes| en_unidad(ruta, &usuario, &montajes))
-}
-
-fn en_unidad(ruta: &Path, usuario: &str, montajes: &str) -> bool {
-    let puntos = [
-        Path::new("/media").join(usuario),
-        Path::new("/run/media").join(usuario),
-    ];
-    montajes
-        .lines()
-        .filter_map(punto_de_montaje)
-        .any(|montaje| {
-            let montaje = Path::new(&montaje);
-            puntos
-                .iter()
-                .any(|padre| montaje != padre && montaje.starts_with(padre))
-                && ruta.starts_with(montaje)
-        })
-}
-
-/// Devuelve el quinto campo de una línea de mountinfo con los escapes del kernel resueltos.
-pub(crate) fn punto_de_montaje(linea: &str) -> Option<String> {
-    let campo = linea.split_whitespace().nth(4)?;
-    Some(
-        campo
-            .replace("\\040", " ")
-            .replace("\\011", "\t")
-            .replace("\\012", "\n")
-            .replace("\\134", "\\"),
-    )
-}
+pub(crate) use solh_base::rutas::{escribible, punto_de_montaje, CARPETA_COMPARTIDA};
 
 /// Resuelve el padre de una entrada, aunque el archivo todavía no exista.
 pub(crate) fn destino_escritura(ruta: &str) -> Result<(PathBuf, String), Error> {

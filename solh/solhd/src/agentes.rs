@@ -5,11 +5,11 @@
 //! También guarda las **herramientas para agentes** (OpenSpec, REA, Gentle AI) que instala la Tienda (`tienda.rs`): la orden y el estado salen de aquí.
 //!
 //! Antes era un servicio aparte (`agentes/`, la app «Agentes de IA»); la app se quitó y esto quedó dentro de `solhd`.
-use crate::editor::dentro_de_casa;
 use crate::error::{Error, Resultado};
 use crate::http::Peticion;
 use crate::ordenes::{Fallo, Orden, Sistema};
 use serde_json::{json, Value};
+use solh_base::rutas::carpeta_de_trabajo;
 use std::path::Path;
 use std::time::Duration;
 
@@ -579,17 +579,17 @@ fn guardar_config(
 pub fn carpeta_valida(ruta: &str) -> Result<std::path::PathBuf, Error> {
     let p = std::fs::canonicalize(ruta)
         .map_err(|_| Error::Http(404, "La carpeta no existe.".to_string()))?;
-    if !p.is_dir() || !dentro_de_casa(&p) {
+    if !p.is_dir() || !carpeta_de_trabajo(&p) {
         return Err(Error::Http(
             403,
-            "Solo se admiten carpetas dentro de tu carpeta personal.".into(),
+            "Solo se admiten carpetas de tu carpeta personal o de tus unidades montadas.".into(),
         ));
     }
     Ok(p)
 }
 
 /// Qué ejecutar en una terminal: lo consulta Terminal (en solhd) cuando se abre un agente, su instalador o una herramienta. Devuelve la línea ya con el PATH
-/// de SOLH y, si se pidió una carpeta, la carpeta validada (solo dentro de la carpeta personal).
+/// de SOLH y, si se pidió una carpeta, la carpeta validada (de la carpeta personal o de una unidad montada).
 pub fn resolver(p: &Peticion) -> Resultado {
     let dir = match p.param("dir").filter(|d| !d.is_empty()) {
         Some(d) => Some(carpeta_valida(d)?.display().to_string()),

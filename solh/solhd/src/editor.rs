@@ -33,10 +33,6 @@ pub(crate) fn casa() -> Option<PathBuf> {
     crate::entorno::casa_texto().and_then(|h| fs::canonicalize(h).ok())
 }
 
-pub(crate) fn dentro_de_casa(ruta: &Path) -> bool {
-    casa().is_some_and(|c| ruta.starts_with(&c))
-}
-
 pub(crate) fn rutas(p: &Peticion) -> Option<Respuesta> {
     Some(match (p.metodo.as_str(), p.ruta.as_str()) {
         ("GET", "/api/editor/version") => respuesta_valor(version(p.param("ruta").unwrap_or(""))),
