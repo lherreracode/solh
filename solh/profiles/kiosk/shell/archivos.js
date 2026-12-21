@@ -149,8 +149,17 @@ async function montarPanel(contenedor, portapapeles, control, indice, rutaInicia
   const bNueva = btn('', 'carpeta-mas', 'Nueva carpeta', 'Nueva carpeta (Ctrl+Mayús+N)', () => crear('carpeta'));
   const bBuscar = btn('', 'buscar', 'Buscar archivos', 'Buscar archivos (Ctrl+F)', () => buscarArchivos());
   const bNuevoArchivo = btn('', 'archivo-mas', 'Nuevo archivo', 'Nuevo archivo', () => crear('archivo'));
-  // Orden ascendente o descendente de la columna elegida (como en codelh, también sin la vista de detalles).
-  const bOrden = h('button', { type: 'button', class: 'fm-btn fm-orden', onclick: () => { S.orden = { ...S.orden, asc: !S.orden.asc }; S.sel.clear(); S.activa = -1; repintar(); } });
+  // Campo y sentido del orden, también sin la vista de detalles. Elegir el campo que ya está puesto invierte el sentido; por fecha, lo más nuevo primero.
+  const CAMPOS = { nombre: 'Nombre', tamano: 'Tamaño', modificado: 'Fecha de modificado', tipo: 'Tipo' };
+  function ordenarPor(campo) {
+    S.orden = { campo, asc: S.orden.campo === campo ? !S.orden.asc : campo !== 'modificado' };
+    S.sel.clear(); S.activa = -1; repintar();
+  }
+  const bOrden = h('button', { type: 'button', class: 'fm-btn fm-orden', 'aria-haspopup': 'menu', onclick: () => {
+    const r = bOrden.getBoundingClientRect();
+    abrirMenu(r.left, r.bottom, Object.entries(CAMPOS).map(([campo, texto]) =>
+      [S.orden.campo === campo ? `${texto} ${S.orden.asc ? '↑' : '↓'}` : texto, () => ordenarPor(campo), true]));
+  } });
   const bProyecto = h('button', { type: 'button', class: 'fm-btn fm-proyecto', 'aria-label': 'Abrir como proyecto', title: 'Abrir esta carpeta como proyecto en el Editor', onclick: () => abrirEditor(S.ruta, true) }, ico('editor'));
   const bCerrarPanel = btn('fm-cerrar-panel', 'cerrar', 'Cerrar este panel', 'Cerrar este panel', () => control.cerrar(indice));
   // Ubicación como migas (cada carpeta se puede pulsar); el lápiz, Ctrl+L o un clic en el hueco permiten escribirla.
@@ -425,8 +434,7 @@ async function montarPanel(contenedor, portapapeles, control, indice, rutaInicia
     bNuevoArchivo.disabled = !S.ruta || !!enPapelera() || !!remoto;
     bProyecto.disabled = !S.ruta || !!enPapelera() || !!remoto;
     bOrden.replaceChildren(h('span', { 'aria-hidden': 'true', texto: S.orden.asc ? '↑' : '↓' }));
-    const nombreCampo = { nombre: 'nombre', tamano: 'tamaño', modificado: 'fecha', tipo: 'tipo' }[S.orden.campo] ?? S.orden.campo;
-    bOrden.title = `Orden por ${nombreCampo}: ${S.orden.asc ? 'ascendente' : 'descendente'} (clic para invertir)`;
+    bOrden.title = `Ordenar (ahora por ${CAMPOS[S.orden.campo].toLowerCase()}, ${S.orden.asc ? 'ascendente' : 'descendente'})`;
     bOrden.setAttribute('aria-label', bOrden.title);
     bDetalles.setAttribute('aria-pressed', String(S.vista === 'detalles'));
     bIconos.setAttribute('aria-pressed', String(S.vista === 'iconos'));

@@ -8,7 +8,7 @@ export function crearEventos(P) {
     const cab = e.target.closest('.fm-cab button[data-campo]');
     if (cab) {
       const campo = cab.dataset.campo;
-      P.S.orden = { campo, asc: P.S.orden.campo === campo ? !P.S.orden.asc : true };
+      P.S.orden = { campo, asc: P.S.orden.campo === campo ? !P.S.orden.asc : campo !== 'modificado' };
       P.S.sel.clear(); P.S.activa = -1;
       P.repintar();
       return;
