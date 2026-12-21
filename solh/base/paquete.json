@@ -1,6 +1,6 @@
 {
   "paquete": "solh-base",
-  "version": "1.5.15",
+  "version": "1.5.20",
   "arquitectura": "amd64",
   "seccion": "admin",
   "prioridad": "required",

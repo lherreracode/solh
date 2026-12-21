@@ -3,7 +3,7 @@
   "nombre": "Winboy",
   "icono": "router",
   "color": ["#425970", "#26384c"],
-  "version": "1.4.8",
+  "version": "1.4.9",
   "modulo": "apps/winbox/winbox.js",
   "css": ["apps/winbox/winbox.css"],
   "servicio": { "ejecutable": "/usr/bin/solh-winbox" }

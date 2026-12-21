@@ -3,7 +3,7 @@
   "nombre": "VPN",
   "icono": "candado",
   "color": ["#7fb7ff", "#2c5fa8"],
-  "version": "1.4.4",
+  "version": "1.4.5",
   "modulo": "apps/vpn/vpn.js",
   "css": ["apps/vpn/vpn.css"],
   "servicio": {"ejecutable": "/usr/bin/solh-vpn"}

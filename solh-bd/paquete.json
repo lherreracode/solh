@@ -1,6 +1,6 @@
 {
   "paquete": "solh-bd",
-  "version": "1.4.17",
+  "version": "1.4.18",
   "arquitectura": "amd64",
   "seccion": "database",
   "prioridad": "optional",
