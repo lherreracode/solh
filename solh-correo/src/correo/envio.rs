@@ -229,6 +229,10 @@ pub(super) fn procesar_salida(c: &config::Cuenta, clave: &str, piezas: &Piezas) 
                 continue;
             }
         };
+        // El hilo de la cola, el fin de una sincronización y «Reintentar» pueden leer la misma fila: la manda quien la reserva.
+        if !matches!(almacen::reservar_salida(&envio.id, "pendiente"), Ok(true)) {
+            continue;
+        }
         match entregar(
             c,
             clave,
@@ -286,11 +290,18 @@ pub(super) fn reintentar_salida(p: &Peticion, piezas: &Piezas) -> Resultado {
     }
     let forzar = v.get("forzar").and_then(|x| x.as_bool()).unwrap_or(false);
     let envio = almacen::envio_reintentable(id)
-        .or_else(|| if forzar { almacen::envio_revision(id) } else { None })
+        .map(|e| (e, false))
+        .or_else(|| {
+            forzar
+                .then(|| almacen::envio_revision(id))
+                .flatten()
+                .map(|e| (e, true))
+        })
         .ok_or(Error::Http(
             409,
             "Ese envío no se puede reenviar automáticamente. Si quedó sin confirmar, revisa Enviados y confírmalo a mano.".to_string(),
         ))?;
+    let (envio, en_revision) = envio;
     // La cuenta guardada con el envío manda: rearmar con otra cambiaría la identidad del remitente.
     let id_cuenta = texto(&envio.datos, "cuenta");
     let id_cuenta = if id_cuenta.is_empty() {
@@ -305,9 +316,23 @@ pub(super) fn reintentar_salida(p: &Peticion, piezas: &Piezas) -> Resultado {
     }
     .ok_or(Error::Http(404, "No existe esa cuenta.".into()))?;
     let armado = armar(&c, &envio.datos)?;
+    let clave = clave_cuenta(&c, piezas)?;
+    // Se reserva al final, cuando ya nada puede fallar antes del envío.
+    let desde: &[&str] = if en_revision {
+        &["sin_confirmar"]
+    } else {
+        &["pendiente", "fallido"]
+    };
+    let mut reservado = false;
+    for estado in desde {
+        reservado = reservado || almacen::reservar_salida(id, estado).map_err(interno)?;
+    }
+    if !reservado {
+        return Err(Error::Http(409, "Ese envío ya se está mandando.".into()));
+    }
     entregar(
         &c,
-        &clave_cuenta(&c, piezas)?,
+        &clave,
         id,
         &envio.datos,
         &armado,

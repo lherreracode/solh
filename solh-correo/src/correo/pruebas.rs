@@ -1133,3 +1133,64 @@ fn xoauth2_se_envia_tanto_por_smtp_como_por_imap() {
             .contains("auth=Bearer token-de-acceso"));
     });
 }
+
+/// Servidor SMTP que, mientras «manda», mira la fila y vuelve a vaciar la cola, como hacen a la vez el hilo de 60 s,
+/// el fin de una sincronización y «Reintentar».
+#[derive(Default)]
+struct SmtpEspia {
+    mandados: std::sync::atomic::AtomicUsize,
+    estado_al_mandar: Mutex<String>,
+}
+impl servidores::Servidores for SmtpEspia {
+    fn imap(&self, _: &str, _: u16, _: &str) -> Result<Box<dyn servidores::Buzon>, String> {
+        unimplemented!()
+    }
+    fn smtp_verificar(&self, _: &smtp::Destino) -> Result<(), smtp::Fallo> {
+        unimplemented!()
+    }
+    fn smtp_enviar(&self, _: &smtp::Destino, _: &[u8], _: &[String]) -> Result<(), smtp::Fallo> {
+        if self.mandados.fetch_add(1, Ordering::SeqCst) == 0 {
+            *self.estado_al_mandar.lock().unwrap() =
+                texto(&almacen::salida("c1")[0], "estado").to_string();
+            let otro = Piezas {
+                red: Arc::new(SmtpEspia {
+                    mandados: 1.into(),
+                    ..Default::default()
+                }),
+                ..sim()
+            };
+            assert_eq!(
+                procesar_salida(&cuenta_email(1), "clave", &otro),
+                0,
+                "se mandó dos veces"
+            );
+            assert!(
+                almacen::salida_en_espera("c1"),
+                "el servicio no debe apagarse a mitad de un envío"
+            );
+        }
+        Ok(())
+    }
+    fn oauth_token(&self, _: &str, _: &[(String, String)]) -> Result<Value, String> {
+        unimplemented!()
+    }
+    fn url_autorizacion(&self, url: String, _: &str, _: &str) -> String {
+        url
+    }
+}
+
+#[test]
+fn un_reintento_reserva_la_fila_antes_de_mandar() {
+    almacen::con_base_temporal(|| {
+        registrar_salida_prueba("e1", "c1", "a@b.local", "pendiente");
+        let espia = Arc::new(SmtpEspia::default());
+        let piezas = Piezas {
+            red: espia.clone(),
+            ..sim()
+        };
+        assert_eq!(procesar_salida(&cuenta_email(1), "clave", &piezas), 1);
+        // S8-1: si el proceso muere acá, al arrancar va a revisión en vez de mandarse de nuevo.
+        assert_eq!(*espia.estado_al_mandar.lock().unwrap(), "enviando");
+        assert_eq!(almacen::salida("c1")[0]["estado"], "enviado");
+    });
+}

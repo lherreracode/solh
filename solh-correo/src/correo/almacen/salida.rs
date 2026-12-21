@@ -89,6 +89,17 @@ pub fn actualizar_salida(
     Ok(())
 }
 
+/// Toma la fila para mandarla: pasa a `enviando` solo si sigue en `desde`. `false` es que otro la tomó antes (o ya salió): no se manda.
+pub fn reservar_salida(id: &str, desde: &str) -> Result<bool, String> {
+    abrir_para_escribir(0)?
+        .execute(
+            "UPDATE salida SET estado='enviando', actualizado=?3 WHERE id=?1 AND estado=?2",
+            params![id, desde, ahora()],
+        )
+        .map(|filas| filas == 1)
+        .map_err(|e| e.to_string())
+}
+
 pub fn salida(cuenta: &str) -> Vec<Value> {
     let Ok(c) = abrir() else { return Vec::new() };
     let Ok(mut s) = c.prepare(
@@ -130,7 +141,7 @@ pub(super) fn a_envio(fila: rusqlite::Result<(String, String, i64)>) -> Option<E
 pub fn salida_en_espera(cuenta: &str) -> bool {
     let Ok(c) = abrir() else { return false };
     c.query_row(
-        "SELECT 1 FROM salida WHERE cuenta=?1 AND estado='pendiente' LIMIT 1",
+        "SELECT 1 FROM salida WHERE cuenta=?1 AND estado IN ('pendiente','enviando') LIMIT 1",
         params![cuenta],
         |_| Ok(()),
     )
