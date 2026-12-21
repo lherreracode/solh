@@ -1,6 +1,6 @@
 {
   "paquete": "solh-oficina-motor",
-  "version": "1.4.19",
+  "version": "1.4.20",
   "arquitectura": "amd64",
   "seccion": "editors",
   "prioridad": "optional",
