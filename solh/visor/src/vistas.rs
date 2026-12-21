@@ -649,7 +649,7 @@ wrap_life_span_handler! {
 
         fn on_before_popup(
             &self,
-            _browser: Option<&mut Browser>,
+            browser: Option<&mut Browser>,
             frame: Option<&mut Frame>,
             _popup_id: ::std::os::raw::c_int,
             target_url: Option<&CefString>,
@@ -666,10 +666,11 @@ wrap_life_span_handler! {
             let destino = target_url.map(|u| u.to_string()).unwrap_or_default();
             let gesto = user_gesture != 0;
             let principal = frame.is_some_and(|f| f.is_main() != 0);
+            let pagina = browser.map(|b| webapps::url_de(b)).unwrap_or_default();
             let decision = match &self.rol {
                 Rol::Escritorio => visor::ventana_nueva(&destino, gesto),
-                Rol::App(d) => webapps::ventana_nueva_de(d, &destino, gesto, false, principal),
-                Rol::Acceso(d) => webapps::ventana_nueva_de(d, &destino, gesto, true, principal),
+                Rol::App(d) => webapps::ventana_nueva_de(d, &pagina, &destino, gesto, false, principal),
+                Rol::Acceso(d) => webapps::ventana_nueva_de(d, &pagina, &destino, gesto, true, principal),
                 Rol::Pestana(id) => navegador::ventana_nueva(id, &destino, gesto),
                 Rol::Archivo | Rol::Inspector | Rol::Sugerencias | Rol::Sso => Popup::Cancelar,
             };

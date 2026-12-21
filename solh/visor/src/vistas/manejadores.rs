@@ -105,7 +105,7 @@ wrap_request_handler! {
                     visor::ventana_nueva(&destino, gesto);
                 }
                 Rol::App(d) | Rol::Acceso(d) => {
-                    webapps::ventana_nueva_de(d, &destino, gesto, false, principal);
+                    webapps::ventana_nueva_de(d, "", &destino, gesto, false, principal);
                 }
                 Rol::Pestana(id) => navegador::abrir_en_pestana_nueva(id, &destino, gesto),
                 Rol::Archivo | Rol::Inspector | Rol::Sugerencias | Rol::Sso => {}

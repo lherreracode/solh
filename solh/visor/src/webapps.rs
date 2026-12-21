@@ -156,11 +156,20 @@ enum VentanaNueva {
 
 /// Una aplicación con accesos abre en su ventana los de sus hosts y las ventanas en blanco que después lleva al acceso (MSAL); un enlace http(s) que pidió el usuario
 /// va al Navegador SOLH. La ventana de acceso no exige gesto: Teams la abre después de una espera, así que el filtro es este: sin gesto, solo `about:blank` o un host de
-/// acceso; nunca un enlace.
-fn ventana_nueva(d: &Def, destino: &str, gesto: bool, principal: bool) -> VentanaNueva {
-    if !d.accesos.is_empty()
-        && (destino.is_empty() || destino == "about:blank" || https_en(destino, d.accesos))
-    {
+/// acceso; nunca un enlace. En la vista web del Editor, solo Teams (`pagina`, la dirección de quien la pide) puede abrir ventanas en blanco: la de la llamada en curso.
+fn ventana_nueva(
+    d: &Def,
+    pagina: &str,
+    destino: &str,
+    gesto: bool,
+    principal: bool,
+) -> VentanaNueva {
+    let en_blanco = destino.is_empty() || destino == "about:blank";
+    let acceso = !d.accesos.is_empty() && (en_blanco || https_en(destino, d.accesos));
+    // Solo el marco principal: un complemento de terceros dentro de Teams no debe poder abrir una ventana que parezca de Teams.
+    let llamada =
+        d.id == EDITOR_WEB.id && en_blanco && principal && https_en(pagina, TEAMS.origenes);
+    if acceso || llamada {
         VentanaNueva::Acceso
     } else if enlace_externo(d, destino, gesto, principal) {
         VentanaNueva::Navegador
@@ -173,6 +182,7 @@ fn ventana_nueva(d: &Def, destino: &str, gesto: bool, principal: bool) -> Ventan
 /// con gesto al Navegador SOLH).
 pub fn ventana_nueva_de(
     d: &'static Def,
+    pagina: &str,
     destino: &str,
     gesto: bool,
     en_acceso: bool,
@@ -184,9 +194,9 @@ pub fn ventana_nueva_de(
         }
         return Popup::Cancelar;
     }
-    match ventana_nueva(d, destino, gesto, principal) {
+    match ventana_nueva(d, pagina, destino, gesto, principal) {
         VentanaNueva::Acceso => {
-            motor::registrar(format!("{}: ventana de acceso abierta.", d.id));
+            motor::registrar(format!("{}: ventana auxiliar abierta.", d.id));
             Popup::Permitir(Rol::Acceso(d))
         }
         VentanaNueva::Navegador => {
@@ -206,15 +216,14 @@ pub fn ventana_nueva_de(
 
 /// La ventana de acceso (MSAL): una ventana normal con la vista que creó la página (comparte perfil y proceso, y la página tiene su `window.opener`). Navega por https
 /// (el acceso puede pasar por el proveedor de identidad de la empresa); la página la cierra al volver (`window.close()`, ver `DelegadoVista::on_browser_destroyed`).
-pub fn montar_acceso(_d: &'static Def, vista: &BrowserView) {
-    vistas::ventana_propia(
-        vista,
-        "Iniciar sesión",
-        520,
-        720,
-        "ar.com.solh.AccesoWeb",
-        false,
-    );
+pub fn montar_acceso(d: &'static Def, vista: &BrowserView) {
+    // En la vista web del Editor la única ventana auxiliar es la de una llamada de Teams.
+    let (titulo, ancho, alto) = if d.id == EDITOR_WEB.id {
+        ("Teams", 480, 360)
+    } else {
+        ("Iniciar sesión", 520, 720)
+    };
+    vistas::ventana_propia(vista, titulo, ancho, alto, "ar.com.solh.AccesoWeb", false);
 }
 
 fn blob_del_origen(actual: &str, destino: &str) -> bool {
@@ -877,4 +886,28 @@ pub fn mensaje(texto: &str) {
 /// Zoom factor of a view (only the Editor's web views have one): drop points arrive in view pixels and the page works in CSS pixels.
 fn escala_de(k: &str) -> f64 {
     ZOOM.with(|z| z.borrow().get(k).copied()).unwrap_or(1.0)
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn la_vista_web_solo_deja_a_teams_abrir_ventanas_en_blanco() {
+        let abrir = |pagina, destino| ventana_nueva(&EDITOR_WEB, pagina, destino, false, true);
+        let teams = "https://teams.microsoft.com/v2/";
+        assert_eq!(abrir(teams, "about:blank"), VentanaNueva::Acceso);
+        assert_eq!(abrir(teams, ""), VentanaNueva::Acceso);
+        assert_eq!(abrir(teams, "https://example.com/"), VentanaNueva::Nada);
+        assert_eq!(
+            abrir("https://example.com/", "about:blank"),
+            VentanaNueva::Nada
+        );
+        assert_eq!(abrir("", "about:blank"), VentanaNueva::Nada);
+        // Un marco incrustado en Teams tampoco.
+        assert_eq!(
+            ventana_nueva(&EDITOR_WEB, teams, "about:blank", false, false),
+            VentanaNueva::Nada
+        );
+    }
 }
