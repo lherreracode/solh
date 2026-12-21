@@ -98,7 +98,7 @@ export default async function ({ evaluar, captura, esperar, errores }) {
   // (atrás, descargar vídeo, descargar MP3; se cierra con la X de la solapa); las descargas solo valen en una página de vídeo, cuya dirección avisa el visor (`solh:webapp-uri`).
   const youtube = `${R}.querySelector('.ed-barra-btn:is([title^="YouTube"], [data-tooltip^="YouTube"])')`;
   const controles = `${R}.querySelector('.ed-web-youtube')`;
-  const bajar = `[...${controles}.querySelectorAll('.ed-web-bajar')]`;
+  const bajar = `[...${controles}.querySelectorAll('.ed-web-bajar[aria-label^="Descargar"]')]`;
   // El visor avisa la dirección de la solapa por su instancia (la ruta de la solapa es `vista-web-<instancia>`).
   const direccionDelVisor = async url => {
     const instancia = await evaluar(`${R}.querySelector('.ed-tab.activa').dataset.ruta.replace('vista-web-', '')`);
@@ -109,7 +109,7 @@ export default async function ({ evaluar, captura, esperar, errores }) {
   await hasta(`${R}.querySelector('.ed-tab.activa')?.textContent.includes('www.youtube.com') && ${youtube}.getAttribute('aria-pressed') === 'true' && !${controles}.hidden`);
   if (!(await evaluar(`[...${R}.querySelectorAll('.ed-tab')].some(t => t.textContent.includes('ejemplo.com'))`))) throw new Error('el botón de YouTube reemplazó la solapa de Vista web en vez de abrir la suya');
   const nombres = await evaluar(`[...${controles}.querySelectorAll('button')].map(b => b.getAttribute('aria-label')).join('|')`);
-  if (nombres !== 'Descargar vídeo|Descargar MP3') throw new Error('controles de YouTube: ' + nombres);
+  if (nombres !== 'Volver a la página anterior|Descargar vídeo|Descargar MP3') throw new Error('controles de YouTube: ' + nombres);
   await direccionDelVisor('https://www.youtube.com/');
   await hasta(`${bajar}.length === 2 && ${bajar}.every(b => b.disabled)`);
   await direccionDelVisor('https://www.youtube.com/watch?v=abcdefghijk');
