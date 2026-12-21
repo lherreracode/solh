@@ -393,8 +393,8 @@ wrap_download_image_callback! {
             let Some(imagen) = image else { return };
             let (mut ancho, mut alto) = (0, 0);
             let Some(png) = imagen.as_png(1.0, 1, Some(&mut ancho), Some(&mut alto)) else { return };
-            // Solo se cruza al shell un PNG pequeño que Chromium ya decodificó (también desde ICO).
-            if !(1..=32).contains(&ancho) || !(1..=32).contains(&alto) || png.size() > 16_384 { return; }
+            // Solo se cruza al shell un PNG pequeño que Chromium ya decodificó (también desde ICO). Pedido a 32, puede llegar a 64 (www.wnpower.com).
+            if !(1..=64).contains(&ancho) || !(1..=64).contains(&alto) || png.size() > 16_384 { return; }
             let mut bytes = vec![0; png.size()];
             if png.data(Some(&mut bytes), 0) != bytes.len() || bytes.is_empty() { return; }
             let datos = format!("data:image/png;base64,{}", CefString::from(&base64_encode(Some(&bytes))));
