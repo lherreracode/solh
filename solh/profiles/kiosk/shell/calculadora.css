@@ -1,4 +1,4 @@
-#app-calculadora .ventana-contenido {
+.app[data-app="calculadora"] .ventana-contenido {
   overflow: auto;
   padding: 12px;
 }

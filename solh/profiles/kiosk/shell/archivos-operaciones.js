@@ -13,7 +13,7 @@ export function crearOperaciones(P) {
         if (modificar) {
           await P.refrescar();
           if (['papelera', 'vaciar', 'eliminar', 'restaurar'].includes(datos.accion)) await P.cargarLugares();
-          P.contenedor.dispatchEvent(new CustomEvent('solh:archivos-cambio', { bubbles: true, detail: P.contenedor }));
+          document.dispatchEvent(new CustomEvent('solh:archivos-cambio', { detail: P.contenedor }));
         }
         if (r.error) throw new Error(r.error);
         const hechos = r.resultado?.hechos;
@@ -71,7 +71,7 @@ export function crearOperaciones(P) {
           await esperar(id, avance, detalle, { accion: 'borrar' }, false, `${i + 1}/${rutas.length} · `);
         }
         await P.refrescar();
-        P.contenedor.dispatchEvent(new CustomEvent('solh:archivos-cambio', { bubbles: true, detail: P.contenedor }));
+        document.dispatchEvent(new CustomEvent('solh:archivos-cambio', { detail: P.contenedor }));
         P.S.mensaje = `${rutas.length} elementos eliminados`;
         P.pintarEstado();
         return { hechos: rutas.length };

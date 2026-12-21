@@ -96,7 +96,7 @@ pub(crate) enum Orden {
         pestana: String,
         texto: String,
     },
-    /// Pone la pestaña sobre el hueco (y esconde las demás). `escala`: el marco de dispositivo del shell está achicado a ese factor (1 sin marco); la página se
+    /// Pone la pestaña sobre el hueco de su ventana (y esconde la que estaba en ella). `escala`: el marco de dispositivo del shell está achicado a ese factor (1 sin marco); la página se
     /// dibuja con el mismo zoom, sumado al que eligió el usuario.
     Mostrar {
         pestana: String,
@@ -107,8 +107,12 @@ pub(crate) enum Orden {
         redondo: bool,
         enfocar: bool,
         escala: f64,
+        /// La ventana del Navegador que la muestra: cada una tiene su propia pestaña a la vista.
+        ventana: String,
     },
-    Ocultar,
+    Ocultar {
+        ventana: String,
+    },
     Enfocar {
         pestana: String,
     },
@@ -119,7 +123,7 @@ pub(crate) enum Orden {
     Cerrar {
         pestana: String,
     },
-    /// Se cerró la ventana: se sueltan todas las pestañas y el perfil.
+    /// Se cerró la última ventana: se sueltan todas las pestañas y el perfil.
     CerrarTodo,
     /// Pide el historial (para sugerir direcciones en la barra).
     Historial,
@@ -151,6 +155,13 @@ pub(crate) fn interpretar(texto: &str) -> Option<Orden> {
             .filter(|p| id_valido(p))
             .map(str::to_string)
     };
+    let ventana = || {
+        v.get("ventana")
+            .and_then(Value::as_str)
+            .filter(|p| id_valido(p))
+            .unwrap_or_default()
+            .to_string()
+    };
     Some(match v.get("orden")?.as_str()? {
         "abrir" => Orden::Abrir {
             privada: v.get("privada").and_then(Value::as_bool).unwrap_or(false),
@@ -177,6 +188,7 @@ pub(crate) fn interpretar(texto: &str) -> Option<Orden> {
             let b = |k: &str| v.get(k).and_then(Value::as_bool).unwrap_or(false);
             Orden::Mostrar {
                 pestana: pestana()?,
+                ventana: ventana(),
                 x: n("x", -20000.0, 20000.0)?,
                 y: n("y", -20000.0, 20000.0)?,
                 ancho: n("ancho", 50.0, 20000.0)?,
@@ -191,7 +203,7 @@ pub(crate) fn interpretar(texto: &str) -> Option<Orden> {
                 },
             }
         }
-        "ocultar" => Orden::Ocultar,
+        "ocultar" => Orden::Ocultar { ventana: ventana() },
         "enfocar" => Orden::Enfocar {
             pestana: pestana()?,
         },

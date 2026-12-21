@@ -152,8 +152,9 @@ export function crearArrastre(P) {
     P.menu.style.top = Math.max(5, Math.min(y, window.innerHeight - P.menu.offsetHeight - 5)) + 'px';
     P.menu.querySelector('button')?.focus();
   }
-  P.contenedor.parentElement.addEventListener('solh:archivos-cambio', e => {
+  // En `document`: también avisan los paneles de otras ventanas de Archivos.
+  document.addEventListener('solh:archivos-cambio', e => {
     if (e.detail !== P.contenedor && !P.contenedor.hidden) P.refrescar();
-  });
+  }, { signal: P.signal });
   return { terminarArrastre, soltarArrastre, preguntarAlSoltar };
 }

@@ -64,6 +64,8 @@ type Hueco = (f64, f64, f64, f64);
 /// Lo que se sabe de cada pestaña para el evento `estado`.
 #[derive(Default)]
 struct Pestana {
+    /// La pestaña cuya página la abrió (ventanas nuevas): el shell la pone en la misma ventana del Navegador.
+    origen: String,
     /// De incógnito: usa un perfil en memoria y no deja historial.
     privada: bool,
     titulo: String,
@@ -79,7 +81,7 @@ struct Pestana {
     redondo: bool,
     /// Mientras el perfil se inicia la vista no existe: la dirección con la que se creará y lo que el shell pidió mostrar entre tanto.
     url_inicial: Option<String>,
-    por_mostrar: Option<(Hueco, bool, bool, f64)>,
+    por_mostrar: Option<(String, Hueco, bool, bool, f64)>,
     /// Zoom de la pestaña (niveles de CEF): el que eligió el usuario y el del marco de dispositivo del shell. La página se dibuja con la suma; se lleva por pestaña
     /// porque CEF guarda el zoom por sitio y lo comparte entre pestañas del mismo perfil.
     zoom_usuario: f64,
@@ -96,8 +98,8 @@ enum EstadoPerfil {
 
 thread_local! {
     static PESTANAS: RefCell<HashMap<String, Pestana>> = RefCell::new(HashMap::new());
-    /// La pestaña que está sobre el hueco, si hay una.
-    static VISIBLE: RefCell<Option<String>> = const { RefCell::new(None) };
+    /// Por cada ventana del Navegador, la pestaña que está sobre su hueco.
+    static VISIBLE: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
     static PERFIL: RefCell<EstadoPerfil> = const { RefCell::new(EstadoPerfil::Ninguno) };
     /// El de las pestañas de incógnito: sin carpeta, todo lo suyo se va con la última.
     static PERFIL_PRIVADO: RefCell<EstadoPerfil> = const { RefCell::new(EstadoPerfil::Ninguno) };
@@ -556,6 +558,7 @@ pub(crate) fn ventana_nueva(origen: &str, _destino: &str, gesto: bool) -> Popup 
     };
     let pestana = Pestana {
         privada: es_privada(origen),
+        origen: origen.to_string(),
         ..Pestana::default()
     };
     PESTANAS.with(|p| p.borrow_mut().insert(id.clone(), pestana));
@@ -565,7 +568,10 @@ pub(crate) fn ventana_nueva(origen: &str, _destino: &str, gesto: bool) -> Popup 
 /// La vista que CEF creó para la ventana emergente se monta como una pestaña más (ya está registrada por [`ventana_nueva`]).
 pub(crate) fn montar_popup(id: &str, vista: &BrowserView) {
     if vistas::montar(&clave(id), vista).is_some() {
-        emitir(json!({"tipo": "nueva", "pestana": id, "privada": es_privada(id)}));
+        let origen = PESTANAS.with(|p| p.borrow().get(id).map(|e| e.origen.clone()));
+        emitir(
+            json!({"tipo": "nueva", "pestana": id, "origen": origen, "privada": es_privada(id)}),
+        );
     } else {
         destruida(id);
     }
@@ -584,7 +590,7 @@ pub(crate) fn abrir_en_pestana_nueva(origen: &str, destino: &str, gesto: bool) {
     let Some(id) = nuevo_id() else { return };
     let privada = es_privada(origen);
     crear(&id, destino, privada);
-    emitir(json!({"tipo": "nueva", "pestana": id, "privada": privada}));
+    emitir(json!({"tipo": "nueva", "pestana": id, "origen": origen, "privada": privada}));
 }
 
 /// El navegador de la vista se destruyó: o la cerró la página (`window.close()`, p. ej. la ventana emergente de un acceso al terminar) y se avisa al shell, o la cerró el
@@ -594,12 +600,7 @@ pub(crate) fn destruida(id: &str) {
         return;
     }
     negar_medios_de(id, None, false);
-    VISIBLE.with(|v| {
-        let mut v = v.borrow_mut();
-        if v.as_deref() == Some(id) {
-            *v = None;
-        }
-    });
+    VISIBLE.with(|v| v.borrow_mut().retain(|_, visible| visible != id));
     vistas::cerrar(&clave(id));
     emitir(json!({"tipo": "cerrada", "pestana": id}));
     soltar_perfil_si_libre();
@@ -690,7 +691,7 @@ pub(crate) fn tecla(id: &str, b: &Browser, tecla: i32, mods: u32) -> bool {
 }
 
 fn es_pestana_visible(id: &str) -> bool {
-    VISIBLE.with(|v| v.borrow().as_deref() == Some(id))
+    VISIBLE.with(|v| v.borrow().values().any(|visible| visible == id))
 }
 
 /// Pone en la página de la pestaña visible su zoom (`zoom_usuario + zoom_marco`), si no lo tiene ya. Las ocultas lo reciben al mostrarse.
@@ -782,12 +783,12 @@ fn crear(id: &str, url: &str, privada: bool) {
             soltar_perfil_si_libre();
             return;
         }
-        if let Some((hueco, redondo, enfocar, escala)) = PESTANAS.with(|p| {
+        if let Some((ventana, hueco, redondo, enfocar, escala)) = PESTANAS.with(|p| {
             p.borrow_mut()
                 .get_mut(&id)
                 .and_then(|e| e.por_mostrar.take())
         }) {
-            mostrar(&id, hueco, redondo, enfocar, escala);
+            mostrar(&id, ventana, hueco, redondo, enfocar, escala);
         }
     });
 }
@@ -799,24 +800,19 @@ fn cerrar(id: &str) -> bool {
         return false;
     }
     negar_medios_de(id, None, false);
-    VISIBLE.with(|v| {
-        let mut v = v.borrow_mut();
-        if v.as_deref() == Some(id) {
-            *v = None;
-        }
-    });
+    VISIBLE.with(|v| v.borrow_mut().retain(|_, visible| visible != id));
     vistas::cerrar(&clave(id));
     soltar_perfil_si_libre();
     true
 }
 
-/// Pone la pestaña sobre el hueco del shell (`x`, `y`, `ancho`, `alto` en píxeles CSS) y esconde la que estaba.
-fn mostrar(id: &str, hueco: Hueco, redondo: bool, enfocar: bool, escala: f64) {
-    if enfocar || VISIBLE.with(|v| v.borrow().as_deref() != Some(id)) {
+/// Pone la pestaña sobre el hueco del shell (`x`, `y`, `ancho`, `alto` en píxeles CSS) y esconde la que estaba en esa ventana.
+fn mostrar(id: &str, ventana: String, hueco: Hueco, redondo: bool, enfocar: bool, escala: f64) {
+    if enfocar || !es_pestana_visible(id) {
         sugerencias::ocultar();
     }
     let (x, y, ancho, alto) = hueco;
-    let anterior = VISIBLE.with(|v| v.borrow_mut().replace(id.to_string()));
+    let anterior = VISIBLE.with(|v| v.borrow_mut().insert(ventana.clone(), id.to_string()));
     if let Some(otra) = anterior
         .filter(|a| a != id)
         .and_then(|a| vistas::buscar(&clave(&a)))
@@ -826,7 +822,7 @@ fn mostrar(id: &str, hueco: Hueco, redondo: bool, enfocar: bool, escala: f64) {
     let Some(s) = vistas::buscar(&clave(id)) else {
         // La vista todavía se está creando: se ubica cuando esté.
         con_pestana(id, |e| {
-            e.por_mostrar = Some((hueco, redondo, enfocar, escala))
+            e.por_mostrar = Some((ventana, hueco, redondo, enfocar, escala))
         });
         return;
     };
@@ -848,9 +844,9 @@ fn mostrar(id: &str, hueco: Hueco, redondo: bool, enfocar: bool, escala: f64) {
     }
 }
 
-fn ocultar() {
+fn ocultar(ventana: &str) {
     sugerencias::ocultar();
-    let Some(id) = VISIBLE.with(|v| v.borrow_mut().take()) else {
+    let Some(id) = VISIBLE.with(|v| v.borrow_mut().remove(ventana)) else {
         return;
     };
     con_pestana(&id, |e| e.por_mostrar = None);
@@ -924,8 +920,16 @@ pub(crate) fn mensaje(texto: &str) {
             redondo,
             enfocar,
             escala,
-        } => mostrar(&pestana, (x, y, ancho, alto), redondo, enfocar, escala),
-        Orden::Ocultar => ocultar(),
+            ventana,
+        } => mostrar(
+            &pestana,
+            ventana,
+            (x, y, ancho, alto),
+            redondo,
+            enfocar,
+            escala,
+        ),
+        Orden::Ocultar { ventana } => ocultar(&ventana),
         Orden::Enfocar { pestana } => {
             if let Some(s) = vistas::buscar(&clave(&pestana)).filter(|s| s.ctl.is_visible() != 0) {
                 vistas::enfocar(&s);
@@ -946,7 +950,7 @@ pub(crate) fn mensaje(texto: &str) {
             }
         }
         Orden::Sugerencias { pestana, lista } => {
-            if VISIBLE.with(|v| v.borrow().as_deref() == Some(&pestana)) {
+            if es_pestana_visible(&pestana) {
                 sugerencias::mostrar(&pestana, &lista);
             } else if lista.entradas.is_empty() {
                 sugerencias::ocultar();

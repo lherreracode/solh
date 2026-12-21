@@ -16,12 +16,16 @@ export { categoria, etiquetaTipo, unir, ordenar } from './archivos-tipos.js';
 import { h, ico, bytes, tasa, almacen, horaHs, SOLTAR_RUTAS } from './dom.js';
 
 const conexionesFtp = new Map();
+const portapapeles = { datos: null };
+// Ventanas de Archivos abiertas: las conexiones FTP y el portapapeles son compartidos y solo se sueltan al cerrar la última.
+let ventanasAbiertas = 0;
+let siguientePanel = 0;
 export async function montar(contenedor) {
+  ventanasAbiertas++;
   // Hasta cuatro paneles (2×2): el principal y tres más que se muestran a pedido. Cada uno tiene su carpeta, su historial y su selección;
   // el portapapeles es uno solo, y los cambios de archivos en un panel refrescan a los demás.
   const nodos = [0, 1, 2, 3].map(i => h('div', { class: 'fm-panel', hidden: i > 0 }));
   const paneles = h('div', { class: 'fm-paneles' }, ...nodos);
-  const portapapeles = { datos: null };
   const vivos = [];
   const vida = new AbortController();
   let visibles = [0];
@@ -97,7 +101,7 @@ export async function montar(contenedor) {
   vivos[0] = await montarPanel(nodos[0], portapapeles, control, 0, undefined, vida.signal);
   activar(0);
   return {
-    cerrar: () => { vida.abort(); conexionesFtp.clear(); portapapeles.datos = null; },
+    cerrar: () => { vida.abort(); if (--ventanasAbiertas === 0) { conexionesFtp.clear(); portapapeles.datos = null; } },
     dimensionar(nodo) {
       const { width, height } = nodo.getBoundingClientRect();
       nodo.style.width = Math.min(width, 1206) + 'px';
@@ -118,7 +122,7 @@ async function montarPanel(contenedor, portapapeles, control, indice, rutaInicia
     ocultos: almacen.leer('fm.ocultos', '0') === '1',
     filtro: '', sel: new Set(), ancla: -1, activa: -1, error: null, cargando: false, mensaje: '', lugares: [], cargado: 0,
   };
-  const prefijo = indice ? `fm-e${indice}-` : 'fm-e';
+  const prefijo = `fm-p${++siguientePanel}-`;
   let secuencia = 0;
   // Conexión FTP/SFTP que se está mirando en este panel (null = disco local).
   let remoto = null;

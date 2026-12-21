@@ -20,11 +20,17 @@ const disponible = () => puente.disponible('navegador');
 const enviar = mensaje => puente.enviar('navegador', mensaje);
 const sinEsquema = url => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+// Puede haber varias ventanas y el visor es uno solo: los ids no se repiten entre ellas y de las descargas avisa una sola.
+let siguienteVentana = 0, siguientePestana = 0;
+const abiertas = new Set();
+
 export function montar(contenedor, opciones = {}, senal) {
+  const ventana = 'n' + (++siguienteVentana);
+  abiertas.add(ventana);
   // `sinVer`: hay descargas nuevas desde la última vez que se abrió el panel (el botón queda resaltado).
   const favoritos = favoritosDe();
   let listaFavoritos = favoritos.listar();
-  const E = { pestanas: [], activa: null, n: 0, descargas: [], sinVer: false, permisos: [] };
+  const E = { pestanas: [], activa: null, descargas: [], sinVer: false, permisos: [] };
   const activa = () => E.pestanas.find(p => p.id === E.activa) ?? null;
   const nuevaPestana = id => ({ id, url: '', urlConfirmada: null, titulo: '', cargando: true, progreso: 0, atras: false, adelante: false, medios: false, dispositivo: '' });
 
@@ -65,7 +71,7 @@ export function montar(contenedor, opciones = {}, senal) {
   bMedios.append(ico('microfono'));
   const bFavoritos = boton('lista', 'Favoritos', alternarFavoritos, 'nv-ver-favoritos');
   bFavoritos.setAttribute('aria-expanded', 'false');
-  bFavoritos.setAttribute('aria-controls', 'nv-lista-favoritos');
+  bFavoritos.setAttribute('aria-controls', 'nv-lista-favoritos-' + ventana);
   const bDescargas = boton('descargas', 'Descargas', () => alternarDescargas());
   bDescargas.setAttribute('aria-pressed', 'false');
   const barra = h('nav', { class: 'nv-barra', 'aria-label': 'Barra del navegador' }, bAtras, bAdelante, bRecargar,
@@ -83,7 +89,7 @@ export function montar(contenedor, opciones = {}, senal) {
     bDescargas.setAttribute('aria-pressed', String(e.newState === 'open'));
     if (e.newState === 'open') { E.sinVer = false; pintarDescargas(); }
   });
-  const panelFavoritos = h('section', { class: 'nv-descargas nv-lista-favoritos', id: 'nv-lista-favoritos', tabindex: '-1', popover: 'auto', 'aria-label': 'Favoritos' });
+  const panelFavoritos = h('section', { class: 'nv-descargas nv-lista-favoritos', id: 'nv-lista-favoritos-' + ventana, tabindex: '-1', popover: 'auto', 'aria-label': 'Favoritos' });
   panelFavoritos.addEventListener('toggle', e => bFavoritos.setAttribute('aria-expanded', String(e.newState === 'open')));
   const area = h('div', { class: 'nv-area' }, hueco, vacio);
   const escena = h('div', { class: 'nv-escena' }, area);
@@ -125,7 +131,7 @@ export function montar(contenedor, opciones = {}, senal) {
   const vista = vigilar(hueco, 'navegador', {
     enfocar: false,
     datos: () => ({ pestana: E.activa, escala: simulador.escala }),
-    enviar: m => enviar(m.orden === 'mostrar' && E.activa ? m : { orden: 'ocultar' }),
+    enviar: m => enviar(m.orden === 'mostrar' && E.activa ? { ...m, ventana } : { orden: 'ocultar', ventana }),
   });
 
   let temporizadorError = 0;
@@ -214,6 +220,9 @@ export function montar(contenedor, opciones = {}, senal) {
     if (p && /^https?:\/\//i.test(p.url)) enviar({ orden: 'permiso-sitio', pestana: p.id, permitir: !p.medios });
   }
 
+  // Los favoritos son comunes a todas las ventanas: quien los cambia lo avisa y cada una vuelve a leerlos.
+  const avisarFavoritos = () => document.dispatchEvent(new CustomEvent('solh:favoritos'));
+  document.addEventListener('solh:favoritos', () => { listaFavoritos = favoritos.listar(); pintarEstrella(); }, { signal: senal });
   function pintarEstrella() {
     const url = activa()?.urlConfirmada;
     const marcado = Boolean(url && listaFavoritos.some(f => f.url === url));
@@ -230,11 +239,11 @@ export function montar(contenedor, opciones = {}, senal) {
     const ok = bFavorito.getAttribute('aria-pressed') === 'true'
       ? favoritos.quitar(p.urlConfirmada) : favoritos.agregar(p.urlConfirmada, nombre(p), p.favicon);
     if (!ok) error('No se pudieron actualizar los favoritos.');
-    listaFavoritos = favoritos.listar();
-    pintarEstrella();
+    avisarFavoritos();
     if (panelFavoritos.matches(':popover-open')) pintarFavoritos();
   }
   function pintarFavoritos() {
+    listaFavoritos = favoritos.listar(); // otra ventana del Navegador pudo cambiarlos
     panelFavoritos.replaceChildren(h('header', { class: 'nv-descargas-cab' }, h('strong', { texto: 'Favoritos' })),
       ...(listaFavoritos.length ? listaFavoritos.map(({ url, titulo, icono }) => h('div', { class: 'nv-fila-favorito' },
         h('button', { type: 'button', class: 'boton-chico nv-abrir-favorito', title: url, onclick: () => {
@@ -243,9 +252,8 @@ export function montar(contenedor, opciones = {}, senal) {
         } }, iconoSitio(icono), h('span', { class: 'nv-favorito-titulo', texto: titulo })),
         boton('cerrar', `Quitar ${titulo} de favoritos`, () => {
           if (!favoritos.quitar(url)) { error('No se pudieron actualizar los favoritos.'); return; }
-          listaFavoritos = favoritos.listar();
+          avisarFavoritos();
           pintarFavoritos();
-          pintarEstrella();
           (panelFavoritos.querySelector('.nv-abrir-favorito') ?? panelFavoritos).focus();
         }, 'nv-quitar-favorito'))) : [h('p', { class: 'nv-vacio-texto', texto: 'Todavía no hay favoritos.' })]));
   }
@@ -313,7 +321,7 @@ export function montar(contenedor, opciones = {}, senal) {
   function abrirPestana(url = null, { enfocarDireccion = !url, privada = false } = {}) {
     if (!disponible()) { error('Las páginas del navegador solo se ven en el escritorio de SOLH.'); return null; }
     if (E.pestanas.length >= MAX_PESTANAS) { error(`Se pueden tener ${MAX_PESTANAS} pestañas abiertas a la vez. Cerrá alguna para abrir otra.`); return null; }
-    const p = { ...nuevaPestana('s' + (++E.n)), url: url ?? '', privada };
+    const p = { ...nuevaPestana('s' + (++siguientePestana)), url: url ?? '', privada };
     E.pestanas.push(p);
     enviar({ orden: 'abrir', pestana: p.id, url, ...(privada ? { privada } : {}) });
     elegir(p.id, { enfocar: !enfocarDireccion });
@@ -509,24 +517,26 @@ export function montar(contenedor, opciones = {}, senal) {
         progreso: Number(d.progreso) || 0, atras: Boolean(d.atras), adelante: Boolean(d.adelante), medios: d.medios === true,
       });
       if (!p.privada && favoritos.ponerIcono(p.urlConfirmada, p.favicon)) {
-        listaFavoritos = favoritos.listar();
+        avisarFavoritos();
         if (panelFavoritos.matches(':popover-open')) pintarFavoritos();
       }
       if (p.id === E.activa) pintar(); else pintarPestanas();
     },
     // La página abrió una ventana (enlace con target="_blank", window.open con un clic): va en una pestaña nueva al lado de la activa.
     nueva(d, p) {
-      if (p || typeof d.pestana !== 'string' || E.pestanas.length >= MAX_PESTANAS) return;
+      const mia = typeof d.origen === 'string' ? E.pestanas.some(x => x.id === d.origen) : abiertas.values().next().value === ventana;
+      if (p || !mia || typeof d.pestana !== 'string' || E.pestanas.length >= MAX_PESTANAS) return;
       const i = E.pestanas.findIndex(x => x.id === E.activa);
       E.pestanas.splice(i < 0 ? E.pestanas.length : i + 1, 0, { ...nuevaPestana(d.pestana), privada: d.privada === true });
       elegir(d.pestana);
     },
-    cerrada(d) {
-      if (d.motivo) error(String(d.motivo));
+    cerrada(d, p) {
+      if (p && d.motivo) error(String(d.motivo));
       quitar(d.pestana);
     },
     // Clic en la página: la ventana pasa al frente, como al pulsar en cualquier otra parte de ella.
-    foco() {
+    foco(d, p) {
+      if (d.pestana && !p) return;
       pintarSugerencias();
       if (!contenedor.closest('section.app')?.classList.contains('ventana-en-foco')) contenedor.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     },
@@ -535,8 +545,9 @@ export function montar(contenedor, opciones = {}, senal) {
       const url = coincidencias[d.indice];
       if (!sugerencias.hidden && url) navegarDesdeBarra(url, true);
     },
-    atajo(d) { if (Object.hasOwn(ATAJOS, d.atajo)) ATAJOS[d.atajo](); },
+    atajo(d, p) { if ((!d.pestana || p) && Object.hasOwn(ATAJOS, d.atajo)) ATAJOS[d.atajo](); },
     invalida(d, p) {
+      if (d.pestana && !p) return;
       error('Escribí una dirección web (http o https) o algo para buscar.');
       if (p && p.id === E.activa) { direccion.focus(); direccion.select(); }
     },
@@ -570,7 +581,7 @@ export function montar(contenedor, opciones = {}, senal) {
         bDescargas.classList.add('nv-latido');
       } else E.descargas[i] = nueva;
       // Al terminar o fallar, una notificación del escritorio (como las descargas del Editor). La cancelada la pidió el usuario: no se avisa.
-      if (nueva.estado !== previo) notificarDescarga(nueva);
+      if (nueva.estado !== previo && abiertas.values().next().value === ventana) notificarDescarga(nueva);
       pintarDescargas();
     },
   };
@@ -609,7 +620,10 @@ export function montar(contenedor, opciones = {}, senal) {
       movimientoSugerencias.disconnect();
       simulador.cerrar();
       vista.cerrar();
-      enviar({ orden: 'cerrar-todo' });
+      abiertas.delete(ventana);
+      // Con otra ventana abierta se cierran solo las pestañas de esta.
+      if (!abiertas.size) enviar({ orden: 'cerrar-todo' });
+      else for (const p of E.pestanas) enviar({ orden: 'cerrar', pestana: p.id });
     },
   };
 }

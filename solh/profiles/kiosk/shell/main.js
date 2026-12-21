@@ -36,16 +36,17 @@ if (new URLSearchParams(location.search).get('dev') === '1') {
 }
 
 // `listo` indica que la aplicación existe; el resto del dock aún no hace nada.
+// `multiple`: «Abrir» (clic derecho en el menú o el dock) abre otra ventana si ya hay una. El Editor, que es un complemento, también.
 const MOSAICOS = [
-  { id: 'archivos', nombre: 'Archivos', icono: 'files', tono: 'archivos', listo: true, cargar: () => import('./archivos.js') },
+  { id: 'archivos', multiple: true, nombre: 'Archivos', icono: 'files', tono: 'archivos', listo: true, cargar: () => import('./archivos.js') },
   // El Navegador pide que se cierre la ventana cuando cierra su última pestaña, como la Terminal.
-  { id: 'navegador', nombre: 'Navegador', icono: 'browser', tono: 'web', listo: true, cargar: () => import('./navegador.js'), opciones: v => ({ alVaciar: v.cerrar }) },
-  { id: 'calendario', nombre: 'Calendario', icono: 'calendario', tono: 'correo', listo: true, cargar: () => import('./calendario.js') },
+  { id: 'navegador', multiple: true, nombre: 'Navegador', icono: 'browser', tono: 'web', listo: true, cargar: () => import('./navegador.js'), opciones: v => ({ alVaciar: v.cerrar }) },
+  { id: 'calendario', multiple: true, nombre: 'Calendario', icono: 'calendario', tono: 'correo', listo: true, cargar: () => import('./calendario.js') },
   // `opciones`: lo que la app recibe al montarse (por omisión, su id). La Terminal pide que se cierre la ventana cuando cierra su última pestaña.
-  { id: 'terminal', nombre: 'Terminal', icono: 'terminal', tono: 'terminal', listo: true, cargar: () => import('./terminal.js'), opciones: v => ({ alVaciar: v.cerrar }) },
+  { id: 'terminal', multiple: true, nombre: 'Terminal', icono: 'terminal', tono: 'terminal', listo: true, cargar: () => import('./terminal.js'), opciones: v => ({ alVaciar: v.cerrar }) },
   { id: 'reproductor', nombre: 'Reproductor', icono: 'reproductor', tono: 'reproductor', listo: true, cargar: () => import('./reproductor.js') },
-  { id: 'calculadora', nombre: 'Calculadora', icono: 'calculadora', tono: 'calculadora', listo: true, cargar: () => import('./calculadora.js') },
-  { id: 'procesos', nombre: 'Procesos', icono: 'procesos', tono: 'procesos', listo: true, cargar: () => import('./procesos.js') },
+  { id: 'calculadora', multiple: true, nombre: 'Calculadora', icono: 'calculadora', tono: 'calculadora', listo: true, cargar: () => import('./calculadora.js') },
+  { id: 'procesos', multiple: true, nombre: 'Procesos', icono: 'procesos', tono: 'procesos', listo: true, cargar: () => import('./procesos.js') },
   // `aviso`: el mosaico lleva el punto de «hay actualizaciones».
   { id: 'tienda', nombre: 'Tienda', icono: 'tienda', tono: 'tienda', listo: true, aviso: true, cargar: () => import('./tienda.js'), opciones: () => ({ sincronizarComplementos }) },
 ];
@@ -284,8 +285,8 @@ async function montarVentana(app, id = app.id) {
     zona.append(entrada.nodo);
     ventanas.set(id, entrada);
     entrada.lista = app.cargar().then(async modulo => {
-      const opciones = secundaria ? { secundaria: true }
-        : app.opciones ? app.opciones({ cerrar: () => { if (ventanas.get(id) === entrada) cerrarVentana(id); } }) : app.id;
+      const propias = app.opciones?.({ cerrar: () => { if (ventanas.get(id) === entrada) cerrarVentana(id); } });
+      const opciones = secundaria ? { ...propias, secundaria: true } : propias ?? app.id;
       entrada.api = await modulo.montar(entrada.contenido, opciones, entrada.vida.signal);
       return entrada;
     }).catch(error => {
@@ -338,7 +339,8 @@ function crearVentana(app, id) {
 
 async function alternar(m) {
   if (!m.listo) return;
-  if (visibles.includes(m.id)) { frente(m.id); return; }
+  const abierta = ventanaVisible(m.id);
+  if (abierta !== undefined) { frente(abierta); return; }
   const entrada = await montarVentana(m);
   if (ventanas.get(m.id) === entrada) abrir(m.id);
 }
@@ -363,8 +365,8 @@ function alternarDock(app) {
 }
 
 async function abrirDesdeDock(app) {
-  if (app.id !== 'editor' || ventanaVisible(app.id) === undefined) return alternar(app);
-  const id = `editor:${++siguienteVentana}`;
+  if (!(app.multiple || app.id === 'editor') || ventanaVisible(app.id) === undefined) return alternar(app);
+  const id = `${app.id}:${++siguienteVentana}`;
   const entrada = await montarVentana(app, id);
   if (ventanas.get(id) === entrada) abrir(id);
 }
@@ -388,8 +390,8 @@ iniciarAlternador({
 });
 // Pedidos de otras partes del shell (abrir una app, reproducir, ubicar un archivo…): quién los atiende está en pedidos.js.
 const pedidos = iniciarPedidos({
-  buscar: buscarApp, activa: () => activa, boton: dockApps.boton, conCarga: dockApps.conCarga,
-  lanzar: m => (m.abrir ? m.abrir() : alternar(m)), montar: montarVentana, complementos: () => MOSAICOS.filter(m => m.complemento),
+  buscar: buscarApp, activa: () => ventanas.get(activa)?.app.id, boton: dockApps.boton, conCarga: dockApps.conCarga,
+  lanzar: m => (m.abrir ? m.abrir() : alternar(m)), montar: m => montarVentana(m, ventanaVisible(m.id)), complementos: () => MOSAICOS.filter(m => m.complemento),
 });
 // Iconos de escritorio: hoy solo «Instalar SOLH», y solo en el USB en vivo. Un clic abre la aplicación.
 if (VIVO) montarIconos([INSTALADOR], id => document.dispatchEvent(new CustomEvent('solh:abrir-app', { detail: { id } })));
