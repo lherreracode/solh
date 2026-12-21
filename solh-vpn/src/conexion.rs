@@ -45,6 +45,8 @@ pub struct Estado {
     pub parcial_ms: u128,
     /// La contraseña que se pidió al conectar: se usa solo para la primera pregunta de contraseña y se olvida.
     pub clave: Option<String>,
+    /// Conexión que ya estaba al arrancar: ningún hilo espera su fin, se comprueba al preguntar por el estado.
+    pub heredada: bool,
 }
 
 impl Estado {
@@ -60,6 +62,7 @@ impl Estado {
             parcial: String::new(),
             parcial_ms: 0,
             clave: None,
+            heredada: false,
         }
     }
 }
@@ -90,7 +93,11 @@ fn ahora() -> u64 {
 
 /// ¿Hay algo que no deba apagarse? (la VPN se está conectando o está conectada)
 pub fn ocupado() -> bool {
-    matches!(estado_lock().fase, Fase::Conectando | Fase::Conectada)
+    let mut e = estado_lock();
+    if e.heredada {
+        reconciliar(&mut e, ayudante::en_marcha().is_some());
+    }
+    matches!(e.fase, Fase::Conectando | Fase::Conectada)
 }
 
 /// Interpreta una línea de openconnect (o del ayudante) y actualiza el estado. Es la única que decide qué significa cada mensaje.
@@ -113,6 +120,7 @@ pub fn interpretar(e: &mut Estado, linea: &str) {
     e.registro.push_back(linea.chars().take(400).collect());
     if let Some(resto) = linea.split("Connected as ").nth(1) {
         e.fase = Fase::Conectada;
+        e.heredada = false;
         e.ip = resto.split([',', ' ']).next().unwrap_or("").to_string();
         e.mensaje.clear();
         e.url = None;
@@ -218,13 +226,23 @@ fn al_terminar(e: &mut Estado, codigo: Option<i32>) {
     }
 }
 
-pub fn estado() -> Value {
-    let mut e = estado_lock();
-    // Una sesión de antes (el servicio se apagó y openconnect siguió): se reconoce por el archivo de pid.
-    if e.fase == Fase::Desconectada && ayudante::en_marcha().is_some() {
+/// Pone el estado de acuerdo con que haya, o no, un openconnect en marcha.
+fn reconciliar(e: &mut Estado, vivo: bool) {
+    if e.heredada && e.fase == Fase::Conectada && !vivo {
+        e.heredada = false;
+        al_terminar(e, None);
+    }
+    if e.fase == Fase::Desconectada && vivo {
+        e.heredada = true;
         e.fase = Fase::Conectada;
         e.mensaje = "Conexión iniciada antes de abrir esta ventana.".into();
     }
+}
+
+pub fn estado() -> Value {
+    let mut e = estado_lock();
+    // Una sesión de antes (el servicio se apagó y openconnect siguió): se reconoce por el archivo de pid.
+    reconciliar(&mut e, ayudante::en_marcha().is_some());
     // La contraseña del perfil se contesta sola; lo demás lo pregunta la interfaz.
     let pregunta = pregunta_pendiente(&e, ahora_ms()).filter(|p| !(es_contrasena(p) && e.clave.is_some())).map(|p| {
         let bajo = p.to_lowercase();
@@ -471,4 +489,29 @@ pub fn desconectar(simulado: bool) -> Resultado {
         e.mensaje = "Cancelada.".into();
     }
     Ok(json!({"ok": true}))
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn una_conexion_heredada_que_termina_queda_desconectada() {
+        let mut e = Estado::vacio();
+        reconciliar(&mut e, true);
+        assert!(e.fase == Fase::Conectada);
+        reconciliar(&mut e, false);
+        assert!(
+            e.fase == Fase::Desconectada,
+            "sigue «conectada» sin openconnect"
+        );
+    }
+
+    #[test]
+    fn una_conexion_propia_la_cierra_su_hilo() {
+        let mut e = Estado::vacio();
+        interpretar(&mut e, "Connected as 10.0.0.2, using SSL");
+        reconciliar(&mut e, false);
+        assert!(e.fase == Fase::Conectada);
+    }
 }
