@@ -453,3 +453,48 @@ pub fn ejecutar_cli(args: &[String]) -> i32 {
         }
     }
 }
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn solo_redes_y_direcciones_locales() {
+        for mala in [
+            "8.8.8.8/24",
+            "192.168.1.0/8",
+            "192.168.1.0/33",
+            "172.31.0.0/11",
+            "192.168.1.0",
+            "192.168.1.0/+24",
+        ] {
+            assert!(red_local(mala).is_none(), "{mala}");
+        }
+        for mala in ["8.8.8.8", "127.0.0.1", "192.168.1.5;id", "::1", ""] {
+            assert!(ip_local(mala).is_none(), "{mala}");
+        }
+        let red = red_local("192.168.1.0/24").unwrap();
+        assert!(red.contiene("192.168.1.200".parse().unwrap()));
+        assert!(!red.contiene("192.168.2.1".parse().unwrap()));
+    }
+
+    #[test]
+    fn la_union_pendiente_vence_y_no_admite_reglas_tocadas() {
+        let archivo = std::env::temp_dir().join(format!("solh-union-{}", std::process::id()));
+        let red = red_local("10.0.0.0/24").unwrap();
+        fs::write(&archivo, regla_union(red)).unwrap();
+        let ahora = SystemTime::now();
+        assert_eq!(union_pendiente(&archivo, ahora), Some(red));
+        assert_eq!(
+            union_pendiente(&archivo, ahora + VIGENCIA + Duration::from_secs(5)),
+            None
+        );
+        fs::write(
+            &archivo,
+            format!("{}tcp dport 22 accept\n", regla_union(red)),
+        )
+        .unwrap();
+        assert_eq!(union_pendiente(&archivo, SystemTime::now()), None);
+        let _ = fs::remove_file(&archivo);
+    }
+}

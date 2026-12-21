@@ -114,6 +114,7 @@ const CRITICOS: &[&str] = &[
     "gstreamer1.0-libav",
     "bubblewrap",
     "plymouth",
+    "solh-base",
     "solhd",
     "solh-sesion",
     "dbus",
@@ -124,6 +125,7 @@ const CRITICOS: &[&str] = &[
     "bash",
     "coreutils",
     "docker",
+    "docker.io",
     "libgl1-mesa-dri",
     "mesa-",
     "libx11",
@@ -352,4 +354,39 @@ pub fn ejecutar(args: &[String]) -> i32 {
         }
     }
     0
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn solo_se_instala_lo_del_catalogo() {
+        let catalogo = BTreeSet::from(["gimp".to_string()]);
+        let pedir = |accion: &str, p: &[&str]| {
+            ordenes(
+                accion,
+                &p.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                &catalogo,
+            )
+        };
+        assert!(pedir("instalar", &["gimp"]).is_ok());
+        for malo in [&["bash"][..], &[], &["gimp", "-oAPT::x=1"], &["gimp;id"]] {
+            assert!(pedir("instalar", malo).is_err(), "{malo:?}");
+            assert!(pedir("quitar", malo).is_err(), "{malo:?}");
+        }
+        assert!(pedir("purgar", &["gimp"]).is_err());
+    }
+
+    #[test]
+    fn no_se_puede_quitar_solh_base_ni_docker() {
+        for paquete in ["solh-base", "docker.io", "docker-cli", "solh-cef", "libc6"] {
+            assert_eq!(
+                critico_entre(&[paquete.to_string()], &[], &[]).as_deref(),
+                Some(paquete),
+                "{paquete}"
+            );
+        }
+        assert_eq!(critico_entre(&["solh-correo".to_string()], &[], &[]), None);
+    }
 }

@@ -112,3 +112,30 @@ pub fn ejecutar_cli(args: &[String]) -> i32 {
         }
     }
 }
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    fn pedido(a: &str) -> Option<Pedido> {
+        interpretar(&a.split(' ').map(String::from).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn solo_puertos_de_usuario_bien_escritos() {
+        assert_eq!(pedido("abrir 8080"), Some(Pedido::Abrir(8080)));
+        assert_eq!(pedido("cerrar 1024"), Some(Pedido::Cerrar(1024)));
+        assert_eq!(pedido("cerrar todos"), Some(Pedido::CerrarTodos));
+        for malo in [
+            "abrir 22",
+            "abrir 1023",
+            "abrir +8080",
+            "abrir 65536",
+            "abrir todos",
+            "abrir 80;reboot",
+            "abrir 8080 9090",
+        ] {
+            assert_eq!(pedido(malo), None, "{malo}");
+        }
+    }
+}

@@ -164,3 +164,41 @@ fn ejecutar_con(s: &mut dyn Sistema, args: &[String]) -> i32 {
         }
     }
 }
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    /// Anota lo que se le pide a CUPS; ninguna cola existe.
+    #[derive(Default)]
+    struct Espia(Vec<String>);
+    impl Sistema for Espia {
+        fn orden(&mut self, prog: &str, args: &[&str]) -> Result<String, String> {
+            self.0.push(format!("{prog} {}", args.join(" ")));
+            if prog == "lpstat" && args[0] == "-p" {
+                Err("no existe".into())
+            } else {
+                Ok(String::new())
+            }
+        }
+    }
+
+    #[test]
+    fn un_argumento_invalido_no_llega_a_cups() {
+        let mut s = Espia::default();
+        let uri = "ipp://impresora.local/ipp/print";
+        assert!(agregar(&mut s, "file:///etc/shadow", "p", "everywhere", "x").is_err());
+        assert!(agregar(&mut s, uri, "-x", "everywhere", "x").is_err());
+        assert!(agregar(&mut s, uri, "p", "-Pdriver.ppd", "x").is_err());
+        assert!(con_cola(&mut s, "a b", |_, _| Ok(())).is_err());
+        assert!(s.0.is_empty(), "{:?}", s.0);
+        agregar(&mut s, uri, "sala", "everywhere", "Sala").unwrap();
+        assert!(
+            s.0.iter()
+                .any(|o| o.starts_with("lpadmin -p sala -E -v ipp://")
+                    && o.ends_with("printer-is-shared=false")),
+            "{:?}",
+            s.0
+        );
+    }
+}
