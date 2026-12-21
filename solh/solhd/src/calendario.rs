@@ -86,7 +86,7 @@ const COLUMNAS: &str = "id, titulo, inicio, fin, todo_dia, ubicacion, descripcio
 
 fn eventos_entre(desde: i64, hasta: i64, limite: usize) -> Vec<Value> {
     let Ok(c) = abrir() else { return Vec::new() };
-    let sql = format!("SELECT {COLUMNAS} FROM eventos WHERE inicio < ?2 AND fin >= ?1 ORDER BY inicio, id LIMIT ?3");
+    let sql = format!("SELECT {COLUMNAS} FROM eventos WHERE inicio < ?2 AND (fin > ?1 OR inicio >= ?1) ORDER BY inicio, id LIMIT ?3");
     let Ok(mut s) = c.prepare(&sql) else {
         return Vec::new();
     };
@@ -340,4 +340,39 @@ pub(crate) fn rutas(p: &Peticion) -> Option<crate::http::Respuesta> {
             .unwrap_or("")
             .trim_start_matches('/'),
     )))
+}
+
+#[cfg(test)]
+mod pruebas_de_dias {
+    use super::*;
+
+    #[test]
+    fn un_evento_que_termina_a_medianoche_no_aparece_al_dia_siguiente() {
+        const DIA: i64 = 86_400_000;
+        let casa = std::env::temp_dir().join(format!("solh-cal-{}", std::process::id()));
+        std::fs::create_dir_all(&casa).unwrap();
+        crate::entorno::con_casa(&casa, || {
+            let c = abrir().unwrap();
+            for (id, inicio, fin) in [
+                ("dia", 10 * DIA, 11 * DIA),
+                ("instante", 11 * DIA, 11 * DIA),
+            ] {
+                c.execute(
+                    "INSERT INTO eventos(id,titulo,inicio,fin,todo_dia,ubicacion,descripcion,recordatorio,cuenta,creado,actualizado)
+                     VALUES(?1,?1,?2,?3,1,'','',0,'',0,0)",
+                    params![id, inicio, fin],
+                )
+                .unwrap();
+            }
+            let ids = |d: i64| {
+                eventos_entre(d * DIA, (d + 1) * DIA, 10)
+                    .iter()
+                    .map(|e| e["id"].as_str().unwrap().to_string())
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(ids(10), ["dia"]);
+            assert_eq!(ids(11), ["instante"]);
+        });
+        let _ = std::fs::remove_dir_all(&casa);
+    }
 }

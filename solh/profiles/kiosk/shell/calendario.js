@@ -88,7 +88,7 @@ export async function montar(contenedor) {
       const diaKey = clave(d.getTime());
       const pronostico = pronosticos.get(fechaTexto(d));
       const descripcion = Number.isFinite(pronostico?.codigo) ? clima.describir(pronostico.codigo) : null;
-      const eventosDia = C.eventos.filter(e => e.inicio < d.getTime() + 86_400_000 && e.fin >= d.getTime());
+      const eventosDia = C.eventos.filter(e => e.inicio < d.getTime() + 86_400_000 && (e.fin > d.getTime() || e.inicio >= d.getTime()));
       const boton = h('button', {
         type: 'button', class: 'ca-dia' + (d.getMonth() !== C.mes ? ' otro-mes' : '') + (diaKey === hoyKey ? ' hoy' : ''),
         'aria-label': `${d.getDate()} de ${MESES[d.getMonth()]}, ${eventosDia.length} evento(s)${descripcion ? ', ' + descripcion.texto : ''}`,
