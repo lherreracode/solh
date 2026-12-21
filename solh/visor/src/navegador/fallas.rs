@@ -23,14 +23,18 @@ pub(super) fn falla_de_codigo(codigo: i32, texto: &str) -> Option<Falla> {
 
 /// Los motivos de un certificado rechazado, para la página de error.
 pub(super) fn motivos_certificado(codigo: i32) -> Vec<&'static str> {
-    vec![match codigo {
-        -200 => "El certificado es de otro sitio",
-        -201 => "El certificado venció o todavía no es válido (¿la fecha del equipo está bien?)",
-        -202 => "No lo emitió una autoridad reconocida",
-        -206 => "El certificado fue revocado",
-        -208 | -212 => "El certificado usa un cifrado inseguro",
-        _ => "El certificado no es válido",
-    }]
+    let (motivo, nombre) = match codigo {
+        -200 => ("El certificado es de otro sitio", "NET::ERR_CERT_COMMON_NAME_INVALID"),
+        -201 => (
+            "El certificado del sitio venció o todavía no es válido. Si el sitio es tuyo, renová el certificado; si no, avisale a quien lo administra (y revisá que la fecha del equipo esté bien)",
+            "NET::ERR_CERT_DATE_INVALID",
+        ),
+        -202 => ("No lo emitió una autoridad reconocida", "NET::ERR_CERT_AUTHORITY_INVALID"),
+        -206 => ("El certificado fue revocado", "NET::ERR_CERT_REVOKED"),
+        -208 | -212 => ("El certificado usa un cifrado inseguro", "NET::ERR_CERT_WEAK_SIGNATURE_ALGORITHM"),
+        _ => ("El certificado no es válido", "NET::ERR_CERT_INVALID"),
+    };
+    vec![motivo, nombre]
 }
 
 /// ¿Alguna interfaz de red (no la local) está activa?

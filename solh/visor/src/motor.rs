@@ -156,6 +156,10 @@ pub fn opciones_chromium() -> Vec<(&'static str, Option<String>)> {
         .filter(|n| *n > 0)
     {
         o.push(("renderer-process-limit", Some(n.to_string())));
+    } else {
+        // Una página, un proceso, aunque sean del mismo sitio (dos ventanas de Google, por ejemplo): si una se cuelga o se desborda, no arrastra a la otra.
+        // Cuesta algo de memoria; `SOLH_VISOR_PROCESOS` vuelve a agruparlas con un tope.
+        o.push(("process-per-tab", None));
     }
     if std::env::var_os("WAYLAND_DISPLAY").is_some() {
         o.push(("ozone-platform", Some("wayland".into())));
@@ -462,4 +466,21 @@ pub fn activar_ortografia(ctx: &RequestContext) {
         Some(&mut si),
         Some(&mut error),
     );
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn cada_pagina_tiene_su_proceso_salvo_que_se_pida_un_tope() {
+        let o = opciones_chromium();
+        let hay = |n: &str| o.iter().any(|(k, _)| *k == n);
+        if std::env::var_os("SOLH_VISOR_PROCESOS").is_none() {
+            assert!(hay("process-per-tab"));
+            assert!(!hay("renderer-process-limit"));
+        } else {
+            assert!(!hay("process-per-tab"));
+        }
+    }
 }
