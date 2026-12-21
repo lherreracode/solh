@@ -57,5 +57,9 @@
       <action name="ToggleAlwaysOnBottom"/>
       <action name="MoveTo" x="0" y="0"/>
     </windowRule>
+    <!-- Ventanas auxiliares de las aplicaciones web (inicio de sesión y llamada de Teams): CEF no les dibuja barra de título, la pone labwc. -->
+    <windowRule identifier="ar.com.solh.AccesoWeb">
+      <serverDecoration>yes</serverDecoration>
+    </windowRule>
   </windowRules>
 </labwc_config>

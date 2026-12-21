@@ -525,6 +525,11 @@ wrap_window_delegate! {
         }
 
         fn can_close(&self, _window: Option<&mut Window>) -> ::std::os::raw::c_int {
+            // Las auxiliares (acceso, llamada de Teams, inspector) no esperan a la página: una vacía puede no confirmar nunca y la X no hacía nada.
+            // Al destruirse la vista, CEF cierra su navegador.
+            if !self.principal {
+                return 1;
+            }
             cerrado(self.vista.borrow().as_ref()) as _
         }
 
