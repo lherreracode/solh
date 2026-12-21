@@ -102,7 +102,9 @@ const geometria = crearGeometriaVentanas({ zona, monitores, monitorDe, areaDe, a
 await iniciarMonitores();
 const ventanas = new Map(); // id de ventana → { app, nodo, api }
 let siguienteVentana = 0;
-const ventanaVisible = appId => visibles.findLast(id => ventanas.get(id)?.app.id === appId);
+// La ventana de la app que está a la vista o, si no hay, la minimizada: así el dock y el menú la restauran en vez de abrir otra.
+const ventanaVisible = appId => visibles.findLast(id => ventanas.get(id)?.app.id === appId)
+  ?? [...ventanas.keys()].findLast(id => ventanas.get(id).app.id === appId);
 let activa = null;
 let visibles = [];
 
@@ -223,6 +225,16 @@ function frente(id) {
   mostrar();
 }
 
+// Minimizar solo la saca de la vista: sigue abierta (a diferencia de cerrar, que no deja nada en marcha).
+function minimizarVentana(id) {
+  const v = ventanas.get(id);
+  if (!v || !visibles.includes(id)) return;
+  visibles = visibles.filter(c => c !== id);
+  if (activa === id) activa = visibles.at(-1) ?? null;
+  mostrar();
+  if (!activa) (v.app.abridor?.() ?? dockApps.boton(v.app.id))?.focus();
+}
+
 function abrir(id) {
   if (visibles.includes(id)) { frente(id); return; }
   visibles.push(id);
@@ -331,13 +343,17 @@ function crearVentana(app, id) {
     cambiarIco(maximizar.firstElementChild, maximizada ? 'restaurar' : 'maximizar');
     if (!maximizada) mostrar();
   }
+  const minimizar = h('button', {
+    class: 'ventana-control', type: 'button', 'aria-label': 'Minimizar', title: 'Minimizar',
+    onclick: () => minimizarVentana(id),
+  }, ico('minimizar'));
   const cerrar = h('button', {
     class: 'ventana-control ventana-cerrar', type: 'button', 'aria-label': 'Cerrar', title: 'Cerrar',
     onclick: () => solicitarCierre(id),
   }, ico('cerrar'));
   const barra = h('header', { class: 'ventana-barra' },
     h('span', { class: 'ventana-titulo', texto: app.nombre }),
-    h('div', { class: 'ventana-controles' }, maximizar, cerrar));
+    h('div', { class: 'ventana-controles' }, minimizar, maximizar, cerrar));
   const nodo = h('section', {
     class: 'app', id: 'app-' + id, 'data-app': app.id, 'aria-label': app.nombre,
     onfocusin: () => { if (activa !== id) frente(id); },
@@ -357,7 +373,7 @@ function crearVentana(app, id) {
 async function alternar(m) {
   if (!m.listo) return;
   const abierta = ventanaVisible(m.id);
-  if (abierta !== undefined) { frente(abierta); return; }
+  if (abierta !== undefined) { abrir(abierta); return; }
   const entrada = await montarVentana(m);
   if (ventanas.get(m.id) === entrada) abrir(m.id);
 }
@@ -378,7 +394,7 @@ async function solicitarCierre(id) {
 
 function alternarDock(app) {
   const id = ventanaVisible(app.id);
-  return id === undefined ? alternar(app) : frente(id);
+  return id === undefined ? alternar(app) : abrir(id);
 }
 
 async function abrirDesdeDock(app) {
@@ -398,11 +414,12 @@ iniciarCentroControl();
 // Alt+Tab: selector con las ventanas de SOLH (de la más reciente a la más vieja: `visibles` está ordenada de abajo hacia arriba) y las nativas que da solhd.
 iniciarDockNativas({ dock, api, h, ico, apps: APPS_LINUX, alCambiar: dockApps.ajustar });
 iniciarAlternador({
-  internas: () => [...visibles].reverse().filter(id => ventanas.has(id)).map(id => {
+  // Las minimizadas van al final, para poder recuperar con Alt+Tab también las segundas ventanas.
+  internas: () => [...[...visibles].reverse(), ...[...ventanas.keys()].filter(id => !visibles.includes(id))].filter(id => ventanas.has(id)).map(id => {
     const m = ventanas.get(id).app;
     return { id, titulo: m?.nombre ?? id, nodo: ventanas.get(id).nodo, icono: m?.icono ?? 'settings', tono: m?.tono, estilo: m?.estilo };
   }),
-  enfocar: id => { if (visibles.includes(id)) frente(id); },
+  enfocar: id => { if (ventanas.has(id)) abrir(id); },
   area: areaPrincipal,
 });
 // Pedidos de otras partes del shell (abrir una app, reproducir, ubicar un archivo…): quién los atiende está en pedidos.js.
