@@ -17,4 +17,4 @@ Los fallos de Debian, CEF u otros programas de terceros hay que informarlos a su
 
 ## Qué no hay que publicar nunca
 
-Claves de firma, contraseñas, tokens ni copias de `configuraciones/`. Si encuentras alguno en el historial, avísalo por el mismo canal privado.
+Claves de firma, contraseñas, tokens y configuraciones. Si encuentras alguno en el historial, avísalo por el mismo canal privado.
