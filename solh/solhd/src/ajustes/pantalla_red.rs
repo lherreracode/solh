@@ -326,8 +326,24 @@ pub fn fijar_distribucion(posiciones: &str, guardar: bool, x: &X) -> Resultado {
         && anterior
             .lines()
             .all(|linea| posiciones.lines().any(|pedida| pedida == linea));
+    let archivo = archivo_principal().map(|a| a.with_file_name("pantalla-distribucion"));
+    // `solh-sesion pantalla` vuelve a imponer la distribución guardada cada 2 s: mientras no se confirme, se le avisa cuál está en prueba.
+    // Se escribe antes de aplicar, para que no la deshaga en el medio.
+    let prueba = archivo
+        .as_ref()
+        .map(|a| a.with_file_name("pantalla-distribucion.prueba"));
+    if !guardar {
+        if let Some(p) = &prueba {
+            std::fs::create_dir_all(p.parent().unwrap())
+                .and_then(|_| std::fs::write(p, posiciones))
+                .map_err(|e| Error::Http(500, e.to_string()))?;
+        }
+    }
     if !ya_aplicada {
         if let Err(e) = x.organizar(posiciones) {
+            if let Some(p) = &prueba {
+                let _ = std::fs::remove_file(p);
+            }
             if x.monitores()
                 .ok()
                 .is_some_and(|(ms, _)| posiciones_de(&ms) != anterior)
@@ -338,12 +354,14 @@ pub fn fijar_distribucion(posiciones: &str, guardar: bool, x: &X) -> Resultado {
         }
     }
     if guardar {
-        let archivo = archivo_principal()
-            .ok_or_else(|| Error::Http(500, "No se encontró la carpeta personal.".into()))?
-            .with_file_name("pantalla-distribucion");
+        let archivo = archivo
+            .ok_or_else(|| Error::Http(500, "No se encontró la carpeta personal.".into()))?;
         std::fs::create_dir_all(archivo.parent().unwrap())
             .and_then(|_| std::fs::write(archivo, posiciones))
             .map_err(|e| Error::Http(500, e.to_string()))?;
+        if let Some(p) = &prueba {
+            let _ = std::fs::remove_file(p);
+        }
     }
     Ok(json!({"ok": true, "simulado": x.simulado()}))
 }
@@ -424,5 +442,25 @@ fn tarjeta_de(salida: &str, sis: &Sistema) -> Option<String> {
         (Some(n), Some(c)) => Some(format!("{n} ({c})")),
         (Some(n), None) => Some(n),
         (None, c) => c,
+    }
+}
+
+#[cfg(test)]
+mod pruebas_de_vista_previa {
+    use super::*;
+
+    #[test]
+    fn aplicar_sin_guardar_avisa_a_la_sesion_y_guardar_lo_quita() {
+        let casa = std::env::temp_dir().join(format!("solh-previa-{}", std::process::id()));
+        std::fs::create_dir_all(&casa).unwrap();
+        let x: X = std::sync::Arc::new(crate::servidor_x::XSimulado::default());
+        let prueba = casa.join(".config/solh/pantalla-distribucion.prueba");
+        crate::entorno::con_casa(&casa, || {
+            fijar_distribucion("HDMI-A-1 0 0", false, &x).unwrap();
+            assert_eq!(std::fs::read_to_string(&prueba).unwrap(), "HDMI-A-1 0 0");
+            fijar_distribucion("HDMI-A-1 0 0", true, &x).unwrap();
+            assert!(!prueba.exists());
+        });
+        let _ = std::fs::remove_dir_all(&casa);
     }
 }

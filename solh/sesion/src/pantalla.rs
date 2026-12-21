@@ -36,6 +36,27 @@ pub fn pendientes(
     cambios
 }
 
+/// Lo que dura una distribución sin confirmar: más que la cuenta atrás de Ajustes (10 s).
+const VIGENCIA_PRUEBA: Duration = Duration::from_secs(20);
+
+/// Las posiciones que hay que respetar ahora: las que Ajustes tiene en prueba, mientras duren, o las guardadas.
+fn distribucion_vigente(dir: &std::path::Path, ahora: std::time::SystemTime) -> Option<String> {
+    let prueba = dir.join("pantalla-distribucion.prueba");
+    let reciente = std::fs::metadata(&prueba)
+        .and_then(|m| m.modified())
+        .is_ok_and(|escrita| {
+            ahora
+                .duration_since(escrita)
+                .is_ok_and(|edad| edad < VIGENCIA_PRUEBA)
+        });
+    if reciente {
+        if let Ok(posiciones) = std::fs::read_to_string(prueba) {
+            return Some(posiciones);
+        }
+    }
+    std::fs::read_to_string(dir.join("pantalla-distribucion")).ok()
+}
+
 /// Varios monitores: se acomodan en una fila (la principal primero) y se define el monitor lógico que abarca todo el escritorio, para que el kiosco los cubra. Con un
 /// solo monitor no hace nada. `SOLH_MONITORES=0` en /etc/solh/kiosk.conf lo desactiva. Lo llama `solh-sesion pantalla` y también `wsession`, antes de la pantalla de acceso.
 pub fn acomodar_monitores(c: &Conn) {
@@ -48,9 +69,10 @@ pub fn acomodar_monitores(c: &Conn) {
                 .ok()
                 .map(|t| t.trim().to_string())
                 .filter(|t| !t.is_empty());
-        let posiciones =
-            std::fs::read_to_string(crate::util::config_dir().join("solh/pantalla-distribucion"))
-                .ok();
+        let posiciones = distribucion_vigente(
+            &crate::util::config_dir().join("solh"),
+            std::time::SystemTime::now(),
+        );
         if posiciones
             .as_deref()
             .is_none_or(|p| monitores::organizar_en(c, preferida.as_deref(), Some(p)).is_err())
@@ -358,5 +380,25 @@ pub fn ejecutar() -> i32 {
         }
         while recibe.try_recv().is_ok() {}
         revisar(&mut conocido);
+    }
+}
+
+#[cfg(test)]
+mod pruebas_de_distribucion {
+    use super::*;
+    use std::time::{Duration, SystemTime};
+
+    #[test]
+    fn la_vista_previa_manda_hasta_que_vence() {
+        let dir = std::env::temp_dir().join(format!("solh-distribucion-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("pantalla-distribucion"), "guardada").unwrap();
+        std::fs::write(dir.join("pantalla-distribucion.prueba"), "en prueba").unwrap();
+        let ahora = SystemTime::now();
+        let durante = distribucion_vigente(&dir, ahora);
+        let despues = distribucion_vigente(&dir, ahora + Duration::from_secs(60));
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(durante.as_deref(), Some("en prueba"));
+        assert_eq!(despues.as_deref(), Some("guardada"));
     }
 }
