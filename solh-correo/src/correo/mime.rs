@@ -523,6 +523,9 @@ pub fn sin_html(html: &str) -> String {
             salida.push('\n');
         }
         resto = &resto[pos + fin + 1..];
+        if !etiqueta.starts_with('/') && !etiqueta.ends_with('/') {
+            resto = super::html::saltar_contenido(&nombre, resto);
+        }
     }
     salida.push_str(resto);
     let mut resultado = String::with_capacity(salida.len());

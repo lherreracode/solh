@@ -336,7 +336,7 @@ pub(super) fn oauth_iniciar(p: &Peticion, piezas: &Piezas) -> Resultado {
     .map_err(|e| Error::Http(400, e))?;
     // Con el proveedor de ejemplo, la dirección de autorización es el propio callback local (cierra el flujo con un código de demostración).
     let (url, estado) = (
-        texto(&r, "url").to_string(),
+        oauth::con_sugerencia(texto(&r, "url"), &c.email),
         texto(&r, "estado").to_string(),
     );
     r["url"] = json!(piezas.red.url_autorizacion(url, retorno_oauth(p), &estado));

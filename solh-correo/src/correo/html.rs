@@ -50,6 +50,22 @@ const ETIQUETAS: &[&str] = &[
 ];
 const VACIAS: &[&str] = &["br", "hr", "img"];
 
+/// Etiquetas cuyo contenido no es texto del mensaje (hojas de estilo, scripts, título): se descartan con todo lo que llevan dentro.
+const CRUDAS: &[&str] = &["style", "script", "title"];
+
+/// Si `nombre` es una de [`CRUDAS`], salta hasta después de su cierre (o hasta el final si no lo tiene). `resto` empieza justo tras la etiqueta de apertura.
+pub(super) fn saltar_contenido<'a>(nombre: &str, resto: &'a str) -> &'a str {
+    if !CRUDAS.contains(&nombre) {
+        return resto;
+    }
+    // `to_ascii_lowercase` no cambia la longitud: las posiciones sirven para el original.
+    let minusculas = resto.to_ascii_lowercase();
+    let Some(i) = minusculas.find(&format!("</{nombre}")) else {
+        return "";
+    };
+    resto[i..].find('>').map_or("", |j| &resto[i + j + 1..])
+}
+
 pub struct Limpio {
     pub html: String,
     pub imagenes: usize,
@@ -95,6 +111,9 @@ pub fn sanear(html: &str) -> Limpio {
             None => (etiqueta.trim_end_matches('/').to_ascii_lowercase(), ""),
         };
         if !ETIQUETAS.contains(&nombre.as_str()) {
+            if !etiqueta.ends_with('/') {
+                resto = saltar_contenido(&nombre, resto);
+            }
             continue;
         }
         let attrs = atributos_limpios(&nombre, atributos);
@@ -325,4 +344,43 @@ table{{border-collapse:collapse;max-width:100%}}td,th{{padding:2px 6px}}img{{max
 h1,h2,h3{{line-height:1.2}}hr{{border:0;border-top:1px solid #d6dbe6}}\
 </style></head><body>{cuerpo}</body></html>"
     )
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    const CORREO: &str = "<html><head><title>Asunto</title>\
+<STYLE type=\"text/css\">#outlook a { padding:0; } body { margin:0 }</STYLE>\
+<script>alert('x')</script></head>\
+<body><p>Hola <b>mundo</b></p><style>p{color:red}</style><br/><p>Chau</p></body></html>";
+
+    #[test]
+    fn el_contenido_de_style_script_y_title_no_se_muestra_como_texto() {
+        let l = sanear(CORREO);
+        for fuera in [
+            "#outlook a",
+            "alert(",
+            "Asunto",
+            "color:red",
+            "body { margin:0 }",
+        ] {
+            assert!(!l.html.contains(fuera), "se coló «{fuera}»");
+        }
+        assert!(l.html.contains("<p>Hola <b>mundo</b></p>"));
+        assert!(l.html.contains("Chau"));
+    }
+
+    #[test]
+    fn el_extracto_y_el_texto_citado_tampoco_llevan_hojas_de_estilo() {
+        let t = crate::correo::mime::sin_html(CORREO);
+        assert_eq!(t, "Hola mundo\nChau");
+    }
+
+    #[test]
+    fn una_hoja_de_estilo_sin_cierre_descarta_el_resto_sin_fallar() {
+        assert_eq!(saltar_contenido("style", "a{} <p>texto"), "");
+        assert_eq!(saltar_contenido("p", "<p>texto"), "<p>texto");
+        assert!(!sanear("<p>antes</p><style>x{").html.contains("x{"));
+    }
 }

@@ -47,6 +47,18 @@ fn aleatorio(n: usize) -> Result<Vec<u8>, String> {
     Ok(b)
 }
 
+/// Le dice al proveedor con qué cuenta se quiere entrar (`login_hint`). Sin esto, Microsoft y Google usan la sesión que haya abierta en el navegador
+/// (por ejemplo la de trabajo de Teams) en vez de la dirección de la cuenta que se está autorizando.
+pub fn con_sugerencia(url: &str, email: &str) -> String {
+    match Url::parse(url) {
+        Ok(mut u) if !email.trim().is_empty() => {
+            u.query_pairs_mut().append_pair("login_hint", email.trim());
+            u.to_string()
+        }
+        _ => url.to_string(),
+    }
+}
+
 /// Prepara la URL de autorización. La URI de retorno es la del propio servicio en loopback: el proveedor
 /// vuelve a `solhd`, nunca a un servidor externo ni a una página que pueda leer el código.
 pub fn iniciar(
@@ -393,4 +405,21 @@ pub fn sha256(mensaje: &[u8]) -> [u8; 32] {
         salida[i * 4..i * 4 + 4].copy_from_slice(&v.to_be_bytes());
     }
     salida
+}
+
+#[cfg(test)]
+mod pruebas_sugerencia {
+    use super::con_sugerencia;
+
+    #[test]
+    fn la_autorizacion_lleva_la_cuenta_que_se_quiere_usar() {
+        let u = con_sugerencia(
+            "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=x",
+            "usuario@example.com",
+        );
+        assert!(u.ends_with("&login_hint=usuario%40example.com"), "{u}");
+        // Sin dirección o con una URL que no se entiende, no se toca nada.
+        assert_eq!(con_sugerencia("https://a.b/c", " "), "https://a.b/c");
+        assert_eq!(con_sugerencia("no es url", "a@b.c"), "no es url");
+    }
 }

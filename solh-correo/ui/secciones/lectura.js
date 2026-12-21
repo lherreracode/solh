@@ -173,7 +173,8 @@ export function crearLectura(ctx) {
         h('button', { type: 'button', texto: 'Guardar', onclick: () => guardarAdjunto(a, false) }))))
       : null;
 
-    ctx.ui.lector.replaceChildren(
+    // `replaceChildren` convierte un `null` en el texto «null»: se quitan los que no hay.
+    ctx.ui.lector.replaceChildren(...[
       h('header', { class: 'co-lector-cabecera' },
         h('div', { class: 'co-lector-titulo' }, ico('correo'), h('h2', { texto: m.asunto || '(sin asunto)' })),
         h('p', { class: 'co-lector-datos' },
@@ -186,7 +187,7 @@ export function crearLectura(ctx) {
         acciones),
       avisoNodo,
       cuerpoMensaje,
-      adjuntos);
+      adjuntos].filter(Boolean));
   }
 
   async function alternarMarca(campo, valor) {
