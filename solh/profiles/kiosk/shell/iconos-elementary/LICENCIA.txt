@@ -1,0 +1,3 @@
+Iconos del tema de elementary OS (https://github.com/elementary/icons), de elementary, Inc. y colaboradores.
+Licencia GNU GPL v3, la misma de SOLH. Texto completo: https://www.gnu.org/licenses/gpl-3.0.html
+Son copias sin cambios de los .svg del tema; el resto de los íconos de SOLH son propios.

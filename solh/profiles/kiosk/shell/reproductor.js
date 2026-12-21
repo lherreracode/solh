@@ -9,7 +9,7 @@ import { enviar } from './puente.js';
 const AUDIO = new Set(['mp3', 'ogg', 'oga', 'opus', 'wav', 'm4a', 'aac', 'flac']);
 const VIDEO = new Set(['mp4', 'm4v', 'webm', 'mkv']);
 // Iconos de los lugares: los mismos que en Archivos.
-const ICONO_LUGAR = { casa: 'home', escritorio: 'escritorio', documentos: 'documentos', descargas: 'descargas', musica: 'musica', imagenes: 'imagen', videos: 'video', anfitrion: 'disk', raiz: 'disk', proyectos: 'codigo' };
+const ICONO_LUGAR = { casa: 'home', escritorio: 'escritorio', documentos: 'lugar-documentos', descargas: 'descargas', musica: 'lugar-musica', imagenes: 'lugar-imagen', videos: 'lugar-video', anfitrion: 'disk', raiz: 'disk', proyectos: 'lugar-proyectos' };
 const SUBS = new Set(['srt', 'vtt']);
 const LISTAS = new Set(['m3u', 'm3u8']);
 const VELOCIDADES = [0.5, 0.75, 1, 1.25, 1.5, 2];

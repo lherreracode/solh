@@ -1,6 +1,7 @@
 import { almacen, h, ico } from './dom.js';
 import { colecciones, fotosDe } from './fondos-en-linea.js';
 import { mostrarGaleria } from './archivos-visor.js';
+import { aplicarTemaIconos } from './iconos-tema.js';
 
 const opciones = {
   tema: { oscuro: 'Oscuro', claro: 'Claro', lh: 'LH' },
@@ -9,6 +10,7 @@ const opciones = {
   intervaloFondo: { m5: '5 min', s5: '5 s', s10: '10 s', s30: '30 s', m1: '1 min', m30: '30 min', m60: '60 min' },
   dock: { mediano: 'Mediano', pequeno: 'Pequeño', grande: 'Grande' },
   espacio: { comodo: 'Cómodo', compacto: 'Compacto' },
+  iconos: { clasicos: 'Los de SOLH', macos: 'Estilo macOS (WhiteSur)', elementary: 'elementary OS' },
 };
 
 let imagenPersonal;
@@ -138,6 +140,7 @@ export function iniciarApariencia() {
     document.documentElement.dataset[clave] = clave === 'fondo' && valor === 'personal'
       ? defecto : Object.hasOwn(valores, valor) ? valor : defecto;
   }
+  aplicarTemaIconos(document.documentElement.dataset.iconos);
   rotarFondo();
   window.addEventListener('online', rotarFondo);
   window.addEventListener('offline', rotarFondo);
@@ -153,6 +156,7 @@ export function fijarApariencia(clave, valor) {
   if (!Object.hasOwn(opciones[clave], valor)) return;
   document.documentElement.dataset[clave] = valor;
   almacen.guardar(clave, valor);
+  if (clave === 'iconos') aplicarTemaIconos(valor);
   if (clave === 'fondo' || (clave === 'intervaloFondo' && colecciones[document.documentElement.dataset.fondo])) rotarFondo();
   document.dispatchEvent(new Event('solh:apariencia'));
 }
@@ -280,6 +284,7 @@ export function pintarApariencia(cuerpo, alCerrar) {
     fondoIncluido, enLinea,
     selector('dock', 'Tamaño del dock', ['pequeno', 'mediano', 'grande']),
     selector('espacio', 'Espaciado de los controles', ['comodo', 'compacto']),
+    selector('iconos', 'Íconos de archivos y aplicaciones', ['clasicos', 'macos', 'elementary']),
     h('label', { class: 'aj-preferencia' }, 'Transparencia',
       h('span', { class: 'aj-medidor-transparencia' }, transparencia, porcentajeTransparencia)),
     h('button', { type: 'button', class: 'aj-boton', texto: 'Restaurar apariencia', onclick: () => {

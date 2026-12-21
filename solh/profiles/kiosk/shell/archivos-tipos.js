@@ -21,7 +21,7 @@ export const DESCOMPRIMIBLE = /\.(zip|rar|7z|tar|tgz|tbz2|txz|tar\.(gz|bz2|xz))$
 export const ETIQUETA = { carpeta: 'Carpeta', imagen: 'Imagen', musica: 'Audio', video: 'Video', codigo: 'Código', script: 'Script', comprimido: 'Comprimido', documento: 'Documento', hoja: 'Hoja de cálculo', presentacion: 'Presentación', pdf: 'PDF', texto: 'Texto' };
 export const ICONO_CATEGORIA = { carpeta: 'carpeta', imagen: 'imagen', musica: 'musica', video: 'video', codigo: 'codigo', script: 'terminal', comprimido: 'comprimido', documento: 'documentos', hoja: 'hojas', presentacion: 'presentacion', pdf: 'pdf', texto: 'texto', archivo: 'archivo' };
 // Conexiones FTP/SFTP abiertas en esta sesión (perfil y contraseña solo en memoria), compartidas por todos los paneles.
-export const ICONO_LUGAR = { casa: 'home', escritorio: 'escritorio', documentos: 'documentos', descargas: 'descargas', musica: 'musica', imagenes: 'imagen', videos: 'video', papelera: 'papelera', anfitrion: 'disk', raiz: 'disk', proyectos: 'codigo' };
+export const ICONO_LUGAR = { casa: 'home', escritorio: 'escritorio', documentos: 'lugar-documentos', descargas: 'descargas', musica: 'lugar-musica', imagenes: 'lugar-imagen', videos: 'lugar-video', papelera: 'papelera', anfitrion: 'disk', raiz: 'disk', proyectos: 'lugar-proyectos' };
 
 export const extension = n => (n.includes('.') && !n.endsWith('.') && n.lastIndexOf('.') > 0 ? n.slice(n.lastIndexOf('.') + 1).toLowerCase() : '');
 export function categoria(e) {
