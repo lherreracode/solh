@@ -132,7 +132,7 @@
 .fm-estado .fm-mensaje { margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 760px) { .fm-lateral { width: 56px; } .fm-lugar span, .fm-lugares h3 { display: none; } .fm-lugar { justify-content: center; } .fm-cab, .fm-fila { grid-template-columns: minmax(140px, 1fr) 80px; } .fm-cab > :nth-child(n+3):not(.fm-cab-acc), .fm-fila > :nth-child(n+3) { display: none; } }
 @keyframes fm-giro { to { transform: rotate(360deg); } }
-.fm-btn.girando .ico { animation: fm-giro 900ms linear infinite; }
+.fm-btn.girando .ico { color: var(--peligro); animation: fm-giro 900ms linear infinite; }
 @media (prefers-reduced-motion: reduce) { .fm-btn.girando .ico { animation: none; } }
 
 .fm-paneles { flex: 1; min-height: 0; width: 100%; display: flex; }
