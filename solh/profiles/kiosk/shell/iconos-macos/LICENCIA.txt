@@ -1,3 +1,5 @@
 Iconos del tema WhiteSur (https://github.com/vinceliuice/WhiteSur-icon-theme), de vinceliuice y colaboradores.
 Licencia GNU GPL v3, la misma de SOLH. Texto completo: https://www.gnu.org/licenses/gpl-3.0.html
-Son copias sin cambios de los .svg del tema; el resto de los íconos de SOLH son propios.
+Son copias de los .svg del tema, con estos cambios (2026-12-22): en whatsapp, teams, docker, settings y outlook se quitó el recuadro de color y la sombra
+(docker además se pintó de azul); files es una copia de carpeta.svg; browser, editor, tienda, correo, calendario y youtube son dibujos propios de SOLH,
+solo el glifo y sin recuadro. El resto de los íconos de SOLH son propios.
