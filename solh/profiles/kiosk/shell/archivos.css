@@ -91,7 +91,7 @@
 .fm-roto .fm-nombre span { text-decoration: line-through; color: var(--peligro); }
 
 /* vista de iconos */
-.fm-iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 4px; padding: 10px; align-content: start; }
+.fm-iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; padding: 10px; align-content: start; }
 .fm-icono { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border-radius: 8px; text-align: center; }
 .fm-icono:hover { background: color-mix(in srgb, var(--hover) 60%, transparent); }
 .fm-icono[aria-selected="true"] { background: color-mix(in srgb, var(--acento) 24%, transparent); }

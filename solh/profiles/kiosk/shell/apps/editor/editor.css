@@ -2,6 +2,9 @@
 .ed { --ed-alto-cab: 34px; --ed-ancho-lateral: 260px; position: relative; display: grid; grid-template-columns: 44px var(--ed-ancho-lateral) minmax(0, 1fr) auto auto; min-height: 0; flex: 1; overflow: hidden; }
 .ed-lateral[hidden] { display: none; }
 .ed:has(.ed-lateral[hidden]) { grid-template-columns: 44px minmax(0, 1fr) auto auto; }
+/* Solapa de YouTube, Teams, Outlook o WhatsApp activa: sin lateral, agentes ni terminal (siguen abiertos). El :has iguala la regla de arriba cuando el lateral ya estaba oculto. */
+.ed.ed-solo-sitio, .ed.ed-solo-sitio:has(.ed-lateral[hidden]) { grid-template-columns: 44px minmax(0, 1fr); }
+.ed.ed-solo-sitio > :is(.ed-lateral, .ed-sep, .ed-panel-agente), .ed.ed-solo-sitio > .ed-principal > :is(.ed-sep, .ed-panel-term) { display: none; }
 .ed-lateral { position: relative; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--borde); background: var(--panel-bg); }
 .ed-lat-cab { display: flex; align-items: center; gap: 2px; flex: 0 0 var(--ed-alto-cab); box-sizing: border-box; padding: 0 6px 0 8px; border-bottom: 1px solid var(--borde); }
 .ed-proyecto { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font-weight: 600; text-align: left; }
@@ -57,10 +60,6 @@
 .ed-estado .ed-ir:hover { background: var(--hover); }
 .ed-tab-x:hover { background: var(--hover); color: var(--texto); }
 .ed-tab-x .ico { width: 12px; height: 12px; }
-.ed-terminal-controles { display: flex; flex: none; align-items: stretch; margin-left: 4px; padding-left: 4px; border-left: 1px solid var(--borde); }
-.ed-terminal-controles .fm-btn { display: grid; place-items: center; width: 32px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--suave); }
-.ed-terminal-controles .fm-btn:hover { background: var(--hover); color: var(--texto); }
-.ed-terminal-controles .fm-btn:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
 
 .ed-cuerpo { position: relative; flex: 1; min-height: 0; background: var(--bg); }
 .ed-doc { display: grid; grid-template-columns: minmax(0, 1fr); height: 100%; }
@@ -245,6 +244,9 @@ kbd { padding: 1px 7px; border: 1px solid var(--borde); border-radius: 5px; back
 .ed-lateral > .ed-sep-x { position: absolute; z-index: 5; top: 0; right: -3px; bottom: 0; margin: 0; }
 .ed-sep:hover, .ed-sep:focus-visible { background: color-mix(in srgb, var(--acento) 45%, transparent); outline: none; }
 .ed-panel .tm-barra > button.fm-btn:last-child { display: none; } /* el «+» propio abre en la carpeta personal: en el Editor se usa el del panel */
+/* El «+» del panel va pegado a la última pestaña, como en el navegador. */
+.ed-panel-term .tm-barra > .tm-tabs { flex: 0 1 auto; }
+.ed-panel-term .tm-barra > .tm-disps { margin-left: auto; }
 
 /* Mapa del proyecto */
 .ed-mapa { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; background: var(--bg); }

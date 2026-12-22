@@ -48,7 +48,8 @@ export function separador({ h, eje, panel, clave, almacen, min, max, invertido, 
 export function crearPaneles({ E, h, ico, api, raiz, principal, estado, decir, almacen, vista, modal, confirmar, abrirArchivo }) {
   // ---------------------------------------------------------------- terminal (abajo)
   const cuerpoTerm = h('div', { class: 'ed-panel-cuerpo' });
-  const botonOcultarTerminal = h('button', { type: 'button', class: 'fm-btn', title: 'Ocultar (Ctrl+J). La terminal sigue abierta.', 'aria-label': 'Ocultar la terminal', onclick: () => alternarTerminal(false) }, ico('cerrar'));
+  const botonOcultarTerminal = h('button', { type: 'button', class: 'fm-btn', title: 'Ocultar (Ctrl+J). La terminal sigue abierta.', 'aria-label': 'Ocultar la terminal', onclick: () => alternarTerminal(false) }, ico('minimizar'));
+  const botonNuevaTerminal = h('button', { type: 'button', class: 'fm-btn', title: 'Nueva terminal en la carpeta del proyecto', 'aria-label': 'Nueva terminal', onclick: () => nuevaTerminal() }, ico('mas'));
   const panelTerm = h('section', { class: 'ed-panel ed-panel-term', hidden: true, 'aria-label': 'Terminal del proyecto' },
     cuerpoTerm);
   const sepTerm = separador({ h, eje: 'y', panel: panelTerm, clave: 'editor.alto-terminal', almacen, min: 90, max: () => principal.clientHeight - 120, invertido: true });
@@ -59,6 +60,10 @@ export function crearPaneles({ E, h, ico, api, raiz, principal, estado, decir, a
     if (term) return term;
     const { montar } = await import('../../../terminal.js');
     term = await montar(cuerpoTerm, { inicial: false, alVaciar: () => alternarTerminal(false) });
+    // Antes del «+», que el Editor oculta por ser el último botón de la barra.
+    const barra = term.raiz.querySelector('.tm-barra');
+    barra.insertBefore(botonOcultarTerminal, barra.lastElementChild);
+    barra.insertBefore(botonNuevaTerminal, barra.querySelector('.tm-disps'));
     return term;
   }
   async function nuevaTerminal() {
@@ -366,7 +371,7 @@ export function crearPaneles({ E, h, ico, api, raiz, principal, estado, decir, a
     sesiones.get(a.id).t.escribir(rutas.map(r => mencion(r, E.proyecto)).join(' ') + ' ');
   }
   async function mencionarActivo() {
-    if (!E.activa || E.activa.tipo === 'web') { decir('No hay un archivo abierto.'); return; }
+    if (!E.activa || ['web', 'vacia'].includes(E.activa.tipo)) { decir('No hay un archivo abierto.'); return; }
     const ruta = E.activa.ruta;
     if (panelAg.hidden) await alternarAgente(true);
     const a = actual();
@@ -389,5 +394,5 @@ export function crearPaneles({ E, h, ico, api, raiz, principal, estado, decir, a
     quitarChatIa();
     return Promise.all([term?.cerrar(), ...[...sesiones.keys()].map(id => cerrarSesion({ id }))]);
   }
-  return { cerrar, alternarTerminal, alternarAgente, mencionarActivo, nuevaTerminal, ejecutar, controlesTerminal: [botonOcultarTerminal] };
+  return { cerrar, alternarTerminal, alternarAgente, mencionarActivo, nuevaTerminal, ejecutar };
 }

@@ -72,7 +72,6 @@ export async function montar(contenedor, opciones = {}) {
   // «Ejecutar» (solo el icono de play): a la derecha de las pestañas, visible si el archivo activo es un script (ver editor/ejecutar.js).
   const botonEjecutar = h('button', { type: 'button', class: 'ed-ejecutar', title: 'Ejecutar', 'aria-label': 'Ejecutar', hidden: true, onclick: () => ejecutarActivo() }, ico('play'));
   const dispositivosWeb = h('div', { class: 'ed-web-dispositivos', role: 'group', 'aria-label': 'Vista por dispositivo', hidden: true });
-  const controlesTerminal = h('div', { class: 'ed-terminal-controles', role: 'group', 'aria-label': 'Controles de la terminal' });
   const moverSolapas = sentido => tabs.scrollBy({ left: sentido * Math.max(120, tabs.clientWidth * .7), behavior: 'auto' });
   const anteriorSolapa = h('button', { type: 'button', class: 'ed-tabs-flecha', 'aria-label': 'Ver solapas anteriores', title: 'Ver solapas anteriores', onclick: () => moverSolapas(-1) }, ico('atras'));
   const siguienteSolapa = h('button', { type: 'button', class: 'ed-tabs-flecha', 'aria-label': 'Ver solapas siguientes', title: 'Ver solapas siguientes', onclick: () => moverSolapas(1) }, ico('adelante'));
@@ -80,7 +79,7 @@ export async function montar(contenedor, opciones = {}) {
     anteriorSolapa.disabled = tabs.scrollLeft <= 1;
     siguienteSolapa.disabled = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1;
   };
-  const filaTabs = h('div', { class: 'ed-fila-tabs' }, anteriorSolapa, tabs, siguienteSolapa, botonEjecutar, dispositivosWeb, controlesTerminal);
+  const filaTabs = h('div', { class: 'ed-fila-tabs' }, anteriorSolapa, tabs, siguienteSolapa, botonEjecutar, dispositivosWeb);
   tabs.addEventListener('scroll', actualizarFlechas, { signal: vida.signal });
   const medidaSolapas = new ResizeObserver(actualizarFlechas);
   medidaSolapas.observe(tabs);
@@ -261,6 +260,13 @@ export async function montar(contenedor, opciones = {}) {
     }
   }
 
+  /** Solapa sin archivo, para salir de un sitio a toda la ventana: no existe en disco ni se guarda en la sesión, y hay una sola. */
+  function abrirSolapaVacia() {
+    let tab = E.pestanas.find(t => t.tipo === 'vacia');
+    if (!tab) E.pestanas.push(tab = { tipo: 'vacia', ruta: 'solapa-vacia', nombre: 'Nueva solapa' });
+    activar(tab);
+  }
+
   async function abrirArchivo(ruta, opciones = {}) {
     let tab = E.pestanas.find(t => t.ruta === ruta);
     if (tab && opciones.borrador && tab.tipo === 'texto') {
@@ -277,7 +283,9 @@ export async function montar(contenedor, opciones = {}) {
           else { tab.tipo = 'info'; tab.mensaje = e.message; }
         }
       }
-      E.pestanas.push(tab);
+      // El archivo ocupa el lugar de la solapa vacía.
+      const vacia = E.pestanas.findIndex(t => t.tipo === 'vacia');
+      if (vacia < 0) E.pestanas.push(tab); else E.pestanas[vacia] = tab;
     }
     activar(tab);
     if (opciones.linea && tab.tipo === 'texto') irA(opciones.linea, opciones.columna);
@@ -304,7 +312,7 @@ export async function montar(contenedor, opciones = {}) {
     if (E.activa?.tipo === 'web' && E.activa !== tab) E.activa.editandoDireccion = false;
     E.activa = tab;
     docCuerpo.hidden = tab?.tipo !== 'texto';
-    medios.hidden = !tab || tab.tipo === 'texto' || tab.tipo === 'web';
+    medios.hidden = !tab || ['texto', 'web', 'vacia'].includes(tab.tipo);
     inicio.hidden = !!tab;
     web.hidden = tab?.tipo !== 'web';
     vistaWebUI.pintarDispositivos();
@@ -503,7 +511,7 @@ export async function montar(contenedor, opciones = {}) {
       ...(t.tipo === 'texto' ? [['Guardar', () => guardar(t), 'Ctrl+S'], ['Guardar como…', () => guardarComo(t), 'Ctrl+Mayús+S'], [t.remoto ? 'Comparar con el servidor' : 'Comparar con el disco', () => empezarCombinar(t), '', !!t.combinar], null] : []),
       ...(t.tipo === 'web' ? [
         ['Copiar URL', () => navigator.clipboard?.writeText(t.url).catch(() => decir('No se pudo copiar la URL.', 'error')), '', !t.url],
-      ] : t.remoto ? [
+      ] : t.tipo === 'vacia' ? [] : t.remoto ? [
         ['Copiar ruta remota', () => navigator.clipboard?.writeText(unir(t.remoto.carpeta, t.nombre)).catch(() => decir('No se pudo copiar la ruta.', 'error'))],
       ] : [
         ['Copiar ruta', () => navigator.clipboard?.writeText(t.ruta).then(() => decir('Ruta copiada.'), () => decir('No se pudo copiar la ruta.', 'error'))],
@@ -566,7 +574,6 @@ export async function montar(contenedor, opciones = {}) {
 
   // ---------------------------------------------------------------- terminal (abajo) y agente de IA (derecha)
   const paneles = crearPaneles({ E, h, ico, api, raiz, principal, estado, decir, almacen, vista, modal, confirmar, abrirArchivo });
-  controlesTerminal.append(...paneles.controlesTerminal);
 
   // ---------------------------------------------------------------- acciones de código (definición, referencias, renombrar, formatear)
   const codigo = crearAccionesCodigo({ E, vista, h, base, dirDe, abrirArchivo, activar, irA, decir, modal, confirmar, pedirTexto, pintarTabs, programarBorrador, raiz });
@@ -622,7 +629,7 @@ export async function montar(contenedor, opciones = {}) {
   aplicarTamano(); alternarAjuste(almacen.leer('editor.ajuste', '0') === '1');
   if (almacen.leer('editor.tema', 'oscuro') === 'claro') alternarTema(true);
   // ---------------------------------------------------------------- barra de actividad: editor/actividad.js
-  crearBarraActividad({ E, raiz, lateral, pestanasLat, tabs, h, ico, cambiarLateral, pintarLateral, vista, mapa, decir, paneles, abrirCarpetaDialogo, abrirSitioWeb, signal: vida.signal });
+  crearBarraActividad({ E, raiz, lateral, pestanasLat, tabs, h, ico, cambiarLateral, pintarLateral, vista, mapa, decir, paneles, abrirCarpetaDialogo, abrirSitioWeb, abrirSolapaVacia, signal: vida.signal });
   pintarLateral(); pintarArbol(); pintarTabs(); pintarEstado(); pintarInicio();
   const sesion = secundaria ? null : leerJSON('editor.sesion', null);
   // Al arrancar el sistema el servicio del Editor se inicia con la primera petición y puede tardar (503, o la conexión aún sin atender): se reintenta unos segundos

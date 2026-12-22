@@ -93,7 +93,7 @@ export function crearProyecto({ E, guardarSesionPrincipal = true, abrirMapa, med
   const leerJSON = (clave, defecto) => { try { return JSON.parse(almacen.leer(clave, 'null')) ?? defecto; } catch { return defecto; } };
   function guardarSesion() {
     if (!guardarSesionPrincipal) return;
-    almacen.guardar('editor.sesion', JSON.stringify({ proyecto: E.proyecto, abiertas: [...E.abiertas], pestanas: E.pestanas.filter(t => !t.eliminado && !t.remoto && t.tipo !== 'web').map(t => t.ruta), activa: E.activa?.tipo === 'web' || E.activa?.remoto ? null : E.activa?.ruta ?? null }));
+    almacen.guardar('editor.sesion', JSON.stringify({ proyecto: E.proyecto, abiertas: [...E.abiertas], pestanas: E.pestanas.filter(t => !t.eliminado && !t.remoto && !['web', 'vacia'].includes(t.tipo)).map(t => t.ruta), activa: ['web', 'vacia'].includes(E.activa?.tipo) || E.activa?.remoto ? null : E.activa?.ruta ?? null }));
   }
 
 

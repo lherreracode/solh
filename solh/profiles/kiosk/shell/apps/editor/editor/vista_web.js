@@ -4,6 +4,7 @@
 import { h, ico, bytes } from '../../../dom.js';
 import { disponible as hayVisor, enviar } from '../../../puente.js';
 import { esYoutube, esVideoYoutube, esperarTrabajo } from '../../../descargas_web.js';
+import { esSitioEntero } from './actividad.js';
 import { crearSimulador } from '../../../dispositivos/simulador.js';
 
 export function crearVistaWeb({ E, activar, pintarTabs, decir, signal, tabs, barraWeb, direccion, mensajeWeb, huecoWeb, dispositivosWeb, vigilar }) {
@@ -68,6 +69,8 @@ export function crearVistaWeb({ E, activar, pintarTabs, decir, signal, tabs, bar
     const tab = E.activa;
     const enYoutube = tab?.tipo === 'web' && esYoutube(direccionActual(tab));
     grupoYoutube.hidden = !enYoutube;
+    // YouTube, Teams, Outlook y WhatsApp usan toda la ventana: editor.css oculta el lateral y los paneles sin cambiar su estado, así vuelven al salir de la solapa.
+    huecoWeb.closest('.ed')?.classList.toggle('ed-solo-sitio', tab?.tipo === 'web' && esSitioEntero(direccionActual(tab)));
     const hayVideo = enYoutube && esVideoYoutube(tab.urlActual);
     for (const boton of [bajarVideo, bajarAudio]) {
       boton.disabled = descargando || !hayVideo;

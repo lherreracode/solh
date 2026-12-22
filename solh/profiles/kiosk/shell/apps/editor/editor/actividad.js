@@ -13,6 +13,9 @@ const WHATSAPP = 'https://web.whatsapp.com/';
 /** WhatsApp Web: la solapa de Vista web ya está en WhatsApp. */
 const esWhatsapp = url => { try { return new URL(url).hostname === 'web.whatsapp.com'; } catch { return false; } };
 
+/** These sites take the whole window while their Vista web tab is active (YouTube does too). */
+export const esSitioEntero = url => [esYoutube, esTeams, esOutlook, esWhatsapp].some(es => es(url));
+
 /** Unread messages that Teams and WhatsApp Web show at the start of the page title, as in «(3) WhatsApp»; 0 when there is none. Outlook does not:
  * the visor adds it to its title (`JS_NO_LEIDOS_OUTLOOK` in visor/src/webapps.rs). */
 export const noLeidos = titulo => {
@@ -20,34 +23,37 @@ export const noLeidos = titulo => {
   return m ? Number(m[1]) : 0;
 };
 
-export function crearBarraActividad({ E, raiz, lateral, pestanasLat, tabs, h, ico, cambiarLateral, pintarLateral, vista, mapa, decir, paneles, abrirCarpetaDialogo, abrirSitioWeb, signal }) {
+export function crearBarraActividad({ E, raiz, lateral, pestanasLat, tabs, h, ico, cambiarLateral, pintarLateral, vista, mapa, decir, paneles, abrirCarpetaDialogo, abrirSitioWeb, abrirSolapaVacia, signal }) {
   // Arriba, las vistas del lateral y el mapa; abajo, agente, terminal, abrir carpeta y FTP. Los estados se leen de los paneles (atributo hidden), no se duplican.
   const panelTerm = raiz.querySelector('.ed-panel-term'), panelAg = raiz.querySelector('.ed-panel-agente');
-  const lateralVisible = id => !lateral.hidden && E.lateral === id;
+  // Con YouTube, Teams, Outlook o WhatsApp a toda la ventana los paneles están tapados: el botón pasa a otra solapa y los muestra, nunca los cierra.
+  const tapado = () => raiz.classList.contains('ed-solo-sitio');
+  const fuera = accion => () => { const estaba = tapado(); if (estaba) abrirSolapaVacia(); accion(estaba); };
+  const lateralVisible = id => !tapado() && !lateral.hidden && E.lateral === id;
   const botonesBarra = [];
   const botonBarra = (clave, icono, texto, accion, activo) => {
     const b = h('button', { type: 'button', class: 'ed-barra-btn', title: texto, 'aria-label': texto, onclick: accion }, ico(icono));
     botonesBarra.push([b, activo]);
     return b;
   };
-  const verLateral = id => () => {
+  const verLateral = id => fuera(() => {
     if (lateralVisible(id)) E.panelLateral = false; else cambiarLateral(id);
     pintarLateral(); vista.requestMeasure();
-  };
+  });
   const barra = h('nav', { class: 'ed-barra', 'aria-label': 'Vistas del Editor' },
     h('div', { class: 'ed-barra-grupo' },
       botonBarra('archivos', 'files', 'Explorador (Ctrl+B)', verLateral('archivos'), () => lateralVisible('archivos')),
       botonBarra('buscar', 'buscar', 'Buscar en el proyecto (Ctrl+Shift+F)', verLateral('buscar'), () => lateralVisible('buscar')),
       botonBarra('git', 'rama', 'Control de código (Ctrl+Shift+G)', verLateral('git'), () => lateralVisible('git')),
-      botonBarra('mapa', 'enlace', 'Mapa del proyecto (Ctrl+Alt+M)', () => { if (E.proyecto) mapa.abrir(); else decir('Abre una carpeta para ver su mapa.'); }, () => mapa.visible()),
+      botonBarra('mapa', 'enlace', 'Mapa del proyecto (Ctrl+Alt+M)', fuera(() => { if (E.proyecto) mapa.abrir(); else decir('Abre una carpeta para ver su mapa.'); }), () => mapa.visible()),
       botonBarra('youtube', 'youtube', 'YouTube (se abre en una solapa de Vista web)', () => abrirSitioWeb(YOUTUBE, esYoutube), () => E.activa?.tipo === 'web' && esYoutube(E.activa.url)),
       botonBarra('teams', 'teams', 'Microsoft Teams (se abre en una solapa de Vista web)', () => abrirSitioWeb(TEAMS, esTeams), () => E.activa?.tipo === 'web' && esTeams(E.activa.url)),
       botonBarra('outlook', 'outlook', 'Microsoft Outlook (se abre en una solapa de Vista web)', () => abrirSitioWeb(OUTLOOK, esOutlook), () => E.activa?.tipo === 'web' && esOutlook(E.activa.url)),
       botonBarra('whatsapp', 'whatsapp', 'WhatsApp (se abre en una solapa de Vista web)', () => abrirSitioWeb(WHATSAPP, esWhatsapp), () => E.activa?.tipo === 'web' && esWhatsapp(E.activa.url))),
     h('div', { class: 'ed-barra-grupo' },
-      botonBarra('agente', 'agentes', 'Agentes de IA (Ctrl+I)', () => paneles.alternarAgente(), () => !panelAg.hidden),
-      botonBarra('terminal', 'terminal', 'Terminal (Ctrl+J)', () => paneles.alternarTerminal(), () => !panelTerm.hidden),
-      botonBarra('carpeta', 'carpeta', 'Abrir carpeta (Ctrl+O)', () => abrirCarpetaDialogo(), () => false),
+      botonBarra('agente', 'agentes', 'Agentes de IA (Ctrl+I)', fuera(estaba => paneles.alternarAgente(estaba || undefined)), () => !tapado() && !panelAg.hidden),
+      botonBarra('terminal', 'terminal', 'Terminal (Ctrl+J)', fuera(estaba => paneles.alternarTerminal(estaba || undefined)), () => !tapado() && !panelTerm.hidden),
+      botonBarra('carpeta', 'carpeta', 'Abrir carpeta (Ctrl+O)', fuera(() => abrirCarpetaDialogo()), () => false),
       botonBarra('ftp', 'ftp', 'Explorador FTP o SFTP', verLateral('ftp'), () => lateralVisible('ftp'))));
   raiz.prepend(barra);
   const contadorGit = h('span', { class: 'ed-contador ed-barra-contador', hidden: true });
@@ -81,6 +87,7 @@ export function crearBarraActividad({ E, raiz, lateral, pestanasLat, tabs, h, ic
   vigia.observe(pestanasLat, { childList: true, attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
   // Los botones de YouTube, Teams, Outlook y WhatsApp se marcan mientras la solapa de Vista web activa muestra ese sitio: se repinta al cambiar o cerrar solapas.
   vigia.observe(tabs, { childList: true, attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+  vigia.observe(raiz, { attributes: true, attributeFilter: ['class'] });
   signal.addEventListener('abort', () => vigia.disconnect());
   pintarBarra();
 }
