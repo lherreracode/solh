@@ -7,6 +7,7 @@ __pycache__/
 /cache/
 /dist/
 /.dist.estado
+/.verificar.estado
 **/base/stage/
 
 # Credenciales y configuración privada (NUNCA subir)
