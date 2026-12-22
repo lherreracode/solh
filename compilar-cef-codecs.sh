@@ -198,6 +198,19 @@ compilar() {
     aviso "El .gclient quedó de una corrida sin perfiles PGO: se regenera."
     forzar+=(--force-config --force-update)
   fi
+  # Con --no-chromium-history automate-git.py no puede pasar de una versión de Chromium a otra: si el checkout no es CHROMIUM_TAG,
+  # aborta pidiendo --force-update (que borra chromium/src y lo vuelve a bajar). Antes se guarda el diff local por si hay cambios propios.
+  local version_actual=""
+  if [[ -f $fuente/chrome/VERSION ]]; then
+    version_actual=$(awk -F= '/^(MAJOR|MINOR|BUILD|PATCH)=/{v=v (v?".":"") $2} END{print v}' "$fuente/chrome/VERSION")
+  fi
+  if [[ -n $version_actual && $version_actual != "$CHROMIUM_TAG" ]]; then
+    aviso "Chromium está en $version_actual y CEF pide $CHROMIUM_TAG: se actualiza (se borra y se vuelve a bajar chromium/src)."
+    local respaldo="$DIR/respaldo-chromium-$version_actual-$(date +%Y%m%d-%H%M%S).diff"
+    git -C "$fuente" diff --binary HEAD >"$respaldo" 2>/dev/null || true
+    [[ -s $respaldo ]] && echo "Cambios locales de chromium/src guardados en $respaldo" || rm -f "$respaldo"
+    forzar+=(--force-update)
+  fi
   if [[ -n $pgo && ! -f $fuente/chrome/build/pgo_profiles/$pgo ]]; then
     aviso "Falta el perfil PGO $pgo: se baja y se vuelve a generar y compilar."
     bajar_perfil_pgo "$pgo" "$fuente/chrome/build/pgo_profiles"
