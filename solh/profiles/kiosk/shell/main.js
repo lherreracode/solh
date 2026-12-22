@@ -284,7 +284,17 @@ function cerrarVentana(id) {
 const dialogosShell = crearDialogos(document.body, () => dockApps.boton(ventanas.get(activa)?.app.id));
 // File pickers that pages ask for (`<input type="file">`, «Save as…»): the shell's own picker instead of CEF's GTK dialog.
 iniciarDialogoArchivos({ modal: dialogosShell.modal });
-iniciarDialogoImprimir({ modal: dialogosShell.modal });
+// El diálogo de impresión sale en el monitor de la ventana que está imprimiendo (la que tiene el foco), no siempre en el principal.
+iniciarDialogoImprimir({
+  modal: dialogosShell.modal,
+  region: () => {
+    const nodo = ventanas.get(activa)?.nodo;
+    if (!nodo || !monitores().length) return undefined;
+    const r = nodo.getBoundingClientRect();
+    const m = monitorDe({ x: r.left, y: r.top, w: r.width, h: r.height });
+    return m ? { x: m.x, y: m.y, w: m.ancho, h: m.alto } : undefined;
+  },
+});
 iniciarDialogoSalir({ modal: dialogosShell.modal });
 iniciarDialogoClave({ modal: dialogosShell.modal });
 const fallando = new Set();

@@ -511,6 +511,14 @@ fn id_de(b: &Browser) -> Option<String> {
     vistas::clave_de(b).and_then(|c| c.strip_prefix("tab:").map(str::to_string))
 }
 
+/// El título de la pestaña del Navegador a la que pertenece este navegador de CEF (`None` si no es una pestaña o aún no tiene título).
+pub(crate) fn titulo_de(b: &Browser) -> Option<String> {
+    let id = id_de(b)?;
+    PESTANAS
+        .with(|p| p.borrow().get(&id).map(|e| e.titulo.clone()))
+        .filter(|t| !t.is_empty())
+}
+
 /// La hoja de estilo de SOLH (barras finas, selección) como un `<style>` al principio del documento (las reglas de la página, que van después, mandan), y las esquinas.
 pub(crate) fn pagina_cargada(f: &Frame) {
     let js = format!(

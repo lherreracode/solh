@@ -11,6 +11,7 @@ use cef::*;
 use serde_json::{json, Value};
 use std::cell::{Cell, RefCell};
 use std::fs::File;
+use std::path::{Component, Path};
 use std::process::{Command, Stdio};
 
 /// Puntos por pulgada y papel A4 en esas unidades, con el margen que las impresoras no alcanzan a dibujar (unos 4 mm).
@@ -31,6 +32,8 @@ struct Opciones {
     /// Vacías: lo que diga la cola.
     caras: String,
     grises: bool,
+    /// Si se guarda como PDF en vez de imprimir: la ruta del archivo (ya elegida en el selector del shell). Con ella no se llama a `lp`.
+    pdf: Option<String>,
 }
 
 const CARAS: [&str; 4] = [
@@ -63,9 +66,30 @@ fn paginas_validas(t: &str) -> bool {
         })
 }
 
+/// Ruta donde guardar el PDF: absoluta, sin `..`, terminada en `.pdf`, con la carpeta ya existente y sin pisar una carpeta.
+fn ruta_pdf(r: &str) -> Option<String> {
+    let p = Path::new(r);
+    (r.len() <= 4096
+        && !r.contains('\0')
+        && p.is_absolute()
+        && p.extension().is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
+        && p.file_name().is_some()
+        && !p.components().any(|c| matches!(c, Component::ParentDir))
+        && p.parent().is_some_and(Path::is_dir)
+        && !p.is_dir())
+    .then(|| r.to_string())
+}
+
 /// La respuesta del shell, comprobada: cualquier cosa rara es un «no imprimir».
 fn opciones(datos: &Value) -> Option<Opciones> {
     let o = datos.get("opciones")?.as_object()?;
+    if let Some(ruta) = o.get("pdf") {
+        return Some(Opciones {
+            copias: 1,
+            pdf: Some(ruta_pdf(ruta.as_str()?)?),
+            ..Opciones::default()
+        });
+    }
     let texto = |k: &str| o.get(k).and_then(Value::as_str);
     let r = Opciones {
         impresora: texto("impresora")?.to_string(),
@@ -76,6 +100,7 @@ fn opciones(datos: &Value) -> Option<Opciones> {
         paginas: texto("paginas")?.to_string(),
         caras: texto("caras")?.to_string(),
         grises: o.get("grises")?.as_bool()?,
+        pdf: None,
     };
     (solh_comun::impresoras::nombre_valido(&r.impresora)
         && paginas_validas(&r.paginas)
@@ -125,8 +150,15 @@ fn argumentos(o: &Opciones, titulo: &str) -> Vec<String> {
     a
 }
 
-/// Manda el PDF a CUPS. `lp` solo lo deja en la cola: responde enseguida, y CEF borra el archivo recién después.
+/// Manda el PDF a CUPS, o lo guarda donde el usuario eligió. `lp` solo lo deja en la cola: responde enseguida, y CEF borra el archivo recién después.
 fn entregar(pdf: &str, titulo: &str) -> Result<(), String> {
+    if let Some(destino) = OPCIONES.with(|o| o.borrow().pdf.clone()) {
+        let r = std::fs::copy(pdf, &destino)
+            .map(|_| ())
+            .map_err(|e| format!("no se pudo guardar el PDF en {destino}: {e}"));
+        vistas::avisar_pdf(&destino, r.as_ref().err().map(String::as_str));
+        return r;
+    }
     let archivo = File::open(pdf).map_err(|e| format!("no se pudo abrir el PDF: {e}"))?;
     let estado = Command::new("lp")
         .args(OPCIONES.with(|o| argumentos(&o.borrow(), titulo)))
@@ -195,7 +227,7 @@ wrap_print_handler! {
         }
 
         /// El «diálogo del sistema» lo dibuja el shell. Sin shell no hay a quién preguntar: no se imprime.
-        fn on_print_dialog(&self, _browser: Option<&mut Browser>, _has_selection: ::std::os::raw::c_int, callback: Option<&mut PrintDialogCallback>) -> ::std::os::raw::c_int {
+        fn on_print_dialog(&self, browser: Option<&mut Browser>, _has_selection: ::std::os::raw::c_int, callback: Option<&mut PrintDialogCallback>) -> ::std::os::raw::c_int {
             let Some(c) = callback else { return 0 };
             if !vistas::hay_shell() {
                 return 0;
@@ -208,7 +240,9 @@ wrap_print_handler! {
             // La respuesta llega después, por `mensaje`: CEF se cae si se le responde dentro de esta misma llamada.
             PENDIENTE.with(|p| *p.borrow_mut() = Some((pedido, c.clone())));
             vistas::tapar_todas();
-            vistas::evento("imprimir", &json!({ "pedido": pedido }), false);
+            // El título de la página, si es una pestaña del Navegador: el shell lo ofrece como nombre del PDF.
+            let titulo = browser.as_deref().and_then(crate::navegador::titulo_de);
+            vistas::evento("imprimir", &json!({ "pedido": pedido, "titulo": titulo }), false);
             1
         }
 
@@ -230,5 +264,53 @@ wrap_print_handler! {
         fn pdf_paper_size(&self, _browser: Option<&mut Browser>, device_units_per_inch: ::std::os::raw::c_int) -> Size {
             Size { width: A4.0 * device_units_per_inch / PPP, height: A4.1 * device_units_per_inch / PPP }
         }
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+    use serde_json::json;
+
+    fn tmp() -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!("solh-imprimir-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    #[test]
+    fn la_ruta_del_pdf_debe_ser_segura() {
+        let d = tmp();
+        let bien = d.join("pagina.pdf").to_string_lossy().into_owned();
+        assert_eq!(ruta_pdf(&bien).as_deref(), Some(bien.as_str()));
+        for mala in [
+            "pagina.pdf".to_string(),
+            d.join("pagina.txt").to_string_lossy().into_owned(),
+            d.join("../pagina.pdf").to_string_lossy().into_owned(),
+            d.join("no-existe/pagina.pdf")
+                .to_string_lossy()
+                .into_owned(),
+            d.to_string_lossy().into_owned(),
+        ] {
+            assert_eq!(ruta_pdf(&mala), None, "{mala}");
+        }
+    }
+
+    #[test]
+    fn guardar_como_pdf_no_pide_impresora_y_una_ruta_mala_cancela() {
+        let d = tmp();
+        let ruta = d.join("a.pdf").to_string_lossy().into_owned();
+        let o = opciones(&json!({"opciones": {"pdf": ruta}})).unwrap();
+        assert_eq!((o.copias, o.pdf.as_deref()), (1, Some(ruta.as_str())));
+        assert!(o.impresora.is_empty());
+        assert!(opciones(&json!({"opciones": {"pdf": "/no/existe/a.pdf"}})).is_none());
+        assert!(opciones(&json!({"opciones": {"pdf": 7}})).is_none());
+    }
+
+    #[test]
+    fn imprimir_normal_sigue_igual() {
+        let o = opciones(&json!({"opciones": {"impresora": "Brother", "copias": 2, "paginas": "1-3", "caras": "", "grises": true}})).unwrap();
+        assert_eq!((o.copias, o.pdf), (2, None));
+        assert!(opciones(&json!({"opciones": {"impresora": "Brother", "copias": 0, "paginas": "", "caras": "", "grises": false}})).is_none());
     }
 }

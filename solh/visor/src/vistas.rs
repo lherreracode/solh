@@ -154,6 +154,29 @@ pub fn hay_shell() -> bool {
 }
 
 /// Despacha `solh:<nombre>` con `detalle` en la página del escritorio (`window`, o `document` con `en_documento`). El detalle viaja como JSON (dato, nunca código).
+/// Avisa al shell que se guardó (o no) un PDF: es el mismo aviso que una descarga del Navegador, con nombre y carpeta sacados de la ruta. El número es propio
+/// (por encima de los de CEF) para no confundirse con una descarga real.
+pub fn avisar_pdf(destino: &str, error: Option<&str>) {
+    thread_local! {
+        static SIGUIENTE_PDF: Cell<u32> = const { Cell::new(0x8000_0000) };
+    }
+    let id = SIGUIENTE_PDF.with(|s| {
+        s.set(s.get().wrapping_add(1) | 0x8000_0000);
+        s.get()
+    });
+    let bytes = std::fs::metadata(destino).map_or(0, |m| m.len());
+    let estado = if error.is_none() {
+        "terminada"
+    } else {
+        "fallida"
+    };
+    evento(
+        "navegador",
+        &descargas::aviso(id, Some(destino), estado, error, bytes, bytes),
+        false,
+    );
+}
+
 pub fn evento(nombre: &str, detalle: &Value, en_documento: bool) {
     let Some(b) = SHELL_NAVEGADOR.with(|b| b.borrow().clone()) else {
         return;

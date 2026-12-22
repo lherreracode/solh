@@ -45,14 +45,18 @@ export function dentroDe(ruta, raiz) {
 const absoluta = x => typeof x === 'string' && x.startsWith('/') && x.length < 4096 && !x.split('/').includes('..') ? x : '';
 
 /** The app's extra options, cleaned up: starting folder, accept button text, «Nueva carpeta», and a root folder it cannot leave. */
-export function opcionesValidas({ inicial, boton, crearCarpeta, raiz } = {}) {
+export function opcionesValidas({ inicial, boton, crearCarpeta, raiz, region } = {}) {
   const r = absoluta(raiz);
+  // `region`: el rectángulo de un monitor donde mostrar el selector (con varios monitores); sin él va al principal.
+  const enRegion = region && ['x', 'y', 'w', 'h'].every(k => Number.isFinite(region[k])) && region.w > 0 && region.h > 0
+    ? { region: { x: region.x, y: region.y, w: region.w, h: region.h } } : {};
   const i = absoluta(inicial);
   return {
     inicial: i && dentroDe(i, r) ? i : '',
     boton: typeof boton === 'string' ? boton.slice(0, 40) : '',
     crearCarpeta: crearCarpeta === true,
     raiz: r,
+    ...enRegion,
   };
 }
 
@@ -209,7 +213,7 @@ export function iniciarDialogoArchivos({ modal }) {
 
     if (!(s.inicial && await cargar(s.inicial)) && !(ultima && dentroDe(ultima, raiz) && await cargar(ultima))) await cargar(casa);
     const r = await modal({
-      titulo: s.titulo || TITULOS[s.modo], icono: s.modo === 'carpeta' ? 'carpeta' : 'archivo', ancho: 860, pantalla: true, clase: 'da-modal', cuerpoNodo: cuerpo,
+      titulo: s.titulo || TITULOS[s.modo], icono: s.modo === 'carpeta' ? 'carpeta' : 'archivo', ancho: 860, pantalla: true, region: s.region, clase: 'da-modal', cuerpoNodo: cuerpo,
       botones: [{ texto: 'Cancelar', valor: null }, { texto: s.boton || BOTONES[s.modo], valor: 'ok', principal: true, validar }],
       enfocar: c => { caja = c; return s.modo === 'guardar' ? nombre : lista.querySelector('.da-item') ?? campoRuta; },
     });
