@@ -132,8 +132,8 @@ button { cursor: pointer; }
 .menu-apps button { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 3px; font-size: 12px; overflow-wrap: anywhere; }
 .menu-apps button[draggable="true"] { cursor: grab; user-select: none; }
 #menu-solh button.destino-arrastre { background: var(--hover); box-shadow: inset 0 0 0 2px var(--acento); }
-.menu-icono { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px; color: white; background: linear-gradient(var(--a,#718298),var(--b,#3f5064)); box-shadow: inset 0 1px 0 #fff5, 0 1px 3px #0003; }
-.menu-icono .ico { width: 24px; height: 24px; }
+.menu-icono { display: grid; place-items: center; width: 44px; height: 44px; color: var(--a,#718298); background: none; box-shadow: none; }
+.menu-icono .ico { width: 38px; height: 38px; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px #0006); }
 .menu-apps.en-lista { grid-template-columns: 1fr; }
 .menu-apps.en-lista button { flex-direction: row; gap: 10px; padding: 4px 8px; }
 .menu-apps p { grid-column: 1/-1; text-align: center; }
@@ -353,10 +353,12 @@ button { cursor: pointer; }
 }
 .mosaico {
   --a: #64748b; --b: #475569; position: relative; flex: none; display: flex; align-items: center; justify-content: center;
-  width: 50px; height: 50px; border: 0; border-radius: 13px; color: #fff;
-  background: linear-gradient(160deg, var(--a), var(--b)); box-shadow: 0 3px 9px #0004, inset 0 1px 0 #ffffff40;
+  width: 50px; height: 50px; border: 0; border-radius: 13px;
+  /* Solo el glifo, sin recuadro: se pinta con el tono de la aplicación, aclarado para que se lea sobre el vidrio del dock. */
+  color: var(--a); background: none; box-shadow: none;
 }
-.mosaico .ico { width: 27px; height: 27px; stroke-width: 1.8; filter: drop-shadow(0 1px 1px #0005); }
+@supports (color: color-mix(in srgb, red, white)) { .mosaico { color: color-mix(in srgb, var(--a) 78%, white); } .menu-icono { color: color-mix(in srgb, var(--a,#718298) 78%, white); } }
+.mosaico .ico { width: 38px; height: 38px; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px #0006); }
 /* Indicador de carga: un anillo que gira sobre el icono mientras la aplicación se abre. */
 .mosaico.cargando .ico { opacity: .25; }
 .mosaico-giro { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; box-sizing: border-box; border: 3px solid #ffffff44; border-top-color: #fff; border-radius: 50%; animation: mosaico-giro .75s linear infinite; pointer-events: none; }
@@ -402,8 +404,8 @@ button { cursor: pointer; }
 .btn.peligro:hover { background: #d8473a; }
 .btn.peligro.solo-cerrar { background: var(--barra); border-color: rgba(255, 255, 255, .2); color: var(--texto); }
 
-@media (max-height: 760px) { :root { --dock-alto: 72px; } .mosaico { width: 44px; height: 44px; } .mosaico .ico { width: 24px; height: 24px; } }
-@media (max-height: 680px) { :root { --dock-alto: 62px; } .dock { bottom: 8px; padding: 5px 10px; } .mosaico { width: 38px; height: 38px; border-radius: 11px; } .mosaico .ico { width: 21px; height: 21px; } }
+@media (max-height: 760px) { :root { --dock-alto: 72px; } .mosaico { width: 44px; height: 44px; } .mosaico .ico { width: 34px; height: 34px; } }
+@media (max-height: 680px) { :root { --dock-alto: 62px; } .dock { bottom: 8px; padding: 5px 10px; } .mosaico { width: 38px; height: 38px; } .mosaico .ico { width: 30px; height: 30px; } }
 @media (max-width: 620px) { .dock { gap: 4px; padding: 6px 8px; } .mosaico { width: min(42px, calc((100vw - 70px) / 10)); height: 42px; padding-inline: 0; } }
 .reloj .fecha-corta { color: var(--suave); font-weight: 400; }
 @media (max-width: 720px) { .reloj .fecha-corta { display: none; } }
