@@ -1,6 +1,6 @@
 {
   "paquete": "solh-base",
-  "version": "1.5.20",
+  "version": "1.5.25",
   "arquitectura": "amd64",
   "seccion": "admin",
   "prioridad": "required",
@@ -24,7 +24,7 @@
     "dosfstools",
     "efibootmgr",
     "curl",
-    "solh-cef (= 1.4.4)",
+    "solh-cef (= 1.4.5)",
     "gstreamer1.0-libav",
     "gstreamer1.0-plugins-base",
     "gstreamer1.0-plugins-good",

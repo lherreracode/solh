@@ -3,7 +3,7 @@
   "nombre": "IA LH",
   "icono": "agentes",
   "color": ["#7c6cf0", "#3b2f9b"],
-  "version": "1.5.0",
+  "version": "1.5.1",
   "modulo": "apps/ia/ia.js",
   "css": ["apps/ia/ia.css"],
   "servicio": {"ejecutable": "/usr/bin/solh-ia"}

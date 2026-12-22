@@ -3,7 +3,7 @@
   "nombre": "Discos",
   "icono": "disk",
   "color": ["#8fd3c8", "#2f8f83"],
-  "version": "1.4.16",
+  "version": "1.4.17",
   "modulo": "apps/discos/discos.js",
   "css": ["apps/discos/discos.css"],
   "servicio": {"ejecutable": "/usr/bin/solh-discos"},
