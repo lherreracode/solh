@@ -49,6 +49,8 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+mod descarte;
+use descarte::Descarte;
 mod medios;
 pub(crate) use medios::*;
 mod fallas;
@@ -86,6 +88,9 @@ struct Pestana {
     /// porque CEF guarda el zoom por sitio y lo comparte entre pestañas del mismo perfil.
     zoom_usuario: f64,
     zoom_marco: f64,
+    /// Desde cuándo ninguna ventana la muestra (`None` si se ve o nunca se mostró) y si su página se descartó por inactividad (`descarte.rs`).
+    oculta_desde: Option<Instant>,
+    descarte: Descarte,
 }
 
 /// El perfil (cookies, caché) del navegador: existe mientras haya pestañas o descargas.
@@ -596,6 +601,12 @@ pub(crate) fn abrir_en_pestana_nueva(origen: &str, destino: &str, gesto: bool) {
 /// El navegador de la vista se destruyó: o la cerró la página (`window.close()`, p. ej. la ventana emergente de un acceso al terminar) y se avisa al shell, o la cerró el
 /// shell y ya no hay nada que hacer (las pestañas que cierra el shell salen de la lista antes, ver [`cerrar`]).
 pub(crate) fn destruida(id: &str) {
+    // Una pestaña descartada cierra su vista pero sigue en la barra: solo se avisa que ya se puede recrear.
+    match PESTANAS.with(|p| p.borrow().get(id).map(|e| e.descarte)) {
+        Some(Descarte::No) => {}
+        Some(Descarte::Cerrando) => return descarte::cerrada(id),
+        _ => return,
+    }
     if PESTANAS.with(|p| p.borrow_mut().remove(id)).is_none() {
         return;
     }
@@ -759,6 +770,7 @@ fn hacer(id: &str, b: &Browser, accion: Accion) {
 /// Empieza a crear la vista de una pestaña con `url` (el perfil puede tardar en iniciarse): queda registrada ya, y la vista aparece, escondida sobre la ventana, cuando el
 /// perfil está listo. Si no se pudo, se avisa al shell que la pestaña se cerró.
 fn crear(id: &str, url: &str, privada: bool) {
+    descarte::armar();
     PESTANAS.with(|p| {
         let mut p = p.borrow_mut();
         let e = p.entry(id.to_string()).or_default();
@@ -813,17 +825,19 @@ fn mostrar(id: &str, ventana: String, hueco: Hueco, redondo: bool, enfocar: bool
     }
     let (x, y, ancho, alto) = hueco;
     let anterior = VISIBLE.with(|v| v.borrow_mut().insert(ventana.clone(), id.to_string()));
-    if let Some(otra) = anterior
-        .filter(|a| a != id)
-        .and_then(|a| vistas::buscar(&clave(&a)))
-    {
-        vistas::ocultar(&otra);
+    if let Some(otra) = anterior.as_deref().filter(|a| *a != id) {
+        con_pestana(otra, |e| e.oculta_desde = Some(Instant::now()));
+        if let Some(s) = vistas::buscar(&clave(otra)) {
+            vistas::ocultar(&s);
+        }
     }
+    con_pestana(id, |e| e.oculta_desde = None);
     let Some(s) = vistas::buscar(&clave(id)) else {
-        // La vista todavía se está creando: se ubica cuando esté.
+        // La vista todavía se está creando (o se descartó y hay que recrearla): se ubica cuando esté.
         con_pestana(id, |e| {
             e.por_mostrar = Some((ventana, hueco, redondo, enfocar, escala))
         });
+        descarte::reabrir(id);
         return;
     };
     vistas::ubicar(&s, x, y, ancho, alto);
@@ -849,7 +863,10 @@ fn ocultar(ventana: &str) {
     let Some(id) = VISIBLE.with(|v| v.borrow_mut().remove(ventana)) else {
         return;
     };
-    con_pestana(&id, |e| e.por_mostrar = None);
+    con_pestana(&id, |e| {
+        e.por_mostrar = None;
+        e.oculta_desde = Some(Instant::now());
+    });
     if let Some(s) = vistas::buscar(&clave(&id)) {
         let tenia_foco = vistas::tiene_foco(&s);
         vistas::ocultar(&s);
@@ -874,7 +891,12 @@ fn cargar(id: &str, url: &str) -> bool {
             if creando {
                 e.url_inicial = Some(url.to_string());
             }
-            creando
+            // Descartada: la página se recrea con esta dirección cuando se muestre.
+            let descartada = e.descarte != Descarte::No;
+            if descartada {
+                e.url = url.to_string();
+            }
+            creando || descartada
         })
     })
 }
